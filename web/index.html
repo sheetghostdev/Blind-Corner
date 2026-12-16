@@ -125,16 +125,17 @@ input{font:inherit;font-size:16px;width:100%;padding:9px 11px;border-radius:10px
 #tune .pan{display:block;width:min(760px,100%);padding:10px 14px}
 .th{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
 .th b{font-size:20px}
-.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 18px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.tg .seg button{min-height:34px;padding:4px}
 .tg label{display:block;font-size:13px}
 .tg label span{float:right;color:var(--acc);font-weight:700}
-.tg input{width:100%;height:30px;padding:0;accent-color:var(--acc);border:0;background:none}
+.tg input{width:100%;height:26px;padding:0;accent-color:var(--acc);border:0;background:none}
 #tOut{margin:6px 0 0;-webkit-user-select:text;user-select:text;word-break:break-word}
 </style>
 <div id="tune" hidden><div class="pan">
  <div class="th"><b>Control tuning</b><div class="row"><button class="sb" id="tReset">Reset</button><button class="go" id="tCopy" style="font-size:15px;min-height:42px;padding:8px 14px">Send to Claude</button><button class="sb" id="tClose">Done</button></div></div>
  <div class="tg" id="tList"></div>
- <p class="hint" id="tOut">Changes apply right away and are saved on this phone. Tap Send to Claude to share your numbers, then paste them in the chat to make them the defaults.</p>
+ <p class="hint" id="tOut">Changes apply right away and save on this phone. Send to Claude shares your numbers so they can become the defaults.</p>
 </div></div>
 <div id="rot"><div><svg viewBox="0 0 90 90" aria-hidden="true"><rect x="28" y="10" width="34" height="58" rx="6" fill="none" stroke="#9db3a4" stroke-width="4"/><rect x="16" y="44" width="58" height="34" rx="6" fill="#ff6a4d"/><path d="M70 22a22 22 0 0 1 6 18" fill="none" stroke="#e9f1ea" stroke-width="3"/><path d="M80 36l-4 6-5-5z" fill="#e9f1ea"/></svg><b>Turn your phone sideways</b><span class="hint">Blind Corner plays in landscape.</span></div></div>
 <div id="over" hidden><div class="pan"><h2 id="overT"></h2><div id="board"></div><p id="overS"></p></div></div>
@@ -170,18 +171,21 @@ let S={name:'',color:COLS[0],w:'rifle',mode:'ffa',bots:3,room:''};
 try{const s=JSON.parse(localStorage.getItem('bc-set')||'null');if(s)Object.assign(S,s)}catch(e){}
 if(!WP[S.w])S.w='rifle';if(!COLS.includes(S.color))S.color=COLS[0];
 // Control tuning. TUNE_DEF holds the permanent defaults; the player's slider values are saved on the phone.
-const TUNE_DEF={turnRate:240,turnSmooth:55,aimDead:.25,moveSpeed:1,moveDead:.1,stickSize:55,accel:.08};
+const TUNE_DEF={aimMode:0,turnSmooth:0,turnRate:1000,swipeSens:.6,aimDead:.2,moveSpeed:1,moveDead:.1,stickSize:55,accel:.06,camLook:.2,camSpeed:12};
 const TUNE_INFO=[
- ['turnRate','Max turn speed',60,720,10,v=>v+'°/s'],
- ['turnSmooth','Turn smoothing',0,100,5,v=>v+'%'],
+ ['turnSmooth','Turn smoothing',0,100,5,v=>v?v+'%':'Off (instant)'],
+ ['turnRate','Max turn speed',90,1000,10,v=>v>=1000?'No limit':v+'°/s'],
+ ['swipeSens','Swipe sensitivity',.1,2,.05,v=>v.toFixed(2)+'°/px'],
  ['aimDead','Right stick dead zone',0,.6,.05,v=>Math.round(v*100)+'%'],
  ['moveSpeed','Move speed',.6,1.5,.05,v=>v.toFixed(2)+'×'],
  ['moveDead','Left stick dead zone',0,.4,.05,v=>Math.round(v*100)+'%'],
  ['stickSize','Stick size',30,100,5,v=>v+'px'],
- ['accel','Start/stop smoothing',0,.3,.01,v=>v.toFixed(2)+'s']];
+ ['accel','Start/stop smoothing',0,.3,.01,v=>v?v.toFixed(2)+'s':'Off'],
+ ['camLook','Camera look-ahead',0,.35,.05,v=>Math.round(v*100)+'%'],
+ ['camSpeed','Camera follow speed',2,30,1,v=>v>=30?'Locked':String(v)]];
 let TU={...TUNE_DEF};
-try{const t=JSON.parse(localStorage.getItem('bc-tune')||'null');if(t)for(const k in TUNE_DEF)if(Number.isFinite(t[k]))TU[k]=t[k]}catch(e){}
-function saveTU(){try{localStorage.setItem('bc-tune',JSON.stringify(TU))}catch(e){}}
+try{const t=JSON.parse(localStorage.getItem('bc-tune2')||'null');if(t)for(const k in TUNE_DEF)if(Number.isFinite(t[k]))TU[k]=t[k]}catch(e){}
+function saveTU(){try{localStorage.setItem('bc-tune2',JSON.stringify(TU))}catch(e){}}
 function saveS(){try{localStorage.setItem('bc-set',JSON.stringify(S))}catch(e){}}
 
 // ---------- utils ----------
@@ -320,7 +324,7 @@ function spawnPos(e){
  }
  return best||[T*1.5,T*1.5];
 }
-function spawn(e){const p=spawnPos(e);e.x=e.tx=p[0];e.y=e.ty=p[1];e.w=e.nextW||e.w;e.h=100;e.ar=0;e.al=1;e.prot=1.5;e.ammo=WP[e.w].mag;e.res=WP[e.w].mag*2;e.hold=null;e.rl=0;e.cd=.3;e.a=Math.atan2(H/2-e.y,W/2-e.x);e.path=null}
+function spawn(e){const p=spawnPos(e);e.x=e.tx=p[0];e.y=e.ty=p[1];e.w=e.nextW||e.w;e.h=100;e.ar=0;e.al=1;e.prot=1.5;e.ammo=WP[e.w].mag;e.res=WP[e.w].mag*2;e.hold=null;e.rl=0;e.cd=.3;e.a=Math.atan2(H/2-e.y,W/2-e.x);e.aimT=e.a;e.path=null}
 
 // ---------- shooting ----------
 function fire(e,fa){
@@ -380,7 +384,7 @@ cv.addEventListener('pointerdown',e=>{
 });
 cv.addEventListener('pointermove',e=>{
  if(e.pointerType==='mouse'){mouse.x=e.clientX;mouse.y=e.clientY;mouse.use=true;return}
- for(const k of ['L','R']){const s=sticks[k];if(s&&s.id===e.pointerId){s.x=e.clientX;s.y=e.clientY;const dx=s.x-s.ox,dy=s.y-s.oy,d=Math.hypot(dx,dy),M=TU.stickSize*1.3;if(d>M){s.ox=s.x-dx/d*M;s.oy=s.y-dy/d*M}}}
+ for(const k of ['L','R']){const s=sticks[k];if(s&&s.id===e.pointerId){if(k==='R'&&TU.aimMode===1){if(me&&me.al)me.aimT=(me.aimT??me.a)+(e.clientX-s.x)*TU.swipeSens*PI/180;s.x=e.clientX;s.y=e.clientY;s.ox=s.x;s.oy=s.y;continue}s.x=e.clientX;s.y=e.clientY;const dx=s.x-s.ox,dy=s.y-s.oy,d=Math.hypot(dx,dy),M=TU.stickSize*1.3;if(d>M){s.ox=s.x-dx/d*M;s.oy=s.y-dy/d*M}}}
 });
 const up=e=>{if(e.pointerType==='mouse'){if(e.button===0)mouse.down=false;return}for(const k of ['L','R'])if(sticks[k]&&sticks[k].id===e.pointerId)sticks[k]=null};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
@@ -600,8 +604,9 @@ function control(dt){
  let ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
  const ak=TU.accel<=.005?1:Math.min(1,dt/TU.accel);me.vx=(me.vx||0)+(mx-(me.vx||0))*ak;me.vy=(me.vy||0)+(my-(me.vy||0))*ak;mx=me.vx;my=me.vy;
  const Rv=stick(sticks.R);
- if(Rv&&Rv.m>Math.max(.02,TU.aimDead)){const df=ad(Math.atan2(Rv.y,Rv.x),me.a),ease=30-27*TU.turnSmooth/100,st=Math.min(Math.abs(df)*Math.min(1,ease*dt),TU.turnRate*PI/180*dt);me.a+=Math.sign(df)*st}
- else if(mouse.use)me.a=Math.atan2(cam.y+(mouse.y-SH/2)/cam.s-me.y,cam.x+(mouse.x-SW/2)/cam.s-me.x);
+ if(TU.aimMode===0&&Rv&&Rv.m>Math.max(.02,TU.aimDead))me.aimT=Math.atan2(Rv.y,Rv.x);
+ if(me.aimT!==undefined&&!(mouse.use&&!sticks.R)){let st=ad(me.aimT,me.a);if(TU.turnSmooth>0)st*=Math.min(1,dt/(TU.turnSmooth*.002));if(TU.turnRate<1000){const m=TU.turnRate*PI/180*dt;st=clamp(st,-m,m)}me.a+=st;me.aimT=me.a+ad(me.aimT,me.a)}
+ if(mouse.use&&!sticks.R)me.a=Math.atan2(cam.y+(mouse.y-SH/2)/cam.s-me.y,cam.x+(mouse.x-SW/2)/cam.s-me.x);
  const tgt=G.over?null:autoTarget(me,o=>viewers.some(v=>inView(v,o.x,o.y)));
  const firing=!!tgt&&me.ammo>0&&me.rl<=0;
  const sp=210*wp.spd*TU.moveSpeed*(firing?.62:1);me.x+=mx*sp*dt;me.y+=my*sp*dt;collide(me);
@@ -618,8 +623,8 @@ function draw(dt){
  else{attractA+=dt*.6;const a={x:W/2,y:H/2,a:attractA,w:'rifle'};visPoly(a);viewers=[a];focus=null}
  // camera
  let tx=W/2,ty=H/2,ts=Math.min(SW/W,SH/H)*1.05;
- if(focus){const half=Math.min(SW,SH)/2*.45+Math.max(SW,SH)/2*.55;ts=clamp(half/(.7*VIS.rng+40),.4,1.1);tx=focus.x+Math.cos(focus.a)*VIS.rng*.3;ty=focus.y+Math.sin(focus.a)*VIS.rng*.3}
- const kk=Math.min(1,dt*6);cam.x+=(tx-cam.x)*kk;cam.y+=(ty-cam.y)*kk;cam.s+=(ts-cam.s)*Math.min(1,dt*4);
+ if(focus){const half=Math.min(SW,SH)/2*.45+Math.max(SW,SH)/2*.55;ts=clamp(half/((1-TU.camLook)*VIS.rng+40),.4,1.1);tx=focus.x+Math.cos(focus.a)*VIS.rng*TU.camLook;ty=focus.y+Math.sin(focus.a)*VIS.rng*TU.camLook}
+ const kk=TU.camSpeed>=30||!focus?(focus?1:Math.min(1,dt*6)):Math.min(1,dt*TU.camSpeed);cam.x+=(tx-cam.x)*kk;cam.y+=(ty-cam.y)*kk;cam.s+=(ts-cam.s)*Math.min(1,dt*4);
  shake*=Math.exp(-dt*12);const sx=(Math.random()-.5)*shake,sy=(Math.random()-.5)*shake,s=cam.s;
  const ox=SW/2-cam.x*s+sx,oy=SH/2-cam.y*s+sy,wt=c=>c.setTransform(DPR*s,0,0,DPR*s,DPR*ox,DPR*oy);
  wt(C);C.drawImage(wallCv,0,0);
@@ -728,10 +733,11 @@ $('nm').oninput=()=>{S.name=$('nm').value.slice(0,12);saveS();hotSnap()};
 $('rc').oninput=()=>{S.room=$('rc').value.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10);saveS();hotSnap()};
 $('ammo').onclick=manualReload;
 $('menuB').onclick=leave;
-function tuneText(){return 'Blind Corner control tuning: '+TUNE_INFO.map(([k,l,,,,f])=>`${l} = ${f(TU[k])} (${k}:${+TU[k].toFixed(3)})`).join('; ')}
+function tuneText(){return 'Blind Corner control tuning: Aim style = '+(TU.aimMode?'Swipe':'Joystick')+' (aimMode:'+TU.aimMode+'); '+TUNE_INFO.map(([k,l,,,,f])=>`${l} = ${f(TU[k])} (${k}:${+TU[k].toFixed(3)})`).join('; ')}
 function tuneUI(){
- $('tList').innerHTML=TUNE_INFO.map(([k,l,mn,mx,st,f])=>`<label for="t-${k}">${l}<span id="tv-${k}">${f(TU[k])}</span></label><input type="range" id="t-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${TU[k]}">`).map(x=>`<div>${x}</div>`).join('');
+ $('tList').innerHTML=`<div><span class="l" style="margin:0">Aim style</span><div class="seg" id="tAim"><button data-v="0" aria-pressed="${TU.aimMode===0}">Joystick</button><button data-v="1" aria-pressed="${TU.aimMode===1}">Swipe to turn</button></div></div>`+TUNE_INFO.map(([k,l,mn,mx,st,f])=>`<label for="t-${k}">${l}<span id="tv-${k}">${f(TU[k])}</span></label><input type="range" id="t-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${TU[k]}">`).map(x=>`<div>${x}</div>`).join('');
 }
+$('tList').onclick=e=>{const b=e.target.closest('#tAim button');if(b){TU.aimMode=+b.dataset.v;saveTU();tuneUI()}};
 $('tList').oninput=e=>{const k=e.target.dataset.k;if(!k)return;TU[k]=+e.target.value;$('tv-'+k).textContent=TUNE_INFO.find(t=>t[0]===k)[5](TU[k]);saveTU()};
 const openTune=()=>{tuneUI();$('tune').hidden=false};
 $('tuneL').onclick=openTune;$('tuneB').onclick=()=>{for(const k of ['L','R'])sticks[k]=null;openTune()};
