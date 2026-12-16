@@ -569,7 +569,6 @@ function control(dt){
  const Rv=stick(sticks.R);
  if(Rv&&Rv.m>.25)me.a+=ad(Math.atan2(Rv.y,Rv.x),me.a)*Math.min(1,dt*18);
  else if(mouse.use)me.a=Math.atan2(cam.y+(mouse.y-SH/2)/cam.s-me.y,cam.x+(mouse.x-SW/2)/cam.s-me.x);
- else if(!sticks.R&&ml>.15)me.a+=ad(Math.atan2(my,mx),me.a)*Math.min(1,dt*8);
  const tgt=G.over?null:autoTarget(me,o=>viewers.some(v=>inView(v,o.x,o.y)));
  const firing=!!tgt&&me.ammo>0&&me.rl<=0;
  const sp=210*wp.spd*(firing?.62:1);me.x+=mx*sp*dt;me.y+=my*sp*dt;collide(me);
