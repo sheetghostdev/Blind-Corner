@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+def vc = (System.getenv('VERSION_CODE') ?: '1').toInteger()
+
+android {
+    namespace 'com.sheetghost.blindcorner'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.sheetghost.blindcorner'
+        minSdk 26
+        targetSdk 34
+        versionCode vc
+        versionName "1.0.${vc}"
+    }
+    signingConfigs {
+        release {
+            storeFile file('blindcorner.keystore')
+            storePassword 'blindcorner'
+            keyAlias 'blindcorner'
+            keyPassword 'blindcorner'
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.release; minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core:1.13.1'
+}
