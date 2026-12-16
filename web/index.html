@@ -50,7 +50,7 @@ input{font:inherit;font-size:16px;width:100%;padding:9px 11px;border-radius:10px
 <div id="lob">
  <div class="pan">
   <div class="full">
-   <h1>Blind Corner</h1>
+   <div class="row" style="justify-content:space-between"><h1>Blind Corner</h1><button class="sb" id="tuneL">Controls</button></div>
    <p class="tag">You only see what your gun sees. Pick a weapon, check your corners, and outshoot your brothers.</p>
   </div>
   <div>
@@ -103,7 +103,7 @@ input{font:inherit;font-size:16px;width:100%;padding:9px 11px;border-radius:10px
 #overS{color:var(--mut);margin:10px 0 0}
 </style>
 <div id="hud" hidden>
- <button id="menuB">Menu</button>
+ <button id="menuB">Menu</button><button id="tuneB">Controls</button>
  <div id="score"></div>
  <div id="msg"></div>
  <div id="feed"></div>
@@ -117,6 +117,25 @@ input{font:inherit;font-size:16px;width:100%;padding:9px 11px;border-radius:10px
 #rot svg{width:90px;height:90px;margin:0 auto 12px;display:block}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:grid}}
 </style>
+<style>
+.sb{background:#0f1713;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:42px;font-size:14px}
+#tuneB{pointer-events:auto;position:absolute;left:84px;top:10px;background:rgba(15,23,19,.8);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px;font-size:14px}
+#tune{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:8px;overflow-y:auto;background:rgba(8,12,10,.55)}
+#tune[hidden]{display:none}
+#tune .pan{display:block;width:min(760px,100%);padding:10px 14px}
+.th{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.th b{font-size:20px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 18px}
+.tg label{display:block;font-size:13px}
+.tg label span{float:right;color:var(--acc);font-weight:700}
+.tg input{width:100%;height:30px;padding:0;accent-color:var(--acc);border:0;background:none}
+#tOut{margin:6px 0 0;-webkit-user-select:text;user-select:text;word-break:break-word}
+</style>
+<div id="tune" hidden><div class="pan">
+ <div class="th"><b>Control tuning</b><div class="row"><button class="sb" id="tReset">Reset</button><button class="go" id="tCopy" style="font-size:15px;min-height:42px;padding:8px 14px">Send to Claude</button><button class="sb" id="tClose">Done</button></div></div>
+ <div class="tg" id="tList"></div>
+ <p class="hint" id="tOut">Changes apply right away and are saved on this phone. Tap Send to Claude to share your numbers, then paste them in the chat to make them the defaults.</p>
+</div></div>
 <div id="rot"><div><svg viewBox="0 0 90 90" aria-hidden="true"><rect x="28" y="10" width="34" height="58" rx="6" fill="none" stroke="#9db3a4" stroke-width="4"/><rect x="16" y="44" width="58" height="34" rx="6" fill="#ff6a4d"/><path d="M70 22a22 22 0 0 1 6 18" fill="none" stroke="#e9f1ea" stroke-width="3"/><path d="M80 36l-4 6-5-5z" fill="#e9f1ea"/></svg><b>Turn your phone sideways</b><span class="hint">Blind Corner plays in landscape.</span></div></div>
 <div id="over" hidden><div class="pan"><h2 id="overT"></h2><div id="board"></div><p id="overS"></p></div></div>
 
@@ -150,6 +169,19 @@ const FFA_T=15,TM_T=30,MATCH=240;
 let S={name:'',color:COLS[0],w:'rifle',mode:'ffa',bots:3,room:''};
 try{const s=JSON.parse(localStorage.getItem('bc-set')||'null');if(s)Object.assign(S,s)}catch(e){}
 if(!WP[S.w])S.w='rifle';if(!COLS.includes(S.color))S.color=COLS[0];
+// Control tuning. TUNE_DEF holds the permanent defaults; the player's slider values are saved on the phone.
+const TUNE_DEF={turnRate:240,turnSmooth:55,aimDead:.25,moveSpeed:1,moveDead:.1,stickSize:55,accel:.08};
+const TUNE_INFO=[
+ ['turnRate','Max turn speed',60,720,10,v=>v+'°/s'],
+ ['turnSmooth','Turn smoothing',0,100,5,v=>v+'%'],
+ ['aimDead','Right stick dead zone',0,.6,.05,v=>Math.round(v*100)+'%'],
+ ['moveSpeed','Move speed',.6,1.5,.05,v=>v.toFixed(2)+'×'],
+ ['moveDead','Left stick dead zone',0,.4,.05,v=>Math.round(v*100)+'%'],
+ ['stickSize','Stick size',30,100,5,v=>v+'px'],
+ ['accel','Start/stop smoothing',0,.3,.01,v=>v.toFixed(2)+'s']];
+let TU={...TUNE_DEF};
+try{const t=JSON.parse(localStorage.getItem('bc-tune')||'null');if(t)for(const k in TUNE_DEF)if(Number.isFinite(t[k]))TU[k]=t[k]}catch(e){}
+function saveTU(){try{localStorage.setItem('bc-tune',JSON.stringify(TU))}catch(e){}}
 function saveS(){try{localStorage.setItem('bc-set',JSON.stringify(S))}catch(e){}}
 
 // ---------- utils ----------
@@ -348,12 +380,12 @@ cv.addEventListener('pointerdown',e=>{
 });
 cv.addEventListener('pointermove',e=>{
  if(e.pointerType==='mouse'){mouse.x=e.clientX;mouse.y=e.clientY;mouse.use=true;return}
- for(const k of ['L','R']){const s=sticks[k];if(s&&s.id===e.pointerId){s.x=e.clientX;s.y=e.clientY;const dx=s.x-s.ox,dy=s.y-s.oy,d=Math.hypot(dx,dy),M=70;if(d>M){s.ox=s.x-dx/d*M;s.oy=s.y-dy/d*M}}}
+ for(const k of ['L','R']){const s=sticks[k];if(s&&s.id===e.pointerId){s.x=e.clientX;s.y=e.clientY;const dx=s.x-s.ox,dy=s.y-s.oy,d=Math.hypot(dx,dy),M=TU.stickSize*1.3;if(d>M){s.ox=s.x-dx/d*M;s.oy=s.y-dy/d*M}}}
 });
 const up=e=>{if(e.pointerType==='mouse'){if(e.button===0)mouse.down=false;return}for(const k of ['L','R'])if(sticks[k]&&sticks[k].id===e.pointerId)sticks[k]=null};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-function stick(s){if(!s)return null;let x=(s.x-s.ox)/55,y=(s.y-s.oy)/55;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}return{x,y,m:Math.min(1,m)}}
+function stick(s){if(!s)return null;let x=(s.x-s.ox)/TU.stickSize,y=(s.y-s.oy)/TU.stickSize;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}return{x,y,m:Math.min(1,m)}}
 function manualReload(){if(me&&me.al&&me.rl<=0&&me.res>0&&me.ammo<WP[me.w].mag)me.rl=WP[me.w].rl}
 
 // ---------- audio ----------
@@ -564,14 +596,15 @@ function addFeed(k,v){feed.unshift({t:4.5,k,v});feed.length=Math.min(feed.length
 function control(dt){
  const wp=WP[me.w];let mx=0,my=0;
  if(keys.KeyW||keys.ArrowUp)my-=1;if(keys.KeyS||keys.ArrowDown)my+=1;if(keys.KeyA||keys.ArrowLeft)mx-=1;if(keys.KeyD||keys.ArrowRight)mx+=1;
- const L=stick(sticks.L);if(L){mx=L.x;my=L.y}
- const ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
+ const L=stick(sticks.L);if(L){const dz=TU.moveDead,m=L.m<=dz?0:(L.m-dz)/(1-dz)/(L.m||1);mx=L.x*m;my=L.y*m}
+ let ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
+ const ak=TU.accel<=.005?1:Math.min(1,dt/TU.accel);me.vx=(me.vx||0)+(mx-(me.vx||0))*ak;me.vy=(me.vy||0)+(my-(me.vy||0))*ak;mx=me.vx;my=me.vy;
  const Rv=stick(sticks.R);
- if(Rv&&Rv.m>.25)me.a+=ad(Math.atan2(Rv.y,Rv.x),me.a)*Math.min(1,dt*18);
+ if(Rv&&Rv.m>Math.max(.02,TU.aimDead)){const df=ad(Math.atan2(Rv.y,Rv.x),me.a),ease=30-27*TU.turnSmooth/100,st=Math.min(Math.abs(df)*Math.min(1,ease*dt),TU.turnRate*PI/180*dt);me.a+=Math.sign(df)*st}
  else if(mouse.use)me.a=Math.atan2(cam.y+(mouse.y-SH/2)/cam.s-me.y,cam.x+(mouse.x-SW/2)/cam.s-me.x);
  const tgt=G.over?null:autoTarget(me,o=>viewers.some(v=>inView(v,o.x,o.y)));
  const firing=!!tgt&&me.ammo>0&&me.rl<=0;
- const sp=210*wp.spd*(firing?.62:1);me.x+=mx*sp*dt;me.y+=my*sp*dt;collide(me);
+ const sp=210*wp.spd*TU.moveSpeed*(firing?.62:1);me.x+=mx*sp*dt;me.y+=my*sp*dt;collide(me);
  wTick(me,dt,tgt);
 }
 
@@ -630,7 +663,7 @@ function draw(dt){
  C.setTransform(DPR,0,0,DPR,0,0);
  if(me.al&&me.hurtT>0){const px=(me.x-cam.x)*s+SW/2,py=(me.y-cam.y)*s+SH/2;C.strokeStyle=`rgba(255,60,50,${me.hurtT})`;C.lineWidth=7;C.beginPath();C.arc(px,py,62,me.hitA-.45,me.hitA+.45);C.stroke()}
  if(me.al&&me.h<35){C.fillStyle=`rgba(200,20,20,${(35-me.h)/35*.25})`;C.fillRect(0,0,SW,SH)}
- for(const k of ['L','R']){const st=sticks[k];if(!st)continue;C.strokeStyle='rgba(255,255,255,.35)';C.lineWidth=2;C.beginPath();C.arc(st.ox,st.oy,55,0,2*PI);C.stroke();C.fillStyle=k==='R'?'rgba(255,106,77,.6)':'rgba(255,255,255,.4)';C.beginPath();const v=stick(st);C.arc(st.ox+v.x*55,st.oy+v.y*55,22,0,2*PI);C.fill()}
+ for(const k of ['L','R']){const st=sticks[k];if(!st)continue;C.strokeStyle='rgba(255,255,255,.35)';C.lineWidth=2;C.beginPath();C.arc(st.ox,st.oy,TU.stickSize,0,2*PI);C.stroke();C.fillStyle=k==='R'?'rgba(255,106,77,.6)':'rgba(255,255,255,.4)';C.beginPath();const v=stick(st);C.arc(st.ox+v.x*TU.stickSize,st.oy+v.y*TU.stickSize,Math.max(14,TU.stickSize*.4),0,2*PI);C.fill()}
 }
 function drawEnt(e,s,friendly){
  const c=colOf(e);C.save();C.translate(e.x,e.y);
@@ -695,6 +728,19 @@ $('nm').oninput=()=>{S.name=$('nm').value.slice(0,12);saveS();hotSnap()};
 $('rc').oninput=()=>{S.room=$('rc').value.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10);saveS();hotSnap()};
 $('ammo').onclick=manualReload;
 $('menuB').onclick=leave;
+function tuneText(){return 'Blind Corner control tuning: '+TUNE_INFO.map(([k,l,,,,f])=>`${l} = ${f(TU[k])} (${k}:${+TU[k].toFixed(3)})`).join('; ')}
+function tuneUI(){
+ $('tList').innerHTML=TUNE_INFO.map(([k,l,mn,mx,st,f])=>`<label for="t-${k}">${l}<span id="tv-${k}">${f(TU[k])}</span></label><input type="range" id="t-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${TU[k]}">`).map(x=>`<div>${x}</div>`).join('');
+}
+$('tList').oninput=e=>{const k=e.target.dataset.k;if(!k)return;TU[k]=+e.target.value;$('tv-'+k).textContent=TUNE_INFO.find(t=>t[0]===k)[5](TU[k]);saveTU()};
+const openTune=()=>{tuneUI();$('tune').hidden=false};
+$('tuneL').onclick=openTune;$('tuneB').onclick=()=>{for(const k of ['L','R'])sticks[k]=null;openTune()};
+$('tClose').onclick=()=>{$('tune').hidden=true};
+$('tReset').onclick=()=>{TU={...TUNE_DEF};saveTU();tuneUI()};
+$('tCopy').onclick=()=>{const t=tuneText();let how='';
+ try{if(window.BCNative&&window.BCNative.share){window.BCNative.share(t);how='Share sheet opened. Pick the Claude app, or copy it.'}}catch(e){}
+ if(!how){try{navigator.clipboard.writeText(t).then(()=>{},()=>{});how='Copied. Paste it in your chat with Claude:'}catch(e){how='Long-press to copy this and paste it to Claude:'}}
+ $('tOut').textContent=how+' '+t};
 $('play').onclick=play;
 if(matchMedia('(pointer:coarse)').matches)$('ctl').textContent='Left thumb moves. Right thumb turns you. Your gun fires by itself when an enemy is in its cone. Stand on a crate to grab it.';
 

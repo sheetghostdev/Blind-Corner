@@ -1,6 +1,8 @@
 package com.sheetghost.blindcorner;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.webkit.JavascriptInterface;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -50,6 +52,17 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setUserAgentString(s.getUserAgentString() + " BlindCornerApp");
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void share(String text) {
+                runOnUiThread(() -> {
+                    Intent i = new Intent(Intent.ACTION_SEND);
+                    i.setType("text/plain");
+                    i.putExtra(Intent.EXTRA_TEXT, text);
+                    startActivity(Intent.createChooser(i, "Send tuning to Claude"));
+                });
+            }
+        }, "BCNative");
         web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
     }
 
