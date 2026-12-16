@@ -74,7 +74,7 @@ input{font:inherit;font-size:16px;width:100%;padding:9px 11px;border-radius:10px
    <label class="l" for="rc">Room code (same code = same match)</label>
    <div class="row"><input id="rc" maxlength="10" autocomplete="off" placeholder="Empty = solo vs bots"><button class="go" id="play">Play</button></div>
   </div>
-  <p class="hint full" id="ctl">WASD moves, the mouse turns you, and your gun fires by itself when an enemy is in its cone. R reloads. Stand on a crate to grab it.</p>
+  <p class="hint full" id="ctl">WASD moves, arrow keys or click-and-drag turn you, and your gun fires by itself when an enemy is in its cone. R reloads. Stand on a crate to grab it.</p>
   <p id="lstat" class="full"></p>
  </div>
 </div>
@@ -150,12 +150,12 @@ function resize(){DPR=Math.min(2,window.devicePixelRatio||1);SW=innerWidth;SH=in
 addEventListener('resize',resize);resize();
 
 const T=50,MW=32,MH=22,W=MW*T,H=MH*T,R=16,NEAR=75,PI=Math.PI;
-const VIS={fov:100,rng:500};
+const VIS={fov:100,rng:340};
 const WP={
- smg:{nm:'Buzz',d:'SMG · wide firing cone, short reach, fast fire, quick feet',fov:50,rng:270,dmg:9,rate:.07,mag:32,rl:1.5,spr:.08,spd:1.12,pel:1,bs:1300,kick:1.5,snd:2600},
- rifle:{nm:'Ranger',d:'Rifle · medium firing cone and range',fov:30,rng:390,dmg:15,rate:.12,mag:26,rl:1.7,spr:.03,spd:1,pel:1,bs:1600,kick:2.2,snd:1700},
- shot:{nm:'Scatter',d:'Shotgun · widest firing cone, short reach, brutal up close',fov:70,rng:210,dmg:14,rate:.8,mag:5,rl:2,spr:.2,spd:1.04,pel:8,bs:1150,kick:7,snd:900},
- snipe:{nm:'Longshot',d:'Sniper · needle-thin firing cone that reaches far, two hits to kill',fov:10,rng:620,dmg:75,rate:1.05,mag:4,rl:2.2,spr:.004,spd:.92,pel:1,bs:2600,kick:9,snd:600}
+ smg:{nm:'Buzz',d:'SMG · wide firing cone, short reach, fast fire, quick feet',fov:50,rng:230,dmg:9,rate:.07,mag:32,rl:1.5,spr:.08,spd:1.12,pel:1,bs:1300,kick:1.5,snd:2600},
+ rifle:{nm:'Ranger',d:'Rifle · medium firing cone and range',fov:30,rng:320,dmg:15,rate:.12,mag:26,rl:1.7,spr:.03,spd:1,pel:1,bs:1600,kick:2.2,snd:1700},
+ shot:{nm:'Scatter',d:'Shotgun · widest firing cone, short reach, brutal up close',fov:70,rng:185,dmg:14,rate:.8,mag:5,rl:2,spr:.2,spd:1.04,pel:8,bs:1150,kick:7,snd:900},
+ snipe:{nm:'Longshot',d:'Sniper · needle-thin firing cone that reaches far, two hits to kill',fov:10,rng:460,dmg:75,rate:1.05,mag:4,rl:2.2,spr:.004,spd:.92,pel:1,bs:2600,kick:9,snd:600}
 };
 const PKT={a:{nm:'Ammo',c:'#ffd166'},h:{nm:'Medkit',c:'#f1f1ea'},s:{nm:'Shield',c:'#4cc9f0'}},HOLD=.8,PKR=15;
 let PK=[];
@@ -171,21 +171,22 @@ let S={name:'',color:COLS[0],w:'rifle',mode:'ffa',bots:3,room:''};
 try{const s=JSON.parse(localStorage.getItem('bc-set')||'null');if(s)Object.assign(S,s)}catch(e){}
 if(!WP[S.w])S.w='rifle';if(!COLS.includes(S.color))S.color=COLS[0];
 // Control tuning. TUNE_DEF holds the permanent defaults; the player's slider values are saved on the phone.
-const TUNE_DEF={aimMode:0,turnSmooth:0,turnRate:1000,swipeSens:.6,aimDead:.2,moveSpeed:1,moveDead:.1,stickSize:55,accel:.06,camLook:.2,camSpeed:12};
+const TUNE_DEF={aimMode:0,swipeSens:.5,holdRate:200,turnSmooth:0,aimDead:.2,moveSpeed:1,moveDead:.1,stickSize:55,accel:.06,zoom:1.15,camAnchor:.72,camSpeed:14};
 const TUNE_INFO=[
- ['turnSmooth','Turn smoothing',0,100,5,v=>v?v+'%':'Off (instant)'],
- ['turnRate','Max turn speed',90,1000,10,v=>v>=1000?'No limit':v+'°/s'],
- ['swipeSens','Swipe sensitivity',.1,2,.05,v=>v.toFixed(2)+'°/px'],
+ ['swipeSens','Swipe turn sensitivity',.1,2,.05,v=>v.toFixed(2)+'°/px'],
+ ['holdRate','Hold-stick turn speed',60,600,10,v=>v+'°/s'],
+ ['turnSmooth','Turn smoothing',0,100,5,v=>v?v+'%':'Off'],
  ['aimDead','Right stick dead zone',0,.6,.05,v=>Math.round(v*100)+'%'],
  ['moveSpeed','Move speed',.6,1.5,.05,v=>v.toFixed(2)+'×'],
  ['moveDead','Left stick dead zone',0,.4,.05,v=>Math.round(v*100)+'%'],
  ['stickSize','Stick size',30,100,5,v=>v+'px'],
  ['accel','Start/stop smoothing',0,.3,.01,v=>v?v.toFixed(2)+'s':'Off'],
- ['camLook','Camera look-ahead',0,.35,.05,v=>Math.round(v*100)+'%'],
+ ['zoom','Zoom',.7,1.8,.05,v=>v.toFixed(2)+'×'],
+ ['camAnchor','Your spot on screen',.5,.88,.02,v=>Math.round(v*100)+'% down'],
  ['camSpeed','Camera follow speed',2,30,1,v=>v>=30?'Locked':String(v)]];
 let TU={...TUNE_DEF};
-try{const t=JSON.parse(localStorage.getItem('bc-tune2')||'null');if(t)for(const k in TUNE_DEF)if(Number.isFinite(t[k]))TU[k]=t[k]}catch(e){}
-function saveTU(){try{localStorage.setItem('bc-tune2',JSON.stringify(TU))}catch(e){}}
+try{const t=JSON.parse(localStorage.getItem('bc-tune3')||'null');if(t)for(const k in TUNE_DEF)if(Number.isFinite(t[k]))TU[k]=t[k]}catch(e){}
+function saveTU(){try{localStorage.setItem('bc-tune3',JSON.stringify(TU))}catch(e){}}
 function saveS(){try{localStorage.setItem('bc-set',JSON.stringify(S))}catch(e){}}
 
 // ---------- utils ----------
@@ -383,8 +384,8 @@ cv.addEventListener('pointerdown',e=>{
  initAudio();e.preventDefault();
 });
 cv.addEventListener('pointermove',e=>{
- if(e.pointerType==='mouse'){mouse.x=e.clientX;mouse.y=e.clientY;mouse.use=true;return}
- for(const k of ['L','R']){const s=sticks[k];if(s&&s.id===e.pointerId){if(k==='R'&&TU.aimMode===1){if(me&&me.al)me.aimT=(me.aimT??me.a)+(e.clientX-s.x)*TU.swipeSens*PI/180;s.x=e.clientX;s.y=e.clientY;s.ox=s.x;s.oy=s.y;continue}s.x=e.clientX;s.y=e.clientY;const dx=s.x-s.ox,dy=s.y-s.oy,d=Math.hypot(dx,dy),M=TU.stickSize*1.3;if(d>M){s.ox=s.x-dx/d*M;s.oy=s.y-dy/d*M}}}
+ if(e.pointerType==='mouse'){if(mouse.down&&me&&me.al)me.aimT=(me.aimT??me.a)+(e.clientX-mouse.x)*TU.swipeSens*PI/180;mouse.x=e.clientX;mouse.y=e.clientY;mouse.use=true;return}
+ for(const k of ['L','R']){const s=sticks[k];if(s&&s.id===e.pointerId){if(k==='R'&&TU.aimMode===0){if(me&&me.al)me.aimT=(me.aimT??me.a)+(e.clientX-s.x)*TU.swipeSens*PI/180;s.x=e.clientX;s.y=e.clientY;s.ox=s.x;s.oy=s.y;continue}s.x=e.clientX;s.y=e.clientY;const dx=s.x-s.ox,dy=s.y-s.oy,d=Math.hypot(dx,dy),M=TU.stickSize*1.3;if(d>M){s.ox=s.x-dx/d*M;s.oy=s.y-dy/d*M}}}
 });
 const up=e=>{if(e.pointerType==='mouse'){if(e.button===0)mouse.down=false;return}for(const k of ['L','R'])if(sticks[k]&&sticks[k].id===e.pointerId)sticks[k]=null};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
@@ -599,14 +600,17 @@ function step(dt){
 function addFeed(k,v){feed.unshift({t:4.5,k,v});feed.length=Math.min(feed.length,4);if(k===myId){killPop=.8;snd('kill',1)}}
 function control(dt){
  const wp=WP[me.w];let mx=0,my=0;
- if(keys.KeyW||keys.ArrowUp)my-=1;if(keys.KeyS||keys.ArrowDown)my+=1;if(keys.KeyA||keys.ArrowLeft)mx-=1;if(keys.KeyD||keys.ArrowRight)mx+=1;
+ if(keys.KeyW)my-=1;if(keys.KeyS)my+=1;if(keys.KeyA)mx-=1;if(keys.KeyD)mx+=1;
  const L=stick(sticks.L);if(L){const dz=TU.moveDead,m=L.m<=dz?0:(L.m-dz)/(1-dz)/(L.m||1);mx=L.x*m;my=L.y*m}
  let ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
+ // stick is screen-relative: up = forward
+ {const f=me.a+PI/2,c=Math.cos(f),sn=Math.sin(f),wx=c*mx-sn*my,wy=sn*mx+c*my;mx=wx;my=wy}
  const ak=TU.accel<=.005?1:Math.min(1,dt/TU.accel);me.vx=(me.vx||0)+(mx-(me.vx||0))*ak;me.vy=(me.vy||0)+(my-(me.vy||0))*ak;mx=me.vx;my=me.vy;
+ if(me.aimT===undefined)me.aimT=me.a;
  const Rv=stick(sticks.R);
- if(TU.aimMode===0&&Rv&&Rv.m>Math.max(.02,TU.aimDead))me.aimT=Math.atan2(Rv.y,Rv.x);
- if(me.aimT!==undefined&&!(mouse.use&&!sticks.R)){let st=ad(me.aimT,me.a);if(TU.turnSmooth>0)st*=Math.min(1,dt/(TU.turnSmooth*.002));if(TU.turnRate<1000){const m=TU.turnRate*PI/180*dt;st=clamp(st,-m,m)}me.a+=st;me.aimT=me.a+ad(me.aimT,me.a)}
- if(mouse.use&&!sticks.R)me.a=Math.atan2(cam.y+(mouse.y-SH/2)/cam.s-me.y,cam.x+(mouse.x-SW/2)/cam.s-me.x);
+ if(TU.aimMode===1&&Rv){const dz=TU.aimDead,ax=Math.abs(Rv.x);if(ax>dz)me.aimT+=Math.sign(Rv.x)*(ax-dz)/(1-dz)*TU.holdRate*PI/180*dt}
+ const kt=(keys.ArrowRight||keys.KeyE?1:0)-(keys.ArrowLeft||keys.KeyQ?1:0);if(kt)me.aimT+=kt*TU.holdRate*PI/180*dt;
+ {let st=ad(me.aimT,me.a);if(TU.turnSmooth>0)st*=Math.min(1,dt/(TU.turnSmooth*.002));me.a+=st;me.aimT=me.a+ad(me.aimT,me.a)}
  const tgt=G.over?null:autoTarget(me,o=>viewers.some(v=>inView(v,o.x,o.y)));
  const firing=!!tgt&&me.ammo>0&&me.rl<=0;
  const sp=210*wp.spd*TU.moveSpeed*(firing?.62:1);me.x+=mx*sp*dt;me.y+=my*sp*dt;collide(me);
@@ -621,12 +625,14 @@ function draw(dt){
  let focus=null,fw=WP.rifle;
  if(live){focus=me.al?me:(spec||me);fw=WP[focus.w]}
  else{attractA+=dt*.6;const a={x:W/2,y:H/2,a:attractA,w:'rifle'};visPoly(a);viewers=[a];focus=null}
- // camera
- let tx=W/2,ty=H/2,ts=Math.min(SW/W,SH/H)*1.05;
- if(focus){const half=Math.min(SW,SH)/2*.45+Math.max(SW,SH)/2*.55;ts=clamp(half/((1-TU.camLook)*VIS.rng+40),.4,1.1);tx=focus.x+Math.cos(focus.a)*VIS.rng*TU.camLook;ty=focus.y+Math.sin(focus.a)*VIS.rng*TU.camLook}
- const kk=TU.camSpeed>=30||!focus?(focus?1:Math.min(1,dt*6)):Math.min(1,dt*TU.camSpeed);cam.x+=(tx-cam.x)*kk;cam.y+=(ty-cam.y)*kk;cam.s+=(ts-cam.s)*Math.min(1,dt*4);
+ // camera: forward is always up
+ let tx=W/2,ty=H/2,ts=Math.min(SW/W,SH/H)*1.05,tr=0,ay=SH/2;
+ if(focus){ay=SH*TU.camAnchor;ts=clamp(ay/(VIS.rng+20)*TU.zoom,.35,2);tx=focus.x;ty=focus.y;tr=-PI/2-focus.a}
+ const kk=!focus?Math.min(1,dt*6):TU.camSpeed>=30?1:Math.min(1,dt*TU.camSpeed);cam.x+=(tx-cam.x)*kk;cam.y+=(ty-cam.y)*kk;cam.s+=(ts-cam.s)*Math.min(1,dt*5);
+ cam.r=focus?tr:(cam.r||0)+ad(0,cam.r||0)*Math.min(1,dt*3);cam.ay=ay;
  shake*=Math.exp(-dt*12);const sx=(Math.random()-.5)*shake,sy=(Math.random()-.5)*shake,s=cam.s;
- const ox=SW/2-cam.x*s+sx,oy=SH/2-cam.y*s+sy,wt=c=>c.setTransform(DPR*s,0,0,DPR*s,DPR*ox,DPR*oy);
+ const cr=Math.cos(cam.r),sr=Math.sin(cam.r),ex=SW/2+sx-s*(cr*cam.x-sr*cam.y),ey=ay+sy-s*(sr*cam.x+cr*cam.y);
+ const wt=c=>c.setTransform(DPR*s*cr,DPR*s*sr,-DPR*s*sr,DPR*s*cr,DPR*ex,DPR*ey);
  wt(C);C.drawImage(wallCv,0,0);
  if(live){
   // pickups
@@ -639,7 +645,7 @@ function draw(dt){
    else{C.fillStyle='#4cc9f0';C.beginPath();C.moveTo(0,-12);C.lineTo(11,-7);C.lineTo(9,6);C.lineTo(0,12);C.lineTo(-9,6);C.lineTo(-11,-7);C.closePath();C.fill();C.fillStyle='#1b6f8a';C.fillRect(-2,-7,4,13)}
    C.restore()});
   // my firing cone
-  if(me.al){const g=gunPoly(me);C.fillStyle=me.faT>0?'rgba(255,106,77,.26)':'rgba(255,106,77,.13)';C.beginPath();C.moveTo(g[0],g[1]);for(let i=2;i<g.length;i+=2)C.lineTo(g[i],g[i+1]);C.closePath();C.fill();
+  if(me.al&&me.rl<=0){const g=gunPoly(me);C.fillStyle=me.faT>0?'rgba(255,106,77,.26)':'rgba(255,106,77,.13)';C.beginPath();C.moveTo(g[0],g[1]);for(let i=2;i<g.length;i+=2)C.lineTo(g[i],g[i+1]);C.closePath();C.fill();
    C.strokeStyle='rgba(255,106,77,.5)';C.lineWidth=1.5/s;C.stroke()}
   // bullets
   C.lineCap='round';
@@ -659,17 +665,19 @@ function draw(dt){
  wt(C);
  const mt=teamOf(myId);
  for(const e of ents.values()){if(!e.al||e===me)continue;if(G.m==='tm'&&mt!==undefined&&teamOf(e.id)===mt)drawEnt(e,s,true)}
+ if(me.al&&me.rl>0){const wp=WP[me.w];C.strokeStyle='rgba(255,255,255,.8)';C.lineWidth=4/s;C.beginPath();C.arc(me.x,me.y,R+7,-PI/2,-PI/2+2*PI*(1-me.rl/wp.rl));C.stroke()}
  if(me.al){drawEnt(me,s,true);if(me.hold){C.strokeStyle=PKT[PK[me.hold.i].t].c;C.lineWidth=5/s;C.beginPath();C.arc(me.x,me.y,R+10,-PI/2,-PI/2+2*PI*Math.min(1,me.hold.t/HOLD));C.stroke()}}
- if(pkPop){C.textAlign='center';C.font=`700 ${18/s}px 'Chakra Petch',sans-serif`;C.globalAlpha=Math.min(1,pkPop.t*2);C.fillStyle=pkPop.c;C.fillText(pkPop.s,me.x,me.y-R-22-(1.1-pkPop.t)*30);C.globalAlpha=1}
+ if(pkPop){C.textAlign='center';C.font=`700 ${18/s}px 'Chakra Petch',sans-serif`;C.globalAlpha=Math.min(1,pkPop.t*2);C.fillStyle=pkPop.c;upr(me.x,me.y,()=>C.fillText(pkPop.s,0,-R-22-(1.1-pkPop.t)*30));C.globalAlpha=1}
  for(const m of marks){const k=m.t/.25,r=8+(1-k)*6;C.strokeStyle=`rgba(255,255,255,${k})`;C.lineWidth=3/s;C.beginPath();C.moveTo(m.x-r,m.y-r);C.lineTo(m.x-r/2,m.y-r/2);C.moveTo(m.x+r,m.y-r);C.lineTo(m.x+r/2,m.y-r/2);C.moveTo(m.x-r,m.y+r);C.lineTo(m.x-r/2,m.y+r/2);C.moveTo(m.x+r,m.y+r);C.lineTo(m.x+r/2,m.y+r/2);C.stroke()}
  C.textAlign='center';C.font=`700 ${16/s}px 'Chakra Petch',sans-serif`;
- for(const n of nums){C.globalAlpha=Math.min(1,n.t/.4);C.fillStyle='#fff';C.fillText(String(n.v),n.x,n.y-(.7-n.t)*40)}C.globalAlpha=1;
+ for(const n of nums){C.globalAlpha=Math.min(1,n.t/.4);C.fillStyle='#fff';upr(n.x,n.y+24,()=>C.fillText(String(n.v),0,-24-(.7-n.t)*40))}C.globalAlpha=1;
  // screen space
  C.setTransform(DPR,0,0,DPR,0,0);
- if(me.al&&me.hurtT>0){const px=(me.x-cam.x)*s+SW/2,py=(me.y-cam.y)*s+SH/2;C.strokeStyle=`rgba(255,60,50,${me.hurtT})`;C.lineWidth=7;C.beginPath();C.arc(px,py,62,me.hitA-.45,me.hitA+.45);C.stroke()}
+ if(me.al&&me.hurtT>0){const px=ex+s*(cr*me.x-sr*me.y),py=ey+s*(sr*me.x+cr*me.y),ha=me.hitA+cam.r;C.strokeStyle=`rgba(255,60,50,${me.hurtT})`;C.lineWidth=7;C.beginPath();C.arc(px,py,62,ha-.45,ha+.45);C.stroke()}
  if(me.al&&me.h<35){C.fillStyle=`rgba(200,20,20,${(35-me.h)/35*.25})`;C.fillRect(0,0,SW,SH)}
  for(const k of ['L','R']){const st=sticks[k];if(!st)continue;C.strokeStyle='rgba(255,255,255,.35)';C.lineWidth=2;C.beginPath();C.arc(st.ox,st.oy,TU.stickSize,0,2*PI);C.stroke();C.fillStyle=k==='R'?'rgba(255,106,77,.6)':'rgba(255,255,255,.4)';C.beginPath();const v=stick(st);C.arc(st.ox+v.x*TU.stickSize,st.oy+v.y*TU.stickSize,Math.max(14,TU.stickSize*.4),0,2*PI);C.fill()}
 }
+function upr(x,y,fn){C.save();C.translate(x,y);C.rotate(-(cam.r||0));fn();C.restore()}
 function drawEnt(e,s,friendly){
  const c=colOf(e);C.save();C.translate(e.x,e.y);
  if(e.prot>0)C.globalAlpha=.45+.3*Math.sin(performance.now()/60);
@@ -678,9 +686,10 @@ function drawEnt(e,s,friendly){
  C.fillStyle=c;C.beginPath();C.arc(0,0,R,0,2*PI);C.fill();C.lineWidth=3;C.strokeStyle='rgba(0,0,0,.45)';C.stroke();
  C.fillStyle='rgba(255,255,255,.85)';C.beginPath();C.arc(R*.45,0,4,0,2*PI);C.fill();
  C.restore();
- if(e!==me){C.textAlign='center';C.font=`600 ${12/s}px 'Chakra Petch',sans-serif`;C.fillStyle=friendly?'#dfeee3':'#ffd0c8';C.fillText(e.n+(e.bot?' ·bot':''),e.x,e.y+R+14/s+4)}
- if(e.h<100){C.fillStyle='rgba(0,0,0,.6)';C.fillRect(e.x-20,e.y-R-11,40,5);C.fillStyle=e.h>50?'#7ae582':e.h>25?'#ffd166':'#ff5a4e';C.fillRect(e.x-20,e.y-R-11,40*e.h/100,5)}
- if(e.ar>0){C.fillStyle='#4cc9f0';C.fillRect(e.x-20,e.y-R-17,40*e.ar/50,4)}
+ upr(e.x,e.y,()=>{
+ if(e!==me){C.textAlign='center';C.font=`600 ${12/s}px 'Chakra Petch',sans-serif`;C.fillStyle=friendly?'#dfeee3':'#ffd0c8';C.fillText(e.n+(e.bot?' ·bot':''),0,R+14/s+4)}
+ if(e.h<100){C.fillStyle='rgba(0,0,0,.6)';C.fillRect(-20,-R-11,40,5);C.fillStyle=e.h>50?'#7ae582':e.h>25?'#ffd166':'#ff5a4e';C.fillRect(-20,-R-11,40*e.h/100,5)}
+ if(e.ar>0){C.fillStyle='#4cc9f0';C.fillRect(-20,-R-17,40*e.ar/50,4)}});
 }
 
 // ---------- HUD ----------
@@ -733,9 +742,9 @@ $('nm').oninput=()=>{S.name=$('nm').value.slice(0,12);saveS();hotSnap()};
 $('rc').oninput=()=>{S.room=$('rc').value.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10);saveS();hotSnap()};
 $('ammo').onclick=manualReload;
 $('menuB').onclick=leave;
-function tuneText(){return 'Blind Corner control tuning: Aim style = '+(TU.aimMode?'Swipe':'Joystick')+' (aimMode:'+TU.aimMode+'); '+TUNE_INFO.map(([k,l,,,,f])=>`${l} = ${f(TU[k])} (${k}:${+TU[k].toFixed(3)})`).join('; ')}
+function tuneText(){return 'Blind Corner control tuning: Turn style = '+(TU.aimMode?'Hold stick':'Swipe')+' (aimMode:'+TU.aimMode+'); '+TUNE_INFO.map(([k,l,,,,f])=>`${l} = ${f(TU[k])} (${k}:${+TU[k].toFixed(3)})`).join('; ')}
 function tuneUI(){
- $('tList').innerHTML=`<div><span class="l" style="margin:0">Aim style</span><div class="seg" id="tAim"><button data-v="0" aria-pressed="${TU.aimMode===0}">Joystick</button><button data-v="1" aria-pressed="${TU.aimMode===1}">Swipe to turn</button></div></div>`+TUNE_INFO.map(([k,l,mn,mx,st,f])=>`<label for="t-${k}">${l}<span id="tv-${k}">${f(TU[k])}</span></label><input type="range" id="t-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${TU[k]}">`).map(x=>`<div>${x}</div>`).join('');
+ $('tList').innerHTML=`<div><span class="l" style="margin:0">Turn style</span><div class="seg" id="tAim"><button data-v="0" aria-pressed="${TU.aimMode===0}">Swipe to turn</button><button data-v="1" aria-pressed="${TU.aimMode===1}">Hold stick</button></div></div>`+TUNE_INFO.map(([k,l,mn,mx,st,f])=>`<label for="t-${k}">${l}<span id="tv-${k}">${f(TU[k])}</span></label><input type="range" id="t-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${TU[k]}">`).map(x=>`<div>${x}</div>`).join('');
 }
 $('tList').onclick=e=>{const b=e.target.closest('#tAim button');if(b){TU.aimMode=+b.dataset.v;saveTU();tuneUI()}};
 $('tList').oninput=e=>{const k=e.target.dataset.k;if(!k)return;TU[k]=+e.target.value;$('tv-'+k).textContent=TUNE_INFO.find(t=>t[0]===k)[5](TU[k]);saveTU()};
@@ -748,7 +757,7 @@ $('tCopy').onclick=()=>{const t=tuneText();let how='';
  if(!how){try{navigator.clipboard.writeText(t).then(()=>{},()=>{});how='Copied. Paste it in your chat with Claude:'}catch(e){how='Long-press to copy this and paste it to Claude:'}}
  $('tOut').textContent=how+' '+t};
 $('play').onclick=play;
-if(matchMedia('(pointer:coarse)').matches)$('ctl').textContent='Left thumb moves. Right thumb turns you. Your gun fires by itself when an enemy is in its cone. Stand on a crate to grab it.';
+if(matchMedia('(pointer:coarse)').matches)$('ctl').textContent='Left thumb moves. Swipe with your right thumb to turn; the camera turns with you. Your gun fires by itself when an enemy is in its cone. Stand on a crate to grab it.';
 
 const IS_APP=/BlindCornerApp/.test(navigator.userAgent);
 const roomP=(window.claude&&window.claude.use)?window.claude.use('room').catch(()=>null):Promise.resolve(null);
