@@ -1,6 +1,8 @@
 # Blind Corner
 
-Top-down arena shooter where you only see what's in your vision cone, and your gun fires on its own when an enemy enters its firing cone. Free for all or teams, bots, and room codes to play with friends.
+Top-down arena shooter in the style of Bullet Echo: the camera turns with you, you only see what's in your vision cone, and your gun fires on its own when an enemy enters its firing cone.
+
+Modes: Free for all, Teams, Last standing (closing zone, best of 5 rounds), Gun Game, Lights Out, Hunter, and a Daily challenge. Heroes (Scout, Medic, Gunner, Tank), bushes, footsteps, kill-streak bounties, supply drops, killcam, hand-made maps, levels with cosmetic unlocks, and rival stats.
 
 ## Install with Obtainium
 
