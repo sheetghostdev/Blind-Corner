@@ -133,7 +133,7 @@ input{font:inherit;font-size:16px;width:100%;padding:9px 11px;border-radius:10px
 #tOut{margin:6px 0 0;-webkit-user-select:text;user-select:text;word-break:break-word}
 </style>
 <div id="tune" hidden><div class="pan">
- <div class="th"><b>Control tuning</b><div class="row"><button class="sb" id="tReset">Reset</button><button class="go" id="tCopy" style="font-size:15px;min-height:42px;padding:8px 14px">Send to Claude</button><button class="sb" id="tClose">Done</button></div></div>
+ <div class="th"><b id="tHead">Control tuning</b><div class="row"><button class="sb" id="tReset">Reset</button><button class="go" id="tCopy" style="font-size:15px;min-height:42px;padding:8px 14px">Send to Claude</button><button class="sb" id="tClose">Done</button></div></div>
  <div class="tg" id="tList"></div>
  <p class="hint" id="tOut">Changes apply right away and save on this phone. Send to Claude shares your numbers so they can become the defaults.</p>
 </div></div>
@@ -155,7 +155,7 @@ const WP={
  smg:{nm:'Buzz',d:'SMG · wide firing cone, short reach, fast fire, quick feet',fov:50,rng:230,dmg:9,rate:.07,mag:32,rl:1.5,spr:.08,spd:1.12,pel:1,bs:1300,kick:1.5,snd:2600},
  rifle:{nm:'Ranger',d:'Rifle · medium firing cone and range',fov:30,rng:320,dmg:15,rate:.12,mag:26,rl:1.7,spr:.03,spd:1,pel:1,bs:1600,kick:2.2,snd:1700},
  shot:{nm:'Scatter',d:'Shotgun · widest firing cone, short reach, brutal up close',fov:70,rng:185,dmg:14,rate:.8,mag:5,rl:2,spr:.2,spd:1.04,pel:8,bs:1150,kick:7,snd:900},
- snipe:{nm:'Longshot',d:'Sniper · needle-thin firing cone that reaches far, two hits to kill',fov:10,rng:460,dmg:75,rate:1.05,mag:4,rl:2.2,spr:.004,spd:.92,pel:1,bs:2600,kick:9,snd:600}
+ snipe:{nm:'Longshot',d:'Sniper · needle-thin firing cone that reaches far, two hits to kill',fov:10,rng:340,dmg:75,rate:1.05,mag:4,rl:2.2,spr:.004,spd:.92,pel:1,bs:2600,kick:9,snd:600}
 };
 const PKT={a:{nm:'Ammo',c:'#ffd166'},h:{nm:'Medkit',c:'#f1f1ea'},s:{nm:'Shield',c:'#4cc9f0'}},HOLD=.8,PKR=15;
 let PK=[];
@@ -177,15 +177,16 @@ const TUNE_INFO=[
  ['holdRate','Hold-stick turn speed',60,600,10,v=>v+'°/s'],
  ['turnSmooth','Turn smoothing',0,100,5,v=>v?v+'%':'Off'],
  ['aimDead','Right stick dead zone',0,.6,.05,v=>Math.round(v*100)+'%'],
- ['moveSpeed','Move speed',.6,1.5,.05,v=>v.toFixed(2)+'×'],
+ ['moveSpeed','Move speed',.6,1.5,.05,v=>v.toFixed(2)+'×',1],
  ['moveDead','Left stick dead zone',0,.4,.05,v=>Math.round(v*100)+'%'],
  ['stickSize','Stick size',30,100,5,v=>v+'px'],
- ['accel','Start/stop smoothing',0,.3,.01,v=>v?v.toFixed(2)+'s':'Off'],
- ['zoom','Zoom',.7,1.8,.05,v=>v.toFixed(2)+'×'],
- ['camAnchor','Your spot on screen',.5,.88,.02,v=>Math.round(v*100)+'% down'],
+ ['accel','Start/stop smoothing',0,.3,.01,v=>v?v.toFixed(2)+'s':'Off',1],
+ ['zoom','Zoom',.7,1.8,.05,v=>v.toFixed(2)+'×',1],
+ ['camAnchor','Your spot on screen',.5,.88,.02,v=>Math.round(v*100)+'% down',1],
  ['camSpeed','Camera follow speed',2,30,1,v=>v>=30?'Locked':String(v)]];
-let TU={...TUNE_DEF};
-try{const t=JSON.parse(localStorage.getItem('bc-tune3')||'null');if(t)for(const k in TUNE_DEF)if(Number.isFinite(t[k]))TU[k]=t[k]}catch(e){}
+let TU={...TUNE_DEF},DEV=false;try{DEV=localStorage.getItem('bc-dev')==='1'}catch(e){}
+const LOCKED=k=>!!(TUNE_INFO.find(t=>t[0]===k)||[])[6];
+try{const t=JSON.parse(localStorage.getItem('bc-tune3')||'null');if(t)for(const k in TUNE_DEF)if(Number.isFinite(t[k])&&(DEV||!LOCKED(k)))TU[k]=t[k]}catch(e){}
 function saveTU(){try{localStorage.setItem('bc-tune3',JSON.stringify(TU))}catch(e){}}
 function saveS(){try{localStorage.setItem('bc-set',JSON.stringify(S))}catch(e){}}
 
@@ -744,7 +745,7 @@ $('ammo').onclick=manualReload;
 $('menuB').onclick=leave;
 function tuneText(){return 'Blind Corner control tuning: Turn style = '+(TU.aimMode?'Hold stick':'Swipe')+' (aimMode:'+TU.aimMode+'); '+TUNE_INFO.map(([k,l,,,,f])=>`${l} = ${f(TU[k])} (${k}:${+TU[k].toFixed(3)})`).join('; ')}
 function tuneUI(){
- $('tList').innerHTML=`<div><span class="l" style="margin:0">Turn style</span><div class="seg" id="tAim"><button data-v="0" aria-pressed="${TU.aimMode===0}">Swipe to turn</button><button data-v="1" aria-pressed="${TU.aimMode===1}">Hold stick</button></div></div>`+TUNE_INFO.map(([k,l,mn,mx,st,f])=>`<label for="t-${k}">${l}<span id="tv-${k}">${f(TU[k])}</span></label><input type="range" id="t-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${TU[k]}">`).map(x=>`<div>${x}</div>`).join('');
+ $('tList').innerHTML=`<div><span class="l" style="margin:0">Turn style</span><div class="seg" id="tAim"><button data-v="0" aria-pressed="${TU.aimMode===0}">Swipe to turn</button><button data-v="1" aria-pressed="${TU.aimMode===1}">Hold stick</button></div></div>`+TUNE_INFO.filter(t=>DEV||!t[6]).map(([k,l,mn,mx,st,f,lk])=>`<label for="t-${k}">${l}${lk?" (dev)":""}<span id="tv-${k}">${f(TU[k])}</span></label><input type="range" id="t-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${TU[k]}">`).map(x=>`<div>${x}</div>`).join('');
 }
 $('tList').onclick=e=>{const b=e.target.closest('#tAim button');if(b){TU.aimMode=+b.dataset.v;saveTU();tuneUI()}};
 $('tList').oninput=e=>{const k=e.target.dataset.k;if(!k)return;TU[k]=+e.target.value;$('tv-'+k).textContent=TUNE_INFO.find(t=>t[0]===k)[5](TU[k]);saveTU()};
@@ -752,6 +753,7 @@ const openTune=()=>{tuneUI();$('tune').hidden=false};
 $('tuneL').onclick=openTune;$('tuneB').onclick=()=>{for(const k of ['L','R'])sticks[k]=null;openTune()};
 $('tClose').onclick=()=>{$('tune').hidden=true};
 $('tReset').onclick=()=>{TU={...TUNE_DEF};saveTU();tuneUI()};
+{let n=0,t0=0;$('tHead').onclick=()=>{const now=Date.now();n=now-t0<600?n+1:1;t0=now;if(n>=5){n=0;DEV=!DEV;try{localStorage.setItem('bc-dev',DEV?'1':'0')}catch(e){}if(!DEV){for(const t of TUNE_INFO)if(t[6])TU[t[0]]=TUNE_DEF[t[0]];saveTU()}tuneUI();$('tOut').textContent=DEV?'Developer sliders on: these change game feel for everyone once sent to Claude.':'Developer sliders off.'}}}
 $('tCopy').onclick=()=>{const t=tuneText();let how='';
  try{if(window.BCNative&&window.BCNative.share){window.BCNative.share(t);how='Share sheet opened. Pick the Claude app, or copy it.'}}catch(e){}
  if(!how){try{navigator.clipboard.writeText(t).then(()=>{},()=>{});how='Copied. Paste it in your chat with Claude:'}catch(e){how='Long-press to copy this and paste it to Claude:'}}
