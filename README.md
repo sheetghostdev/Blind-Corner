@@ -4,7 +4,7 @@ Top-down arena shooter in the style of Bullet Echo: the camera turns with you, y
 
 Inspired by Bullet Echo and Stick Arena: weapons and melee on the map (Boomer, Beam, Torch, Bat, Blade, Ripper), themed arenas (Sky Island with drop-offs, Sewer water, Office glass, Yard with breakable crates), a map editor with shareable codes, spinners and pets bought with credits, rank badges, chat, and host match settings with kick and rematch.
 
-Modes: Squad Showdown (one life a round, revive downed teammates, gun upgrades, closing zone), Solo Showdown, Free for all, Crown, and a Daily challenge. Heroes, bushes, footsteps, sonar ping, power-ups, kill streak rewards, supply drops, thirteen arenas, a map editor, cosmetics and rival stats.
+Versus modes: Squad Showdown (one life a round, revive downed teammates, gun mods, closing zone), Solo Showdown, Free for all and Crown (loadout only, no pickups beyond ammo and health), plus a Daily challenge. Co-op modes: Zombies (board the windows, earn cash, open doors, buy guns, spin the slot machine) and Delve (clear floors, pick a perk each floor, go deeper). Heroes, bushes, footsteps, backstabs, thirteen arenas, a map editor, cosmetics and rival stats.
 
 ## Install with Obtainium
 
