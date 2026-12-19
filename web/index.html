@@ -1105,7 +1105,7 @@ function onPeers(ch){
  const st=++pstamp,others=[];
  for(const p of ch.peers){
   if(p.sameTab||p.kind!=='viewer')continue;const pr=p.presence;
-  if(!pr||pr.v!==7||typeof pr.id!=='string'||pr.id.length>8||pr.id===myId)continue;
+  if(!pr||pr.v!==8||typeof pr.id!=='string'||pr.id.length>8||pr.id===myId)continue;
   others.push({id:pr.id,jt:num(pr.jt,1e15),g:pr.g,cl:pr.cl,tp:pr.tp===0||pr.tp===1?pr.tp:-1,n:String((pr.e&&pr.e[0]&&pr.e[0].n)||'?').slice(0,12)});
   if(Array.isArray(pr.e))for(const o of pr.e.slice(0,8))upRemote(o,st);
   if(Array.isArray(pr.z)&&!isHost)for(const o of pr.z.slice(0,40))upNpc(o,st);
@@ -1124,7 +1124,7 @@ function entOut(e){return{i:e.id,n:e.n,c:e.c,x:Math.round(e.x),y:Math.round(e.y)
 function publish(){
  const now=performance.now();myShots=myShots.filter(q=>now-q.t<650).slice(-8);
  if(!nr||now-lastPub<50)return;lastPub=now;
- const pl={v:7,id:myId,jt:joinedAt,tp:S.tp,e:[me,...bots].map(entOut),s:myShots.map(q=>q.s),cl:claim?{i:claim.i,n:claim.n,d:claim.d,o:claim.o}:null,z:isHost&&npcs.length?npcs.map(npcOut):undefined,
+ const pl={v:8,id:myId,jt:joinedAt,tp:S.tp,e:[me,...bots].map(entOut),s:myShots.map(q=>q.s),cl:claim?{i:claim.i,n:claim.n,d:claim.d,o:claim.o}:null,z:isHost&&npcs.length?npcs.map(npcOut):undefined,
   g:isHost&&G?{...G,left:Math.round(G.left),ot:+G.ot.toFixed(1),pk:(G.pk||[]).map(v=>Math.ceil(v)),ls:G.ls?{...G.ls,t:+G.ls.t.toFixed(1),zr:Math.round(G.ls.zr)}:null,dr:G.dr?{...G.dr,land:+G.dr.land.toFixed(1)}:null,cw:G.cw?{...G.cw,x:Math.round(G.cw.x),y:Math.round(G.cw.y),t:+G.cw.t.toFixed(1),sc:Object.fromEntries(Object.entries(G.cw.sc).map(([k,v])=>[k,+v.toFixed(1)]))}:null}:null};
  nr.presence(pl).catch(()=>{pl.s=[];nr&&nr.presence(pl).catch(()=>{})});
 }
@@ -2005,7 +2005,7 @@ window.bcBack=()=>{for(const id of ['chatBox','tune','prof','match','edit'])if(!
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
 async function peerJoin(code){
  if(!window.Peer){try{await loadScript('peerjs.min.js')}catch(e){await loadScript('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js')}}
- const hubId='blindcorner-v7-'+code;
+ const hubId='blindcorner-v8-'+code;
  let peer=null,hub=false,hubConn=null,mine=null,dead=false,settled=false;
  const conns=new Map(),others=new Map(),ls=[];
  const fire=()=>{const peers=[...others.values()].map(p=>({presence:p,sameTab:false,kind:'viewer'}));for(const f of ls)try{f({peers})}catch(e){}};
@@ -2047,7 +2047,7 @@ async function play(daily,room){
   $('lstat').textContent='Connecting to room '+S.room+'…';$('play').disabled=true;
   if(window.claude&&window.claude.use){
    const room=await Promise.race([roomP,new Promise(r=>setTimeout(()=>r(null),9000))]);
-   if(room){try{nr=await room.join('bc7-'+S.room);online=true}catch(e){nr=null}}
+   if(room){try{nr=await room.join('bc8-'+S.room);online=true}catch(e){nr=null}}
   }else{try{nr=await peerJoin(S.room);online=true}catch(e){nr=null}}
   $('play').disabled=false;
   $('lstat').textContent=online?'':'Could not reach the room (check your internet), so this is a solo match with bots.';
