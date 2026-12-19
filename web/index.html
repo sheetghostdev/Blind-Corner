@@ -110,11 +110,11 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 .hf{grid-column:1/-1;display:flex;gap:8px}
 .hf .sb{flex:1;padding:7px 6px}
 #home #lstat{grid-column:1/-1}
-.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}
 #ddB[hidden]{display:none}
-.mc{display:grid;grid-template-columns:28px minmax(0,1fr);gap:1px 8px;text-align:left;background:#0f1713;border:2px solid var(--line);border-radius:14px;padding:8px 10px;min-height:86px;align-content:center}
+.mc{display:grid;grid-template-columns:38px minmax(0,1fr);gap:1px 10px;text-align:left;background:#0f1713;border:2px solid var(--line);border-radius:14px;padding:8px 10px;min-height:86px;align-content:center}
 .mc[aria-pressed=true]{border-color:var(--acc);background:#2b1c17}
-.mc svg{width:28px;height:28px;grid-row:1/3;align-self:center;color:var(--acc)}
+.mc svg{width:38px;height:38px;grid-row:1/3;align-self:center;color:var(--acc)}
 .mc b{font-size:15px;align-self:end}
 .mc span{font-size:13px;color:var(--mut);line-height:1.25}
 #load .col{gap:5px}
@@ -340,13 +340,12 @@ const MUT={fast:['Turbo','everyone moves faster'],glass:['Glass cannons','double
 const DFN=['Easy','Normal','Hard'],RW=['wolf','bear','hawk','fox','lynx','orca','puma','crow','moose','otter','viper','bison'];
 const HK=Object.keys(HEROES);
 const MODES={
- sq:{nm:'Squad Showdown',d:'One life. Revive your team. First to 3.'},
- lms:{nm:'Solo Showdown',d:'One life, no teams. Last one alive.'},
+ sq:{nm:'Squad Showdown',d:'One life each. Revive your team. First to 3 rounds.'},
+ lms:{nm:'Solo Showdown',d:'One life, no teams. Last alive wins the round.'},
  ffa:{nm:'Free for all',d:'Respawn deathmatch, loadout only.'},
  crown:{nm:'Crown',d:'Hold the crown to score.'},
- hunt:{nm:'The Hunted',d:'One of you is the monster. Take turns.'},
- zom:{nm:'Zombies',d:'Co-op. Hold the house, buy guns.'},
- delve:{nm:'Delve',d:'Co-op. Clear floors, stack perks.'}};
+ zom:{nm:'Zombies',d:'Co-op. Hold the house, earn cash, buy guns.'},
+ delve:{nm:'Delve',d:'Co-op. Clear floors, stack perks, go deeper.'}};
 // Mods: one at a time, found in the Showdown modes. Each trades something away.
 const MODS={sil:{nm:'Silencer',d:'shots do not give you away · shorter reach',c:'#9db3a4'},trk:{nm:'Tracker',d:'hits mark enemies through the fog · less damage',c:'#7df9ff'},inc:{nm:'Incendiary',d:'hits burn and stop healing · slower fire',c:'#ff9f1c'},chk:{nm:'Wide choke',d:'wider firing cone · shorter reach',c:'#ffd166'}},MODK=Object.keys(MODS),ZQ=[0,0,0,0,0];
 const MK=Object.keys(MODES);
@@ -373,7 +372,7 @@ const MATCH=240;
 // Tiles: 0 floor, 1 wall, 2 bush, 3 glass, 4 water, 5 void, 6 crate
 // Tiles: 7 barricade (zombies break through, players rebuild), 8 door (bought open)
 const TCH={'.':0,'#':1,'*':2,'g':3,'~':4,'v':0,'c':6,'W':0,'B':7,'S':9,'d':8,'e':8,'z':0};
-const BV=[0,1,0,0,0,0,1,0,1,1],BB=[0,1,0,1,0,0,1,0,1,1],BM=[0,1,0,1,0,0,1,1,1,1],BZ=[0,1,0,1,0,0,1,1,1,1];
+const BV=[0,1,0,0,0,0,1,0,1,1,0],BB=[0,1,0,1,0,0,1,0,1,1,1],BM=[0,1,0,1,0,0,1,1,1,1,1],BZ=[0,1,0,1,0,0,1,1,1,1,1];
 let ZBR=[],ZSP=[],ZST=[];
 // Hand-made maps: the top-left quarter, mirrored to all four corners.
 // # wall  * bush  g glass  ~ water  v void  c crate  W weapon spawn  . floor
@@ -489,6 +488,16 @@ function genMap(seed,mi,cm,ws){
   for(let k=0;k<40&&wspots.length<1;k++){const x=4+Math.floor(r()*(hw-5)),y=3+Math.floor(r()*(hh-4));if(grid[y*MW+x]===0)wspots.push([x,y])}
  }
  for(let x=0;x<MW;x++){grid[x]=1;grid[(MH-1)*MW+x]=1}for(let y=0;y<MH;y++){grid[y*MW]=1;grid[y*MW+MW-1]=1}
+ // cover, Soul Knight style: bush patches become scattered crates and the odd explosive barrel, bare maps get a seeded scatter, and nothing ever blocks a path
+ {const wk=t=>t===0||t===4,cand=[],qk=i=>{const x=i%MW,y=i/MW|0;return Math.min(x,MW-1-x)*64+Math.min(y,MH-1-y)};
+  for(let i=0;i<grid.length;i++)if(grid[i]===2){grid[i]=0;const k=qk(i);if((k>>6)%2===0&&(k&63)%2===0)cand.push(i)}
+  const keep=Math.min(1,28/Math.max(1,cand.length));let have=0;for(const t of grid)if(t===6)have++;
+  const extra=[];if(mi<98)for(let k=0;k<90&&Math.min(28,cand.length)+have+extra.length<24;k++){const x=2+Math.floor(r()*(hw-2)),y=2+Math.floor(r()*(hh-2));if((x<5&&y<5)||Math.hypot(x-hw,y-hh)<3||wspots.some(w=>w[0]===x&&w[1]===y))continue;
+   const four=[[x,y],[MW-1-x,y],[x,MH-1-y],[MW-1-x,MH-1-y]].map(([a,b])=>b*MW+a);if(four.every(i=>grid[i]===0&&!extra.includes(i)&&!cand.includes(i)))extra.push(...four)}
+  const all=[...cand.filter(i=>hr(seed*3+qk(i))<keep),...extra];
+  const fl=s0=>{const sn=new Uint8Array(MW*MH),qq=[s0];sn[s0]=1;for(let h=0;h<qq.length;h++){const c=qq[h],x=c%MW,y=c/MW|0;for(const [dx,dy] of DIRS){const n2=(y+dy)*MW+x+dx;if(wk(grid[n2])&&!sn[n2]){sn[n2]=1;qq.push(n2)}}}return qq};
+  let s0=-1,base=0;{const done=new Uint8Array(MW*MH);for(let i=0;i<grid.length;i++)if(wk(grid[i])&&!done[i]){const c=fl(i);for(const j of c)done[j]=1;const st=c.find(j=>!all.includes(j));if(c.length>base&&st!=null){base=c.length;s0=st}}}
+  if(s0>=0)for(const i of all){if(grid[i]!==0)continue;grid[i]=hr(seed*7+qk(i)*131)<.2?10:6;if(fl(s0).length===base-1)base--;else grid[i]=0}}
  // fill pockets nobody can reach (void, glass and crates count as passable for this check)
  const seen=new Uint8Array(MW*MH);let st=-1;for(let i=0;i<grid.length;i++)if(grid[i]===0||grid[i]===2){st=i;break}
  if(st>=0){const qq=[st];seen[st]=1;for(let h=0;h<qq.length;h++){const c=qq[h],x=c%MW,y=c/MW|0;for(const [dx,dy] of DIRS){const n2=(y+dy)*MW+x+dx;if(grid[n2]!==1&&!seen[n2]){seen[n2]=1;qq.push(n2)}}}}
@@ -534,6 +543,7 @@ function buildWalls(){
   else if(t===8){g.fillStyle='#6b5a2e';g.fillRect(x*T,y*T,T,T);g.fillStyle='#8f7a3f';for(let k=0;k<3;k++)g.fillRect(x*T+4+k*15,y*T+3,10,T-6);g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=2;g.strokeRect(x*T+1,y*T+1,T-2,T-2)}
   else if(t===9){g.fillStyle='#39423d';g.fillRect(x*T,y*T,T,T);g.fillStyle='#59655e';for(let k=0;k<5;k++)g.fillRect(x*T+3,y*T+4+k*9,T-6,5);g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=2;g.strokeRect(x*T+1,y*T+1,T-2,T-2)}
   else if(t===7){g.fillStyle='#0a0d0b';g.fillRect(x*T,y*T,T,T);g.strokeStyle=th.wt;g.lineWidth=4;g.strokeRect(x*T+2,y*T+2,T-4,T-4)}
+  else if(t===10){const cx=x*T+T/2,cy=y*T+T/2;g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.arc(cx+4,cy+5,T*.36,0,2*PI);g.fill();g.fillStyle='#b23a2e';g.beginPath();g.arc(cx,cy,T*.36,0,2*PI);g.fill();g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=3;g.stroke();g.strokeStyle='#ffd166';g.lineWidth=3;g.beginPath();g.arc(cx,cy,T*.2,0,2*PI);g.stroke()}
   else if(t===6){g.fillStyle='#8a5a2b';g.fillRect(x*T+3,y*T+3,T-6,T-6);g.strokeStyle='#5b3a1a';g.lineWidth=3;g.strokeRect(x*T+4.5,y*T+4.5,T-9,T-9);g.beginPath();g.moveTo(x*T+6,y*T+6);g.lineTo(x*T+T-6,y*T+T-6);g.moveTo(x*T+T-6,y*T+6);g.lineTo(x*T+6,y*T+T-6);g.stroke()}
   else if(t===3){const gl=(dx,dy)=>grid[(y+dy)*MW+x+dx]===3;g.fillStyle='rgba(140,200,255,.32)';g.fillRect(x*T,y*T,T,T);
    g.fillStyle='rgba(225,245,255,.8)';if(!gl(0,-1))g.fillRect(x*T,y*T,T,3);if(!gl(0,1))g.fillRect(x*T,y*T+T-3,T,3);if(!gl(-1,0))g.fillRect(x*T,y*T,3,T);if(!gl(1,0))g.fillRect(x*T+T-3,y*T,3,T);
@@ -595,7 +605,7 @@ const PVE=()=>!!(G&&(G.m==='zom'||G.m==='delve'));
 function isEnemy(a,b){if(a===b)return false;if(!G)return true;if(PVE())return (a[0]==='#')!==(b[0]==='#');if(a==='zone'||b==='zone'||a==='fall'||b==='fall')return true;
  if(TMS())return teamOf(a)!==teamOf(b);if(G.m==='hunt')return (a===G.hn)!==(b===G.hn);return true}
 const ally=(a,b)=>a!==b&&!isEnemy(a,b);
-const nameOf=id=>id===myId?'You':id==='t0'?'Blue team':id==='t1'?'Red team':id==='zone'?'The zone':id==='fall'?'The void':id==='H'?'The hunters':id&&id[0]==='#'?(G&&G.m==='zom'?'Zombies':'Monsters'):(ents.get(id)?.n||names.get(id)||'?');
+const nameOf=id=>id===myId?'You':id==='t0'?'Blue team':id==='t1'?'Red team':id==='zone'?'The zone':id==='fall'?'The void':id==='boom'?'A barrel':id&&id[0]==='#'?(G&&G.m==='zom'?'Zombies':'Monsters'):(ents.get(id)?.n||names.get(id)||'?');
 function colOf(e){if(TMS()){const t=teamOf(e.id);if(t===0||t===1)return TEAMC[t]}return e.c}
 const ARENA=()=>false;
 const TMS=()=>!!(G&&G.m==='sq'),RND=()=>!!(G&&(G.m==='sq'||G.m==='lms'||G.m==='hunt'));
@@ -704,10 +714,10 @@ function spawnShot(s,local){
 }
 function segHit(x1,y1,x2,y2,cx,cy,r){const dx=x2-x1,dy=y2-y1,fx=x1-cx,fy=y1-cy,a=dx*dx+dy*dy,b=2*(fx*dx+fy*dy),c=fx*fx+fy*fy-r*r;if(c<=0)return 0;let q=b*b-4*a*c;if(q<0||a===0)return-1;q=Math.sqrt(q);const t=(-b-q)/(2*a);return t>=0&&t<=1?t:-1}
 // crates break; the host decides and tells everyone
-function damageCrate(idx,dmg){if(!isHost||!G||grid[idx]!==6)return;const hp=(crateHp.has(idx)?crateHp.get(idx):60)-dmg;if(hp<=0){crateHp.delete(idx);if(!Array.isArray(G.cd))G.cd=[];G.cd.push(idx);applyCrates()}else crateHp.set(idx,hp)}
+function damageCrate(idx,dmg){const ct=grid[idx];if(!isHost||!G||(ct!==6&&ct!==10))return;const hp=(crateHp.has(idx)?crateHp.get(idx):ct===10?26:60)-dmg;if(hp<=0){crateHp.delete(idx);if(!Array.isArray(G.cd))G.cd=[];G.cd.push(idx);applyCrates()}else crateHp.set(idx,hp)}
 function applyCrates(){
  if(!G||!Array.isArray(G.cd)||G.cd.length<=cratesApplied)return;
- for(let i=cratesApplied;i<G.cd.length;i++){const idx=G.cd[i];if(grid[idx]===6||grid[idx]===8){if(grid[idx]===8)for(const st of ZST)if(st.win&&st.tiles.includes(idx))for(const w of st.win)if(grid[w]===9)grid[w]=7;grid[idx]=0;free.push(idx);const x=(idx%MW+.5)*T,y=((idx/MW|0)+.5)*T;for(let k=0;k<14;k++){const a=Math.random()*2*PI,v=60+Math.random()*180;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.6,max:.6,c:k%2?'#8a5a2b':'#c08a4e',sz:6})}snd('hit',.4)}}
+ for(let i=cratesApplied;i<G.cd.length;i++){const idx=G.cd[i];if(grid[idx]===6||grid[idx]===8||grid[idx]===10){const brl=grid[idx]===10;if(grid[idx]===8)for(const st of ZST)if(st.win&&st.tiles.includes(idx))for(const w of st.win)if(grid[w]===9)grid[w]=7;grid[idx]=0;free.push(idx);const x=(idx%MW+.5)*T,y=((idx/MW|0)+.5)*T;if(brl)explode(x,y,'boom',.75);for(let k=0;k<14;k++){const a=Math.random()*2*PI,v=60+Math.random()*180;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.6,max:.6,c:k%2?'#8a5a2b':'#c08a4e',sz:6})}snd('hit',.4)}}
  cratesApplied=G.cd.length;buildWalls();
 }
 function explode(x,y,o,pw=1){
@@ -715,7 +725,7 @@ function explode(x,y,o,pw=1){
  for(let k=0;k<28;k++){const a=Math.random()*2*PI,v=80+Math.random()*320;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.5,max:.5,c:k%3?'#ff9f1c':'#ffd166',sz:6})}
  const d0=Math.hypot(x-cam.x,y-cam.y);snd('boom',clamp(1-d0/900,0,1));if(d0<420)shake=Math.min(22,shake+12*(1-d0/420));
  for(const e of ents.values()){if(!e.own||!e.al||e.id===o||ally(e.id,o))continue;const d=Math.hypot(e.x-x,e.y-y);if(d<85&&ray(x,y,Math.atan2(e.y-y,e.x-x),d,BB)>=d-R)hurt(e,95*pw*(1-d/170),Math.atan2(y-e.y,x-e.x),o)}
- if(isHost){const tx=Math.floor(x/T),ty=Math.floor(y/T);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const i=(ty+dy)*MW+tx+dx;if(i>=0&&i<grid.length&&grid[i]===6&&Math.hypot(((i%MW)+.5)*T-x,((i/MW|0)+.5)*T-y)<95)damageCrate(i,999)}}
+ if(isHost){const tx=Math.floor(x/T),ty=Math.floor(y/T);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const i=(ty+dy)*MW+tx+dx;if(i>=0&&i<grid.length&&(grid[i]===6||grid[i]===10)&&Math.hypot(((i%MW)+.5)*T-x,((i/MW|0)+.5)*T-y)<95)damageCrate(i,999)}}
 }
 function stepBullets(dt){
  for(let i=bul.length-1;i>=0;i--){
@@ -740,7 +750,7 @@ function stepBullets(dt){
    const hx=b.x+ca*wd,hy=b.y+sa*wd;
    if(b.ex){explode(hx-ca*6,hy-sa*6,b.o,b.ex);bul.splice(i,1);continue}
    if(b.bo>0&&!b.melee){b.bo--;if(BB[tileAt(hx-ca*6,hy+sa*6)]!==1)b.a=PI-b.a;else b.a=-b.a;b.x=hx-ca*3;b.y=hy-sa*3;b.left=Math.max(b.left,170);continue}
-   if(wt>=0&&grid[wt]===6)damageCrate(wt,b.dmg);
+   if(wt>=0&&(grid[wt]===6||grid[wt]===10))damageCrate(wt,b.dmg);
    for(let k=0;k<4;k++)parts.push({x:hx,y:hy,vx:(Math.random()-.5)*200-ca*80,vy:(Math.random()-.5)*200-sa*80,life:.25,max:.25,c:wt>=0&&grid[wt]===3?'#cfe8ff':'#d9e4dc',sz:3});
    bul.splice(i,1);
   }else{b.x=x2;b.y=y2;b.left-=len;if(b.left<=.5){if(b.ex)explode(b.x,b.y,b.o,b.ex);bul.splice(i,1)}}
@@ -1105,7 +1115,7 @@ function onPeers(ch){
  const st=++pstamp,others=[];
  for(const p of ch.peers){
   if(p.sameTab||p.kind!=='viewer')continue;const pr=p.presence;
-  if(!pr||pr.v!==8||typeof pr.id!=='string'||pr.id.length>8||pr.id===myId)continue;
+  if(!pr||pr.v!==9||typeof pr.id!=='string'||pr.id.length>8||pr.id===myId)continue;
   others.push({id:pr.id,jt:num(pr.jt,1e15),g:pr.g,cl:pr.cl,tp:pr.tp===0||pr.tp===1?pr.tp:-1,n:String((pr.e&&pr.e[0]&&pr.e[0].n)||'?').slice(0,12)});
   if(Array.isArray(pr.e))for(const o of pr.e.slice(0,8))upRemote(o,st);
   if(Array.isArray(pr.z)&&!isHost)for(const o of pr.z.slice(0,40))upNpc(o,st);
@@ -1124,7 +1134,7 @@ function entOut(e){return{i:e.id,n:e.n,c:e.c,x:Math.round(e.x),y:Math.round(e.y)
 function publish(){
  const now=performance.now();myShots=myShots.filter(q=>now-q.t<650).slice(-8);
  if(!nr||now-lastPub<50)return;lastPub=now;
- const pl={v:8,id:myId,jt:joinedAt,tp:S.tp,e:[me,...bots].map(entOut),s:myShots.map(q=>q.s),cl:claim?{i:claim.i,n:claim.n,d:claim.d,o:claim.o}:null,z:isHost&&npcs.length?npcs.map(npcOut):undefined,
+ const pl={v:9,id:myId,jt:joinedAt,tp:S.tp,e:[me,...bots].map(entOut),s:myShots.map(q=>q.s),cl:claim?{i:claim.i,n:claim.n,d:claim.d,o:claim.o}:null,z:isHost&&npcs.length?npcs.map(npcOut):undefined,
   g:isHost&&G?{...G,left:Math.round(G.left),ot:+G.ot.toFixed(1),pk:(G.pk||[]).map(v=>Math.ceil(v)),ls:G.ls?{...G.ls,t:+G.ls.t.toFixed(1),zr:Math.round(G.ls.zr)}:null,dr:G.dr?{...G.dr,land:+G.dr.land.toFixed(1)}:null,cw:G.cw?{...G.cw,x:Math.round(G.cw.x),y:Math.round(G.cw.y),t:+G.cw.t.toFixed(1),sc:Object.fromEntries(Object.entries(G.cw.sc).map(([k,v])=>[k,+v.toFixed(1)]))}:null}:null};
  nr.presence(pl).catch(()=>{pl.s=[];nr&&nr.presence(pl).catch(()=>{})});
 }
@@ -1189,6 +1199,7 @@ function step(dt){
   if(e.burnT>0){e.burnT-=dt;e.calm=0;hurt(e,4*dt,null,e.burnBy,true);if(!e.al)continue}
   if(e.hero==='medic'&&e.calm>3&&e.h<e.mh)e.h=Math.min(e.mh,e.h+4*dt);
   if(G.m==='zom'&&e.calm>4&&e.h<e.mh)e.h=Math.min(e.mh,e.h+10*dt);
+  if(G.m==='delve'&&e.calm>3.5&&e.ar<40)e.ar=Math.min(40,e.ar+14*dt);
   if(RND()&&G.ls&&G.ls.st==='play'&&Math.hypot(e.x-G.ls.zx,e.y-G.ls.zy)>G.ls.zr){hurt(e,9*dt,0,'zone',true);if(e===me)me.zoneT=.3}
   // walked (or got knocked) off the edge: whoever hurt you last gets the kill
 }
@@ -1852,6 +1863,7 @@ const MIC={hunt:'<path d="M8 30c0-12 4-20 12-24 8 4 12 12 12 24"/><path d="M14 3
 let scrNow='home';
 function show(s){scrNow=s;for(const k of ['home','modes','join','load'])$(k).hidden=k!==s}
 function lobbyUI(){
+ if(!MODES[S.mode])S.mode='sq';
  const L=lvl();$('lvl').textContent='Level '+L+' · '+RANKS[rankOf(P.tk)][1]+' · '+P.cr+' credits';
  $('nm').value=S.name;$('rc').value=S.room;
  $('sw').innerHTML=COLS.map((c,i)=>`<button style="background:${c}" data-c="${c}" aria-label="${COLLV[i]>L?'Locked color, level '+COLLV[i]:'Color'}" aria-pressed="${c===S.color}"${COLLV[i]>L?' disabled':''}></button>`).join('');
@@ -1938,7 +1950,7 @@ $('profL').onclick=()=>{profUI();$('prof').hidden=false};
 $('pClose').onclick=()=>{$('prof').hidden=true;lobbyUI()};
 
 // ---------- map editor ----------
-const BRUSH=[['.','Floor'],['#','Wall'],['*','Bush'],['g','Glass'],['~','Water'],['c','Crate'],['W','Power-up']];
+const BRUSH=[['.','Floor'],['#','Wall'],['g','Glass'],['~','Water'],['c','Crate'],['W','Power-up']];
 const EDCOL={'.':null,'#':'wall','*':'#2f6b3a','g':'rgba(160,210,255,.55)','~':'#1d5566','v':'#05070c','c':'#8a5a2b','W':'#ff6a4d'};
 let edQ=blankQ().map(r=>r.split('')),edTh=0,edBrush='#',edSlot=0,edCs=10,edDown=false;
 function edLoadSlot(i){edSlot=i;const m=P.maps[i];const d=m&&decodeMap(m.c);if(d){edQ=d.q.map(r=>r.split(''));edTh=d.th;$('edName').value=m.n}else{edQ=blankQ().map(r=>r.split(''));edTh=0;$('edName').value=''}}
@@ -2005,7 +2017,7 @@ window.bcBack=()=>{for(const id of ['chatBox','tune','prof','match','edit'])if(!
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
 async function peerJoin(code){
  if(!window.Peer){try{await loadScript('peerjs.min.js')}catch(e){await loadScript('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js')}}
- const hubId='blindcorner-v8-'+code;
+ const hubId='blindcorner-v9-'+code;
  let peer=null,hub=false,hubConn=null,mine=null,dead=false,settled=false;
  const conns=new Map(),others=new Map(),ls=[];
  const fire=()=>{const peers=[...others.values()].map(p=>({presence:p,sameTab:false,kind:'viewer'}));for(const f of ls)try{f({peers})}catch(e){}};
@@ -2047,7 +2059,7 @@ async function play(daily,room){
   $('lstat').textContent='Connecting to room '+S.room+'…';$('play').disabled=true;
   if(window.claude&&window.claude.use){
    const room=await Promise.race([roomP,new Promise(r=>setTimeout(()=>r(null),9000))]);
-   if(room){try{nr=await room.join('bc8-'+S.room);online=true}catch(e){nr=null}}
+   if(room){try{nr=await room.join('bc9-'+S.room);online=true}catch(e){nr=null}}
   }else{try{nr=await peerJoin(S.room);online=true}catch(e){nr=null}}
   $('play').disabled=false;
   $('lstat').textContent=online?'':'Could not reach the room (check your internet), so this is a solo match with bots.';
