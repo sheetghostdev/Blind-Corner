@@ -415,7 +415,7 @@ const MATCH=240;
 // Tiles: 0 floor, 1 wall, 2 bush, 3 glass, 4 water, 5 void, 6 crate
 // Tiles: 7 barricade (zombies break through, players rebuild), 8 door (bought open)
 const TCH={'.':0,'#':1,'*':2,'g':3,'~':4,'v':0,'c':6,'W':0,'B':7,'S':9,'d':8,'e':8,'z':0,'b':10};
-const BV=[0,1,0,0,0,0,1,0,1,1,1],BB=[0,1,0,1,0,0,1,0,1,1,1],BM=[0,1,0,1,0,0,1,1,1,1,1],BZ=[0,1,0,1,0,0,1,1,1,1,1];
+const BV=[0,1,0,0,0,0,0,0,1,1,0],BS=[0,1,0,1,0,0,0,1,1,1,0],BB=[0,1,0,1,0,0,1,0,1,1,1],BM=[0,1,0,1,0,0,1,1,1,1,1],BZ=[0,1,0,1,0,0,1,1,1,1,1];
 let ZBR=[],ZSP=[],ZST=[],DL=null,XS=null,ZHM=null,ZAREA=null,ZSHS=new Set();
 // Hand-made maps: the top-left quarter, mirrored to all four corners.
 // # wall  * bush  g glass  ~ water  v void  c crate  W weapon spawn  . floor
@@ -571,6 +571,11 @@ function genMap(seed,mi,cm,ws){
 }
 function drawDecal(g,d){g.save();g.globalAlpha=.3;g.fillStyle=d.c;for(const [ox,oy,r] of d.b){g.beginPath();g.arc(d.x+ox,d.y+oy,r,0,2*PI);g.fill()}g.restore()}
 function tileRect(g,x,y,col){g.fillStyle=col;g.fillRect(x*T,y*T,T,T)}
+function winH(x,y){const w=(a,b)=>{if(a<0||b<0||a>=MW||b>=MH)return 1;const t=grid[b*MW+a];return t===1||t===3||t===7||t===9||t===8?1:0};return w(x-1,y)&&w(x+1,y)?1:w(x,y-1)&&w(x,y+1)?0:w(x-1,y)||w(x+1,y)?1:0}
+function winLocal(g,x,y,fn){g.save();if(winH(x,y))g.translate(x*T,y*T);else{g.translate(x*T+T,y*T);g.rotate(PI/2)}fn();g.restore()}
+function winShut(g,x,y,th){winLocal(g,x,y,()=>{g.fillStyle=th.wa;g.fillRect(0,0,T,T);g.fillStyle='rgba(0,0,0,.28)';g.fillRect(0,0,6,T);g.fillRect(T-6,0,6,T);g.fillStyle='#2a3038';g.fillRect(6,0,T-12,T);g.fillStyle='#8c97a4';g.fillRect(6,0,T-12,3);g.fillRect(6,T-3,T-12,3);g.fillRect(6,0,3,T);g.fillRect(T-9,0,3,T);g.fillStyle='#5d6874';g.fillRect(9,3,T-18,T-6);for(let k=0;k<8;k++){g.fillStyle='#7b8794';g.fillRect(9,5+k*5.6,T-18,2.2);g.fillStyle='#39414b';g.fillRect(9,7.4+k*5.6,T-18,1.4)}g.fillStyle='#c9d2dc';g.fillRect(T/2-7,T-9,14,3.5);g.fillStyle='#39414b';g.fillRect(T/2-1,T-14,2,5);g.fillStyle='#b8c0ca';g.beginPath();for(const [px,py] of [[15,12],[T-15,12],[15,T-12],[T-15,T-12]]){g.moveTo(px+1.6,py);g.arc(px,py,1.6,0,6.3)}g.fill()})}
+function winOpen(g,x,y,th){winLocal(g,x,y,()=>{g.fillStyle=th.wa;g.fillRect(0,0,T,T);g.fillStyle='rgba(0,0,0,.3)';g.fillRect(0,0,7,T);g.fillRect(T-7,0,7,T);const gr=g.createLinearGradient(0,0,0,T);gr.addColorStop(0,'#03050a');gr.addColorStop(.5,'#0c1824');gr.addColorStop(1,'#03050a');g.fillStyle=gr;g.fillRect(8,0,T-16,T);g.fillStyle='rgba(120,170,220,.10)';g.fillRect(12,16,T-24,2);g.fillRect(14,31,T-28,1.5);g.strokeStyle='#a98456';g.lineWidth=3;g.strokeRect(8,1.5,T-16,T-3);g.strokeStyle='#4a3519';g.lineWidth=1;g.strokeRect(10,3.5,T-20,T-7);g.fillStyle=th.wt;g.fillRect(2,T/2-1,4,2);g.fillRect(T-6,T/2-1,4,2)})}
+function winPlanks(g,x,y,n){if(n<=0)return;winLocal(g,x,y,()=>{const hs=(x*7+y*13)%5;for(let k=0;k<Math.min(5,n);k++){const q=(k*37+hs*11+x*3+y)%9,j=q/9-.5,len=T-4+((q*5)%7)-3,ox=(T-len)/2+((q*3)%5)-2,py=5.5+k*8.6;g.save();g.translate(T/2,py+3);g.rotate(j*.1);g.translate(-T/2,-py-3);g.fillStyle='rgba(0,0,0,.45)';g.fillRect(ox+1,py+2,len,6.4);g.fillStyle=['#a9772f','#966527','#b88638'][q%3];g.fillRect(ox,py,len,6.4);g.fillStyle='rgba(255,230,170,.28)';g.fillRect(ox,py,len,1.4);g.fillStyle='rgba(50,28,8,.55)';g.fillRect(ox,py+5.2,len,1.2);g.strokeStyle='rgba(60,34,10,.45)';g.lineWidth=.8;g.beginPath();g.moveTo(ox+8+q*2,py+3.2);g.lineTo(ox+len*.55,py+3.2);g.stroke();g.fillStyle='#d9dde2';g.beginPath();g.arc(ox+4,py+3.2,1.5,0,6.3);g.fill();g.beginPath();g.arc(ox+len-4,py+3.2,1.5,0,6.3);g.fill();g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.arc(ox+4.5,py+3.7,.8,0,6.3);g.fill();g.beginPath();g.arc(ox+len-3.5,py+3.7,.8,0,6.3);g.fill();g.restore()}})}
 // buildWalls(i): repaint only the tiles around tile i (a crate broke); buildWalls(): the whole map
 function buildWalls(only=-1){
  let X0=0,Y0=0,X1=MW-1,Y1=MH-1,g;const th=theme;
@@ -592,8 +597,8 @@ function buildWalls(only=-1){
   else if(t===8&&DL){g.fillStyle='#2a2d33';g.fillRect(x*T,y*T,T,T);g.fillStyle='#7d8590';for(let k=0;k<4;k++)g.fillRect(x*T+5+k*12,y*T+2,5,T-4);g.fillStyle='#a8b0ba';g.fillRect(x*T+2,y*T+10,T-4,4);g.fillRect(x*T+2,y*T+T-14,T-4,4);g.fillStyle='#ffd166';g.fillRect(x*T+T/2-6,y*T+T/2-6,12,12);g.fillStyle='#16211c';g.fillRect(x*T+T/2-1.5,y*T+T/2-3,3,6);g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=2;g.strokeRect(x*T+1,y*T+1,T-2,T-2)}
   else if(t===8&&ZSHS.has(y*MW+x)){g.fillStyle='#2b3138';g.fillRect(x*T,y*T,T,T);g.fillStyle='#6f7b88';for(let k=0;k<5;k++)g.fillRect(x*T+3,y*T+4+k*9,T-6,5);g.strokeStyle='#ffd166';g.lineWidth=2;g.strokeRect(x*T+2,y*T+2,T-4,T-4);g.fillStyle='#ffd166';g.beginPath();g.moveTo(x*T+27,y*T+10);g.lineTo(x*T+17,y*T+27);g.lineTo(x*T+24,y*T+27);g.lineTo(x*T+21,y*T+40);g.lineTo(x*T+33,y*T+22);g.lineTo(x*T+26,y*T+22);g.closePath();g.fill()}
   else if(t===8){g.fillStyle='#6b5a2e';g.fillRect(x*T,y*T,T,T);g.fillStyle='#8f7a3f';for(let k=0;k<3;k++)g.fillRect(x*T+4+k*15,y*T+3,10,T-6);g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=2;g.strokeRect(x*T+1,y*T+1,T-2,T-2)}
-  else if(t===9){g.fillStyle='#39423d';g.fillRect(x*T,y*T,T,T);g.fillStyle='#59655e';for(let k=0;k<5;k++)g.fillRect(x*T+3,y*T+4+k*9,T-6,5);g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=2;g.strokeRect(x*T+1,y*T+1,T-2,T-2)}
-  else if(t===7){g.fillStyle='#0a0d0b';g.fillRect(x*T,y*T,T,T);g.strokeStyle=th.wt;g.lineWidth=4;g.strokeRect(x*T+2,y*T+2,T-4,T-4)}
+  else if(t===9)winShut(g,x,y,th)
+  else if(t===7)winOpen(g,x,y,th)
   else if(t===10){g.fillStyle='#8f2a22';g.fillRect(x*T+3,y*T+3,T-6,T-6);g.fillStyle='#b23a2e';g.fillRect(x*T+6,y*T+6,T-12,T-12);g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=2;g.strokeRect(x*T+3,y*T+3,T-6,T-6);g.fillStyle='#ffd166';g.font="700 15px 'Chakra Petch',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText('TNT',x*T+T/2,y*T+T/2+1);g.textBaseline='alphabetic'}
   else if(t===6){g.fillStyle='#8a5a2b';g.fillRect(x*T+3,y*T+3,T-6,T-6);g.strokeStyle='#5b3a1a';g.lineWidth=3;g.strokeRect(x*T+4.5,y*T+4.5,T-9,T-9);g.beginPath();g.moveTo(x*T+6,y*T+6);g.lineTo(x*T+T-6,y*T+T-6);g.moveTo(x*T+T-6,y*T+6);g.lineTo(x*T+6,y*T+T-6);g.stroke()}
   else if(t===3){const gl=(dx,dy)=>grid[(y+dy)*MW+x+dx]===3;g.fillStyle='rgba(140,200,255,.32)';g.fillRect(x*T,y*T,T,T);
@@ -1859,8 +1864,8 @@ function npcSense(e,dt,nt){
  if(e.snT<=0){e.snT=.15;let seen=null,sd=1e9,heard=null,hd=1e9;
   const sr=(k==='n'?360:k==='x'?170:250)*(e.aw?1.2:1),fa=k==='n'?.55:k==='x'?1.7:e.aw?1.15:.95;
   for(const p of humans()){if(!p.al)continue;const d=Math.hypot(p.x-e.x,p.y-e.y),a=Math.atan2(p.y-e.y,p.x-e.x);
-   if(!e.sl&&d<sr&&(d<55||Math.abs(ad(a,e.a))<fa)&&ray(e.x,e.y,a,d,BZ)>=d-R&&d<sd){sd=d;seen=p}
-   const hr=loudOf(p)*(e.sl?.5:1);if(d<hr&&d<hd&&(d<120||ray(e.x,e.y,a,d,BZ)>=d-R||hr>300)){hd=d;heard=p}}
+   if(!e.sl&&d<sr&&(d<55||Math.abs(ad(a,e.a))<fa)&&ray(e.x,e.y,a,d,BS)>=d-R&&d<sd){sd=d;seen=p}
+   const hr=loudOf(p)*(e.sl?.5:1);if(d<hr&&d<hd&&(d<120||ray(e.x,e.y,a,d,BS)>=d-R||hr>300)){hd=d;heard=p}}
   if(seen){npcAlert(e,seen);e.lx=seen.x;e.ly=seen.y;e.seenT=0;e.tg=seen}
   else if(e.aw===2&&heard&&heard===e.tg){e.lx=heard.x;e.ly=heard.y;e.seenT=Math.min(e.seenT,1)}
   else if(heard&&e.aw!==2){e.aw=1;e.sl=0;e.ix=heard.x;e.iy=heard.y;e.sT2=7;e.lookT=0}}
@@ -2304,7 +2309,7 @@ function pveDraw(tm,s){
  const glyph=(x,y,c,f)=>upr(x,y,()=>{C.fillStyle=c;C.strokeStyle=c;C.lineWidth=2.5;f()});
  const isU=st=>useX&&useX.k==='st'&&ZST[useX.i]===st;
  const nl=(x,y,t,c,dy,rg=150)=>{if(Math.hypot(x-me.x,y-me.y)<rg)lab(x,y,t,c,dy)};
- if(zom)ZBR.forEach((i,j)=>{if(grid[i]!==7)return;const x=i%MW*T,y=(i/MW|0)*T,n=pv.b[j]||0;C.fillStyle='#8a5a2b';C.strokeStyle='#4b3015';C.lineWidth=1.5;for(let k=0;k<n;k++){C.fillRect(x+3,y+3+k*9,T-6,7);C.strokeRect(x+3,y+3+k*9,T-6,7)}});
+ if(zom)ZBR.forEach((i,j)=>{if(grid[i]!==7)return;winPlanks(C,i%MW,i/MW|0,pv.b[j]||0)});
  if(!zom&&G.map===97&&DL&&DL.trader){const t=DL.trader;
   // the trader's stall: a rug, an awning and a lantern
   C.fillStyle='rgba(120,60,30,.55)';rrect(t.x-T*1.9,t.y-T*.75,T*3.8,T*1.5,10);C.fill();C.strokeStyle='rgba(255,209,102,.35)';C.lineWidth=2;C.stroke();
