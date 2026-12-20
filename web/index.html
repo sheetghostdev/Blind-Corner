@@ -147,7 +147,9 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 #hud{position:fixed;inset:0;pointer-events:none;font-size:15px;text-shadow:0 1px 3px #000}
 #hud[hidden],#dead[hidden],#over[hidden],#tune[hidden],#prof[hidden],#match[hidden],#edit[hidden],#chatBox[hidden]{display:none}
 .hb{pointer-events:auto;position:absolute;top:calc(10px + var(--sat));background:rgba(15,23,19,.8);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px;font-size:14px}
-#score{pointer-events:auto;cursor:pointer;position:absolute;top:calc(12px + var(--sat));left:50%;transform:translateX(-50%);background:rgba(15,23,19,.75);border-radius:10px;padding:6px 12px;font-weight:700;white-space:nowrap;font-size:15px;max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+#score{pointer-events:auto;cursor:pointer;position:absolute;top:calc(12px + var(--sat));left:50%;transform:translateX(-50%);background:rgba(15,23,19,.75);border-radius:10px;padding:6px 12px;font-weight:700;white-space:normal;text-align:center;line-height:1.15;font-size:15px;max-width:calc(100vw - 2*(var(--sal) + 252px));overflow:hidden}
+.pve #msg{left:calc(10px + var(--sal));transform:none;top:calc(52px + var(--sat));font-size:11px}
+@media (max-width:900px){.hb{padding:5px 8px;min-height:34px;font-size:12px}#menuB{left:calc(8px + var(--sal))!important}#tuneB{left:calc(62px + var(--sal))!important}#chatB{left:calc(132px + var(--sal))!important}#score{font-size:13px;padding:5px 9px;max-width:calc(100vw - 2*(var(--sal) + 190px))}}
 #feed{position:absolute;right:calc(10px + var(--sar));top:calc(10px + var(--sat));display:grid;gap:3px;justify-items:end;font-size:13px;max-width:30vw}
 #feed div{background:rgba(15,23,19,.7);border-radius:8px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #bar{position:absolute;bottom:calc(12px + var(--sab));left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center}
@@ -166,7 +168,7 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 #dashB{pointer-events:auto;position:absolute;right:calc(22px + var(--sar));bottom:calc(86px + var(--sab));width:66px;height:66px;border-radius:50%;background:rgba(255,209,102,.25);border:2px solid var(--gold);font-weight:700;font-size:14px;color:var(--gold)}
 #dashB[hidden],#pingB[hidden]{display:none}
 #pingB{pointer-events:auto;position:absolute;right:calc(24px + var(--sar));bottom:calc(162px + var(--sab));width:62px;height:62px;border-radius:50%;background:rgba(125,249,255,.2);border:2px solid #7df9ff;font-weight:700;font-size:14px;color:#7df9ff}
-#pwr{position:absolute;bottom:calc(58px + var(--sab));left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
+#pwr{max-width:calc(100vw - 360px);overflow:hidden;text-overflow:ellipsis;position:absolute;bottom:calc(58px + var(--sab));left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
 #dead{position:fixed;left:50%;bottom:calc(6px + var(--sab));transform:translateX(-50%);width:min(470px,94vw);background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:5px 8px;text-align:center;pointer-events:none;font-size:13px}
 #dead b{font-size:15px}
 #dead .wrow,#dead .chips{pointer-events:auto;margin-top:4px;gap:4px}
@@ -412,7 +414,7 @@ const MATCH=240;
 // Tiles: 7 barricade (zombies break through, players rebuild), 8 door (bought open)
 const TCH={'.':0,'#':1,'*':2,'g':3,'~':4,'v':0,'c':6,'W':0,'B':7,'S':9,'d':8,'e':8,'z':0,'b':10};
 const BV=[0,1,0,0,0,0,1,0,1,1,1],BB=[0,1,0,1,0,0,1,0,1,1,1],BM=[0,1,0,1,0,0,1,1,1,1,1],BZ=[0,1,0,1,0,0,1,1,1,1,1];
-let ZBR=[],ZSP=[],ZST=[],DL=null,XS=null;
+let ZBR=[],ZSP=[],ZST=[],DL=null,XS=null,ZHM=null,ZAREA=null,ZSHS=new Set();
 // Hand-made maps: the top-left quarter, mirrored to all four corners.
 // # wall  * bush  g glass  ~ water  v void  c crate  W weapon spawn  . floor
 const QMAPS=[null,
@@ -503,13 +505,13 @@ const cleanTxt=t=>String(t||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a
 
 // ---------- map ----------
 let grid=new Uint8Array(MW*MH),wallCv=null,bushCv=null,decals=[],mapKey='',free=[],reach=new Uint8Array(MW*MH),PK=[],theme=THEMES[0],cratesApplied=0;
-const mapDim=mi=>mi===97?[DLW,DLH]:[32,22];
+const mapDim=mi=>mi===97?[DLW,DLH]:mi===98?[56,38]:[32,22];
 function genMap(seed,mi,cm,ws){
  const r=mul(seed);{const z=mapDim(mi);MW=z[0];MH=z[1];W=MW*T;H=MH*T}grid=new Uint8Array(MW*MH);
  const set4=(x,y,v)=>{for(const [px,py] of [[x,y],[MW-1-x,y],[x,MH-1-y],[MW-1-x,MH-1-y]])if(px>=0&&py>=0&&px<MW&&py<MH)grid[py*MW+px]=v};
  const hw=MW/2,hh=MH/2,wspots=[];
  let q=null,th=Math.abs(seed)%THEMES.length;
- ZBR=[];ZSP=[];ZST=[];DL=null;XS=null;let full=null;if(mi===98){full=zomRows();th=2}else if(mi===97)full=delveGen(seed);
+ ZBR=[];ZSP=[];ZST=[];DL=null;XS=null;ZHM=null;ZAREA=null;ZSHS=new Set();let full=null;if(mi===98){full=zomRows();th=2}else if(mi===97)full=delveGen(seed);
  if(mi===99){const d=decodeMap(cm);if(d){q=d.q;th=d.th}}
  else if(mi>0&&QMAPS[mi]){q=QMAPS[mi];th=MAPTHEME[mi]}
  if(full){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const ch=full[y][x],i=y*MW+x;grid[i]=TCH[ch]??0;if(ch==='B'||ch==='S')ZBR.push(i);else if(ch==='z')ZSP.push(i)}}
@@ -543,7 +545,7 @@ function genMap(seed,mi,cm,ws){
  if(st>=0){const qq=[st];seen[st]=1;for(let h=0;h<qq.length;h++){const c=qq[h],x=c%MW,y=c/MW|0;for(const [dx,dy] of DIRS){const n2=(y+dy)*MW+x+dx;if(grid[n2]!==1&&!seen[n2]){seen[n2]=1;qq.push(n2)}}}}
  free=[];for(let i=0;i<grid.length;i++){if(grid[i]!==1&&!seen[i])grid[i]=1;const g=grid[i];if(g===0||g===2||g===4)free.push(i)}
  // only tiles you can walk to from the middle count for spawns and pickups
- {const ok=new Uint8Array(MW*MH),cx=DL?DL.sx:MW/2-.5,cy=DL?DL.sy:MH/2-.5;let s0=-1,bd=1e9;for(const i of free){const d=Math.abs(i%MW-cx)+Math.abs((i/MW|0)-cy);if(d<bd){bd=d;s0=i}}
+ {const ok=new Uint8Array(MW*MH),cx=DL?DL.sx:ZHM?ZHM.x/T-.5:MW/2-.5,cy=DL?DL.sy:ZHM?ZHM.y/T-.5:MH/2-.5;let s0=-1,bd=1e9;for(const i of free){const d=Math.abs(i%MW-cx)+Math.abs((i/MW|0)-cy);if(d<bd){bd=d;s0=i}}
   if(s0>=0){const qq=[s0];ok[s0]=1;for(let h=0;h<qq.length;h++){const c=qq[h];for(const [dx,dy] of DIRS){const n=c+dx+dy*MW;if(n>=0&&n<grid.length&&!ok[n]&&walk(grid[n])){ok[n]=1;qq.push(n)}}}free=free.filter(i=>ok[i])}
   reach=ok}
  // crates: 3 per quarter, mirrored; power-ups at the W marks
@@ -575,6 +577,7 @@ function buildWalls(only=-1){
  g.fillStyle=th.fl;g.fillRect(X0*T,Y0*T,(X1-X0+1)*T,(Y1-Y0+1)*T);
  g.fillStyle='rgba(255,255,255,.025)';for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++)if(grid[y*MW+x]!==1&&(x+y)%2)g.fillRect(x*T,y*T,T,T);
  const rr=mul(11);
+ if(ZAREA){for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const a=ZAREA[y*MW+x];if(a<250&&ZTINT[a]){g.fillStyle=ZTINT[a];g.fillRect(x*T,y*T,T,T)}}}
  for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const t=grid[y*MW+x];
   if(t===5){g.fillStyle=th.vd||'#05070c';g.fillRect(x*T,y*T,T,T);g.fillStyle=th.vs||'rgba(255,255,255,.55)';for(let k=0;k<3;k++)g.fillRect(x*T+rr()*T,y*T+rr()*T,1.5,1.5)}
   else if(t===4){g.fillStyle=th.wr||'#1d5566';g.fillRect(x*T,y*T,T,T);g.strokeStyle='rgba(160,220,235,.25)';g.lineWidth=2;for(let k=0;k<2;k++){const yy=y*T+14+k*20;g.beginPath();g.moveTo(x*T+6,yy);g.quadraticCurveTo(x*T+18,yy-5,x*T+28,yy);g.quadraticCurveTo(x*T+38,yy+5,x*T+46,yy);g.stroke()}}}
@@ -585,6 +588,7 @@ function buildWalls(only=-1){
  for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const t=grid[y*MW+x];
   if(t===1){tileRect(g,x,y,th.wa);g.fillStyle=th.wt;g.fillRect(x*T,y*T,T,5);g.fillStyle=th.wb;g.fillRect(x*T,y*T+T-4,T,4);g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1;g.strokeRect(x*T+.5,y*T+.5,T-1,T-1)}
   else if(t===8&&DL){g.fillStyle='#2a2d33';g.fillRect(x*T,y*T,T,T);g.fillStyle='#7d8590';for(let k=0;k<4;k++)g.fillRect(x*T+5+k*12,y*T+2,5,T-4);g.fillStyle='#a8b0ba';g.fillRect(x*T+2,y*T+10,T-4,4);g.fillRect(x*T+2,y*T+T-14,T-4,4);g.fillStyle='#ffd166';g.fillRect(x*T+T/2-6,y*T+T/2-6,12,12);g.fillStyle='#16211c';g.fillRect(x*T+T/2-1.5,y*T+T/2-3,3,6);g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=2;g.strokeRect(x*T+1,y*T+1,T-2,T-2)}
+  else if(t===8&&ZSHS.has(y*MW+x)){g.fillStyle='#2b3138';g.fillRect(x*T,y*T,T,T);g.fillStyle='#6f7b88';for(let k=0;k<5;k++)g.fillRect(x*T+3,y*T+4+k*9,T-6,5);g.strokeStyle='#ffd166';g.lineWidth=2;g.strokeRect(x*T+2,y*T+2,T-4,T-4);g.fillStyle='#ffd166';g.beginPath();g.moveTo(x*T+27,y*T+10);g.lineTo(x*T+17,y*T+27);g.lineTo(x*T+24,y*T+27);g.lineTo(x*T+21,y*T+40);g.lineTo(x*T+33,y*T+22);g.lineTo(x*T+26,y*T+22);g.closePath();g.fill()}
   else if(t===8){g.fillStyle='#6b5a2e';g.fillRect(x*T,y*T,T,T);g.fillStyle='#8f7a3f';for(let k=0;k<3;k++)g.fillRect(x*T+4+k*15,y*T+3,10,T-6);g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=2;g.strokeRect(x*T+1,y*T+1,T-2,T-2)}
   else if(t===9){g.fillStyle='#39423d';g.fillRect(x*T,y*T,T,T);g.fillStyle='#59655e';for(let k=0;k<5;k++)g.fillRect(x*T+3,y*T+4+k*9,T-6,5);g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=2;g.strokeRect(x*T+1,y*T+1,T-2,T-2)}
   else if(t===7){g.fillStyle='#0a0d0b';g.fillRect(x*T,y*T,T,T);g.strokeStyle=th.wt;g.lineWidth=4;g.strokeRect(x*T+2,y*T+2,T-4,T-4)}
@@ -791,7 +795,7 @@ function stepBullets(dt){
   if(he){
    const hx=b.x+ca*len*ht,hy=b.y+sa*len*ht;
    // a shieldbearer's shield stops anything that hits it from the front (explosions still go off)
-   if(he.npc==='h'&&!b.melee&&!b.ex&&Math.abs(ad(b.a+PI,he.a))<1.05){for(let k=0;k<5;k++)parts.push({x:hx,y:hy,vx:(Math.random()-.5)*220-ca*140,vy:(Math.random()-.5)*220-sa*140,life:.25,max:.25,c:'#dfe8f2',sz:3});if(b.o===myId)snd('hit',.35,700);
+   if(he.npc==='h'&&!b.melee&&!b.ex&&!b.pierce&&!b.ret&&!(he.own?he.sbT>0:(he.fl|0)&2048)&&Math.abs(ad(b.a+PI,he.a))<1.05){if(he.own){he.shA=(he.shA||0)+b.dmg;if(he.shA>=SHB){he.shA=0;he.sbT=2.8;fx.push({k:'wave',x:he.x,y:he.y,t:.4,max:.4,c:'#dfe8f2'})}}for(let k=0;k<5;k++)parts.push({x:hx,y:hy,vx:(Math.random()-.5)*220-ca*140,vy:(Math.random()-.5)*220-sa*140,life:.25,max:.25,c:'#dfe8f2',sz:3});if(b.o===myId)snd('hit',.35,700);if(b.cl)bulEnd(b,hx-ca*10,hy-sa*10);
     if(b.ret===1){b.ret=2;b.hit=[];b.left=1400;b.x=hx-ca*4;b.y=hy-sa*4;continue}bul.splice(i,1);continue}
    for(let k=0;k<6;k++)parts.push({x:hx,y:hy,vx:(Math.random()-.5)*260+ca*120,vy:(Math.random()-.5)*260+sa*120,life:.35,max:.35,c:b.frz?'#bfefff':colOf(he),sz:4});
    if(b.ex){explode(hx,hy,b.o,b.ex,b.exr);bul.splice(i,1);continue}
@@ -1035,15 +1039,16 @@ function pickStep(e,dt){
 }
 function hostClaims(){
  for(const p of peerData){const c=p.cl;if(!c||typeof c!=='object')continue;const i=num(c.i,-9)|0,n=num(c.n)|0;
-  if(handled[p.id]===n)continue;handled[p.id]=n;const e=ents.get(p.id);if(!e||!e.al)continue;
+  if(handled[p.id]===n)continue;const e=ents.get(p.id);if(!e||!e.al)continue;
   let w='';
   if(i>=2000){w=ggTake(p.id,i-2000,c.g);if(!w)continue}
   else if(i>=1000){w=pveBuy(p.id,i-1000,num(c.d)|0,c.g);if(!w)continue}
   else if(i===-1){if(!G.dr||!G.dr.on||c.d!==G.dr.id||Math.hypot(G.dr.x-e.x,G.dr.y-e.y)>80)continue;G.dr=null;dropT=45}
   else{if(!PK[i]||!pkOn(i)||Math.hypot(PK[i].x-e.x,PK[i].y-e.y)>70)continue;if(PK[i].t==='m')w=hostTakeMod(i,MODS[c.o]?c.o:'');else G.pk[i]=pkResp(PK[i])}
-  G.tk=[...(G.tk||[]),{i,by:p.id,n,w}].slice(-6)}
+  handled[p.id]=n;G.tk=[...(G.tk||[]),{i,by:p.id,n,w}].slice(-6)}
 }
 function clientClaims(dt){
+ if(!claim&&claimQ){const q=claimQ;claimQ=null;if(performance.now()-q.q<3500){const c=q.f();if(c){c.n=++claimN;claim=c}}}
  if(!claim)return;claim.t-=dt;
  const ak=G&&Array.isArray(G.tk)&&G.tk.find(k=>k.by===myId&&k.n===claim.n);
  if(ak){if(claim.i>=2000)gotGun(ak.w);else if(claim.i>=1000)pveGot(claim.i-1000,ak.w);else if(claim.i===-1)applyDrop(me,claim.w);else if(PK[claim.i]){if(PK[claim.i].t==='m')setMod(me,ak.w);else applyPk(me,PK[claim.i])}claim=null;return}
@@ -1177,8 +1182,8 @@ function cleanCw(c){if(!c||typeof c!=='object')return null;const sc={};if(c.sc&&
 function cleanSw(w){const o={};if(w&&typeof w==='object')for(const k of Object.keys(w).slice(0,12)){const n=cleanTxt(k).slice(0,12);if(n)o[n]=clamp(num(w[k])|0,0,999)}return o}
 function cleanNum(m,mx){const o={};if(m&&typeof m==='object')for(const k of Object.keys(m).slice(0,16))if(k.length<=12)o[k]=clamp(num(m[k])|0,0,mx);return o}
 function cleanPv(v){if(!v||typeof v!=='object')return null;const XY=o=>o&&typeof o==='object'?{x:clamp(num(o.x),0,WX),y:clamp(num(o.y),0,HX)}:null;return{wv:clamp(num(v.wv,1)|0,1,999),st:['rest','fight','clear'].includes(v.st)?v.st:'rest',ft:clamp(num(v.ft)|0,0,3),wo:Array.isArray(v.wo)?v.wo.slice(0,2).map(x=>clamp(num(x)|0,0,3)):[],sel:clamp(num(v.sel,-1)|0,-1,1),cs:Array.isArray(v.cs)?v.cs.slice(0,3).filter(c=>c&&typeof c==='object').map(c=>({...XY(c),n:num(c.n)|0,o:c.o?1:0,...(c.v?{v:1}:{})})):[],vk:clamp(num(v.vk)|0,0,2),tg:v.tg?1:0,su:cleanNum(v.su,255),gg:Array.isArray(v.gg)?v.gg.slice(0,10).filter(g=>g&&WP[g.w]).map(g=>({n:num(g.n)|0,...XY(g),w:g.w,a:clamp(num(g.a)|0,0,999),r:clamp(num(g.r)|0,0,9999),u:clamp(num(g.u)|0,0,3)})):[],t:num(v.t),q:num(v.q)|0,left:clamp(num(v.left)|0,0,999),k:cleanNum(v.k,99999),m:cleanNum(v.m,999999),
- rd:v.rd?1:0,pw:v.pw?1:0,ik:clamp(num(v.ik),0,60),x2:clamp(num(v.x2),0,60),tr:[0,1].map(j=>clamp(num(v.tr&&v.tr[j]),-30,30)),ev:[num(v.ev&&v.ev[0])|0,String((v.ev&&v.ev[1])||'').slice(0,5)],
- dp:Array.isArray(v.dp)?v.dp.slice(0,3).map(d=>({...XY(d||{}),k:d&&DROPS[d.k]?d.k:'x2',t:num(d&&d.t)})):[],b:Array.isArray(v.b)?v.b.slice(0,16).map(x=>clamp(num(x)|0,0,5)):[],pt:XY(v.pt)}}
+ rd:v.rd?1:0,pw:v.pw?1:0,ik:clamp(num(v.ik),0,60),x2:clamp(num(v.x2),0,60),tr:[0,1,2,3].map(j=>clamp(num(v.tr&&v.tr[j]),-30,30)),td:clamp(num(v.td,-1)|0,-1,15),ts:clamp(num(v.ts)|0,0,7),tu:cleanNum(v.tu,1),ev:[num(v.ev&&v.ev[0])|0,String((v.ev&&v.ev[1])||'').slice(0,5)],
+ dp:Array.isArray(v.dp)?v.dp.slice(0,3).map(d=>({...XY(d||{}),k:d&&DROPS[d.k]?d.k:'x2',t:num(d&&d.t)})):[],b:Array.isArray(v.b)?v.b.slice(0,32).map(x=>clamp(num(x)|0,0,5)):[],pt:XY(v.pt),gn:num(v.gn)|0,dn:num(v.dn)|0,boss:v.boss?1:0,rn:clamp(num(v.rn)|0,0,6),rk:typeof v.rk==='string'&&/^[0-9a-f]{0,128}$/.test(v.rk)?v.rk:''}}
 function cleanKb(kb){const o={};if(kb&&typeof kb==='object')for(const k of Object.keys(kb).slice(0,24))if(k.length<=12)o[k]=clamp(num(kb[k])|0,0,999);return o}
 function upRemote(o,st){
  if(!o||typeof o.i!=='string'||o.i.length>12||owned(o.i))return;
@@ -1187,7 +1192,7 @@ function upRemote(o,st){
  e.n=String(o.n||'?').slice(0,12);e.c=okC(o.c)?o.c:'#cccccc';e.tx=num(o.x,e.tx);e.ty=num(o.y,e.ty);e.ta=num(o.a);
  const al=!!o.al;if(al&&!e.al){e.x=e.px=e.tx;e.y=e.py=e.ty;e.a=e.ta}e.al=al;e.mh=clamp(num(o.mh,100),50,200);e.h=clamp(num(o.h),0,e.mh);e.ar=clamp(num(o.r),0,50);e.w=w;
  e.prot=o.p?1:0;e.bot=!!o.b;e.kb=kb;e.bb=bb;e.st=clamp(num(o.st)|0,0,99);e.hero=HEROES[o.hr]||o.hr==='none'?o.hr:'scout';e.tr=TRAILS[o.tr]?o.tr:'none';e.kf=KFX[o.kf]?o.kf:'burst';e.sp=SPN[o.sp]?o.sp:'none';e.pet=PETS[o.pt]?o.pt:'none';e.rk=clamp(num(o.rk)|0,0,RANKS.length-1);e.hat=HATS[o.ht]?o.ht:'none';e.skin=SKINS[o.sk]?o.sk:'plain';e.tcr=TRACERS[o.tc]?o.tc:'std';e.ck=o.ck?1:0;e.wl=clamp(num(o.wl)|0,0,5);e.dn=o.dn&&!al?1:0;e.rv=clamp(num(o.rv),0,3);e.dnT=num(o.dt);e.au=PW[o.au]?o.au:'';
- {const ab=num(o.ab)|0;if(ab!==e.ab){e.ab=ab;if(al&&e.abInit){abilityFx(e);if(e.hero==='medic')medicHeal(e)}}e.abInit=1;e.sh=o.sh?1:0;e.bn=o.bn?1:0;e.tb=o.tb?1:0;e.ptk=num(o.pt,-1)|0}
+ {const ab=num(o.ab)|0;if(ab!==e.ab){e.ab=ab;if(al&&e.abInit){abilityFx(e);if(e.hero==='medic')medicHeal(e)}}e.abInit=1;e.sh=o.sh?1:0;e.slowT=o.sw?1:0;e.bn=o.bn?1:0;e.tb=o.tb?1:0;e.ptk=num(o.pt,-1)|0}
  {const pn=num(o.pn)|0;if(pn!==e.pn){e.pn=pn;if(al)pingFx(e)}}e.seen=st;names.set(id,e.n);
  if(o.ch&&typeof o.ch==='object'){const n=num(o.ch.n)|0;if(n!==e.chatN){const fresh=e.chatN!==-1;e.chatN=n;const t=cleanTxt(o.ch.t);if(t&&fresh)showChat(e,t)}}else if(e.chatN===-1)e.chatN=0;
 }
@@ -1200,26 +1205,28 @@ function onPeers(ch){
  const st=++pstamp,others=[];
  for(const p of ch.peers){
   if(p.sameTab||p.kind!=='viewer')continue;const pr=p.presence;
-  if(!pr||pr.v!==13||typeof pr.id!=='string'||pr.id.length>8||pr.id===myId)continue;
+  if(!pr||pr.v!==14||typeof pr.id!=='string'||pr.id.length>8||pr.id===myId)continue;
   others.push({id:pr.id,jt:num(pr.jt,1e15),g:pr.g,cl:pr.cl,tp:pr.tp===0||pr.tp===1?pr.tp:-1,n:String((pr.e&&pr.e[0]&&pr.e[0].n)||'?').slice(0,12)});
   if(Array.isArray(pr.e))for(const o of pr.e.slice(0,8))upRemote(o,st);
   if(Array.isArray(pr.z)&&!isHost)for(const o of pr.z.slice(0,40))upNpc(o,st);
   if(Array.isArray(pr.s)&&G)for(const s of pr.s.slice(0,12))recvShot(s);
  }
- for(const [id,e] of ents)if(!e.own&&e.seen!==st){if(e.npc&&e.al&&Math.hypot(e.x-cam.x,e.y-cam.y)<900)killFx(e.x,e.y,NT[e.npc].c,'burst');ents.delete(id)}
  peerData=others;elect();
+ for(const [id,e] of ents)if(!e.own&&e.seen!==st){if(e.npc&&e.al&&Math.hypot(e.x-cam.x,e.y-cam.y)<900)killFx(e.x,e.y,NT[e.npc].c,'burst');ents.delete(id)}
+
  if(!isHost){const h=peerData.find(p=>p.id===hostId);if(h&&h.g){const g=cleanG(h.g);if(g)G=g}}
 }
 function elect(){
  let best={id:myId,jt:joinedAt};for(const p of peerData)if(p.jt<best.jt||(p.jt===best.jt&&p.id<best.id))best=p;
  hostId=best.id;const was=isHost;isHost=hostId===myId;hostName=isHost?'You':(peerData.find(p=>p.id===hostId)?.n||'?');
  if(was&&!isHost){for(const b of bots)ents.delete(b.id);bots=[]}
+ if(!was&&isHost)hostTakeover()
 }
-function entOut(e){return{i:e.id,n:e.n,c:e.c,x:Math.round(e.x),y:Math.round(e.y),a:+e.a.toFixed(2),h:Math.round(e.h),mh:e.mh,r:Math.round(e.ar),w:e.w,al:e.al?1:0,p:e.prot>0?1:0,b:e.bot?1:0,kb:e.kb,bb:e.bb,st:e.st,hr:e.hero,tr:e.tr,kf:e.kf,sp:e.sp,pt:e.pet,rk:e.rk,ch:e.chat,ht:e.hat,sk:e.skin,tc:e.tcr,pn:e.pn,ck:e.ck?1:0,au:e.au,wl:e.wl,dn:e.dn?1:0,rv:+(e.rv||0).toFixed(1),dt:Math.ceil(e.dnT||0),ab:e.ab||0,sh:e.shT>0?1:0,bn:e.burnT>0?1:0,tb:e.tbT>0?1:0,pt:e===me?pvTook:0}}
+function entOut(e){return{i:e.id,n:e.n,c:e.c,x:Math.round(e.x),y:Math.round(e.y),a:+e.a.toFixed(2),h:Math.round(e.h),mh:e.mh,r:Math.round(e.ar),w:e.w,al:e.al?1:0,p:e.prot>0?1:0,b:e.bot?1:0,kb:e.kb,bb:e.bb,st:e.st,hr:e.hero,tr:e.tr,kf:e.kf,sp:e.sp,pt:e.pet,rk:e.rk,ch:e.chat,ht:e.hat,sk:e.skin,tc:e.tcr,pn:e.pn,ck:e.ck?1:0,au:e.au,wl:e.wl,dn:e.dn?1:0,rv:+(e.rv||0).toFixed(1),dt:Math.ceil(e.dnT||0),ab:e.ab||0,sh:e.shT>0?1:0,sw:e.slowT>0?1:0,bn:e.burnT>0?1:0,tb:e.tbT>0?1:0,pt:e===me?pvTook:0}}
 function publish(){
  const now=performance.now();myShots=myShots.filter(q=>now-q.t<650).slice(-8);
  if(!nr||now-lastPub<50)return;lastPub=now;
- const pl={v:13,id:myId,jt:joinedAt,tp:S.tp,e:[me,...bots].map(entOut),s:myShots.map(q=>q.s),cl:claim?{i:claim.i,n:claim.n,d:claim.d,o:claim.o,g:claim.g}:null,z:isHost&&npcs.length?npcs.map(npcOut):undefined,
+ const pl={v:14,id:myId,jt:joinedAt,tp:S.tp,e:[me,...bots].map(entOut),s:myShots.map(q=>q.s),cl:claim?{i:claim.i,n:claim.n,d:claim.d,o:claim.o,g:claim.g}:null,z:isHost&&npcs.length?npcs.map(npcOut):undefined,
   g:isHost&&G?{...G,left:Math.round(G.left),ot:+G.ot.toFixed(1),pk:(G.pk||[]).map(v=>Math.ceil(v)),ls:G.ls?{...G.ls,t:+G.ls.t.toFixed(1),zr:Math.round(G.ls.zr)}:null,dr:G.dr?{...G.dr,land:+G.dr.land.toFixed(1)}:null,cw:G.cw?{...G.cw,x:Math.round(G.cw.x),y:Math.round(G.cw.y),t:+G.cw.t.toFixed(1),sc:Object.fromEntries(Object.entries(G.cw.sc).map(([k,v])=>[k,+v.toFixed(1)]))}:null}:null};
  nr.presence(pl).catch(()=>{pl.s=[];nr&&nr.presence(pl).catch(()=>{})});
 }
@@ -1516,6 +1523,7 @@ function drawEnt(e,friendly){
  const s=cam.s,bush=inBush(e);
  if(isHunter(e)){C.strokeStyle='rgba(255,70,50,.85)';C.lineWidth=4;C.beginPath();C.arc(e.x,e.y,R+7,0,2*PI);C.stroke()}
  if(bty(e)){C.strokeStyle='rgba(255,209,102,.9)';C.lineWidth=3;C.beginPath();C.arc(e.x,e.y,R+(isHunter(e)?12:6),0,2*PI);C.stroke()}
+ if(e.al&&e.slowT>0){C.fillStyle='rgba(150,215,255,.3)';C.strokeStyle='rgba(190,235,255,.9)';C.lineWidth=2.5;C.setLineDash([5,4]);C.beginPath();C.arc(e.x,e.y,R+9,0,2*PI);C.fill();C.stroke();C.setLineDash([]);if(Math.random()<.4)parts.push({x:e.x+(Math.random()-.5)*20,y:e.y+(Math.random()-.5)*20,vx:0,vy:12,life:.5,max:.5,c:'#bfefff',sz:3})}
  if(e.sh||e.shT>0){C.strokeStyle='rgba(207,232,255,.9)';C.lineWidth=4;C.beginPath();C.arc(e.x,e.y,R+7,0,2*PI);C.stroke();C.fillStyle='rgba(207,232,255,.15)';C.fill()}
  if(e.au&&PW[e.au]){C.strokeStyle=PW[e.au].c;C.globalAlpha=.5+.3*Math.sin(performance.now()/90);C.lineWidth=3;C.beginPath();C.arc(e.x,e.y,R+3.5,0,2*PI);C.stroke();C.globalAlpha=1}
  drawPet(e);
@@ -1634,8 +1642,9 @@ const PERKS={multi:['Multishot','+1 bullet every shot'],chain:['Chain','hits jum
 const CURSES={glass:['Glass cannon','+50% damage · −35 max health'],frenzy:['Frenzy','fire 35% faster · reload twice as slow'],heavy:['Heavy rounds','+30% damage and pierce · move 12% slower'],blood:['Blood pact','heal 8 per kill · −30 max health']};
 const PERKK=Object.keys(PERKS),CURSEK=Object.keys(CURSES);
 const DROPS={nuke:['NUKE','#ff5a4e'],ik:['INSTA-KILL','#ffd166'],x2:['DOUBLE CASH','#7ae582'],carp:['CARPENTER','#c08a4e']},DRK=Object.keys(DROPS);
+const ZPW={tough:1,sw:1};
 const ZPERK={tough:['Tough','+75 max health'],hands:['Fast hands','reload almost twice as fast'],run:['Runner','move 12% faster'],sw:['Second wind','get back up once instead of going down']};
-let useX=null,zKey='',pvSt='',arrowAt=null;
+let useX=null,zKey='',pvSt='',arrowAt=null,zShT=0,zAI=-1,zAT=0,zAN='';
 let npcs=[],npcN=0,pvWave=-1,pvTook=-1,pvOpts=null,pvK=0,useSt=-1,pvSpawnT=0,pvHold=null,pvRe=0,pvEv=0,pvCash=-1,combo=0,comboT=0,shopWv=-1;
 const rep=[];
 const humans=()=>[...ents.values()].filter(e=>!e.npc);
@@ -1764,7 +1773,7 @@ function delveGen(seed){
  const rows=[];for(let y=0;y<h;y++){let s='';for(let x=0;x<w;x++){const i=y*w+x;s+=vd.has(i)?'d':o[i]?'.':pr[i]===2?'c':pr[i]===3?'b':'#'}rows.push(s)}
  return rows;
 }
-const pveHome=()=>DL?DL.start:crownHome();
+const pveHome=()=>DL?DL.start:ZHM||crownHome();
 // where the ways down, perk pedestals and shop stalls stand around the exit: worked out in genMap, the same on every phone
 function exitSpots(c){
  const used=[],near=(dx,dy)=>{const tx=c.x+dx*T,ty=c.y+dy*T;let b=-1,bd=1e9;for(const i of free){if(grid[i]!==0||!reach[i])continue;const x=(i%MW+.5)*T,y=((i/MW|0)+.5)*T;if(used.some(u=>Math.hypot(u.x-x,u.y-y)<70))continue;const d=Math.hypot(x-tx,y-ty);if(d<bd){bd=d;b=i}}const p=b<0?{x:c.x,y:c.y}:{x:(b%MW+.5)*T,y:((b/MW|0)+.5)*T};used.push(p);return p};
@@ -1782,8 +1791,8 @@ function nextWays(pv){if((pv.wv+1)%5===0)return[3];const r=mul((G.seed^0x77aa)+p
 const HAB={g:'patrol',s:'wander',x:'ambush',p:'sleep',c:'patrol',h:'guard',b:'sleep',n:'guard',m:'room'};
 const DELV=()=>!!(G&&G.m==='delve'&&G.map===97);
 let DRO=[];
-function delveRoster(pv,hs){
- const r=mul(((G.seed^0x0b5e)+pv.wv*977)>>>0),tot=Math.round((12+4*pv.wv)*(1+.5*(hs.length-1))*(pv.ft===1?1.25:pv.ft===2?.8:1)),dens=DL.packs,cnt=k=>DRO.filter(q=>q.t===k).length;
+function delveRoster(pv,hs,re){
+ const np=re?Math.max(1,pv.rn|0):hs.length;if(!re)pv.rn=np;const r=mul(((G.seed^0x0b5e)+pv.wv*977)>>>0),tot=Math.round((12+4*pv.wv)*(1+.5*(np-1))*(pv.ft===1?1.25:pv.ft===2?.8:1)),dens=DL.packs,cnt=k=>DRO.filter(q=>q.t===k).length;
  const typ=()=>{const wv=pv.wv,pool=[['g',10],['s',Math.min(4,1+wv*.4)],['x',wv>=2?1.5:0],['p',wv>=2?2:0],['c',wv>=3?2.2:0],['h',wv>=4?2:0],['b',wv>=4?1.2:0],['n',wv>=6&&cnt('n')<4?1.6:0],['m',wv>=7&&cnt('m')<2?1.2:0]];let t=0;for(const q of pool)t+=q[1];let x=r()*t;for(const q of pool){x-=q[1];if(x<0)return q[0]}return 'g'};
  const ok=(x,y)=>grid[Math.floor(y/T)*MW+Math.floor(x/T)]===0&&reach[Math.floor(y/T)*MW+Math.floor(x/T)];
  const far=(x,y)=>{let b=0,ba=0;for(let k=0;k<16;k++){const a=k*PI/8,d=ray(x,y,a,500,BZ);if(d>b){b=d;ba=a}}return ba};
@@ -1794,9 +1803,9 @@ function delveRoster(pv,hs){
    const hb=HAB[t]||'wander',el=t!=='x'&&r()<(pv.ft===1?.28:pv.wv>=3?.1:0)?1:0;
    // patrol routes: grunts walk to another den, chargers pace a short line toward the open side
    let rx=x,ry=y;if(hb==='patrol'){if(t==='c'){const fa=far(x,y),L=Math.min(200,ray(x,y,fa,220,BZ)-30);rx=x+Math.cos(fa)*L;ry=y+Math.sin(fa)*L}else if(o2&&Math.hypot(o2.x-x,o2.y-y)<900){rx=o2.x;ry=o2.y}}
-   DRO.push({t,el,hb,g,px:x,py:y,x,y,rx,ry,ga:far(x,y),h:0,dead:0,e:null})}}
+   DRO.push({i:DRO.length,t,el,hb,g,px:x,py:y,x,y,rx,ry,ga:far(x,y),h:0,dead:0,e:null})}}
  // the vault key: the group leader farthest from the start carries it
- if(DL.vault&&DRO.length){let b=null,bd=-1;for(const q of DRO)if(q.t!=='x'&&q.t!=='m'&&q.t!=='n'){const d=Math.hypot(q.x-DL.start.x,q.y-DL.start.y);if(d>bd){bd=d;b=q}}if(b){b.ky=1;b.el=1;pv.vk=1;pv.ev=[pv.ev[0]+1,'key']}}
+ if(DL.vault&&DRO.length){let b=null,bd=-1;for(const q of DRO)if(q.t!=='x'&&q.t!=='m'&&q.t!=='n'){const d=Math.hypot(q.x-DL.start.x,q.y-DL.start.y);if(d>bd){bd=d;b=q}}if(b){b.ky=1;b.el=1;if(!re){pv.vk=1;pv.ev=[pv.ev[0]+1,'key']}}}
 }
 function droLive(q){const e=addNpc(q.t,q.x,q.y,q.el);e.ro=q;q.e=e;if(q.h)e.h=Math.min(e.mh,q.h);if(q.ky)e.ky=1;e.aw=0;e.sl=q.hb==='sleep'?1:0;e.a=q.ga;return e}
 function droStep(pv,alive){
@@ -1815,6 +1824,7 @@ function delveHost(dt,pv,hs,alive){
  if(pv.st!=='fight')return;
  pvSpawnT-=dt;if(pvSpawnT<=0&&alive.length){pvSpawnT=.25;droStep(pv,alive)}
  pv.q=DRO.filter(q=>!q.dead&&!q.e).length;pv.left=pv.q+npcs.length;
+ {let s='';for(let i=0;i<DRO.length;i+=4){let v=0;for(let j=0;j<4;j++)if(DRO[i+j]&&DRO[i+j].dead)v|=1<<j;s+=v.toString(16)}pv.rk=s}
  if(pv.q<=0&&!npcs.length){pv.st='clear';pv.t=0;pv.w=0;pv.sel=-1;pv.pt={x:XS.pt.x,y:XS.pt.y};pv.wo=nextWays(pv);for(const e of hs)pv.m[e.id]+=pv.ft===1?14:8}
 }
 // senses (Delve only, host): sight is short and needs line of sight inside the facing cone; hearing uses the HUD noise rules (running at full stick, wading, firing are loud; half stick is silent).
@@ -1862,28 +1872,50 @@ function npcSense(e,dt,nt){
  if(!e.wx||npcWalk(e,e.wx,e.wy,.38,dt,nt)){if(e.wx)e.pT=1.5+Math.random()*2;const rad=hb==='room'?140:190;for(let j=0;j<8;j++){const a=Math.random()*2*PI,x=q.px+Math.cos(a)*Math.random()*rad,y=q.py+Math.sin(a)*Math.random()*rad,ti=Math.floor(y/T)*MW+Math.floor(x/T);if(grid[ti]===0&&reach[ti]&&ray(q.px,q.py,a,Math.hypot(x-q.px,y-q.py),BZ)>=Math.hypot(x-q.px,y-q.py)-4){e.wx=x;e.wy=y;break}}}
  return 1;
 }
-// The Zombies house: a start room, two wings behind doors, windows to defend, and a yard the dead come from.
+// The Zombies house (56x38): a start room (L-shaped), a west hall and a north hall (corridors), kitchen, small workshop, dining hub (plus-shaped), long garage, tight store room, a small power room far in the north-east corner, and a big outdoor yard behind a fence. Doors cost cash, shutters join the loops once the power is on.
+// To add an area: a row in ZA (name, list of rects, trader spot, tint), carve/furniture in zomRows, a door in ZD, windows in WN. To add a station: a row at the END of the ZST list in zomRows.
+const ZA=[['Living room',[[4,26,15,33],[4,22,9,25]],[6,29],'rgba(120,90,60,.16)'],['Yard',[[17,22,51,33]],[28,26],'rgba(50,140,50,.4)'],['Dining room',[[16,12,29,20],[22,8,26,11]],[20,18],'rgba(150,100,60,.14)'],['Workshop',[[8,12,14,19]],[11,18],'rgba(110,120,140,.2)'],['Kitchen',[[4,4,13,8]],[8,6],'rgba(200,200,170,.1)'],['North hall',[[15,4,42,6]],[28,5],'rgba(120,70,70,.16)'],['Garage',[[31,8,51,14]],[38,13],'rgba(90,100,110,.2)'],['Store room',[[38,16,47,20]],[45,19],'rgba(150,120,60,.14)'],['Power room',[[44,4,51,6]],[46,5],'rgba(70,120,150,.2)'],['West hall',[[4,10,6,20]],[5,15],'rgba(120,120,90,.12)']];
+const ZAR=ZA.map(a=>({nm:a[0],rs:a[1],tr:a[2]})),ZTINT=ZA.map(a=>a[3]);
+// doors you buy: area a, area b, wall direction (v: tiles stack down, h: tiles go across), first tile, price
+const ZD=[[0,9,'h',5,21,700],[0,1,'v',16,30,900],[9,3,'v',7,14,1000],[9,4,'h',5,9,1500],[4,5,'v',14,5,2000],[5,8,'v',43,5,3800],[3,2,'v',15,15,1400],[1,2,'h',24,21,1600],[2,5,'h',23,7,2000],[2,6,'v',30,12,2000],[6,7,'h',42,15,2600]];
+// shutters that only the power opens (once both sides are open): the short way back from the power room
+const ZH=[[8,6,'h',48,7],[7,1,'h',42,21],[5,6,'h',36,7]];
+let ZSHT=[];
+const CRATES=[[27,28],[22,28],[48,29],[33,24],[29,20],[36,28],[11,17],[7,25],[38,12],[20,22],[46,12],[26,14],[11,8],[42,24],[16,12],[22,11],[31,8],[38,20],[17,27]],TNTS=[[20,16],[12,26],[47,24],[33,14]];
+const zAO=i=>i===0||ZST.some(s=>s.t==='door'&&(s.a===i||s.b===i)&&grid[s.tiles[0]]!==8);
 function zomRows(){
- const g=Array.from({length:MH},()=>Array(MW).fill('#'));
- const B=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g[y][x]=c};
- B(1,1,30,20,'.');B(2,2,29,19,'#');B(3,3,10,18,'.');B(12,3,19,18,'.');B(21,3,28,18,'.');
- const WW=[[6,2],[2,7],[2,14],[6,19]],WE=[[25,2],[29,7],[29,14],[25,19]];
- for(const [x,y] of [[14,2],[17,2],[14,19],[17,19]])g[y][x]='B';for(const [x,y] of [...WW,...WE])g[y][x]='S';
- for(const [x,y] of [[14,7],[17,7],[14,14],[17,14],[6,6],[7,6],[6,15],[7,15],[24,6],[25,6],[24,15],[25,15],[5,10],[26,11]])g[y][x]='#';
- for(const [x,y] of [[9,4],[9,17],[22,4],[22,17]])g[y][x]='*';
- g[10][11]=g[11][11]='e';g[10][20]=g[11][20]='d';
- for(const [x,y] of [[1,1],[30,1],[1,20],[30,20],[10,1],[21,1],[10,20],[21,20],[1,10],[30,11]])g[y][x]='z';
- const c=(x,y)=>({x:(x+.5)*T,y:(y+.5)*T}),dw=[10*MW+11,11*MW+11],de=[10*MW+20,11*MW+20];
- ZST=[{t:'door',cost:750,nm:'West wing',tiles:dw,win:WW.map(([x,y])=>y*MW+x),...c(11,10.5)},{t:'door',cost:1000,nm:'East wing',tiles:de,win:WE.map(([x,y])=>y*MW+x),...c(20,10.5)},
-  {t:'gun',w:'smg',cost:500,...c(12,4)},{t:'gun',w:'shot',cost:500,...c(19,17)},{t:'gun',w:'rifle',cost:750,...c(3,4)},{t:'gun',w:'snipe',cost:1000,...c(28,17)},{t:'slot',cost:950,...c(27,4)},
-  {t:'pow',cost:0,...c(3,17)},{t:'perk',k:'tough',cost:1200,...c(28,10)},{t:'perk',k:'hands',cost:900,...c(3,12)},{t:'perk',k:'run',cost:800,...c(12,17)},{t:'perk',k:'sw',cost:1500,...c(15.5,10)},
-  {t:'up',...c(19,4)},{t:'trap',j:0,cost:400,door:dw,zx:12*T,zy:11*T,...c(12,8)},{t:'trap',j:1,cost:400,door:de,zx:20*T,zy:11*T,...c(19,13)}];
+ const g=Array.from({length:MH},()=>Array(MW).fill('#')),B=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g[y][x]=c};
+ B(1,1,54,36,'.');B(3,3,52,34,'#');for(const a of ZA)for(const r of a[1])B(r[0],r[1],r[2],r[3],'.');
+ // furniture, trees and sheds; crates (c) and TNT crates (b) are cover that never blocks a path
+ for(const f of [[10,29,11,30],[10,4,13,4],[20,14,25,15],[10,15,12,16],[34,10,37,11],[43,10,46,11],[40,18,45,18],[24,25,25,26],[36,24,37,25],[44,29,45,30],[30,30,31,31],[21,29,22,30],[40,28,43,30],[48,24,49,25],[28,22,29,22]])B(f[0],f[1],f[2],f[3],'#');
+ for(const [x,y] of CRATES)g[y][x]='c';for(const [x,y] of TNTS)g[y][x]='b';
+ const dt=(d,c)=>{const t=[];for(let k=0;k<2;k++){const x=d[3]+(d[2]==='h'?k:0),y=d[4]+(d[2]==='v'?k:0);g[y][x]=c;t.push(y*MW+x)}return t};
+ const dTiles=ZD.map(d=>dt(d,'d')),hTiles=ZH.map(d=>dt(d,'e'));
+ // windows on the building wall (one tile each). The start room's are boarded from the start, the rest stay shuttered until their area opens. The yard has a glass fence with a window every few tiles
+ const WN=[[7,3],[11,3],[3,6],[3,12],[3,15],[3,18],[18,3],[22,3],[26,3],[30,3],[34,3],[38,3],[46,3],[49,3],[52,5],[52,10],[52,13],[3,24],[3,28],[3,31],[6,34],[10,34],[20,34],[26,34],[32,34],[38,34],[44,34],[50,34],[52,24],[52,28],[52,32]],wa=[];
+ for(let x=17;x<=51;x++)if(!WN.some(w=>w[0]===x&&w[1]===34))g[34][x]='g';for(let y=22;y<=33;y++)if(!WN.some(w=>w[0]===52&&w[1]===y))g[y][52]='g';
+ ZAREA=new Uint8Array(MW*MH).fill(255);ZA.forEach((a,k)=>{for(const r of a[1])for(let y=r[1];y<=r[3];y++)for(let x=r[0];x<=r[2];x++)ZAREA[y*MW+x]=k});
+ const zs=[[1,1],[54,1],[1,36],[54,36],[1,18],[54,18],[28,1],[28,36]];
+ for(const [x,y] of WN){const nx=x===3?4:x===52?51:x,ny=y===3?4:y===34?33:y,k=ZAREA[ny*MW+nx];wa.push([y*MW+x,k]);g[y][x]=k===0?'B':'S';zs.push(y===3?[x,1]:y===34?[x,36]:x===3?[1,y]:[54,y])}
+ for(const [x,y] of zs)g[y][x]='z';
+ ZHM={x:7.5*T,y:29.5*T};
+ const c=(x,y)=>({x:(x+.5)*T,y:(y+.5)*T}),wins=(a,b)=>wa.filter(w=>w[1]===a||w[1]===b).map(w=>w[0]),mid=(d)=>d[2]==='v'?c(d[3],d[4]+.5):c(d[3]+.5,d[4]);
+ ZSHT=ZH.map((d,k)=>{for(const i of hTiles[k])ZSHS.add(i);return{a:d[0],b:d[1],tiles:hTiles[k],nm:ZAR[d[0]].nm+' to '+ZAR[d[1]].nm,...mid(d)}});
+ const doors=ZD.map((d,k)=>({t:'door',cost:d[5],a:d[0],b:d[1],nm:ZAR[d[0]].nm+' to '+ZAR[d[1]].nm,tiles:dTiles[k],win:wins(d[0],d[1]),...mid(d)}));
+ ZST=[...doors,{t:'gun',w:'smg',cost:500,...c(6,27)},{t:'gun',w:'shot',cost:500,...c(13,31)},{t:'gun',w:'rifle',cost:750,...c(13,18)},{t:'gun',w:'snipe',cost:1000,...c(30,23)},{t:'slot',cost:950,...c(28,14)},
+  {t:'pow',cost:0,...c(50,5)},{t:'perk',k:'tough',cost:1200,...c(46,17)},{t:'perk',k:'hands',cost:900,...c(11,7)},{t:'perk',k:'run',cost:800,...c(13,13)},{t:'perk',k:'sw',cost:1500,...c(50,13)},
+  {t:'up',...c(9,13)},
+  {t:'trap',j:0,cost:400,door:dTiles[5],zx:doors[5].x,zy:doors[5].y,...c(40,5)},{t:'trap',j:1,cost:400,door:hTiles[0],zx:ZSHT[0].x,zy:ZSHT[0].y,...c(47,9)},{t:'trap',j:2,cost:400,door:dTiles[10],zx:doors[10].x,zy:doors[10].y,...c(41,13)},{t:'trap',j:3,cost:400,door:hTiles[1],zx:ZSHT[1].x,zy:ZSHT[1].y,...c(41,19)},
+  {t:'tr',j:0,cost:800,x:0,y:0},{t:'tr',j:1,cost:350,x:0,y:0},{t:'tr',j:2,cost:900,x:0,y:0}];
  return g.map(r=>r.join(''));
 }
+// the trader's three stalls follow the area he is in
+function zTrSync(){const pv=G&&G.pv,a=pv&&pv.td>=0&&ZAR[pv.td];if(!a)return;for(const st of ZST)if(st.t==='tr'){st.x=(a.tr[0]+.5+(st.j-1)*1.25)*T;st.y=(a.tr[1]+.5)*T}}
+const zTrAt=()=>{const pv=G&&G.pv,a=pv&&pv.td>=0&&ZAR[pv.td];return a?{x:(a.tr[0]+.5)*T,y:(a.tr[1]+.5)*T}:null};
 function pveInit(g){
  npcN=0;pvSpawnT=0;rep.length=0;
- const pv={wv:1,st:'rest',t:5,q:0,left:0,k:{},m:{},b:[],pt:null,gg:[],gn:0,dp:[],dn:0,ik:0,x2:0,pw:0,tr:[0,0],ev:[0,'']};
- if(g.m==='zom'){g.map=98;g.cm='';pv.b=Array(12).fill(5)}
+ const pv={wv:1,st:'rest',t:5,q:0,left:0,k:{},m:{},b:[],pt:null,gg:[],gn:0,dp:[],dn:0,ik:0,x2:0,pw:0,tr:[0,0,0,0],ev:[0,''],td:-1,ts:0,tu:{}};
+ if(g.m==='zom'){g.map=98;g.cm='';pv.b=Array(32).fill(5)}
  else{g.dd=S.dd?dayNum():0;pv.t=2.5;g.cm='';if(g.dd)g.seed=dseed(g.dd,1);g.map=97;pv.ft=0;pv.wo=[];pv.sel=-1;pv.cs=[]}
  g.pv=pv;
 }
@@ -1900,7 +1932,9 @@ function addNpc(type,x,y,el){
 function spawnNpc(zom,alive,room){
  const pv=G.pv,wv=pv.wv;let type,x,y,el=0;
  if(zom){if(pv.boss){type='k';pv.boss=0}else type=wv>=5&&Math.random()<.12?'b':wv>=3&&Math.random()<Math.min(.35,.08*wv)?'r':'w';
-  for(let k=0;k<6&&x==null;k++){const i=ZSP[Math.random()*ZSP.length|0],sx=(i%MW+.5)*T,sy=((i/MW|0)+.5)*T,t=alive[Math.random()*alive.length|0];if(bfs(sx,sy,t.x,t.y,walkZ)){x=sx+(Math.random()-.5)*20;y=sy+(Math.random()-.5)*20}}}
+  // a few random spawn points around the outside; keep one with a short walk to a player (a window of an opened area), so the dead come from all round but never from the far side of the map
+  {const cs=[];for(let k=0;k<7;k++){const i=ZSP[Math.random()*ZSP.length|0],sx=(i%MW+.5)*T,sy=((i/MW|0)+.5)*T,t=alive[Math.random()*alive.length|0],p=bfs(sx,sy,t.x,t.y,walkZ);if(p)cs.push([p.length,sx,sy])}
+   if(cs.length){const m=Math.min(...cs.map(q=>q[0])),ok=cs.filter(q=>q[0]<=m*1.5+6),q=ok[Math.random()*ok.length|0];x=q[1]+(Math.random()-.5)*20;y=q[2]+(Math.random()-.5)*20}}}
  else{if(pv.boss){type=bossOf(wv);pv.boss=0}else{type=delveType(wv);el=type!=='x'&&Math.random()<(pv.ft===1?.28:wv>=3?.1:0)?1:0;if(pv.champ&&type!=='x'){el=1;pv.champ=0}}
   if(room){x=room.x;y=room.y}
   else for(let k=0;k<40&&x==null;k++){const i=free[Math.random()*free.length|0],sx=(i%MW+.5)*T,sy=((i/MW|0)+.5)*T;if(grid[i]!==4&&alive.every(e=>Math.hypot(e.x-sx,e.y-sy)>320)){x=sx;y=sy}}}
@@ -1913,13 +1947,15 @@ function pveHost(dt){
  if(alive.length)pv.go=1;
  if(pv.go&&!alive.length){G.over={t:zom?'Overrun on wave '+pv.wv:'Fell on floor '+pv.wv,w:''};G.ot=12;return}
  if(!zom&&G.map===97)delveHost(dt,pv,hs,alive);
- else if(pv.st==='rest'){pv.t-=dt;if(pv.t<=0&&alive.length){pv.st='fight';pv.q=Math.round((zom?5+3*pv.wv:4+2*pv.wv)*(1+.5*(hs.length-1)));if(pv.wv%5===0)pv.boss=1;pvSpawnT=0}}
+ else if(pv.st==='rest'){pv.t-=dt;if(pv.t<=0&&alive.length){pv.st='fight';pv.td=-1;pv.q=Math.round((zom?5+3*pv.wv:4+2*pv.wv)*(1+.5*(hs.length-1)));if(pv.wv%5===0)pv.boss=1;pvSpawnT=0}}
  else if(pv.st==='fight'){
   pvSpawnT-=dt;
-  if(pv.q>0&&pvSpawnT<=0&&npcs.length<(zom?14:18)&&alive.length){if(spawnNpc(zom,alive))pv.q--;pvSpawnT=zom?Math.max(.5,1.7-pv.wv*.08):.12}
+  if(pv.q>0&&pvSpawnT<=0&&npcs.length<(zom?16:18)&&alive.length){if(spawnNpc(zom,alive))pv.q--;pvSpawnT=zom?Math.max(.5,1.7-pv.wv*.08):.12}
   pv.left=pv.q+npcs.length;
   if(pv.q<=0&&!npcs.length){
-   if(zom){pv.st='rest';pv.t=9;pv.wv++;for(const e of hs)pv.m[e.id]+=100}
+   if(zom){const done=pv.wv;pv.st='rest';pv.t=9;pv.wv++;for(const e of hs)pv.m[e.id]+=100;
+    // every third wave a trader sets up in an area you have opened, and the break is longer
+    if(done%3===0){const o=ZAR.map((a,i)=>i).filter(zAO);if(o.length){pv.td=o[Math.random()*o.length|0];pv.ts=0;pv.tu={};pv.t=15;pv.ev=[pv.ev[0]+1,'trd']}}}
    else{pv.st='clear';pv.t=0;pv.w=0;pv.sel=-1;pv.pt={x:XS.pt.x,y:XS.pt.y};pv.wo=nextWays(pv);for(const e of hs)pv.m[e.id]+=12}}
  }
  if(pv.st==='clear'&&pv.pt){
@@ -1930,6 +1966,10 @@ function pveHost(dt){
   if(pv.t>1.5){const nt=pv.wo[k]|0;pv.wv++;pv.ft=nt;pv.st='rest';pv.t=nt===3?2.5:2;pv.pt=null;pv.w=0;pv.rd=0;pv.sel=-1;pv.wo=[];G.seed=G.dd?dseed(G.dd,pv.wv):(Math.random()*1e9)|0;G.map=nt===3?1+G.seed%(NMAPS-1):97;pv.cs=[];pv.gg=[];G.cd=[];G.pk=[]}
  }
  if(!zom)return;
+ zTrSync();
+ // once the power is on, each shortcut shutter opens (one at a time) as soon as the areas on both sides are open
+ if(pv.pw){zShT=Math.max(0,zShT-dt);if(zShT<=0)for(let k=0;k<ZSHT.length;k++){const s=ZSHT[k];if(grid[s.tiles[0]]===8&&zAO(s.a)&&zAO(s.b)){if(!Array.isArray(G.cd))G.cd=[];for(const t of s.tiles)G.cd.push(t);pv.ev=[pv.ev[0]+1,'sh'+k];zShT=2.2;break}}}
+ else zShT=2.5;
  pv.ik=Math.max(0,pv.ik-dt);pv.x2=Math.max(0,pv.x2-dt);
  // standing still by a broken window puts the boards back
  for(let j=0;j<ZBR.length;j++){if(pv.b[j]>=5||grid[ZBR[j]]!==7){rep[j]=0;continue}const i=ZBR[j],bx=(i%MW+.5)*T,by=((i/MW|0)+.5)*T;
@@ -1947,10 +1987,11 @@ function pveHost(dt){
    else{for(let j=0;j<pv.b.length;j++)pv.b[j]=5;for(const e of hs)pv.m[e.id]+=200}}
   else if(d.t<=0)pv.dp.splice(i,1)}
 }
+const SHB=85;
 const npcSpd=(e,nt)=>nt.spd*(1+Math.min(.45,(G.pv.wv-1)*.03))*(slowAt(e.x,e.y,e.id)<1?.4:1)*(e.slowT>0?.45:1)*(e.ph===2?1.2:1);
 function npcMove(e,a,sp,dt){const ox=e.x,oy=e.y;e.x+=Math.cos(a)*sp*dt;e.y+=Math.sin(a)*sp*dt;collide(e);return Math.hypot(e.x-ox,e.y-oy)}
 function npcShoot(e,w,a){const w0=e.w;e.w=w;fire(e,a);e.w=w0}
-function npcImps(e,n){for(let j=0;j<n;j++){if(npcs.length>=19)break;const a=e.a+PI+(j-(n-1)/2)*1.3,x=e.x+Math.cos(a)*34,y=e.y+Math.sin(a)*34;if(walk(tileAt(x,y))){const m=addNpc('i',x,y,0);m.par=e.id;if(e.tg)npcAlert(m,e.tg)}}}
+function npcImps(e,n){for(let j=0;j<n;j++){if(npcs.length>=20)break;const a=e.a+PI+(j-(n-1)/2)*1.3,x=e.x+Math.cos(a)*34,y=e.y+Math.sin(a)*34;if(walk(tileAt(x,y))){const m=addNpc('i',x,y,0);m.par=e.id;if(e.tg)npcAlert(m,e.tg)}}}
 // monsters with a job: their own moves. Returns 1 when it moved this frame, 0 to just walk at the target. e.s is the state everyone sees (wind-up, dash, aim, cast...)
 function npcAI(e,dt,t,d,ta,clear,nt){
  const k=e.npc,face=(r=6)=>{e.a+=ad(ta,e.a)*Math.min(1,dt*r)};
@@ -2002,7 +2043,7 @@ function npcStep(e,dt){
  if(e.burnT>0){e.burnT-=dt;hurt(e,8*dt,null,e.burnBy,true);if(!e.al)return;
   // Wildfire combo: the flames jump to the nearest monster that is not burning yet
   if(e.wild){e.wT=(e.wT||0)-dt;if(e.wT<=0){e.wT=.7;let o=null,bd=95;for(const n of npcs)if(n!==e&&!(n.burnT>0)){const dd=Math.hypot(n.x-e.x,n.y-e.y);if(dd<bd){bd=dd;o=n}}if(o){o.burnT=3;o.burnBy=e.burnBy;o.wild=1;fx.push({k:'zap',x:e.x,y:e.y,x2:o.x,y2:o.y,t:.25,max:.25,c:'#ff9f1c'})}}}}
- if(e.slowT>0)e.slowT-=dt;if(e.pinT>0){e.pinT-=dt;return}
+ if(e.slowT>0)e.slowT-=dt;if(e.sbT>0){e.sbT-=dt;if(e.sbT<=0)e.shA=0}else if(e.shA>0)e.shA=Math.max(0,e.shA-14*dt);if(e.pinT>0){e.pinT-=dt;return}
  const dv=DELV()&&!nt.boss;if(dv&&npcSense(e,dt,nt))return;
  e.repT=(e.repT||0)-dt;
  if(dv){if(e.repT<=0){e.repT=.45+Math.random()*.3;e.path=bfs(e.x,e.y,e.lx,e.ly,walkP)}}
@@ -2030,22 +2071,33 @@ function npcDie(e,by){
  if(by&&pv.k[by]!=null){pv.k[by]++;pv.m[by]+=zom?(e.npc==='k'?400:e.npc==='b'?150:e.npc==='r'?70:60)*(pv.x2>0?2:1):(nt.boss?30:nt.cn!=null?nt.cn:e.npc==='b'?4:e.npc==='s'?2:1)*(e.el?3:1)}
  if(!zom){
   // a splitter breaks into two bloblings; a hexer's (or the Matron's) imps die with it; the key monster opens the vault
-  if(e.npc==='p')for(const s of [-1,1]){const a=e.a+s*PI/2,x=e.x+Math.cos(a)*16,y=e.y+Math.sin(a)*16;{const m=addNpc('q',walk(tileAt(x,y))?x:e.x,walk(tileAt(x,y))?y:e.y,0);if(e.tg&&e.tg.al)npcAlert(m,e.tg);else{m.aw=3;m.lx=e.x;m.ly=e.y;m.sT2=4}}}
+  if(e.npc==='p')for(const s of [-1,1]){if(npcs.length>=20)break;const a=e.a+s*PI/2,x=e.x+Math.cos(a)*16,y=e.y+Math.sin(a)*16;{const m=addNpc('q',walk(tileAt(x,y))?x:e.x,walk(tileAt(x,y))?y:e.y,0);if(e.tg&&e.tg.al)npcAlert(m,e.tg);else{m.aw=3;m.lx=e.x;m.ly=e.y;m.sT2=4}}}
   for(const n of npcs.slice())if(n.par===e.id)npcDie(n,'');
   if(e.ro)e.ro.dead=1,e.ro.e=null;
   if(e.ky&&pv.vk===1&&DL&&DL.vault){pv.vk=2;if(!Array.isArray(G.cd))G.cd=[];for(const t of DL.vault.door)G.cd.push(t);pv.ev=[pv.ev[0]+1,'vault']}
  }
  if(zom&&pv.dp.length<3&&(nt.boss||Math.random()<.035)){
-  const tx=e.x/T|0,ty=e.y/T|0,inside=tx>=3&&tx<=28&&ty>=3&&ty<=18&&grid[ty*MW+tx]===0,p=inside?e:nt.boss?crownHome():null;
+  const tx=e.x/T|0,ty=e.y/T|0,inside=(ZAREA?ZAREA[ty*MW+tx]!==255:tx>=3&&tx<=28&&ty>=3&&ty<=18)&&grid[ty*MW+tx]===0,p=inside?e:nt.boss?crownHome():null;
   if(p)pv.dp.push({n:++pv.dn,x:Math.round(p.x),y:Math.round(p.y),k:DRK[Math.random()*DRK.length|0],t:22})}
 }
 // what every phone needs to see of a monster's state: 1 burning, 2 slowed, 4 pinned, 8 carries the vault key, bits 4-6 its move (wind-up, dash, aim...), 128 boss second phase
-const nFl=e=>(e.burnT>0?1:0)|(e.slowT>0?2:0)|(e.pinT>0?4:0)|(e.ky?8:0)|((e.s|0)&7)<<4|(e.ph===2?128:0)|((e.aw|0)&3)<<8|(e.sl?1024:0);
-const npcOut=e=>[+e.id.slice(1),Math.round(e.x),Math.round(e.y),Math.round(e.a*100),Math.max(1,Math.round(e.h/e.mh*100)),e.npc,e.el?1:0,nFl(e)];
+const nFl=e=>(e.burnT>0?1:0)|(e.slowT>0?2:0)|(e.pinT>0?4:0)|(e.ky?8:0)|((e.s|0)&7)<<4|(e.ph===2?128:0)|((e.aw|0)&3)<<8|(e.sl?1024:0)|(e.sbT>0?2048:0);
+const npcOut=e=>[+e.id.slice(1),Math.round(e.x),Math.round(e.y),Math.round(e.a*100),Math.max(1,Math.round(e.h/e.mh*100)),e.npc,e.el?1:0,nFl(e),e.ro?e.ro.i+1:0];
 function upNpc(o,st){
  if(!Array.isArray(o)||!NT[o[5]])return;const id='#'+(num(o[0])|0),nt=NT[o[5]];let e=ents.get(id);
  if(!e){e=mkEnt(id,nt.nm,nt.c,nt.rng?'spit':nt.bomb?'bomb':'rifle',0);e.npc=o[5];e.el=o[6]?1:0;e.hero='none';e.x=e.tx=e.px=num(o[1],W/2);e.y=e.ty=e.py=num(o[2],H/2);e.a=num(o[3])/100;ents.set(id,e)}
- if(e.own)return;e.tx=num(o[1],e.tx);e.ty=num(o[2],e.ty);e.ta=num(o[3])/100;e.fl=clamp(num(o[7])|0,0,2047);e.mh=100;e.h=clamp(num(o[4]),1,100);e.al=1;e.seen=st;
+ if(e.own)return;e.tx=num(o[1],e.tx);e.ty=num(o[2],e.ty);e.ta=num(o[3])/100;e.fl=clamp(num(o[7])|0,0,4095);e.ri=clamp(num(o[8])|0,0,999);e.mh=100;e.h=clamp(num(o[4]),1,100);e.al=1;e.seen=st;
+}
+// the host left: the earliest remaining player takes over. Live monsters we were being shown become ours (same ids, positions, health, key carrier); in Delve the roster is rebuilt from the seed minus the killed (pv.rk)
+function hostTakeover(){
+ const pv=G&&G.pv;if(!pv||(G.m!=='zom'&&G.m!=='delve'))return;
+ const live=[...ents.values()].filter(e=>e.npc&&!e.own&&e.al);
+ if(DELV()&&DL&&mapKey===gKey(G)&&pv.st==='fight'){delveRoster(pv,null,1);const rk=pv.rk||'';DRO.forEach((q,i)=>{if((parseInt(rk[i>>2]||'0',16)>>(i&3))&1)q.dead=1})}
+ let mx=npcN;for(const o of live)mx=Math.max(mx,+o.id.slice(1)||0);
+ for(const o of live){const fl=o.fl|0;ents.delete(o.id);npcN=(+o.id.slice(1)||1)-1;const e=addNpc(o.npc,o.x,o.y,o.el);e.a=o.a;e.h=Math.max(1,e.mh*clamp(o.h,1,100)/100);e.ky=fl&8?1:0;e.sl=fl&1024?1:0;e.aw=(fl>>8)&3;e.lx=e.x;e.ly=e.y;if(fl&128)e.ph=2;
+  const q=o.ri?DRO[o.ri-1]:null;if(q&&!q.dead&&!q.e){q.e=e;e.ro=q;if(q.ky)e.ky=1}}
+ npcN=mx;
+ for(const e of npcs)if(e.npc==='i'){let b=1e9;for(const m of npcs)if(m.npc==='m'||m.npc==='Q'){const d=Math.hypot(m.x-e.x,m.y-e.y);if(d<b){b=d;e.par=m.id}}}
 }
 // stations: things you walk up to and pay for
 // guns lying on the floor: they keep their ammo and upgrades, and anyone can pick them up
@@ -2072,7 +2124,10 @@ function pveBuy(id,si,d,g){
  else if(st.t==='pow'){if(pv.pw)return '';pv.pw=1;pv.ev=[pv.ev[0]+1,'pow']}
  else if(st.t==='up'){if(zom&&!pv.pw)return ''}
  else if(st.t==='trap'){if(!pv.pw||pv.tr[st.j]!==0||grid[st.door[0]]===8)return '';pv.tr[st.j]=15}
- else if(st.t==='perk')r=st.k;
+ else if(st.t==='perk'){if(ZPW[st.k]&&!pv.pw)return '';r=st.k}
+ else if(st.t==='tr'){if(!zom||pv.td<0||pv.st!=='rest')return '';
+  if(st.j===0){if(pv.ts&1)return '';pv.ts|=1;ggNew(st.x,st.y+T,NEWG[Math.random()*NEWG.length|0])}
+  else if(st.j===2){if(pv.tu[id]||(d|0)>=3)return '';pv.tu[id]=1}}
  pv.m[id]-=cost;return r;
 }
 function shrineRoll(st,id){let h=0;for(const ch of String(id))h=h*31+ch.charCodeAt(0)|0;const r=mul((G.seed^0x5a17)+st.j*7919+h);
@@ -2080,6 +2135,7 @@ function shrineRoll(st,id){let h=0;for(const ch of String(id))h=h*31+ch.charCode
 function pveGot(si,w){
  const st=ZST[si];if(!st)return;const pop=(s,c='#ffd166')=>{pkPop={t:1.6,s,c};snd('horn',.6)};
  if(st.t==='door'){banner(st.nm+' is open',1.8);snd('horn',.5)}
+ else if(st.t==='tr'){if(st.j===0)banner('The trader puts a trick gun on the floor',2);else if(st.j===1){me.h=me.mh;me.ar=50;pop('PATCHED UP, FULL SHIELD','#7ae582')}else{me.up=Math.min(3,(me.up||0)+1);me.ammo=WP[me.w].mag;me.rl=0;pop(WP[me.w].nm.toUpperCase()+' +'+me.up);banner('Upgraded: +40% damage',1.8)}snd('horn',.5)}
  else if(st.t==='gun'){const s=WP[w];if(s)equipGun(w,s.mag,s.sp?s.mag*2:9999,0)}
  else if(st.t==='slot'){banner('The machine drops a gun. Take it or leave it',2.4);snd('horn',.5)}
  else if(st.t==='tgun'){banner('The trader puts the '+WP[st.w].nm+' down for you',2);snd('horn',.5)}
@@ -2097,16 +2153,17 @@ function pveGot(si,w){
 // what the Use button says for a station, and whether pressing it would do anything
 function useInfo(st){
  const pv=G.pv,zom=G.m==='zom',cash=pv.m[myId]||0,pay=c=>zom?'$'+c:c+' coins',lvl=me.up||0;
- if(st.t==='door')return['Open '+st.nm+' · $'+st.cost,cash>=st.cost];
+ if(st.t==='door')return['Open the '+ZAR[zAO(st.a)?st.b:st.a].nm+' · $'+st.cost,cash>=st.cost];
+ if(st.t==='tr'){if(pv.td<0)return null;if(st.j===0)return pv.ts&1?['Trader: sold out',false]:['Trader: trick gun · $'+st.cost,cash>=st.cost];if(st.j===1)return me.h>=me.mh&&me.ar>=50?['Trader: already patched up',false]:['Trader: patch up, full shield · $'+st.cost,cash>=st.cost];return pv.tu[myId]?['Trader: sold out',false]:lvl>=3?[WP[me.w].nm+' is fully upgraded',false]:['Trader: upgrade '+WP[me.w].nm+' · $'+st.cost,cash>=st.cost]}
  if(st.t==='gun')return me.w===st.w||me.w2===st.w?['You have the '+WP[st.w].nm,false]:['Buy '+WP[st.w].nm+' · $'+st.cost,cash>=st.cost];
  if(st.t==='slot')return['Spin the slots · $'+st.cost,cash>=st.cost];
  if(st.t==='chest'){const c=pv.cs[st.j];return !c||c.o?['Chest is empty',false]:c.v&&pv.vk!==2?['Vault chest · kill the key monster',false]:[c.v?'Open the vault chest':'Open the chest',true]}
  if(st.t==='tgun')return pv.tg?['Sold out',false]:['Buy '+WP[st.w].nm+' · '+st.cost+' coins',cash>=st.cost];
  if(st.t==='shrine'){const d=SHR[st.k];return (pv.su&&pv.su[myId]|0)&(1<<st.j)?[d[0]+' is quiet now',false]:st.k===0&&me.h<=26?[d[0]+': too hurt',false]:[d[0]+': '+d[1],st.k!==2||cash>=15]}
  if(st.t==='pow')return pv.pw?['Power is on',false]:['Turn on the power',true];
- if(st.t==='perk'){const z=ZPERK[st.k];return me.zp[st.k]?[z[0]+' · owned',false]:[z[0]+': '+z[1]+' · $'+st.cost,cash>=st.cost]}
+ if(st.t==='perk'){const z=ZPERK[st.k];return me.zp[st.k]?[z[0]+' · owned',false]:ZPW[st.k]&&!pv.pw?[z[0]+' · needs power',false]:[z[0]+': '+z[1]+' · $'+st.cost,cash>=st.cost]}
  if(st.t==='up'){const c=(zom?1500:40)*(lvl+1);return zom&&!pv.pw?['Upgrade bench · needs power',false]:lvl>=3?[WP[me.w].nm+' is fully upgraded',false]:['Upgrade '+WP[me.w].nm+' · '+pay(c),cash>=c]}
- if(st.t==='trap'){const t=pv.tr[st.j];return !pv.pw?['Door trap · needs power',false]:t>0?['Trap running · '+Math.ceil(t)+'s',false]:t<0?['Trap recharging · '+Math.ceil(-t)+'s',false]:['Fire the door trap · $'+st.cost,cash>=st.cost]}
+ if(st.t==='trap'){const t=pv.tr[st.j]||0;return !pv.pw?['Door trap · needs power',false]:t>0?['Trap running · '+Math.ceil(t)+'s',false]:t<0?['Trap recharging · '+Math.ceil(-t)+'s',false]:['Fire the door trap · $'+st.cost,cash>=st.cost]}
  if(st.t==='heal')return me.h>=me.mh?['Full health already',false]:[(st.any?'Trader: patch up · ':'Patch up · ')+pay(st.cost),cash>=st.cost];
  if(st.t==='roll')return pvTook===pv.wv?['Perk already taken',false]:['Reroll your perks · '+pay(st.cost),cash>=st.cost];
  return null;
@@ -2121,10 +2178,14 @@ function useNow(){
  if(!G||!PVE()||!G.pv||!me.al||!useX)return;const x=useX,u=useLabel();if(!u)return;
  if(!u[1]){banner(/\$|coins/.test(u[0])?'Not enough '+(G.m==='zom'?'cash':'coins'):u[0],1.1);return}
  if(x.k==='pk'){pvTook=G.pv.wv;takePerk(x.o.k);return}
- if(x.k==='gg'){if(isHost){const w=ggTake(myId,x.g.n,dropData());if(w)gotGun(w)}else if(!claim)claim={i:2000+x.g.n,n:++claimN,t:1.5,d:0,o:'',g:dropData()};return}
+ if(x.k==='gg'){if(isHost){const w=ggTake(myId,x.g.n,dropData());if(w)gotGun(w)}else sendClaim(()=>(G.pv.gg||[]).some(q=>q.n===x.g.n)?{i:2000+x.g.n,t:1.5,d:0,o:'',g:dropData()}:null);return}
  const st=ZST[x.i],g=st.t==='gun'?dropData():null;
- if(isHost){const w=pveBuy(myId,x.i,me.up||0,g);if(w)pveGot(x.i,w)}else if(!claim)claim={i:1000+x.i,n:++claimN,t:1.5,d:me.up||0,o:'',g};
+ if(isHost){const w=pveBuy(myId,x.i,me.up||0,g);if(w)pveGot(x.i,w)}else sendClaim(()=>({i:1000+x.i,t:1.5,d:me.up||0,o:'',g:st.t==='gun'?dropData():null}));
 }
+// one claim travels at a time; a press made while another is still waiting is kept and sent next (so two players using the same thing, or a lost gun race, never swallow a press)
+let claimQ=null;
+function sendClaim(f){if(!claim){const c=f();if(c){c.n=++claimN;claim=c}}else claimQ={f,q:performance.now()}}
+
 function pveSpawn(e){
  const c=pveHome();e.x=e.tx=e.px=c.x+(Math.random()-.5)*70;e.y=e.ty=e.py=c.y+(Math.random()-.5)*70;collide(e);
  if(!e.al){e.al=1;e.h=Math.max(e.mh*.5,1);e.rl=0}e.dn=0;e.rv=0;e.prot=2;e.burnT=0;e.vx=e.vy=0;
@@ -2167,7 +2228,7 @@ function pveClient(dt){
  const cash=pv.m[myId]||0;if(pvCash>=0&&cash>pvCash&&me.al)nums.push({x:me.x,y:me.y-34,t:.7,v:(zom?'+$':'+')+(cash-pvCash),bk:1});pvCash=cash;
  // things that happen to everyone at once
  if(pv.ev&&pv.ev[0]!==pvEv){const late=pvEv===0&&pv.ev[0]>1;pvEv=pv.ev[0];const k=pv.ev[1];
-  if(!late){if(k==='pow')banner('Power is on: upgrade bench and door traps work',2.6);else if(k==='key')banner('A marked monster carries the vault key',2.4);else if(k==='vault')banner('The vault is open',2.2);else if(DROPS[k]){banner(DROPS[k][0]+'!',2);if(k==='nuke'){fx.push({k:'boom',x:me.x,y:me.y,t:.6,max:.6,c:'#fff'});shake=18}}snd('horn',.7)}}
+  if(!late){if(k==='pow')banner('Power is on: bench, door traps and two perk machines work. Shutters open soon',3);else if(k==='trd'&&G.m==='zom')banner('A trader has set up in the '+(ZAR[pv.td]?ZAR[pv.td].nm:'house')+'. Longer break',3);else if(k.slice(0,2)==='sh'&&ZSHT[+k.slice(2)])banner('Shutters open: '+ZSHT[+k.slice(2)].nm,2.6);else if(k==='key')banner('A marked monster carries the vault key',2.4);else if(k==='vault')banner('The vault is open',2.2);else if(DROPS[k]){banner(DROPS[k][0]+'!',2);if(k==='nuke'){fx.push({k:'boom',x:me.x,y:me.y,t:.6,max:.6,c:'#fff'});shake=18}}snd('horn',.7)}}
  if(!zom&&pv.st!==pvSt){if(pv.st==='clear'&&pvSt==='fight'){banner('Floor clear · the way down is open',2);snd('horn',.6)}pvSt=pv.st}
  // Delve: after a floor is cleared, take a perk with the Use button; shop floors (and the Warden's) have stalls
  if(!zom){
@@ -2181,10 +2242,12 @@ function pveClient(dt){
    if(!pvOpts||pvOpts.wv!==pv.wv)pvOpts=mkOpts(pv);
   }
  }
+ // the area name shows for a moment when you walk in
+ if(zom&&ZAREA&&me.al){const ai=ZAREA[Math.floor(me.y/T)*MW+Math.floor(me.x/T)];if(ai!==255&&ai!==zAI){zAI=ai;zAN=ZAR[ai].nm;zAT=2.2}}zAT-=dt;if(zom)zTrSync();
  // what can I use from here?
  useSt=-1;useX=null;
  if(me.al){let bd=74;const near=(x,y,v)=>{const d=Math.hypot(x-me.x,y-me.y);if(d<bd){bd=d;useX=v}};
-  ZST.forEach((st,i)=>{if(st.t==='door'&&grid[st.tiles[0]]!==8)return;if(st.t==='trap'&&grid[st.door[0]]===8)return;near(st.x,st.y,{k:'st',i})});
+  ZST.forEach((st,i)=>{if(st.t==='door'&&grid[st.tiles[0]]!==8)return;if(st.t==='trap'&&grid[st.door[0]]===8)return;if(st.t==='tr'&&pv.td<0)return;near(st.x,st.y,{k:'st',i})});
   for(const g of pv.gg||[])near(g.x,g.y,{k:'gg',g});
   if(!zom&&pv.st==='clear'&&pvTook!==pv.wv&&pvOpts)for(const o of pvOpts.o)near(o.x,o.y,{k:'pk',o});
   if(useX&&useX.k==='st')useSt=useX.i}
@@ -2212,6 +2275,10 @@ function pveDraw(tm,s){
   for(let k=0;k<6;k++){C.fillStyle=k%2?'#d9a441':'#8a3b2a';C.fillRect(t.x-T*1.9+k*T*3.8/6,t.y-T*1.15,T*3.8/6+.5,T*.32)}C.fillStyle='rgba(0,0,0,.3)';C.fillRect(t.x-T*1.9,t.y-T*.83,T*3.8,4);
   C.fillStyle=`rgba(255,209,102,${.25+.1*Math.sin(tm*3)})`;C.beginPath();C.arc(t.x+T*1.95,t.y-T*.9,12,0,2*PI);C.fill();C.fillStyle='#ffd166';C.beginPath();C.arc(t.x+T*1.95,t.y-T*.9,4,0,2*PI);C.fill();
   nl(t.x,t.y,'TRADER','#ffd166',-62,190)}
+ if(zom){
+  // the trader's rug and awning, and the power shutters
+  const t=zTrAt();if(t){C.fillStyle='rgba(120,60,30,.55)';rrect(t.x-T*2.3,t.y-T*.75,T*4.6,T*1.5,10);C.fill();C.strokeStyle='rgba(255,209,102,.35)';C.lineWidth=2;C.stroke();for(let k=0;k<8;k++){C.fillStyle=k%2?'#d9a441':'#8a3b2a';C.fillRect(t.x-T*2.3+k*T*4.6/8,t.y-T*1.15,T*4.6/8+.5,T*.32)}C.fillStyle=`rgba(255,209,102,${.25+.1*Math.sin(tm*3)})`;C.beginPath();C.arc(t.x+T*2.3,t.y-T*.9,12,0,2*PI);C.fill();nl(t.x,t.y,'TRADER','#ffd166',-62,230)}
+  for(const s of ZSHT)if(grid[s.tiles[0]]===8){glyph(s.x,s.y,'#ffd166',()=>{C.globalAlpha=.8;C.beginPath();C.moveTo(3,-12);C.lineTo(-7,2);C.lineTo(0,2);C.lineTo(-3,12);C.lineTo(7,-2);C.lineTo(0,-2);C.closePath();C.fill();C.globalAlpha=1});nl(s.x,s.y,pv.pw?'SHUTTER OPENS WHEN BOTH SIDES ARE OPEN':'SHORTCUT · NEEDS POWER','#ffd166',-34,150)}}
  ZST.forEach((st,i)=>{
   if(st.t==='shrine'){const d=SHR[st.k],used=(pv.su&&pv.su[myId]|0)&(1<<st.j),c=used?'#5d6b62':d[2];
    // a stone plinth with a glowing rune
@@ -2222,11 +2289,12 @@ function pveDraw(tm,s){
    glyph(st.x,st.y-3,c,()=>{C.lineWidth=2.2;if(st.k===0){C.beginPath();C.moveTo(0,-8);C.quadraticCurveTo(7,1,0,7);C.quadraticCurveTo(-7,1,0,-8);C.fill()}else if(st.k===1){C.beginPath();C.arc(0,0,7,0,2*PI);C.stroke();C.font="700 10px 'Chakra Petch',sans-serif";C.textAlign='center';C.fillText('$',0,4)}else{C.strokeRect(-6,-6,12,12);for(const [a,b] of [[-3,-3],[3,3],[0,0]]){C.beginPath();C.arc(a,b,1.5,0,2*PI);C.fill()}}});
    nl(st.x,st.y,d[0].toUpperCase()+(used?' · USED':''),c,-30,150);return}
   if(st.t==='tgun'){const c=pv.tg?'#5d6b62':'#ffd166';ring(st.x,st.y,c,i,pv.tg);if(!pv.tg)gunIcon(st.x,st.y,-cam.r,st.w);nl(st.x,st.y,pv.tg?'SOLD':WP[st.w].nm.toUpperCase()+' · '+st.cost,c,36,isU(st)?150:0);return}
-  if(st.t==='door'){if(grid[st.tiles[0]]===8)nl(st.x,st.y,st.nm+' $'+st.cost,'#ffd166',4);return}
+  if(st.t==='door'){if(grid[st.tiles[0]]===8)nl(st.x,st.y,ZAR[zAO(st.a)?st.b:st.a].nm+' $'+st.cost,'#ffd166',4);return}
+  if(st.t==='tr'){if(pv.td<0)return;const so=st.j===0?pv.ts&1:st.j===2?pv.tu[myId]:0,c=so?'#5d6b62':'#ffd166';ring(st.x,st.y,c,i,so);if(st.j===0)glyph(st.x,st.y,c,()=>{C.fillRect(-11,-3,22,6);C.fillRect(-4,3,6,8);C.fillStyle='#16211c';C.font="700 9px 'Chakra Petch',sans-serif";C.textAlign='center';C.fillText('?',3,2)});else if(st.j===1)glyph(st.x,st.y,'#7ae582',()=>{C.fillRect(-4,-11,8,22);C.fillRect(-11,-4,22,8)});else glyph(st.x,st.y,c,()=>{C.beginPath();C.moveTo(0,-12);C.lineTo(10,0);C.lineTo(4,0);C.lineTo(4,11);C.lineTo(-4,11);C.lineTo(-4,0);C.lineTo(-10,0);C.closePath();C.fill()});nl(st.x,st.y,(so?'SOLD · ':'')+(['TRICK GUN','PATCH + SHIELD','UPGRADE GUN'][st.j])+' $'+st.cost,c,36,isU(st)?150:0);return}
   if(st.t==='gun'){ring(st.x,st.y,'#e9f1ea',i);gunIcon(st.x,st.y,-cam.r,st.w);nl(st.x,st.y,WP[st.w].nm.toUpperCase()+' $'+st.cost,'#e9f1ea',36);return}
   if(st.t==='slot'){ring(st.x,st.y,'#c77dff',i);glyph(st.x,st.y,'#c77dff',()=>{C.fillRect(-12,-11,24,22);C.fillStyle='#16211c';for(let k=-1;k<=1;k++)C.fillRect(k*7-2.5,-5,5,10);C.fillStyle='#ffd166';C.fillRect(13,-9,3,12)});nl(st.x,st.y,'SLOTS $'+st.cost,'#c77dff',36);return}
   if(st.t==='pow'){const c=pv.pw?'#7ae582':'#ffd166';ring(st.x,st.y,c,i);glyph(st.x,st.y,c,()=>{C.beginPath();C.moveTo(3,-12);C.lineTo(-7,2);C.lineTo(0,2);C.lineTo(-3,12);C.lineTo(7,-2);C.lineTo(0,-2);C.closePath();C.fill()});nl(st.x,st.y,pv.pw?'POWER ON':'POWER SWITCH',c,36);return}
-  if(st.t==='perk'){const own=me.zp&&me.zp[st.k],c=own?'#5d6b62':'#7df9ff';ring(st.x,st.y,c,i,own);glyph(st.x,st.y,c,()=>{C.fillRect(-7,-11,14,22);C.fillStyle='#16211c';C.fillRect(-4,-7,8,6)});nl(st.x,st.y,ZPERK[st.k][0].toUpperCase()+(own?'':' $'+st.cost),c,36);return}
+  if(st.t==='perk'){const own=me.zp&&me.zp[st.k],np=ZPW[st.k]&&!pv.pw,c=own||np?'#5d6b62':'#7df9ff';ring(st.x,st.y,c,i,own||np);glyph(st.x,st.y,c,()=>{C.fillRect(-7,-11,14,22);C.fillStyle='#16211c';C.fillRect(-4,-7,8,6)});nl(st.x,st.y,ZPERK[st.k][0].toUpperCase()+(own?'':np?' · NEEDS POWER':' $'+st.cost),c,36);return}
   if(st.t==='up'){const off=zom&&!pv.pw,c=off?'#5d6b62':'#ff9f1c';ring(st.x,st.y,c,i,off);glyph(st.x,st.y,c,()=>{C.beginPath();C.moveTo(0,-12);C.lineTo(10,0);C.lineTo(4,0);C.lineTo(4,11);C.lineTo(-4,11);C.lineTo(-4,0);C.lineTo(-10,0);C.closePath();C.fill()});nl(st.x,st.y,off?'UPGRADES · NO POWER':'UPGRADE GUN',c,36,st.any?(isU(st)?150:0):150);return}
   if(st.t==='trap'){if(grid[st.door[0]]===8)return;const t=pv.tr[st.j],off=!pv.pw||t<0,c=off?'#5d6b62':'#7df9ff';ring(st.x,st.y,c,i,off);glyph(st.x,st.y,c,()=>{C.beginPath();C.moveTo(-10,6);C.lineTo(-4,-8);C.lineTo(1,4);C.lineTo(5,-6);C.lineTo(10,6);C.stroke()});nl(st.x,st.y,t>0?'TRAP ON':t<0?'RECHARGING':'TRAP $'+st.cost,c,36);
    if(t>0){C.strokeStyle='#bff4ff';C.lineWidth=3;for(let k=0;k<3;k++){C.beginPath();const x=st.zx-10+k*10;C.moveTo(x,st.zy-T);for(let y=-T+12;y<=T;y+=12)C.lineTo(x+(Math.random()-.5)*26,st.zy+y);C.stroke()}}return}
@@ -2272,16 +2340,33 @@ function pveFog(tm){
   if(f&8)upr(e.x,e.y,()=>{const y=-R*1.9-6+Math.sin(tm*4)*2;C.fillStyle='rgba(0,0,0,.55)';C.beginPath();C.arc(0,y,11,0,2*PI);C.fill();C.strokeStyle='#ffd166';C.fillStyle='#ffd166';C.lineWidth=2.5;C.beginPath();C.arc(-3,y,4,0,2*PI);C.stroke();C.fillRect(1,y-1.2,8,2.4);C.fillRect(6,y,2,4)});
  }
 }
+// what the way down is waiting for (shown on every phone while the floor is clear)
+function pvWait(pv){
+ if(G.m!=='delve'||pv.st!=='clear'||!pv.pt)return '';
+ const al=humans().filter(e=>e.al),nm=e=>e===me?'you':e.n,slow=al.filter(e=>(e===me?pvTook:(e.ptk|0))<pv.wv);
+ if(!pv.rd&&slow.length){if(slow.length===al.length&&slow.includes(me)&&al.length>1)return 'Take a perk with the Use button. Everyone must take one';return slow.includes(me)&&slow.length===1?'Take a perk with the Use button':'Waiting for '+slow.slice(0,2).map(nm).join(' and ')+(slow.length>2?' +'+(slow.length-2):'')+' to take a perk'}
+ const ws=waysOf(pv);if(!ws.length)return '';let best=0;for(const w of ws){const n=al.filter(e=>Math.hypot(e.x-w.x,e.y-w.y)<48).length;if(n>best)best=n}
+ if(pv.sel>=0)return 'Going down...';
+ return al.length>1?'Everyone stand on the same way down ('+best+'/'+al.length+')':'Stand on a way down to go';
+}
 function pveTop(tm){
  const pv=G.pv,f=me.al?me:spec;arrowAt=null;
+ {const h=pv&&pvWait(pv);if(h){C.font="700 13px 'Chakra Petch',sans-serif";C.textAlign='center';const w=Math.min(C.measureText(h).width+22,SW-340);C.fillStyle='rgba(4,8,6,.65)';rrect(SW/2-w/2,SH-100,w,22,8);C.fill();C.fillStyle='#7df9ff';C.fillText(h,SW/2,SH-85,w-10)}}
  // the boss's name and health across the top of the screen
- if(pv){const b=[...ents.values()].find(e=>e.npc&&e.al&&NT[e.npc].boss);if(b){const nt=NT[b.npc],bw=Math.min(340,SW*.44),bx=SW/2-bw/2,by=68,k=clamp(b.h/b.mh,0,1),p2=(b.own?nFl(b):(b.fl|0))&128;
+ if(pv){const b=[...ents.values()].find(e=>e.npc&&e.al&&NT[e.npc].boss);if(b){const nt=NT[b.npc],bw=Math.min(340,SW*.44,SW-400),bx=SW/2-bw/2,by=76,k=clamp(b.h/b.mh,0,1),p2=(b.own?nFl(b):(b.fl|0))&128;
   C.fillStyle='rgba(4,8,6,.7)';rrect(bx-3,by-3,bw+6,13,4);C.fill();C.fillStyle='#3a1418';C.fillRect(bx,by,bw,7);C.fillStyle=p2?'#ff5a4e':'#ffd166';C.fillRect(bx,by,bw*k,7);C.fillStyle='rgba(255,255,255,.25)';C.fillRect(bx,by,bw*k,2);
   C.font="700 11px 'Chakra Petch',sans-serif";C.textAlign='center';C.fillStyle='#fff2c2';C.fillText(nt.nm.toUpperCase()+(p2?' · ENRAGED':''),SW/2,by-6)}}
  // the last three monsters: markers at the screen edge so hunting them down is not a chore
  if(pv&&f&&G.m==='delve'&&pv.st==='fight'&&pv.left>0&&pv.left<=3){const [px,py]=toScr(f.x,f.y);for(const e of ents.values()){if(!e.npc||!e.al)continue;const [ex,ey]=toScr(e.x,e.y);if(ex>20&&ex<SW-20&&ey>60&&ey<SH-20)continue;
   const a=Math.atan2(ey-py,ex-px),ca=Math.cos(a),sa=Math.sin(a);let t=1e9;if(ca>1e-6)t=Math.min(t,(SW-110-px)/ca);else if(ca<-1e-6)t=Math.min(t,(30-px)/ca);if(sa>1e-6)t=Math.min(t,(SH-62-py)/sa);else if(sa<-1e-6)t=Math.min(t,(74-py)/sa);
   const ax=px+ca*Math.max(0,t),ay=py+sa*Math.max(0,t);C.save();C.translate(ax,ay);C.rotate(a);C.fillStyle='rgba(4,8,6,.6)';C.beginPath();C.arc(-3,0,13,0,2*PI);C.fill();C.fillStyle='#ff5a4e';C.strokeStyle='#2a0a08';C.lineWidth=1.5;C.beginPath();C.moveTo(10,0);C.lineTo(-6,-8);C.lineTo(-2,0);C.lineTo(-6,8);C.closePath();C.fill();C.stroke();C.restore()}}
+ if(pv&&G.m==='zom'&&f){
+  if(zAT>0){C.globalAlpha=Math.min(1,zAT);C.font="700 15px 'Chakra Petch',sans-serif";C.textAlign='center';C.fillStyle='rgba(4,8,6,.55)';const w=C.measureText(zAN.toUpperCase()).width+24;rrect(SW/2-w/2,90,w,24,8);C.fill();C.fillStyle='#e9f1ea';C.fillText(zAN.toUpperCase(),SW/2,107);C.globalAlpha=1}
+  const tr=zTrAt();if(tr){const [ex,ey]=toScr(tr.x,tr.y),x0=30,x1=SW-110,y0=74,y1=SH-62;
+   if(!(ex>x0&&ex<x1&&ey>y0&&ey<y1)){const [px,py]=toScr(f.x,f.y),a=Math.atan2(ey-py,ex-px),ca=Math.cos(a),sa=Math.sin(a);let t=1e9;
+    if(ca>1e-6)t=Math.min(t,(x1-px)/ca);else if(ca<-1e-6)t=Math.min(t,(x0-px)/ca);if(sa>1e-6)t=Math.min(t,(y1-py)/sa);else if(sa<-1e-6)t=Math.min(t,(y0-py)/sa);
+    const ax=px+ca*Math.max(0,t),ay=py+sa*Math.max(0,t),pu=.5+.5*Math.sin(tm*5);C.save();C.translate(ax,ay);C.rotate(a);C.fillStyle='rgba(4,8,6,.6)';C.beginPath();C.arc(-4,0,19,0,2*PI);C.fill();C.fillStyle='#ffd166';C.strokeStyle='#3a2a08';C.lineWidth=2;C.beginPath();C.moveTo(14+pu*3,0);C.lineTo(-8,-11);C.lineTo(-3,0);C.lineTo(-8,11);C.closePath();C.fill();C.stroke();C.restore();
+    C.fillStyle='#ffd166';C.font="700 11px 'Chakra Petch',sans-serif";C.textAlign='center';C.fillText('TRADER '+Math.round(Math.hypot(tr.x-f.x,tr.y-f.y)/T)+'m',clamp(ax,50,SW-50),ay+(ay>SH/2?-24:32))}}}
  if(!pv||G.m!=='delve'||pv.st!=='clear'||!pv.pt||!f)return;
  const [ex,ey]=toScr(pv.pt.x,pv.pt.y),x0=30,x1=SW-110,y0=74,y1=SH-62,pu=.5+.5*Math.sin(tm*5);
  if(ex>x0&&ex<x1&&ey>y0&&ey<y1){if(Math.hypot(pv.pt.x-f.x,pv.pt.y-f.y)<300)return;C.strokeStyle=`rgba(125,249,255,${.45+.35*pu})`;C.lineWidth=2.5;C.beginPath();C.arc(ex,ey,(44+4*pu)*cam.s,0,2*PI);C.stroke();return}
@@ -2349,11 +2434,12 @@ function drawMon(e,k,nt,r,tm,wob,out,st,p2,body,eyes){
   C.fillStyle='rgba(0,0,0,.22)';C.fillRect(-r*.9,-r*.12,r*.8,r*.24);
   C.beginPath();C.arc(r*.02,0,r*.5,0,2*PI);body('#9aa9bb',r*.5,r*.5);C.fillStyle='#0c0f11';C.fillRect(r*.22,-r*.3,r*.13,r*.6);
   for(const s of [-1,1]){C.fillStyle='#ff6a55';C.beginPath();C.arc(r*.29,s*r*.13,1.6,0,2*PI);C.fill()}
+  if(e.own?e.sbT>0:(e.fl|0)&2048)C.globalAlpha=.4;
   const g=C.createLinearGradient(r*.9,-r,r*1.25,r);g.addColorStop(0,'#e3ebf3');g.addColorStop(.5,'#8d9aa8');g.addColorStop(1,'#56616e');
   C.beginPath();C.arc(0,0,r*1.3,-1.08,1.08);C.arc(0,0,r*.98,1.08,-1.08,true);C.closePath();C.fillStyle=g;C.fill();C.lineWidth=2.4;C.strokeStyle=out;C.stroke();
   C.strokeStyle='rgba(255,209,102,.8)';C.lineWidth=2;C.beginPath();C.arc(0,0,r*1.14,-.7,.7);C.stroke();
   C.fillStyle='#39414b';for(const a of [-.85,0,.85]){C.beginPath();C.arc(Math.cos(a)*r*1.14,Math.sin(a)*r*1.14,1.8,0,2*PI);C.fill()}
-  return}
+  C.globalAlpha=1;return}
  if(k==='m'){
   if(st===1){C.save();C.rotate(tm*3);C.strokeStyle='rgba(211,139,255,.8)';C.lineWidth=2;C.setLineDash([6,5]);C.beginPath();C.arc(0,0,r*1.7,0,2*PI);C.stroke();C.setLineDash([]);for(let j=0;j<5;j++){const a=j*PI*.4;C.fillStyle='#e9b3ff';C.fillRect(Math.cos(a)*r*1.7-2,Math.sin(a)*r*1.7-2,4,4)}C.restore()}
   C.beginPath();C.moveTo(r*.55,0);C.quadraticCurveTo(r*.35,-r*1.05,-r*.95,-r*.8+wob*1.5);C.quadraticCurveTo(-r*1.25,0,-r*.95,r*.8-wob*1.5);C.quadraticCurveTo(r*.35,r*1.05,r*.55,0);body(nt.c,r,r);
@@ -2412,13 +2498,13 @@ function hud(){
  if(!running)return;
  if(online&&joinT>0){$('score').textContent='Joining room…';$('msg').textContent='';return}
  if(!G){$('score').textContent='Waiting for host…';return}
- $('hud').classList.toggle('inlob',!!G.lob);$('room').hidden=!G.lob;
+ $('hud').classList.toggle('inlob',!!G.lob);$('hud').classList.toggle('pve',PVE());$('room').hidden=!G.lob;
  if(G.lob){roomTick();$('msg').textContent='';const fd=$('feed');fd.textContent='';for(const f of feed)if(f.txt){const d=document.createElement('div');d.textContent=f.txt;fd.append(d)}return}
  if(FROZEN())banner(MODES[G.m].nm+' · Round '+G.ls.r+' · '+Math.ceil(3-G.ls.t),.3);
  const {K,D}=STATS,tg=G.tg||15;let sc='';
  $('score').style.color='';
  const pv=G.pv;
- if(PVE()&&pv)sc=G.m==='zom'?`Wave ${pv.wv} · ${pv.st==='rest'?'next wave in '+Math.max(0,Math.ceil(pv.t))+'s':pv.left+' left'} · $${pv.m[myId]||0}`:`${G.dd?'Daily · ':''}Floor ${pv.wv}${pv.ft===1?' (hard)':pv.ft===2?' (shop)':''} · ${pv.st==='clear'?'way down is open':pv.st==='rest'?'get ready':pv.left+' monsters left'} · ${pv.m[myId]||0} coins`;
+ if(PVE()&&pv)sc=G.m==='zom'?`Wave ${pv.wv} · ${pv.st==='rest'?'next wave in '+Math.max(0,Math.ceil(pv.t))+'s':pv.left+' left'} · $${pv.m[myId]||0}`:`${G.dd?'Daily · ':''}Floor ${pv.wv}${pv.ft===1?' (hard)':pv.ft===2?' (shop)':''} · ${pv.st==='clear'?'way down is open':pv.st==='rest'?'get ready':pv.left+(innerWidth<720?' left':' monsters left')} · ${pv.m[myId]||0} coins`;
  else if(G.daily)sc=`Daily · ${score(myId)} kills · ${fmt(G.left)}`;
  else if(G.m==='sq'&&G.ls){const a=[0,0];for(const e of ents.values())if(e.al){const t=teamOf(e.id);if(t===0||t===1)a[t]++}const mt=teamOf(myId);sc=`Round ${G.ls.r} · Blue ${a[0]} v ${a[1]} Red · rounds ${G.ls.w.t0||0}–${G.ls.w.t1||0}`;if(mt===0||mt===1)$('score').style.color=TEAMC[mt]}
  else if(G.m==='crown'&&G.cw){const [bi,bk]=leader(score);sc=`Crown: ${G.cw.h?nameOf(G.cw.h):'up for grabs'} · You ${score(myId)} · lead ${bk}/${tg*2} · ${fmt(G.left)}`}
@@ -2688,7 +2774,7 @@ window.bcBack=()=>{for(const id of ['chatBox','tune','prof','match','edit'])if(!
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');const t=setTimeout(()=>{s.remove();no(new Error('slow'))},8000);s.src=src;s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);s.remove();no(new Error('load'))};document.head.append(s)})}
 async function peerJoin(code){
  if(!window.Peer){try{await loadScript('peerjs.min.js');if(!window.Peer)throw 0}catch(e){await loadScript('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js');if(!window.Peer)throw new Error('nopeer')}}
- const hubId='blindcorner-v13-'+code;
+ const hubId='blindcorner-v14-'+code;
  let peer=null,hub=false,hubConn=null,mine=null,dead=false,settled=false;
  const conns=new Map(),others=new Map(),ls=[];
  const fire=()=>{const peers=[...others.values()].map(p=>({presence:p,sameTab:false,kind:'viewer'}));for(const f of ls)try{f({peers})}catch(e){}};
@@ -2730,7 +2816,7 @@ async function play(daily,room){
   $('lstat').textContent='Connecting to room '+S.room+'…';$('play').disabled=true;
   if(window.claude&&window.claude.use){
    const room=await Promise.race([roomP,new Promise(r=>setTimeout(()=>r(null),9000))]);
-   if(room){try{nr=await room.join('bc13-'+S.room);online=true}catch(e){nr=null}}
+   if(room){try{nr=await room.join('bc14-'+S.room);online=true}catch(e){nr=null}}
   }else{try{nr=await peerJoin(S.room);online=true}catch(e){nr=null}}
   $('play').disabled=false;
   if(!online&&!(window.claude&&window.claude.use)){const m="Could not reach the room. Check your internet and try again, or tap Back to return to the menu.";$('lstat').textContent=m;$('jerr').textContent=m;$('joinGo').disabled=false;return}
