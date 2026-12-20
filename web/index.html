@@ -2,15 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Blind Corner">
+<meta name="theme-color" content="#16211c">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Blind Corner</title>
 <meta name="claude:search" content="Blind Corner is a top-down arena shooter in the style of Bullet Echo: the camera turns with you, you only see enemies inside your vision cone, and your gun fires by itself when an enemy enters its firing cone. Play Squad Showdown with one life a round, teammate revives, gun upgrades and a closing zone, or Solo Showdown, Free for all and Crown. Hide in bushes, listen for footsteps, send a sonar ping, grab power-ups and supply drops across thirteen colorful arenas, with bots or friends by room code, a map editor, and unlockable hats, skins, tracers, spinners and pets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#16211c;--ink:#e9f1ea;--mut:#9db3a4;--acc:#ff6a4d;--gold:#ffd166;--pan:rgba(22,33,28,.95);--line:#35493e;color-scheme:dark}
+:root{--sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--bg:#16211c;--ink:#e9f1ea;--mut:#9db3a4;--acc:#ff6a4d;--gold:#ffd166;--pan:rgba(22,33,28,.95);--line:#35493e;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.35 'Chakra Petch',system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.35 'Chakra Petch',system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{position:fixed;inset:0;width:100%}
+img,svg,canvas{-webkit-touch-callout:none}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -19,7 +29,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <body>
 <style>
 #cv{position:fixed;inset:0;display:block;touch-action:none}
-#lob{position:fixed;inset:0;display:grid;place-items:center;padding:8px;overflow-y:auto;background:rgba(10,16,13,.45)}
+#lob{position:fixed;inset:0;display:grid;place-items:center;padding:max(8px,var(--sat)) max(8px,var(--sar)) max(8px,var(--sab)) max(8px,var(--sal));overflow-y:auto;background:rgba(10,16,13,.45)}
 .pan{width:min(780px,100%);background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:8px 14px;display:grid;gap:5px}
 .col{display:grid;gap:6px;align-content:start}
 @media (min-width:620px) and (orientation:landscape){#lob .pan{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:18px}.full{grid-column:1/-1}}
@@ -57,6 +67,11 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 #loadout[hidden],#sdesc[hidden]{display:none}
 #style button{min-height:36px;padding:6px}
 #lstat:empty{display:none}
+#jerr:empty{display:none}
+#a2h{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(4px + var(--sab));width:min(520px,calc(100vw - 2*max(8px,var(--sal),var(--sar))));display:flex;align-items:center;gap:8px;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:3px 4px 3px 10px;font-size:12px;color:var(--mut)}
+#a2h[hidden]{display:none}
+#a2h span{flex:1;line-height:1.2}
+#a2h button{min-height:30px;padding:2px 10px;font-size:12px}
 </style>
 <canvas id="cv"></canvas>
 <div id="lob">
@@ -81,8 +96,10 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
  </div>
  <div id="join" class="scr sm" hidden>
   <div class="th"><b>Join a room</b><button class="sb" id="jnBack">Back</button></div>
-  <p class="hint" style="margin:0 0 8px">Type the room code your brother sent you.</p>
-  <div class="row"><input id="rc" maxlength="10" autocomplete="off" placeholder="Room code" aria-label="Room code"><button class="go" id="joinGo">Join</button></div>
+  <p class="hint" style="margin:0 0 6px" id="jnHint">Type the room code your brother sent you.</p>
+  <input id="jnm" maxlength="12" autocomplete="off" autocapitalize="words" placeholder="Your name" aria-label="Your name" style="margin-bottom:6px">
+  <div class="row"><input id="rc" maxlength="10" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Room code" aria-label="Room code"><button class="go" id="joinGo">Join</button></div>
+  <p id="jerr" class="hint" style="color:var(--acc);margin:6px 0 0" role="alert"></p>
  </div>
  <div id="load" class="scr" hidden>
   <div class="th"><b>Loadout</b><button class="go" id="ldBack" style="font-size:15px;min-height:40px;padding:6px 16px">Done</button></div>
@@ -118,22 +135,22 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 .mc b{font-size:15px;align-self:end}
 .mc span{font-size:13px;color:var(--mut);line-height:1.25}
 #load .col{gap:5px}
-#useB{pointer-events:auto;position:absolute;right:20px;bottom:166px;max-width:300px;line-height:1.2;background:var(--gold);color:#241a05;border:0;border-radius:12px;padding:8px 16px;min-height:42px;font-weight:700;font-size:15px;text-shadow:none}
+#useB{pointer-events:auto;position:absolute;right:calc(20px + var(--sar));bottom:calc(166px + var(--sab));max-width:300px;line-height:1.2;background:var(--gold);color:#241a05;border:0;border-radius:12px;padding:8px 16px;min-height:42px;font-weight:700;font-size:15px;text-shadow:none}
 #useB[hidden]{display:none}
 #useB.poor{background:#3b3a34;color:#b9b4a4}
 .inlob #useB,.inlob #swapB{display:none}
-#swapB{pointer-events:auto;position:absolute;right:100px;bottom:74px;width:64px;height:64px;border-radius:50%;background:rgba(233,241,234,.14);border:2px solid #e9f1ea;font-weight:700;font-size:12px;color:#e9f1ea;line-height:1.1;padding:2px}
+#swapB{pointer-events:auto;position:absolute;right:calc(100px + var(--sar));bottom:calc(74px + var(--sab));width:64px;height:64px;border-radius:50%;background:rgba(233,241,234,.14);border:2px solid #e9f1ea;font-weight:700;font-size:12px;color:#e9f1ea;line-height:1.1;padding:2px}
 #swapB[hidden]{display:none}
 </style>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;font-size:15px;text-shadow:0 1px 3px #000}
 #hud[hidden],#dead[hidden],#over[hidden],#tune[hidden],#prof[hidden],#match[hidden],#edit[hidden],#chatBox[hidden]{display:none}
-.hb{pointer-events:auto;position:absolute;top:10px;background:rgba(15,23,19,.8);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px;font-size:14px}
-#score{pointer-events:auto;cursor:pointer;position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(15,23,19,.75);border-radius:10px;padding:6px 12px;font-weight:700;white-space:nowrap;font-size:15px;max-width:52vw;overflow:hidden;text-overflow:ellipsis}
-#feed{position:absolute;right:10px;top:10px;display:grid;gap:3px;justify-items:end;font-size:13px;max-width:30vw}
+.hb{pointer-events:auto;position:absolute;top:calc(10px + var(--sat));background:rgba(15,23,19,.8);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px;font-size:14px}
+#score{pointer-events:auto;cursor:pointer;position:absolute;top:calc(12px + var(--sat));left:50%;transform:translateX(-50%);background:rgba(15,23,19,.75);border-radius:10px;padding:6px 12px;font-weight:700;white-space:nowrap;font-size:15px;max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+#feed{position:absolute;right:calc(10px + var(--sar));top:calc(10px + var(--sat));display:grid;gap:3px;justify-items:end;font-size:13px;max-width:30vw}
 #feed div{background:rgba(15,23,19,.7);border-radius:8px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#bar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center}
+#bar{position:absolute;bottom:calc(12px + var(--sab));left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center}
 #noise{width:34px;height:34px;padding:6px;border-radius:50%;background:rgba(0,0,0,.5);color:#77857c;flex:none}
 #noise .wv{display:none}
 #noise.loud{color:#1d0e09;background:var(--acc)}
@@ -143,20 +160,20 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 #hp{height:100%;background:#7ae582;width:100%}
 #arm{position:absolute;left:0;top:0;height:4px;background:#4cc9f0;width:0}
 #ammo{pointer-events:auto;background:rgba(15,23,19,.8);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:40px;font-weight:700;font-size:14px;white-space:nowrap}
-#msg{position:absolute;top:50px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mut);white-space:nowrap}
+#msg{position:absolute;top:calc(50px + var(--sat));left:50%;transform:translateX(-50%);font-size:13px;color:var(--mut);white-space:nowrap}
 #ban{position:absolute;top:27%;left:50%;transform:translate(-50%,-50%);font-size:24px;font-weight:700;color:var(--gold);white-space:nowrap;opacity:0;transition:opacity .2s}
 #pop{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);font-size:40px;font-weight:700;color:var(--acc);opacity:0}
-#dashB{pointer-events:auto;position:absolute;right:22px;bottom:86px;width:66px;height:66px;border-radius:50%;background:rgba(255,209,102,.25);border:2px solid var(--gold);font-weight:700;font-size:14px;color:var(--gold)}
+#dashB{pointer-events:auto;position:absolute;right:calc(22px + var(--sar));bottom:calc(86px + var(--sab));width:66px;height:66px;border-radius:50%;background:rgba(255,209,102,.25);border:2px solid var(--gold);font-weight:700;font-size:14px;color:var(--gold)}
 #dashB[hidden],#pingB[hidden]{display:none}
-#pingB{pointer-events:auto;position:absolute;right:24px;bottom:162px;width:62px;height:62px;border-radius:50%;background:rgba(125,249,255,.2);border:2px solid #7df9ff;font-weight:700;font-size:14px;color:#7df9ff}
-#pwr{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
-#dead{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);width:min(470px,94vw);background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:5px 8px;text-align:center;pointer-events:none;font-size:13px}
+#pingB{pointer-events:auto;position:absolute;right:calc(24px + var(--sar));bottom:calc(162px + var(--sab));width:62px;height:62px;border-radius:50%;background:rgba(125,249,255,.2);border:2px solid #7df9ff;font-weight:700;font-size:14px;color:#7df9ff}
+#pwr{position:absolute;bottom:calc(58px + var(--sab));left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
+#dead{position:fixed;left:50%;bottom:calc(6px + var(--sab));transform:translateX(-50%);width:min(470px,94vw);background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:5px 8px;text-align:center;pointer-events:none;font-size:13px}
 #dead b{font-size:15px}
 #dead .wrow,#dead .chips{pointer-events:auto;margin-top:4px;gap:4px}
 #dead .wb{min-height:34px;padding:1px}
 #dead .wb svg{height:12px}
 #dead .chip{min-height:32px;padding:2px}
-#over{position:fixed;inset:0;display:grid;place-items:center;background:rgba(8,12,10,.6);padding:8px;overflow-y:auto}
+#over{position:fixed;inset:0;display:grid;place-items:center;background:rgba(8,12,10,.6);padding:max(8px,var(--sat)) max(8px,var(--sar)) max(8px,var(--sab)) max(8px,var(--sal));overflow-y:auto}
 #over .pan{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px 14px;width:min(680px,100%);align-items:start}
 #over h2{grid-column:1/-1}
 #over h2{margin:0 0 6px;font-size:26px;line-height:1.1}
@@ -168,7 +185,7 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 #overB{margin-top:8px}
 </style>
 <div id="hud" hidden>
- <button class="hb" id="menuB" style="left:10px">Menu</button><button class="hb" id="tuneB" style="left:84px">Controls</button><button class="hb" id="chatB" style="left:184px">Chat</button>
+ <button class="hb" id="menuB" style="left:calc(10px + var(--sal))">Menu</button><button class="hb" id="tuneB" style="left:calc(84px + var(--sal))">Controls</button><button class="hb" id="chatB" style="left:calc(184px + var(--sal))">Chat</button>
  <div id="score"></div>
  <div id="msg"></div>
  <div id="feed"></div>
@@ -186,14 +203,14 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 
 <style>
 .inlob #bar,.inlob #pingB,.inlob #dashB,.inlob #score,.inlob #pwr,.inlob #tuneB,.inlob #msg{display:none}
-#room{position:fixed;left:0;right:0;top:54px;bottom:0;z-index:11;display:grid;place-items:start center;padding:0 8px 8px;pointer-events:none}
+#room{position:fixed;left:0;right:0;top:calc(54px + var(--sat));bottom:0;z-index:11;display:grid;place-items:start center;padding:0 max(8px,var(--sar)) max(8px,var(--sab)) max(8px,var(--sal));pointer-events:none}
 #room[hidden],#rmHost[hidden],#rmWait[hidden],#rmTeam[hidden],#room [hidden]{display:none}
 #room .pan{pointer-events:auto;display:block;width:min(760px,100%);padding:8px 12px}
 .pg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 #rmList div{display:flex;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px}
 .rb{text-align:left;width:100%;min-height:36px;padding:5px 12px}
 #rmHost{gap:5px}
-#tune,#prof,#match,#edit{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:8px;overflow-y:auto;background:rgba(8,12,10,.55)}
+#tune,#prof,#match,#edit{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:max(8px,var(--sat)) max(8px,var(--sar)) max(8px,var(--sab)) max(8px,var(--sal));overflow-y:auto;background:rgba(8,12,10,.55)}
 #tune .pan,#prof .pan,#match .pan{display:block;width:min(780px,100%);padding:10px 14px}
 .th{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
 .th b{font-size:20px}
@@ -251,7 +268,7 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 <style>
 .mrow{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px}
 .mrow .chip{min-height:34px;padding:4px 10px}
-#chatBox{position:fixed;left:50%;top:52px;transform:translateX(-50%);z-index:12;width:min(560px,94vw);background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:6px 8px;display:grid;gap:6px}
+#chatBox{position:fixed;left:50%;top:calc(52px + var(--sat));transform:translateX(-50%);z-index:12;width:min(560px,94vw);background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:6px 8px;display:grid;gap:6px}
 #qChips{display:flex;flex-wrap:wrap;gap:5px}
 #qChips .chip{min-height:34px;padding:3px 9px;font-weight:600}
 #edit .pan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;width:min(900px,100%);padding:8px 10px;align-items:start}
@@ -267,7 +284,7 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 <div id="room" hidden><div class="pan">
  <div class="th"><b id="rmT"></b><div class="row"><button class="go" id="rmInv" style="font-size:15px;min-height:40px;padding:6px 14px">Invite</button><button class="sb" id="rmLeave">Leave</button></div></div>
  <div class="pg2">
-  <div class="col"><div id="rmList"></div><button class="sb rb" id="rmTeam" hidden></button><p class="hint">Tap Invite to send the code. Your brothers tap Join a room and type it.</p></div>
+  <div class="col"><div id="rmList"></div><button class="sb rb" id="rmTeam" hidden></button><p class="hint">Tap Invite to send a link. Your brothers tap it and tap Join. The code is in the title above.</p></div>
   <div>
    <div id="rmHost" class="col">
     <button class="sb rb" id="rmMode"></button>
@@ -304,6 +321,7 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
   <p class="hint" id="edMsg">Paint the top-left quarter, or anywhere: it mirrors to all four corners so maps stay fair.</p>
  </div>
 </div></div>
+<div id="a2h" hidden><span>For full screen: tap Share, then Add to Home Screen</span><button class="sb" id="a2hX" aria-label="Dismiss hint">Got it</button></div>
 <div id="rot"><div><svg viewBox="0 0 90 90" aria-hidden="true"><rect x="28" y="10" width="34" height="58" rx="6" fill="none" stroke="#9db3a4" stroke-width="4"/><rect x="16" y="44" width="58" height="34" rx="6" fill="#ff6a4d"/><path d="M70 22a22 22 0 0 1 6 18" fill="none" stroke="#e9f1ea" stroke-width="3"/><path d="M80 36l-4 6-5-5z" fill="#e9f1ea"/></svg><b>Turn your phone sideways</b><span class="hint">Blind Corner plays in landscape.</span></div></div>
 <script>
 {
@@ -1971,7 +1989,9 @@ $('rmBp').onclick=()=>{S.bots=Math.min(6,S.bots+1);saveS();roomTick()};
 $('rmTeam').onclick=()=>{S.tp=S.tp===-1?0:S.tp===0?1:-1;saveS();roomTick()};
 $('rmStart').onclick=()=>{if(isHost&&G&&G.lob){initAudio();G=newG(G)}};
 $('rmLeave').onclick=()=>leave();
-$('rmInv').onclick=()=>shareText(`Join my Blind Corner room! Open the app, tap Join a room and type "${S.room}". Get the app: https://github.com/sheetghostdev/Blind-Corner/releases/latest`);
+const PAGES_URL='https://sheetghostdev.github.io/Blind-Corner/';
+function inviteUrl(code){let b=PAGES_URL;try{const l=location;if(!IS_APP&&!(window.claude&&window.claude.use)&&/^https?:$/.test(l.protocol)&&l.hostname&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(l.hostname))b=l.origin+l.pathname.replace(/[^\/]*$/,'')}catch(e){}return b+'?r='+code}
+$('rmInv').onclick=()=>shareText(`Join my Blind Corner room! Tap to play, no download needed: ${inviteUrl(S.room)} (room code: ${S.room}). Or open the Android app, tap Join a room and type the code.`);
 function showDead(){
  $('deadT').textContent=me.dn?'Downed by '+nameOf(me.lastBy):me.lastBy==='zone'?'The zone got you':me.lastBy==='fall'?'You fell into the void':'Taken out by '+nameOf(me.lastBy);
  wButtons($('deadW'),me.nextW,k=>{me.nextW=k;S.w=k;saveS();wButtons($('deadW'),k)});
@@ -2004,11 +2024,11 @@ function hButtons(el,sel,fn){if(fn)el._fn=fn;el.innerHTML=HK.map(k=>`<button cla
  el.onclick=e=>{const b=e.target.closest('.chip');if(b&&el._fn)el._fn(b.dataset.k)}}
 const MIC={hunt:'<path d="M8 30c0-12 4-20 12-24 8 4 12 12 12 24"/><path d="M14 30V20M20 30V16M26 30V20"/><circle cx="16" cy="13" r="1.4"/><circle cx="24" cy="13" r="1.4"/>',sq:'<circle cx="13" cy="24" r="7"/><circle cx="27" cy="24" r="7"/><path d="M20 4v9M15.5 8.5h9"/>',lms:'<circle cx="20" cy="20" r="6"/><circle cx="20" cy="20" r="15" stroke-dasharray="5 4"/>',ffa:'<circle cx="20" cy="20" r="11"/><path d="M20 3v10M20 27v10M3 20h10M27 20h10"/>',crown:'<path d="M6 31V12l8 8 6-12 6 12 8-8v19z"/>',zom:'<circle cx="20" cy="17" r="12"/><circle cx="15" cy="15" r="1.6"/><circle cx="25" cy="15" r="1.6"/><path d="M14 22l3-2 3 2 3-2 3 2M11 35h18"/>',delve:'<path d="M5 8h9v8h9v8h9v9"/><path d="M27 5l5 5-5 5"/>'};
 let scrNow='home';
-function show(s){scrNow=s;for(const k of ['home','modes','join','load'])$(k).hidden=k!==s}
+function show(s){scrNow=s;for(const k of ['home','modes','join','load'])$(k).hidden=k!==s;$('a2h').style.display=s==='home'?'':'none'}
 function lobbyUI(){
  if(!MODES[S.mode])S.mode='sq';
  const L=lvl();$('lvl').textContent='Level '+L+' · '+RANKS[rankOf(P.tk)][1]+' · '+P.cr+' credits';
- $('nm').value=S.name;$('rc').value=S.room;
+ $('nm').value=S.name;$('jnm').value=S.name;$('rc').value=S.room;
  $('sw').innerHTML=COLS.map((c,i)=>`<button style="background:${c}" data-c="${c}" aria-label="${COLLV[i]>L?'Locked color, level '+COLLV[i]:'Color'}" aria-pressed="${c===S.color}"${COLLV[i]>L?' disabled':''}></button>`).join('');
  $('mode').innerHTML=MK.map(k=>`<button class="mc" data-m="${k}" aria-pressed="${k===S.mode}"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MIC[k]}</svg><b>${MODES[k].nm}</b><span>${MODES[k].d}</span></button>`).join('');
  const pve=S.mode==='zom'||S.mode==='delve',bst=P.best&&P.best[S.mode];
@@ -2024,8 +2044,9 @@ function lobbyUI(){
 $('hSolo').onclick=()=>show('modes');
 $('ddB').onclick=()=>{S.dd=S.dd?0:1;saveS();lobbyUI()};
 $('hHost').onclick=()=>play(false,RW[Math.random()*RW.length|0]+(10+Math.random()*90|0));
-$('hJoin').onclick=()=>{show('join');$('rc').value=S.room};
-$('joinGo').onclick=()=>{const c=$('rc').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c)play(false,c)};
+$('hJoin').onclick=()=>{show('join');$('rc').value=S.room;$('jnm').value=S.name;$('jerr').textContent=''};
+$('jnm').oninput=()=>{S.name=$('jnm').value.slice(0,12);$('nm').value=S.name;saveS()};
+$('joinGo').onclick=()=>{const c=$('rc').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c){$('nm').value=($('jnm').value||'').trim().slice(0,12);$('jerr').textContent='';$('joinGo').disabled=true;Promise.resolve(play(false,c)).finally(()=>{$('joinGo').disabled=false})}};
 $('loadL').onclick=()=>show('load');
 for(const b of ['mdBack','jnBack','ldBack'])$(b).onclick=()=>{S.name=($('nm').value||'').trim().slice(0,12);saveS();show('home')};
 $('useB').onpointerdown=e=>{e.preventDefault();e.stopPropagation();useNow()};
@@ -2159,9 +2180,9 @@ const IS_APP=/BlindCornerApp/.test(navigator.userAgent);
 const roomP=(window.claude&&window.claude.use)?window.claude.use('room').catch(()=>null):Promise.resolve(null);
 window.bcBack=()=>{for(const id of ['chatBox','tune','prof','match','edit'])if(!$(id).hidden){$(id).hidden=true;return true}if(boardOpen){boardOpen=false;return true}if(running){leave();return true}return false};
 // Direct phone-to-phone rooms for the Android app: the first phone to use a code hosts it and relays everyone's state.
-function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');const t=setTimeout(()=>{s.remove();no(new Error('slow'))},8000);s.src=src;s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);s.remove();no(new Error('load'))};document.head.append(s)})}
 async function peerJoin(code){
- if(!window.Peer){try{await loadScript('peerjs.min.js')}catch(e){await loadScript('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js')}}
+ if(!window.Peer){try{await loadScript('peerjs.min.js');if(!window.Peer)throw 0}catch(e){await loadScript('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js');if(!window.Peer)throw new Error('nopeer')}}
  const hubId='blindcorner-v11-'+code;
  let peer=null,hub=false,hubConn=null,mine=null,dead=false,settled=false;
  const conns=new Map(),others=new Map(),ls=[];
@@ -2207,12 +2228,14 @@ async function play(daily,room){
    if(room){try{nr=await room.join('bc11-'+S.room);online=true}catch(e){nr=null}}
   }else{try{nr=await peerJoin(S.room);online=true}catch(e){nr=null}}
   $('play').disabled=false;
+  if(!online&&!(window.claude&&window.claude.use)){const m="Could not reach the room. Check your internet and try again, or tap Back to return to the menu.";$('lstat').textContent=m;$('jerr').textContent=m;$('joinGo').disabled=false;return}
+  $('jerr').textContent='';
   $('lstat').textContent=online?'':'Could not reach the room (check your internet), so this is a solo match with bots.';
  }else $('lstat').textContent='';
  ents.clear();bots=[];G=null;curMid=-1;curRound=-1;bul=[];parts=[];feed=[];fx=[];steps=[];frames=[];replay=null;peerData=[];prevKb.clear();prevBb.clear();prevSt.clear();seenShots.clear();myShots=[];isHost=true;hostId=myId;boardOpen=false;chatN=0;
  me=mkEnt(myId,S.name,S.color,S.w,1);me.nextW=S.w;me.hero=me.nextHero=S.hero;me.tr=P.tr;me.kf=P.kf;me.sp=P.sp;me.pet=P.pet;me.hat=P.hat;me.skin=P.skin;me.tcr=P.tcr;me.rk=rankOf(P.tk);ents.set(myId,me);
  if(online){joinT=1.6;unsub=nr.onPeers(onPeers,()=>{})}else joinT=0;
- $('lob').hidden=true;$('lob').style.display='none';$('hud').hidden=false;running=true;
+ $('lob').hidden=true;$('lob').style.display='none';$('a2h').style.display='none';$('hud').hidden=false;running=true;
 }
 function leave(){
  running=false;try{unsub&&unsub()}catch(e){}unsub=null;if(nr){nr.leave().catch(()=>{});nr=null}online=false;S.daily=0;replay=null;boardOpen=false;
@@ -2220,9 +2243,18 @@ function leave(){
  $('hud').hidden=true;$('dead').hidden=true;$('over').hidden=true;$('chatBox').hidden=true;$('room').hidden=true;inLobby=false;$('hud').classList.remove('inlob');scrNow='home';$('lob').hidden=false;$('lob').style.display='';lobbyUI();
 }
 
+// ---------- iPhone Safari helpers ----------
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function a2hInit(){try{const el=$('a2h');if(!IOS||IS_APP||window.claude||navigator.standalone||matchMedia('(display-mode:standalone)').matches||!/Safari/.test(navigator.userAgent)||/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent)||localStorage.getItem('bc-a2h'))return;el.hidden=false;$('a2hX').onclick=()=>{el.hidden=true;try{localStorage.setItem('bc-a2h','1')}catch(e){}}}catch(e){}}
+function audioWake(){try{initAudio();if(AC&&AC.state!=='running')AC.resume()}catch(e){}}
+for(const ev of ['touchend','pointerup','click','keydown'])addEventListener(ev,audioWake,{passive:true});
+for(const ev of ['gesturestart','gesturechange','gestureend'])addEventListener(ev,e=>e.preventDefault(),{passive:false});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')try{AC.resume()}catch(e){}});
 // ---------- boot ----------
 function hotSnap(){try{window.claude?.hot?.snapshot(()=>({S}))}catch(e){}}
 function start(d){if(d&&d.S&&typeof d.S==='object'){Object.assign(S,d.S);S.daily=0;if(!WK.includes(S.w))S.w='rifle';if(!HEROES[S.hero])S.hero='scout';if(!MODES[S.mode])S.mode='ffa'}lobbyUI();
+ try{const rq=new URLSearchParams(location.search).get('r'),rc=String(rq||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10);if(rc&&!running){S.room=rc;$('rc').value=rc;$('jnm').value=S.name;scrNow='join';show('join');$('jnBack').onclick=()=>{S.name=($('nm').value||'').trim().slice(0,12);saveS();show('home')}}}catch(e){}
+ a2hInit();
  genMap(20261216,3,'',1);
  let last=performance.now();
  const loop=t=>{const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;try{if(running)step(dt);draw(dt);banT-=dt;hudT-=dt;if(hudT<=0){hudT=.1;hud()}}catch(err){console.error(err)}requestAnimationFrame(loop)};
