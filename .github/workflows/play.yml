@@ -60,13 +60,17 @@ jobs:
         env:
           # Same idea as build.yml (run number), but this workflow has its own counter and each
           # re-run of the same run gets a higher code: 10 x run number + (attempt - 1).
-          VERSION_CODE: ${{ github.run_number * 10 + github.run_attempt - 1 }}
+          RUN_NO: ${{ github.run_number }}
+          RUN_TRY: ${{ github.run_attempt }}
           VERSION_NAME: 1.0.${{ github.run_number }}
           PLAY_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
           PLAY_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
           PLAY_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
           PLAY_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
-        run: gradle bundlePlay --no-daemon --stacktrace
+        run: |
+          export VERSION_CODE=$(( RUN_NO * 10 + RUN_TRY - 1 ))
+          echo "versionCode $VERSION_CODE"
+          gradle bundlePlay --no-daemon --stacktrace
 
       - name: Check the bundle is not signed with the public key
         run: |
