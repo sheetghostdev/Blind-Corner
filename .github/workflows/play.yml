@@ -1,0 +1,86 @@
+name: Build Play bundle
+
+# Manual only. Builds a signed Android App Bundle (.aab) for Google Play with YOUR upload key.
+# It never publishes anything; you download the .aab from the Actions run page and upload it
+# to Play Console by hand. The GitHub release / Obtainium build is a different workflow
+# (build.yml) with a different key and is not touched by this one.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the signing secrets exist
+        env:
+          PLAY_KEYSTORE_BASE64: ${{ secrets.PLAY_KEYSTORE_BASE64 }}
+          PLAY_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+          PLAY_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+          PLAY_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+        run: |
+          missing=""
+          for n in PLAY_KEYSTORE_BASE64 PLAY_KEYSTORE_PASSWORD PLAY_KEY_ALIAS PLAY_KEY_PASSWORD; do
+            if [ -z "${!n}" ]; then missing="$missing $n"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error title=Missing repository secrets::These secrets are empty or not set:$missing. Add them under Settings > Secrets and variables > Actions > New repository secret (see android/PLAY.md)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Bundle the game into the app
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp web/index.html android/app/src/main/assets/index.html
+          curl -fsSL https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js -o android/app/src/main/assets/peerjs.min.js \
+            || curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o android/app/src/main/assets/peerjs.min.js
+
+      - name: Decode the upload key
+        env:
+          PLAY_KEYSTORE_BASE64: ${{ secrets.PLAY_KEYSTORE_BASE64 }}
+        run: |
+          printf '%s' "$PLAY_KEYSTORE_BASE64" | tr -d ' \n\r' | base64 -d > "$RUNNER_TEMP/upload.jks"
+          test -s "$RUNNER_TEMP/upload.jks" || { echo "::error::PLAY_KEYSTORE_BASE64 did not decode to a file"; exit 1; }
+
+      - name: Build signed AAB
+        working-directory: android
+        env:
+          # Same idea as build.yml (run number), but this workflow has its own counter and each
+          # re-run of the same run gets a higher code: 10 x run number + (attempt - 1).
+          VERSION_CODE: ${{ github.run_number * 10 + github.run_attempt - 1 }}
+          VERSION_NAME: 1.0.${{ github.run_number }}
+          PLAY_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          PLAY_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+          PLAY_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+          PLAY_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+        run: gradle bundlePlay --no-daemon --stacktrace
+
+      - name: Check the bundle is not signed with the public key
+        run: |
+          AAB=android/app/build/outputs/bundle/play/app-play.aab
+          keytool -printcert -jarfile "$AAB" | grep -E "Owner|SHA256" | head -2
+          if keytool -printcert -jarfile "$AAB" | grep -q "6C:5C:72:32:0F:10:4A:D1"; then
+            echo "::error::The bundle is signed with the public blindcorner.keystore. Refusing to publish it."
+            exit 1
+          fi
+          cp "$AAB" "BlindCorner-play-1.0.${{ github.run_number }}-${{ github.run_attempt }}.aab"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BlindCorner-play-aab
+          path: BlindCorner-play-*.aab
+          if-no-files-found: error
+          retention-days: 30

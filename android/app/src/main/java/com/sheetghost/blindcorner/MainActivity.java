@@ -3,6 +3,8 @@ package com.sheetghost.blindcorner;
 import android.app.Activity;
 import android.content.Intent;
 import android.webkit.JavascriptInterface;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -20,6 +22,7 @@ import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends Activity {
     private WebView web;
+    private OnBackInvokedCallback backCb;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -27,7 +30,11 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if (Build.VERSION.SDK_INT >= 28) {
             WindowManager.LayoutParams lp = getWindow().getAttributes();
-            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            // Android 15+ treats SHORT_EDGES like ALWAYS anyway; ALWAYS (API 30+) also covers
+            // cutouts on the long edges, which matters on tablets and foldables.
+            lp.layoutInDisplayCutoutMode = Build.VERSION.SDK_INT >= 30
+                    ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                    : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             getWindow().setAttributes(lp);
         }
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
@@ -35,7 +42,15 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#16211C"));
         setContentView(web);
+        // Edge-to-edge is enforced on Android 15+ and cannot be opted out of on 16+. The game
+        // already drew behind the (hidden) bars and the cutout, so no inset handling is added:
+        // the page uses CSS env(safe-area-inset-*) and the WebView stays full size when the
+        // keyboard opens, exactly as before.
         hideBars();
+        if (Build.VERSION.SDK_INT >= 33) {
+            backCb = this::handleBack;
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCb);
+        }
 
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
@@ -78,8 +93,23 @@ public class MainActivity extends Activity {
         if (hasFocus) hideBars();
     }
 
+    // Android 13+ (and always when targeting 36) delivers Back through OnBackInvokedCallback;
+    // onBackPressed() is only used below API 33.
+    @Override
+    protected void onDestroy() {
+        if (Build.VERSION.SDK_INT >= 33 && backCb != null) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCb);
+        }
+        super.onDestroy();
+    }
+
+    @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
+        handleBack();
+    }
+
+    private void handleBack() {
         web.evaluateJavascript("window.bcBack ? window.bcBack() : false", value -> {
             if (!"true".equals(value)) finish();
         });

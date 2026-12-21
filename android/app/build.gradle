@@ -1,16 +1,22 @@
 plugins { id 'com.android.application' }
 
 def vc = (System.getenv('VERSION_CODE') ?: '1').toInteger()
+def vn = System.getenv('VERSION_NAME') ?: "1.0.${vc}"
+
+// Google Play upload key: read from the environment only, never committed.
+def playStore = System.getenv('PLAY_KEYSTORE_FILE')
+def playReady = playStore && System.getenv('PLAY_KEYSTORE_PASSWORD') &&
+        System.getenv('PLAY_KEY_ALIAS') && System.getenv('PLAY_KEY_PASSWORD')
 
 android {
     namespace 'com.sheetghost.blindcorner'
-    compileSdk 34
+    compileSdk 36
     defaultConfig {
         applicationId 'com.sheetghost.blindcorner'
         minSdk 26
-        targetSdk 34
+        targetSdk 36
         versionCode vc
-        versionName "1.0.${vc}"
+        versionName vn
     }
     signingConfigs {
         release {
@@ -19,13 +25,34 @@ android {
             keyAlias 'blindcorner'
             keyPassword 'blindcorner'
         }
+        if (playReady) {
+            play {
+                storeFile file(playStore)
+                storePassword System.getenv('PLAY_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('PLAY_KEY_ALIAS')
+                keyPassword System.getenv('PLAY_KEY_PASSWORD')
+            }
+        }
     }
     buildTypes {
+        // Direct-download APK (GitHub release / Obtainium). Unchanged.
         release { signingConfig signingConfigs.release; minifyEnabled false }
+        // Google Play bundle: `gradle bundlePlay` -> build/outputs/bundle/play/app-play.aab
+        play {
+            initWith release
+            if (playReady) signingConfig signingConfigs.play
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Stop with a clear message instead of signing a Play build with the wrong key.
+gradle.taskGraph.whenReady { graph ->
+    if (!playReady && graph.allTasks.any { it.project == project && (it.name =~ /(^play|Play(?![a-z]))/).find() }) {
+        throw new GradleException('Play build needs PLAY_KEYSTORE_FILE, PLAY_KEYSTORE_PASSWORD, PLAY_KEY_ALIAS and PLAY_KEY_PASSWORD in the environment (the upload key). The committed blindcorner.keystore must never be used for Google Play.')
     }
 }
 
