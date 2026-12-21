@@ -1,0 +1,61 @@
+# XcodeGen spec for the Blind Corner iOS app.
+# The Xcode project (BlindCorner.xcodeproj) is NOT kept in git: the build
+# machine creates it from this file with `xcodegen generate` (see
+# ios/scripts/prepare.sh, which codemagic.yaml runs first).
+name: BlindCorner
+
+options:
+  bundleIdPrefix: com.sheetghost
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    # Placeholders. Codemagic passes the real values at archive time
+    # (MARKETING_VERSION from APP_VERSION, CURRENT_PROJECT_VERSION = build number).
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  BlindCorner:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: BlindCorner
+        excludes:
+          - "Info.plist"
+          - "PrivacyInfo.xcprivacy"
+          - "Web"
+          - "Web/**"
+      - path: BlindCorner/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      # The game page (copied from web/index.html by ios/scripts/prepare.sh)
+      # and peerjs.min.js, bundled as a folder named "Web" inside the app.
+      - path: BlindCorner/Web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sheetghost.blindcorner
+        PRODUCT_NAME: BlindCorner
+        INFOPLIST_FILE: BlindCorner/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+
+schemes:
+  BlindCorner:
+    build:
+      targets:
+        BlindCorner: all
+    run:
+      config: Debug
+    archive:
+      config: Release

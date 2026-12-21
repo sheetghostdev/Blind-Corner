@@ -1,0 +1,149 @@
+# Codemagic builds for the Blind Corner iPhone/iPad app.
+# Codemagic reads this file from the branch you build. Nothing secret lives
+# here: the Apple API key and the signing key are stored in Codemagic's
+# website (see ios/README.md, steps 6 and 7).
+#
+# Two workflows:
+#   ios-simulator-check  free compile check, no Apple account needed
+#   ios-testflight       signed App Store build, uploaded to TestFlight
+#
+# Neither runs on ordinary pushes (to save build minutes). Start them with
+# "Start new build" on the app page in Codemagic, or push a tag such as
+# ios-1, ios-2 ... to start ios-testflight.
+
+workflows:
+
+  # ---------------------------------------------------------------------------
+  # 1) Proves the project compiles. No signing, no Apple account, no upload.
+  # ---------------------------------------------------------------------------
+  ios-simulator-check:
+    name: iOS simulator check (no signing)
+    instance_type: mac_mini_m2     # the Mac included in the free plan
+    max_build_duration: 25         # minutes; stops a stuck build early
+    environment:
+      xcode: latest
+    scripts:
+      - name: Copy the game into the app and generate the Xcode project
+        script: ios/scripts/prepare.sh
+      - name: Check the plist files
+        script: |
+          plutil -lint ios/BlindCorner/Info.plist ios/BlindCorner/PrivacyInfo.xcprivacy
+      - name: Build for the iOS Simulator
+        script: |
+          set -e
+          if ! xcodebuild \
+              -project ios/BlindCorner.xcodeproj \
+              -scheme BlindCorner \
+              -configuration Debug \
+              -sdk iphonesimulator \
+              -destination 'generic/platform=iOS Simulator' \
+              -derivedDataPath build/sim \
+              CODE_SIGNING_ALLOWED=NO \
+              build > /tmp/xcodebuild_sim.log 2>&1; then
+            grep -E 'error:' /tmp/xcodebuild_sim.log | head -n 40
+            tail -n 60 /tmp/xcodebuild_sim.log
+            exit 1
+          fi
+          grep -E 'warning:' /tmp/xcodebuild_sim.log | sort -u | head -n 40 || true
+          tail -n 3 /tmp/xcodebuild_sim.log
+          test -f build/sim/Build/Products/Debug-iphonesimulator/BlindCorner.app/Web/index.html
+          cmp web/index.html build/sim/Build/Products/Debug-iphonesimulator/BlindCorner.app/Web/index.html
+          echo "The app bundle holds the current web/index.html"
+    artifacts:
+      - /tmp/xcodebuild_sim.log
+
+  # ---------------------------------------------------------------------------
+  # 2) Signed App Store build, uploaded to App Store Connect / TestFlight.
+  # ---------------------------------------------------------------------------
+  ios-testflight:
+    name: iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    integrations:
+      # The name you typed for the App Store Connect API key in Codemagic
+      # (Team integrations > Developer Portal > Manage keys).
+      app_store_connect: codemagic
+    environment:
+      groups:
+        # Environment variable group that holds CERTIFICATE_PRIVATE_KEY
+        # (a secret). Created in Codemagic, never in this file.
+        - apple_signing
+      vars:
+        BUNDLE_ID: com.sheetghost.blindcorner
+        XCODE_PROJECT: ios/BlindCorner.xcodeproj
+        XCODE_SCHEME: BlindCorner
+        # The version people see in the App Store / TestFlight. Raise it
+        # (1.0.1, 1.1.0 ...) after a version has been released on the App Store.
+        APP_VERSION: 1.0.0
+        # Optional: the app's numeric Apple ID (App Store Connect > App
+        # Information > Apple ID). Left empty, it is looked up by bundle ID.
+        APP_STORE_APPLE_ID: ""
+      xcode: latest
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'ios-*'
+          include: true
+    scripts:
+      - name: Copy the game into the app and generate the Xcode project
+        script: ios/scripts/prepare.sh
+
+      - name: Set up code signing (certificate and profile are fetched, or created the first time)
+        script: |
+          set -e
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --strict-match-identifier \
+            --create
+          keychain add-certificates
+          xcode-project use-profiles --project "$XCODE_PROJECT"
+
+      - name: Pick a build number higher than anything already uploaded, then build the signed .ipa
+        script: |
+          APP_ID="$APP_STORE_APPLE_ID"
+          if [ -z "$APP_ID" ]; then
+            APP_ID=$(app-store-connect apps list --bundle-id-identifier "$BUNDLE_ID" --strict-match-identifier --json \
+              | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d[0]["id"] if d else "")' 2>/dev/null) || APP_ID=""
+          fi
+          LATEST=0
+          if [ -n "$APP_ID" ]; then
+            OUT=$(app-store-connect get-latest-testflight-build-number "$APP_ID" --all-versions 2>/dev/null) || OUT=""
+            LATEST=$(printf '%s\n' "$OUT" | grep -Eo '[0-9]+' | tail -n 1)
+          else
+            echo "WARNING: app not found in App Store Connect for $BUNDLE_ID (create the app record first)"
+          fi
+          LATEST=${LATEST:-0}
+          NEXT=$((LATEST + 1))
+          # Codemagic's own counter as a floor, in case the lookup failed.
+          if [ "${BUILD_NUMBER:-0}" -gt "$NEXT" ]; then NEXT=$BUILD_NUMBER; fi
+          echo "Latest TestFlight build: $LATEST, this build: $NEXT, version: $APP_VERSION"
+
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME" \
+            --archive-xcargs "COMPILER_INDEX_STORE_ENABLE=NO CURRENT_PROJECT_VERSION=$NEXT MARKETING_VERSION=$APP_VERSION"
+
+      - name: Check the .ipa holds the current game page
+        script: |
+          set -e
+          rm -rf /tmp/ipa_check && mkdir -p /tmp/ipa_check
+          unzip -q build/ios/ipa/*.ipa -d /tmp/ipa_check
+          cmp web/index.html /tmp/ipa_check/Payload/BlindCorner.app/Web/index.html
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' -c 'Print :CFBundleVersion' \
+            /tmp/ipa_check/Payload/BlindCorner.app/Info.plist
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        # Uploads to App Store Connect. Internal testers (people on your App
+        # Store Connect team) can install it in TestFlight once Apple has
+        # processed it. Set to true to also send it to Beta App Review for
+        # external testers (for example a public TestFlight link).
+        submit_to_testflight: false
+        submit_to_app_store: false

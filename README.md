@@ -29,6 +29,7 @@ Every push to `main` builds a signed APK and publishes it as a new GitHub releas
 - `tools/sync.sh` – copies the built game into `web/` and `docs/`
 - `android/` – a full-screen, landscape-only WebView wrapper
 - `.github/workflows/build.yml` – builds and releases the APK
+- `ios/` and `codemagic.yaml` – iPhone/iPad app, built and sent to TestFlight by Codemagic (steps in `ios/README.md`)
 
 Multiplayer in the app connects phones directly: the first phone to enter a room code hosts that room (via the free PeerJS signalling server).
 

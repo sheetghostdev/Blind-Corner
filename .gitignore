@@ -3,3 +3,7 @@ android/build/
 android/.gradle/
 android/app/src/main/assets/
 *.apk
+ios/BlindCorner/Web/
+ios/BlindCorner.xcodeproj/
+ios/build/
+/build/
