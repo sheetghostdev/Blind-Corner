@@ -135,7 +135,7 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 .mc b{font-size:15px;align-self:end}
 .mc span{font-size:13px;color:var(--mut);line-height:1.25}
 #load .col{gap:5px}
-#useB{pointer-events:auto;position:absolute;right:calc(20px + var(--sar));bottom:calc(166px + var(--sab));max-width:300px;line-height:1.2;background:var(--gold);color:#241a05;border:0;border-radius:12px;padding:8px 16px;min-height:42px;font-weight:700;font-size:15px;text-shadow:none}
+#useB{pointer-events:auto;position:absolute;right:calc(20px + var(--sar));bottom:calc(166px + var(--sab));max-width:170px;width:max-content;line-height:1.2;background:var(--gold);color:#241a05;border:0;border-radius:12px;padding:8px 16px;min-height:42px;font-weight:700;font-size:15px;text-shadow:none}
 #useB[hidden]{display:none}
 #useB.poor{background:#3b3a34;color:#b9b4a4}
 .inlob #useB,.inlob #swapB{display:none}
@@ -147,11 +147,12 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;font-size:15px;text-shadow:0 1px 3px #000}
+#topB{position:absolute;left:calc(10px + var(--sal));top:calc(10px + var(--sat));display:flex;gap:6px;pointer-events:none}#topB .hb{position:static;pointer-events:auto}
 #hud[hidden],#dead[hidden],#over[hidden],#tune[hidden],#prof[hidden],#match[hidden],#edit[hidden],#chatBox[hidden]{display:none}
 .hb{pointer-events:auto;position:absolute;top:calc(10px + var(--sat));background:rgba(15,23,19,.8);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px;font-size:14px}
 #score{pointer-events:auto;cursor:pointer;position:absolute;top:calc(12px + var(--sat));left:50%;transform:translateX(-50%);background:rgba(15,23,19,.75);border-radius:10px;padding:6px 12px;font-weight:700;white-space:normal;text-align:center;line-height:1.15;font-size:15px;max-width:calc(100vw - 2*(var(--sal) + 252px));overflow:hidden}
 .pve #msg{left:calc(10px + var(--sal));transform:none;top:calc(52px + var(--sat));font-size:11px}
-@media (max-width:900px){.hb{padding:5px 8px;min-height:34px;font-size:12px}#menuB{left:calc(8px + var(--sal))!important}#tuneB{left:calc(62px + var(--sal))!important}#chatB{left:calc(132px + var(--sal))!important}#score{font-size:13px;padding:5px 9px;max-width:calc(100vw - 2*(var(--sal) + 190px))}}
+@media (max-width:900px){.hb{padding:5px 8px;min-height:34px;font-size:12px}#score{font-size:13px;padding:5px 9px;max-width:calc(100vw - 2*(var(--sal) + 190px))}}
 #feed{position:absolute;right:calc(10px + var(--sar));top:calc(10px + var(--sat));display:grid;gap:3px;justify-items:end;font-size:13px;max-width:30vw}
 #feed div{background:rgba(15,23,19,.7);border-radius:8px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #bar{position:absolute;bottom:calc(12px + var(--sab));left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center}
@@ -189,7 +190,7 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 #overB{margin-top:8px}
 </style>
 <div id="hud" hidden>
- <button class="hb" id="menuB" style="left:calc(10px + var(--sal))">Menu</button><button class="hb" id="tuneB" style="left:calc(84px + var(--sal))">Controls</button><button class="hb" id="chatB" style="left:calc(184px + var(--sal))">Chat</button>
+ <div id="topB"><button class="hb" id="menuB">Menu</button><button class="hb" id="tuneB">Controls</button><button class="hb" id="chatB">Chat</button></div>
  <div id="score"></div>
  <div id="msg"></div>
  <div id="feed"></div>
@@ -201,6 +202,35 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
  <button id="useB" hidden></button>
  <button id="swapB" hidden aria-label="Swap guns"></button>
  <div id="bar"><svg id="noise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Noise you are making"><path d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 010 7M18.5 6a9 9 0 010 12"/><path class="mt" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><div id="hpw"><div id="hp"></div><div id="arm"></div></div><button id="ammo"></button></div>
+</div>
+
+<style>
+#swapB,#useB,#dashB,#pingB{touch-action:none}
+#insP{position:fixed;left:var(--sal);top:var(--sat);right:var(--sar);bottom:var(--sab);visibility:hidden;pointer-events:none}
+.mv{width:max-content}#score.mv{max-width:230px}
+#layE{position:fixed;inset:0;z-index:40;background:rgba(6,10,8,.62);touch-action:none;user-select:none;-webkit-user-select:none}
+#layE.lay0{background:#0d1511}
+#layE[hidden],#layBar[hidden]{display:none}
+.layTag{position:absolute;font-size:10px;line-height:1;font-weight:700;color:#e9f1ea;background:rgba(0,0,0,.7);border-radius:4px;padding:2px 4px;white-space:nowrap;pointer-events:none}
+.layTag.sel{background:var(--gold);color:#241a05}
+#hud.lay{z-index:41}
+#hud.lay *{pointer-events:none!important}
+#hud.lay #swapB,#hud.lay #dashB,#hud.lay #pingB,#hud.lay #useB,#hud.lay #score,#hud.lay #noise,#hud.lay #tuneB,#hud.lay #ammo{display:block!important}
+#hud.lay #bar,#hud.lay #topB{display:flex!important}
+#hud.lay .lyel{outline:1px dashed rgba(255,255,255,.55);outline-offset:3px}
+#hud.lay .lysel{outline:2px solid var(--gold);outline-offset:3px}
+#layBar{position:fixed;z-index:42;left:50%;bottom:calc(70px + var(--sab));transform:translateX(-50%);width:min(400px,calc(100vw - 16px));background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:6px}
+#layBar .lr{display:flex;gap:6px;align-items:center}
+#layBar .sb,#layBar .go{min-height:38px;padding:4px 10px;font-size:14px}
+#layBar input{flex:1;min-width:0;min-height:38px;font-size:13px;padding:2px 6px}
+#layBar .hint{margin:0;font-size:12px;min-height:15px;line-height:1.25}
+</style>
+<div id="insP"></div>
+<div id="layE" hidden></div>
+<div id="layBar" hidden>
+ <div class="lr"><button class="sb" id="layM" aria-label="Smaller">-</button><span id="laySz" style="min-width:44px;text-align:center;font-weight:700"></span><button class="sb" id="layP" aria-label="Bigger">+</button><button class="sb" id="layReset" style="flex:1">Reset to standard</button><button class="go" id="layDone">Done</button></div>
+ <div class="lr"><input id="layCode" aria-label="Layout code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a layout code here"><button class="sb" id="layCopy">Copy code</button><button class="sb" id="layLoad">Load</button></div>
+ <p class="hint"><b id="layNm"></b> <span id="layMsg"></span></p>
 </div>
 <div id="dead" hidden><b id="deadT"></b> <span id="deadS"></span><div class="wrow" id="deadW"></div><div class="chips" id="deadH"></div></div>
 <div id="over" hidden><div class="pan"><h2 id="overT"></h2><div id="board"></div><div><p id="overS"></p><div class="row" id="overB" style="flex-wrap:wrap"><button class="sb" id="overClose">Close</button><button class="sb" id="overChat">Chat</button><button class="sb" id="overShare">Share score</button><button class="go" id="overRe">Rematch now</button><button class="sb" id="overLob">Room lobby</button><button class="sb" id="overMenu">Menu</button></div></div></div></div>
@@ -241,7 +271,7 @@ input{font:inherit;font-size:16px;width:100%;padding:8px 11px;border-radius:10px
 @media (orientation:portrait) and (pointer:coarse){#rot{display:grid}}
 </style>
 <div id="tune" hidden><div class="pan">
- <div class="th"><b id="tHead">Control tuning</b><div class="row"><button class="sb" id="tReset">Reset</button><button class="go" id="tCopy" style="font-size:15px;min-height:40px;padding:8px 14px">Send to Claude</button><button class="sb" id="tClose">Done</button></div></div>
+ <div class="th"><b id="tHead">Control tuning</b><div class="row"><button class="sb" id="tLay">Button layout</button><button class="sb" id="tReset">Reset</button><button class="go" id="tCopy" style="font-size:15px;min-height:40px;padding:8px 14px">Send to Claude</button><button class="sb" id="tClose">Done</button></div></div>
  <div class="tg" id="tList"></div>
  <p class="hint" id="tOut">Left thumb moves (a light push sneaks quietly). Right thumb turns you. Your gun fires by itself. Ping shows nearby enemies but gives away your spot.</p>
 </div></div>
@@ -882,10 +912,10 @@ cv.addEventListener('pointerdown',e=>{
  const side=e.clientX<SW/2?'L':'R';if(!sticks[side]){sticks[side]={id:e.pointerId,ox:e.clientX,oy:e.clientY,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(x){}}
  initAudio();e.preventDefault();
 });
-cv.addEventListener('pointermove',e=>{
+const pmove=e=>{
  if(e.pointerType==='mouse'){if(mouse.down&&me&&me.al)me.aimT=(me.aimT??me.a)+(e.clientX-mouse.x)*TU.swipeSens*PI/180;mouse.x=e.clientX;mouse.y=e.clientY;mouse.use=true;return}
  for(const k of ['L','R']){const s=sticks[k];if(s&&s.id===e.pointerId){if(k==='R'&&(TU.aimMode===0||s.fire)){if(me&&me.al)me.aimT=(me.aimT??me.a)+(e.clientX-s.x)*TU.swipeSens*PI/180;s.x=e.clientX;s.y=e.clientY;s.ox=s.x;s.oy=s.y;continue}s.x=e.clientX;s.y=e.clientY;const dx=s.x-s.ox,dy=s.y-s.oy,d=Math.hypot(dx,dy),M=TU.stickSize*1.3;if(d>M){s.ox=s.x-dx/d*M;s.oy=s.y-dy/d*M}}}
-});
+};cv.addEventListener('pointermove',pmove);
 const pup=e=>{if(e.pointerType==='mouse'){if(e.button===0)mouse.down=false;return}for(const k of ['L','R'])if(sticks[k]&&sticks[k].id===e.pointerId)sticks[k]=null};
 cv.addEventListener('pointerup',pup);cv.addEventListener('pointercancel',pup);
 cv.addEventListener('contextmenu',e=>e.preventDefault());
@@ -2537,6 +2567,7 @@ function fmt(t){t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%
 function leader(val){let bi=null,bk=-1;for(const e of ents.values()){const k=val(e.id);if(k>bk){bk=k;bi=e.id}}return[bi,Math.max(0,bk)]}
 function showChat(e,t){e.chatTxt=t;e.chatT=4.5;feed.unshift({t:6,txt:(e.id===myId?'You':e.n)+': '+t,chat:1});feed.length=Math.min(feed.length,5);snd('chat',.5)}
 function hud(){
+ if(LY.on)return;
  $('ban').style.opacity=banT>0?1:0;
  if(!running)return;
  if(online&&joinT>0){$('score').textContent='Joining room…';$('msg').textContent='';return}
@@ -2684,8 +2715,6 @@ $('jnm').oninput=()=>{S.name=$('jnm').value.slice(0,12);$('nm').value=S.name;sav
 $('joinGo').onclick=()=>{const c=$('rc').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c){$('nm').value=($('jnm').value||'').trim().slice(0,12);$('jerr').textContent='';$('joinGo').disabled=true;Promise.resolve(play(false,c)).finally(()=>{$('joinGo').disabled=false})}};
 $('loadL').onclick=()=>show('load');
 for(const b of ['mdBack','jnBack','ldBack'])$(b).onclick=()=>{S.name=($('nm').value||'').trim().slice(0,12);saveS();show('home')};
-$('useB').onpointerdown=e=>{e.preventDefault();e.stopPropagation();useNow()};
-$('swapB').onpointerdown=e=>{e.preventDefault();e.stopPropagation();swapGun(me)};
 addEventListener('keydown',e=>{if(e.code==='KeyQ'&&e.target.tagName!=='INPUT'&&running)swapGun(me)});
 $('sw').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){S.color=b.dataset.c;saveS();lobbyUI()}};
 $('mode').onclick=e=>{const b=e.target.closest('button');if(b){S.mode=b.dataset.m;saveS();lobbyUI()}};
@@ -2693,8 +2722,6 @@ $('bm').onclick=()=>{S.bots=Math.max(0,S.bots-1);saveS();lobbyUI()};
 $('bp').onclick=()=>{S.bots=Math.min(6,S.bots+1);saveS();lobbyUI()};
 $('nm').oninput=()=>{S.name=$('nm').value.slice(0,12);saveS();hotSnap()};
 $('ammo').onclick=manualReload;
-$('dashB').onpointerdown=e=>{e.preventDefault();e.stopPropagation();ability(me)};
-$('pingB').onpointerdown=e=>{e.preventDefault();e.stopPropagation();doPing(me)};
 $('menuB').onclick=()=>leave();
 $('overMenu').onclick=()=>leave();
 $('overShare').onclick=()=>shareText(`Blind Corner daily ${dayStr()}: ${score(myId)} kills on ${G?mapName(G):'?'}. Beat that!`);
@@ -2793,6 +2820,76 @@ $('editL').onclick=()=>{$('edit').hidden=false;edLoadSlot(Math.min(edSlot,P.slot
 $('edClose').onclick=()=>{$('edit').hidden=true;lobbyUI()};
 addEventListener('resize',()=>{if(!$('edit').hidden)edUI()});
 
+// ---------- button layout (the standard is LAYOUT_STD; see PROJECT.md "Button layout") ----------
+// STANDARD LAYOUT: the one place the default button layout lives. To change it, paste a code from "Copy" in Button layout here.
+const LAYOUT_STD='BCL1-31f3h731v94a16f9na11v9na2dw2ka04726a0dw2ha';
+const LY_IDS=['swap','dash','use','ping','bar','top','score'],LY_EL={swap:'swapB',dash:'dashB',use:'useB',ping:'pingB',bar:'bar',top:'topB',score:'score'};
+const LY_NM={swap:'Swap gun',dash:'Ability',use:'Use',ping:'Ping',bar:'Health and ammo',top:'Menu buttons',score:'Score'};
+const LY_NOM={swap:[64,64],dash:[66,66],use:[170,52],ping:[62,62],bar:[400,42],top:[225,40],score:[230,46]};
+const LY_SAMPLE={swapB:'Shotgun',dashB:'Dash',pingB:'Ping',useB:'Pick up gun',score:'You 3 · lead Bot 5 · to 10 · 1:20'};
+const LY={on:false,sel:'swap',cur:null,drag:null,st:[],dm:false};
+const b36=(n,l)=>Math.max(0,Math.min(Math.pow(36,l)-1,Math.round(n))).toString(36).padStart(l,'0');
+// code: BCL1- then 6 chars per control in LY_IDS order: corner flags (1=right,2=bottom), x and y (2 chars, thousandths of the safe screen from that edge), size (0..26 = 50%..180%)
+function layEnc(L){return 'BCL1-'+LY_IDS.map(id=>{const [f,x,y,s]=L[id];return f.toString(36)+b36(x,2)+b36(y,2)+s.toString(36)}).join('')}
+function layDec(t,base){const m=/BCL1-([0-9a-z]+)/i.exec(String(t||''));if(!m)return null;const q=m[1].toLowerCase();if(q.length%6||q.length>6*LY_IDS.length||(!base&&q.length<6*LY_IDS.length))return null;const L=base?cloneL(base):{};
+ for(let i=0;i<q.length/6;i++){const c=q.slice(i*6,i*6+6),f=parseInt(c[0],36),x=parseInt(c.slice(1,3),36),y=parseInt(c.slice(3,5),36),s=parseInt(c[5],36);if(!(f>=0&&f<=3&&x<=600&&y<=600&&s<=26))return null;L[LY_IDS[i]]=[f,x,y,s]}return L}
+const cloneL=L=>{const o={};for(const k in L)o[k]=L[k].slice();return o};
+let LY_STD=null,LY_USER=null;
+try{LY_STD=layDec(LAYOUT_STD)}catch(e){}
+try{LY_USER=layDec(localStorage.getItem('bc-layout'),LY_STD)}catch(e){}
+const layGet=()=>LY_USER||LY_STD;
+function laySave(L){LY_USER=cloneL(L);try{localStorage.setItem('bc-layout',layEnc(L))}catch(e){}}
+function layForget(){LY_USER=null;try{localStorage.removeItem('bc-layout')}catch(e){}}
+function laySafe(){const r=$('insP').getBoundingClientRect();return{x0:r.left,y0:r.top,x1:r.right,y1:r.bottom}}
+const layK=s=>.5+s*.05,layWH=(id,s)=>LY_NOM[id].map(v=>v*layK(s));
+const layClamp=(c,w,h,B)=>({x:Math.max(B.x0+w/2,Math.min(B.x1-w/2,c.x)),y:Math.max(B.y0+h/2,Math.min(B.y1-h/2,c.y))});
+function layPx(id,L,B){const [f,x,y,s]=L[id],[w,h]=layWH(id,s);return layClamp({x:f&1?B.x1-x/1000*(B.x1-B.x0):B.x0+x/1000*(B.x1-B.x0),y:f&2?B.y1-y/1000*(B.y1-B.y0):B.y0+y/1000*(B.y1-B.y0)},w,h,B)}
+function layFromPx(id,c,s,B){const [w,h]=layWH(id,s);c=layClamp(c,w,h,B);const r=c.x>(B.x0+B.x1)/2,b=c.y>(B.y0+B.y1)/2;return[(r?1:0)+(b?2:0),Math.round((r?B.x1-c.x:c.x-B.x0)/(B.x1-B.x0)*1000),Math.round((b?B.y1-c.y:c.y-B.y0)/(B.y1-B.y0)*1000),s]}
+const layOk=(a,b)=>a===b;
+function layHit(ca,wa,ha,cb,wb,hb){return (wa+wb)/2+3-Math.abs(ca.x-cb.x)>0&&(ha+hb)/2+3-Math.abs(ca.y-cb.y)>0}
+function layPush(C,L,B){const d=LY_IDS.map(id=>({id,c:C[id],wh:layWH(id,L[id][3])}));
+ for(let it=0;it<80;it++){let mv=0;for(let i=0;i<d.length;i++)for(let j=i+1;j<d.length;j++){const a=d[i],b=d[j];if(layOk(a.id,b.id))continue;const dx=b.c.x-a.c.x,dy=b.c.y-a.c.y,ox=(a.wh[0]+b.wh[0])/2+3-Math.abs(dx),oy=(a.wh[1]+b.wh[1])/2+3-Math.abs(dy);if(ox>0&&oy>0){mv=1;if(ox<oy){const k=(dx<0?-1:1)*ox/2;a.c.x-=k;b.c.x+=k}else{const k=(dy<0?-1:1)*oy/2;a.c.y-=k;b.c.y+=k}}}
+  for(const a of d){const c=layClamp(a.c,a.wh[0],a.wh[1],B);a.c.x=c.x;a.c.y=c.y}if(!mv)break}}
+// nearest on-screen spot where control id overlaps nothing (others stay put)
+function layFree(id,c,s,C,B){const [w,h]=layWH(id,s),ok=p=>LY_IDS.every(o=>layOk(id,o)||!layHit(p,w,h,C[o],...layWH(o,LY.cur[o][3])));c=layClamp(c,w,h,B);if(ok(c))return c;
+ for(let r=6;r<700;r+=6)for(let k=0;k<24;k++){const a=k/24*PI*2,p=layClamp({x:c.x+Math.cos(a)*r,y:c.y+Math.sin(a)*r},w,h,B);if(ok(p))return p}return c}
+function layApply(){if(!LY_STD)return;const L=LY.on?LY.cur:layGet(),B=laySafe();if(B.x1-B.x0<50)return;const C={};for(const id of LY_IDS)C[id]=layPx(id,L,B);if(!(LY.on&&LY.drag))layPush(C,L,B);
+ for(const id of LY_IDS){const el=$(LY_EL[id]),c=C[id],k=layK(L[id][3]);el.classList.add('mv');el.style.left=c.x+'px';el.style.top=c.y+'px';el.style.right=el.style.bottom='auto';el.style.transform=`translate(-50%,-50%) scale(${k})`}}
+function layTags(){const E=$('layE');E.textContent='';for(const id of LY_IDS){const el=$(LY_EL[id]),r=el.getBoundingClientRect();el.classList.add('lyel');el.classList.toggle('lysel',id===LY.sel);const t=document.createElement('div');t.className='layTag'+(id===LY.sel?' sel':'');t.textContent=LY_NM[id];t.style.left=Math.max(2,Math.min(innerWidth-70,r.left))+'px';t.style.top=(r.top>16?r.top-15:r.bottom+2)+'px';E.append(t)}
+ $('layNm').textContent=LY_NM[LY.sel]+':';$('laySz').textContent=Math.round(layK(LY.cur[LY.sel][3])*100)+'%'}
+function layOpen(){if(LY.on||!LY_STD)return;for(const k of ['L','R'])sticks[k]=null;LY.on=true;LY.cur=cloneL(layGet());LY.sel='swap';LY.drag=null;$('tune').hidden=true;
+ const H=$('hud');LY.hh=H.hidden;H.hidden=false;LY.st=[];for(const id of ['swapB','dashB','pingB','useB','score']){const e=$(id);LY.st.push([e,e.hidden,e.textContent]);e.hidden=false;e.textContent=LY_SAMPLE[id]}
+ const nz=$('noise');LY.st.push([nz,0,null,nz.style.display]);
+ H.classList.add('lay');$('layE').classList.toggle('lay0',!running);$('layE').hidden=false;$('layBar').hidden=false;$('layCode').value='';$('layMsg').textContent='Drag to move. Tap one, then + or -.';layApply();layTags()}
+function layClose(){if(!LY.on)return;LY.on=false;LY.drag=null;const H=$('hud');H.classList.remove('lay');for(const [e,h,t,d] of LY.st){if(t===null)e.style.display=d;else{e.hidden=h;e.textContent=t}}for(const id of LY_IDS)$(LY_EL[id]).classList.remove('lyel','lysel');H.hidden=LY.hh;$('layE').hidden=true;$('layBar').hidden=true;layApply();if(running)hud()}
+function laySet(L,msg){LY.cur=L;laySave(L);layApply();layTags();$('layMsg').textContent=msg}
+{const E=$('layE');
+ const pick=(x,y)=>{let best=null,ba=1e9;for(const id of LY_IDS){const r=$(LY_EL[id]).getBoundingClientRect();if(x>=r.left-8&&x<=r.right+8&&y>=r.top-8&&y<=r.bottom+8){const a=r.width*r.height;if(a<ba){ba=a;best=id}}}return best};
+ E.onpointerdown=e=>{e.preventDefault();const id=pick(e.clientX,e.clientY);if(!id)return;LY.sel=id;const c=layPx(id,LY.cur,laySafe());LY.drag={id,pid:e.pointerId,ox:e.clientX-c.x,oy:e.clientY-c.y};try{E.setPointerCapture(e.pointerId)}catch(x){}layTags()};
+ E.onpointermove=e=>{const d=LY.drag;if(!d||d.pid!==e.pointerId)return;LY.cur[d.id]=layFromPx(d.id,{x:e.clientX-d.ox,y:e.clientY-d.oy},LY.cur[d.id][3],laySafe());layApply();layTags()};
+ const up=e=>{const d=LY.drag;if(!d||d.pid!==e.pointerId)return;LY.drag=null;layFit(d.id);laySet(LY.cur,'Saved on this phone.')};
+ E.onpointerup=up;E.onpointercancel=up}
+// move control id to the nearest free spot (used after a drop or a resize)
+function layFit(id){const B=laySafe(),C={};for(const o of LY_IDS)C[o]=layPx(o,LY.cur,B);LY.cur[id]=layFromPx(id,layFree(id,C[id],LY.cur[id][3],C,B),LY.cur[id][3],B)}
+$('layM').onclick=()=>layZoom(-1);$('layP').onclick=()=>layZoom(1);
+function layZoom(d){const a=LY.cur[LY.sel],s=Math.max(0,Math.min(26,a[3]+d)),B=laySafe(),c=layPx(LY.sel,LY.cur,B);LY.cur[LY.sel]=layFromPx(LY.sel,c,s,B);layFit(LY.sel);laySet(LY.cur,'Saved on this phone.')}
+$('layDone').onclick=layClose;
+$('layReset').onclick=()=>{layForget();LY.cur=cloneL(LY_STD);layApply();layTags();$('layMsg').textContent='Back to the standard layout.'};
+$('layCopy').onclick=()=>{const t=layEnc(LY.cur),i=$('layCode');i.value=t;i.focus();i.select();let ok=0;
+ try{navigator.clipboard.writeText(t).then(()=>{$('layMsg').textContent='Copied. Paste it in your chat with Claude.'},()=>{layShare(t)});ok=1}catch(e){}
+ if(!ok)layShare(t);$('layMsg').textContent='Code is in the box. Copying…'};
+function layShare(t){let how='Tap the box, select all, and copy it.';try{if(window.BCNative&&window.BCNative.share){window.BCNative.share(t);how='Share sheet opened. Pick Claude or Copy.'}}catch(e){}$('layMsg').textContent=how}
+$('layLoad').onclick=()=>{const L=layDec($('layCode').value,LY_STD);if(!L){$('layMsg').textContent='That code did not work. Paste the whole BCL1-… code.';return}laySet(L,'Layout loaded and saved.')};
+$('tLay').onclick=layOpen;
+addEventListener('resize',()=>{layApply();if(LY.on)layTags()});
+// a tap on a HUD button; a swipe that starts on one turns into an aiming swipe instead (so the right thumb never presses it by accident)
+const TAPB={t:null};
+function tapBtn(id,fn,now){$(id).onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(LY.on||TAPB.t)return;TAPB.t={id:e.pointerId,x:e.clientX,y:e.clientY,fn,now,conv:0};if(now)fn()}}
+addEventListener('pointermove',e=>{const t=TAPB.t;if(!t||t.id!==e.pointerId)return;if(!t.conv&&Math.hypot(e.clientX-t.x,e.clientY-t.y)>9){t.conv=1;const side=t.x<SW/2?'L':'R';if(running&&!sticks[side])sticks[side]={id:t.id,ox:e.clientX,oy:e.clientY,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(t.id)}catch(x){}}if(t.conv)pmove(e)},true);
+const tapEnd=e=>{const t=TAPB.t;if(!t||t.id!==e.pointerId)return;TAPB.t=null;if(t.conv)pup(e);else if(!t.now&&e.type==='pointerup')t.fn()};
+addEventListener('pointerup',tapEnd,true);addEventListener('pointercancel',tapEnd,true);
+tapBtn('useB',()=>useNow(),0);tapBtn('swapB',()=>swapGun(me),0);tapBtn('dashB',()=>ability(me),1);tapBtn('pingB',()=>doPing(me),1);
+
 // ---------- control tuning ----------
 function tuneText(){return 'Blind Corner control tuning: Turn style = '+(TU.aimMode?'Hold stick':'Swipe')+' (aimMode:'+TU.aimMode+'); '+TUNE_INFO.map(([k,l,,,,f])=>`${l} = ${f(TU[k])} (${k}:${+TU[k].toFixed(3)})`).join('; ')}
 function tuneUI(){
@@ -2813,7 +2910,7 @@ $('tCopy').onclick=()=>{const t=tuneText();let how='';
 // ---------- joining ----------
 const IS_APP=/BlindCornerApp/.test(navigator.userAgent);
 const roomP=(window.claude&&window.claude.use)?window.claude.use('room').catch(()=>null):Promise.resolve(null);
-window.bcBack=()=>{for(const id of ['chatBox','tune','prof','match','edit'])if(!$(id).hidden){$(id).hidden=true;return true}if(boardOpen){boardOpen=false;return true}if(running){leave();return true}return false};
+window.bcBack=()=>{if(LY.on){layClose();return true}for(const id of ['chatBox','tune','prof','match','edit'])if(!$(id).hidden){$(id).hidden=true;return true}if(boardOpen){boardOpen=false;return true}if(running){leave();return true}return false};
 // Direct phone-to-phone rooms for the Android app: the first phone to use a code hosts it and relays everyone's state.
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');const t=setTimeout(()=>{s.remove();no(new Error('slow'))},8000);s.src=src;s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);s.remove();no(new Error('load'))};document.head.append(s)})}
 async function peerJoin(code){
@@ -2889,7 +2986,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.st
 function hotSnap(){try{window.claude?.hot?.snapshot(()=>({S}))}catch(e){}}
 function start(d){if(d&&d.S&&typeof d.S==='object'){Object.assign(S,d.S);S.daily=0;if(!WK.includes(S.w))S.w='rifle';if(!HEROES[S.hero])S.hero='scout';if(!MODES[S.mode])S.mode='ffa'}lobbyUI();
  try{const rq=new URLSearchParams(location.search).get('r'),rc=String(rq||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10);if(rc&&!running){S.room=rc;$('rc').value=rc;$('jnm').value=S.name;scrNow='join';show('join');$('jnBack').onclick=()=>{S.name=($('nm').value||'').trim().slice(0,12);saveS();show('home')}}}catch(e){}
- a2hInit();
+ a2hInit();layApply();
  genMap(20261216,3,'',1);
  let last=performance.now();
  const loop=t=>{const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;try{if(running)step(dt);draw(dt);banT-=dt;hudT-=dt;if(hudT<=0){hudT=.1;hud()}}catch(err){console.error(err)}requestAnimationFrame(loop)};
