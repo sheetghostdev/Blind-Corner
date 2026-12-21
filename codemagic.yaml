@@ -64,10 +64,11 @@ workflows:
       # (Team integrations > Developer Portal > Manage keys).
       app_store_connect: codemagic
     environment:
-      groups:
-        # Environment variable group that holds CERTIFICATE_PRIVATE_KEY
-        # (a secret). Created in Codemagic, never in this file.
-        - apple_signing
+      # The certificate and profile are uploaded once in Codemagic's website
+      # (Settings > codemagic.yaml settings > Code signing identities).
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.sheetghost.blindcorner
       vars:
         BUNDLE_ID: com.sheetghost.blindcorner
         XCODE_PROJECT: ios/BlindCorner.xcodeproj
@@ -88,15 +89,9 @@ workflows:
       - name: Copy the game into the app and generate the Xcode project
         script: ios/scripts/prepare.sh
 
-      - name: Set up code signing (certificate and profile are fetched, or created the first time)
+      - name: Set up code signing (uses the certificate and profile stored in Codemagic)
         script: |
           set -e
-          keychain initialize
-          app-store-connect fetch-signing-files "$BUNDLE_ID" \
-            --type IOS_APP_STORE \
-            --strict-match-identifier \
-            --create
-          keychain add-certificates
           xcode-project use-profiles --project "$XCODE_PROJECT"
 
       - name: Pick a build number higher than anything already uploaded, then build the signed .ipa
