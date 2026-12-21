@@ -3100,7 +3100,12 @@ $('psTabs').onclick=e=>{const b=e.target.closest('.tab');if(b){psTab=b.dataset.t
 $('psX').onclick=$('psRes').onclick=closePause;
 $('psSc').onclick=()=>{closePause();boardOpen=true};
 $('psCtl').onclick=()=>{closePause();openTune()};
-$('psLeave').onclick=()=>{closePause();leave()};
+let psLvT=0,psLvH='';$('psLeave').onclick=()=>{const b=$('psLeave'),now=Date.now();if(!psLvH)psLvH=b.innerHTML;
+ // leaving needs a second tap, so a slip of the thumb cannot end a game
+ if(now-psLvT<4000){psLvT=0;b.innerHTML=psLvH;b.classList.remove('pri');closePause();leave();return}
+ psLvT=now;const others=[...ents.values()].filter(e=>!e.npc&&!e.bot&&e.id!==myId).length;
+ b.textContent=others&&isHost?'You are hosting. Tap again to leave':'Tap again to leave';b.classList.add('pri');
+ setTimeout(()=>{if(Date.now()-psLvT>=3900){b.innerHTML=psLvH;b.classList.remove('pri')}},4000)};
 $('menuB').onclick=openPause;
 
 // ---------- match settings ----------
