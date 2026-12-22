@@ -462,6 +462,9 @@ input:focus{border-color:var(--acc);outline:none}
 #layE[hidden],#layBar[hidden]{display:none}
 .layTag{position:absolute;font-size:10px;line-height:1;font-weight:700;color:#e9f1ea;background:rgba(0,0,0,.7);border-radius:4px;padding:2px 4px;white-space:nowrap;pointer-events:none}
 .layTag.sel{background:var(--gold);color:#241a05}
+#msH{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:12px;background:rgba(10,20,17,.88);border:1px solid rgba(255,209,102,.5);color:#ffd166;font-weight:600;pointer-events:none;z-index:6}#msH[hidden]{display:none}
+.pc #dashB::before,.pc #useB::before,.pc #swapB::before,.pc #pingB::before{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);padding:1px 7px;border-radius:5px;border:1px solid rgba(233,241,234,.35);background:rgba(10,20,17,.85);color:#e9f1ea;font:600 11px/16px system-ui,sans-serif;white-space:nowrap}
+.pc #dashB::before{content:'Space'}.pc #useB::before{content:'E'}.pc #swapB::before{content:'Q'}.pc #pingB::before{content:'F'}
 #hud.lay{z-index:41}
 #hud.lay *{pointer-events:none!important}
 #hud.lay #swapB,#hud.lay #dashB,#hud.lay #pingB,#hud.lay #useB,#hud.lay #score,#hud.lay #noise,#hud.lay #tuneB,#hud.lay #ammo{display:block!important}
@@ -514,6 +517,7 @@ input:focus{border-color:var(--acc);outline:none}
 #teCr{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;color:var(--gold)}#teCr svg{width:26px;height:26px}
 #tutEnd .go,#tutEnd .btn{width:100%}
 </style>
+<div id="msH" hidden>Click to aim with the mouse</div>
 <div id="thL" class="thg" hidden aria-hidden="true"><i></i><b></b><em><kbd style="left:42px;top:6px">W</kbd><kbd style="left:2px;top:48px">A</kbd><kbd style="left:42px;top:48px">S</kbd><kbd style="left:82px;top:48px">D</kbd></em></div>
 <div id="thR" class="thg" hidden aria-hidden="true"><i></i><b></b><em><span class="ms"></span></em></div>
 <div id="tipB" hidden role="status"><span></span><svg><use href="#i-check"/></svg></div>
@@ -764,7 +768,9 @@ const LPERKS={
  tough:{nm:'Tough',s:'120 health, move 6% slower',d:'120 health instead of 100, but you move 6% slower'}};
 const LPK=Object.keys(LPERKS);
 // Co-op ammo: only the Pistol has endless spare ammo. Every other gun carries 5 magazines (at least 20 shots) of spare.
-const coRes=(w,e)=>w==='pistol'||!WP[w]?9999:Math.round(WP[w].mag*Math.max(5,Math.ceil(20/WP[w].mag))*(e&&e.perk==='pack'?1.5:1));
+// spare rounds in co-op. Zombies: enough that a full load kills about as many as the first Nazi Zombies guns did (about a wave's worth on wave 5); any gun not listed gets 8 magazines
+const ZRES={mpis:330,sawn:40,smg:300,rifle:260,shot:45,lmg:600,laser:72,flame:560,turret:16};
+const coRes=(w,e)=>w==='pistol'||!WP[w]?9999:Math.round((G&&G.m==='zom'?ZRES[w]||Math.max(24,WP[w].mag*8):WP[w].mag*Math.max(5,Math.ceil(20/WP[w].mag)))*(e&&e.perk==='pack'?1.5:1));
 // Versus: no single hit can do more than this (so nothing kills a full-health player in one hit)
 const VCAP=90;
 // Twists: one rule change that some matches get, to keep things fresh
@@ -852,8 +858,9 @@ if(!LOADW.includes(S.w))S.w='rifle';if(!SIDE.includes(S.side))S.side='pistol';if
 if(![0,1].includes(S.gfx))S.gfx=1;if(![0,1].includes(S.flt))S.flt=1;if(![2,4,6].includes(S.time))S.time=4;if(![10,15,25].includes(S.tg))S.tg=15;S.ws=S.ws?1:0;if(S.mu!=='off')S.mu='rand';if(![0,1,2].includes(S.df))S.df=1;if(![0,1].includes(S.tp))S.tp=-1;
 function saveS(){try{localStorage.setItem('bc-set',JSON.stringify({...S,dd:0}))}catch(e){}}
 // Control tuning. TUNE_DEF holds the permanent defaults; flagged sliders are locked for fairness.
-const TUNE_DEF={aimMode:0,swipeSens:.5,holdRate:200,turnSmooth:0,aimDead:.2,moveSpeed:1,moveDead:.1,stickSize:55,accel:.06,zoomFit:1,camAnchor:.72,camSpeed:14};
+const TUNE_DEF={aimMode:0,swipeSens:.5,mouseSens:.2,holdRate:200,turnSmooth:0,aimDead:.2,moveSpeed:1,moveDead:.1,stickSize:55,accel:.06,zoomFit:1,camAnchor:.72,camSpeed:14};
 const TUNE_INFO=[
+ ['mouseSens','Mouse sensitivity',.04,.8,.02,v=>v.toFixed(2)+'°/px'],
  ['swipeSens','Swipe turn sensitivity',.1,2,.05,v=>v.toFixed(2)+'°/px'],
  ['holdRate','Hold-stick turn speed',60,600,10,v=>v+'°/s'],
  ['turnSmooth','Turn smoothing',0,100,5,v=>v?v+'%':'Off'],
@@ -1020,7 +1027,6 @@ function drawDecal(g,d){g.save();g.globalAlpha=.3;g.fillStyle=d.c;for(const [ox,
 function tileRect(g,x,y,col){g.fillStyle=col;g.fillRect(x*T,y*T,T,T)}
 function winH(x,y){const w=(a,b)=>{if(a<0||b<0||a>=MW||b>=MH)return 1;const t=grid[b*MW+a];return t===1||t===3||t===7||t===9||t===8?1:0};return w(x-1,y)&&w(x+1,y)?1:w(x,y-1)&&w(x,y+1)?0:w(x-1,y)||w(x+1,y)?1:0}
 function winLocal(g,x,y,fn){g.save();if(winH(x,y))g.translate(x*T,y*T);else{g.translate(x*T+T,y*T);g.rotate(PI/2)}fn();g.restore()}
-function winShut(g,x,y,th){winLocal(g,x,y,()=>{g.fillStyle=th.wa;g.fillRect(0,0,T,T);g.fillStyle='rgba(0,0,0,.28)';g.fillRect(0,0,6,T);g.fillRect(T-6,0,6,T);g.fillStyle='#2a3038';g.fillRect(6,0,T-12,T);g.fillStyle='#8c97a4';g.fillRect(6,0,T-12,3);g.fillRect(6,T-3,T-12,3);g.fillRect(6,0,3,T);g.fillRect(T-9,0,3,T);g.fillStyle='#5d6874';g.fillRect(9,3,T-18,T-6);for(let k=0;k<8;k++){g.fillStyle='#7b8794';g.fillRect(9,5+k*5.6,T-18,2.2);g.fillStyle='#39414b';g.fillRect(9,7.4+k*5.6,T-18,1.4)}g.fillStyle='#c9d2dc';g.fillRect(T/2-7,T-9,14,3.5);g.fillStyle='#39414b';g.fillRect(T/2-1,T-14,2,5);g.fillStyle='#b8c0ca';g.beginPath();for(const [px,py] of [[15,12],[T-15,12],[15,T-12],[T-15,T-12]]){g.moveTo(px+1.6,py);g.arc(px,py,1.6,0,6.3)}g.fill()})}
 function winOpen(g,x,y,th){winLocal(g,x,y,()=>{g.fillStyle=th.wa;g.fillRect(0,0,T,T);g.fillStyle='rgba(0,0,0,.3)';g.fillRect(0,0,7,T);g.fillRect(T-7,0,7,T);const gr=g.createLinearGradient(0,0,0,T);gr.addColorStop(0,'#03050a');gr.addColorStop(.5,'#0c1824');gr.addColorStop(1,'#03050a');g.fillStyle=gr;g.fillRect(8,0,T-16,T);g.fillStyle='rgba(120,170,220,.10)';g.fillRect(12,16,T-24,2);g.fillRect(14,31,T-28,1.5);g.strokeStyle='#a98456';g.lineWidth=3;g.strokeRect(8,1.5,T-16,T-3);g.strokeStyle='#4a3519';g.lineWidth=1;g.strokeRect(10,3.5,T-20,T-7);g.fillStyle=th.wt;g.fillRect(2,T/2-1,4,2);g.fillRect(T-6,T/2-1,4,2)})}
 function winPlanks(g,x,y,n){if(n<=0)return;winLocal(g,x,y,()=>{const hs=(x*7+y*13)%5;for(let k=0;k<Math.min(5,n);k++){const q=(k*37+hs*11+x*3+y)%9,j=q/9-.5,len=T-4+((q*5)%7)-3,ox=(T-len)/2+((q*3)%5)-2,py=5.5+k*8.6;g.save();g.translate(T/2,py+3);g.rotate(j*.1);g.translate(-T/2,-py-3);g.fillStyle='rgba(0,0,0,.45)';g.fillRect(ox+1,py+2,len,6.4);g.fillStyle=['#a9772f','#966527','#b88638'][q%3];g.fillRect(ox,py,len,6.4);g.fillStyle='rgba(255,230,170,.28)';g.fillRect(ox,py,len,1.4);g.fillStyle='rgba(50,28,8,.55)';g.fillRect(ox,py+5.2,len,1.2);g.strokeStyle='rgba(60,34,10,.45)';g.lineWidth=.8;g.beginPath();g.moveTo(ox+8+q*2,py+3.2);g.lineTo(ox+len*.55,py+3.2);g.stroke();g.fillStyle='#d9dde2';g.beginPath();g.arc(ox+4,py+3.2,1.5,0,6.3);g.fill();g.beginPath();g.arc(ox+len-4,py+3.2,1.5,0,6.3);g.fill();g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.arc(ox+4.5,py+3.7,.8,0,6.3);g.fill();g.beginPath();g.arc(ox+len-3.5,py+3.7,.8,0,6.3);g.fill();g.restore()}})}
 // buildWalls(i): repaint only the tiles around tile i (a crate broke); buildWalls(): the whole map
@@ -1042,7 +1048,7 @@ function buildWalls(only=-1){
   else if(t===8&&DL){g.fillStyle='#2a2d33';g.fillRect(x*T,y*T,T,T);g.fillStyle='#7d8590';for(let k=0;k<4;k++)g.fillRect(x*T+5+k*12,y*T+2,5,T-4);g.fillStyle='#a8b0ba';g.fillRect(x*T+2,y*T+10,T-4,4);g.fillRect(x*T+2,y*T+T-14,T-4,4);g.fillStyle='#ffd166';g.fillRect(x*T+T/2-6,y*T+T/2-6,12,12);g.fillStyle='#16211c';g.fillRect(x*T+T/2-1.5,y*T+T/2-3,3,6);g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=2;g.strokeRect(x*T+1,y*T+1,T-2,T-2)}
   else if(t===8&&ZSHS.has(y*MW+x)){g.fillStyle='#2b3138';g.fillRect(x*T,y*T,T,T);g.fillStyle='#6f7b88';for(let k=0;k<5;k++)g.fillRect(x*T+3,y*T+4+k*9,T-6,5);g.strokeStyle='#ffd166';g.lineWidth=2;g.strokeRect(x*T+2,y*T+2,T-4,T-4);g.fillStyle='#ffd166';g.beginPath();g.moveTo(x*T+27,y*T+10);g.lineTo(x*T+17,y*T+27);g.lineTo(x*T+24,y*T+27);g.lineTo(x*T+21,y*T+40);g.lineTo(x*T+33,y*T+22);g.lineTo(x*T+26,y*T+22);g.closePath();g.fill()}
   else if(t===8){}
-  else if(t===9)winShut(g,x,y,th)
+  else if(t===9)winOpen(g,x,y,th)
   else if(t===7)winOpen(g,x,y,th)
   else if(t===3){const gl=(dx,dy)=>grid[(y+dy)*MW+x+dx]===3;g.fillStyle='rgba(140,200,255,.32)';g.fillRect(x*T,y*T,T,T);
    g.fillStyle='rgba(225,245,255,.8)';if(!gl(0,-1))g.fillRect(x*T,y*T,T,3);if(!gl(0,1))g.fillRect(x*T,y*T+T-3,T,3);if(!gl(-1,0))g.fillRect(x*T,y*T,3,T);if(!gl(1,0))g.fillRect(x*T+T-3,y*T,3,T);
@@ -1340,13 +1346,13 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]
 addEventListener('keyup',e=>{keys[e.code]=0});
 cv.addEventListener('pointerdown',e=>{
  if(!running)return;
- if(e.pointerType==='mouse'){mouse.use=true;mouse.x=e.clientX;mouse.y=e.clientY;if(e.button===0){mouse.down=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}}return}
+ if(e.pointerType==='mouse'){mouse.use=true;mouse.x=e.clientX;mouse.y=e.clientY;if(e.button===0)mouse.down=true;else if(e.button===2)ability(me);initAudio();mouseGrab(1);return}
  const fb=fbPos();if(ARENA()&&!sticks.R&&Math.hypot(e.clientX-fb.x,e.clientY-fb.y)<fb.r+14){sticks.R={id:e.pointerId,ox:e.clientX,oy:e.clientY,x:e.clientX,y:e.clientY,fire:true};try{cv.setPointerCapture(e.pointerId)}catch(x){}initAudio();e.preventDefault();return}
  const side=e.clientX<SW/2?'L':'R';if(!sticks[side]){sticks[side]={id:e.pointerId,ox:e.clientX,oy:e.clientY,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(x){}}
  initAudio();e.preventDefault();
 });
 const pmove=e=>{
- if(e.pointerType==='mouse'){if(mouse.down&&me&&me.al)me.aimT=(me.aimT??me.a)+(e.clientX-mouse.x)*TU.swipeSens*PI/180;mouse.x=e.clientX;mouse.y=e.clientY;mouse.use=true;return}
+ if(e.pointerType==='mouse'){const lk=document.pointerLockElement===cv,dx=lk?e.movementX||0:mouse.use?e.clientX-mouse.x:0;if(running&&!PAUSED&&me&&me.al&&Math.abs(dx)<400)me.aimT=(me.aimT??me.a)+dx*TU.mouseSens*PI/180;mouse.x=e.clientX;mouse.y=e.clientY;mouse.use=true;return}
  for(const k of ['L','R']){const s=sticks[k];if(s&&s.id===e.pointerId){if(k==='R'&&(TU.aimMode===0||s.fire)){if(me&&me.al)me.aimT=(me.aimT??me.a)+(e.clientX-s.x)*TU.swipeSens*PI/180;s.x=e.clientX;s.y=e.clientY;s.ox=s.x;s.oy=s.y;continue}s.x=e.clientX;s.y=e.clientY;const dx=s.x-s.ox,dy=s.y-s.oy,d=Math.hypot(dx,dy),M=TU.stickSize*1.3;if(d>M){s.ox=s.x-dx/d*M;s.oy=s.y-dy/d*M}}}
 };cv.addEventListener('pointermove',pmove);
 const pup=e=>{if(e.pointerType==='mouse'){if(e.button===0)mouse.down=false;return}for(const k of ['L','R'])if(sticks[k]&&sticks[k].id===e.pointerId)sticks[k]=null};
@@ -1358,7 +1364,7 @@ function manualReload(){if(me&&me.al&&me.rl<=0&&me.res>0&&me.ammo<WP[me.w].mag)m
 // Hero abilities: one button each
 // Chrono's bubble: enemy bullets (and monsters) inside it crawl
 function slowAt(x,y,o){for(const e of ents.values())if(e.al&&(e.own?e.tbT>0:e.tb)&&isEnemy(e.id,o)&&Math.hypot(e.x-x,e.y-y)<150)return .35;return 1}
-function swapGun(e){if(!e||!e.al||!e.w2||!WP[e.w2])return;if(!WP[e.w2].melee&&!(e.am2>0||e.rs2>0)){if(e===me)banner(WP[e.w2].nm+' is empty',1.2);return}const w=e.w,a=e.ammo,r=e.res,u=e.up||0;e.w=e.w2;e.ammo=e.am2;e.res=e.rs2;e.up=e.up2||0;e.w2=w;e.am2=a;e.rs2=r;e.up2=u;e.rl=0;e.aimC=0;e.cd=Math.max(e.cd,e.perk==='swap'?0:.3);if(e===me)snd('hit',.3)}
+function swapGun(e){if(!e||!e.al||!e.w2||!WP[e.w2])return;const w=e.w,a=e.ammo,r=e.res,u=e.up||0;e.w=e.w2;e.ammo=e.am2;e.res=e.rs2;e.up=e.up2||0;e.w2=w;e.am2=a;e.rs2=r;e.up2=u;e.rl=0;e.aimC=0;e.cd=Math.max(e.cd,e.perk==='swap'?0:.3);e.dry=!WP[e.w].melee&&e.ammo<=0&&e.res<=0?1:0;if(e===me){snd('hit',.3);if(e.dry)banner(WP[e.w].nm+' is empty',1.2)}}
 const ABC={scout:'#ffd166',medic:'#7ae582',gunner:'#ff9f1c',tank:'#cfe8ff',chrono:'#9fb4ff',wall:'#9fe8ff',decoy:'#ff7ac8',smoke:'#c8d0cc'};
 function abilityFx(e){if(isHunter(e)&&e!==me&&me.al){banner('The monster is sensing you',1.4);snd('horn',.3)}if(e.hero==='decoy')return;fx.push({k:'wave',x:e.x,y:e.y,t:.5,max:.5,c:ABC[e.hero]||'#fff'});if(e===me)snd('horn',.4);else{const d=Math.hypot(e.x-cam.x,e.y-cam.y);snd('horn',.25*clamp(1-d/700,0,1))}}
 function medicHeal(e){for(const o of ents.values())if(o.own&&o.al&&(o===e||ally(e.id,o.id))&&Math.hypot(o.x-e.x,o.y-e.y)<150){o.h=Math.min(o.mh,o.h+40);if(o===me)pkPop={t:1.1,s:'+40',c:'#7ae582'}}}
@@ -1498,8 +1504,9 @@ function wTick(e,dt,ang){
  else if(e.ammo<=0&&e.res>0)e.rl=wp.rl*rlMul(e);
  // a gun never vanishes: when dry it stays in the slot (HUD says EMPTY), you swap to the other gun if it has ammo, and any refill brings it back
  if(e.ammo<=0&&e.res<=0&&e.rl<=0&&!(G&&G.m==='gg')){
-  if(!e.dry){e.dry=1;if(e===me)banner(wp.nm+' is empty',1.8)}
-  if(e.w2&&(e.am2>0||e.rs2>0||WP[e.w2].melee))swapGun(e);
+  // once, at the moment it runs dry. After that you may swap back to the empty gun by hand (to replace or refill it)
+  const was=e.dry;if(!e.dry){e.dry=1;if(e===me)banner(wp.nm+' is empty',1.8)}
+  if(!was&&e.w2&&(e.am2>0||e.rs2>0||WP[e.w2].melee))swapGun(e);
   else if(!e.w2&&ARENA()&&e.w!=='pistol'){e.w2=e.w;e.am2=0;e.rs2=0;e.up2=e.up||0;e.w='pistol';e.ammo=12;e.res=9999;e.up=0;e.rl=0;e.cd=.3}
  }else if(e.ammo>0||e.res>0)e.dry=0;
 }
@@ -2175,7 +2182,7 @@ let HSTOP=0,hsLast=0,lastPop=null;
 function hitStop(){const t=performance.now();if(t-hsLast>400){HSTOP=.055;hsLast=t}}
 function impactFx(x,y,ca,sa,t){const lk=LKN||{},sp=(n,c,v,l,sz)=>{for(let k=0;k<n;k++)parts.push({x,y,vx:(Math.random()-.5)*v-ca*v*.45,vy:(Math.random()-.5)*v-sa*v*.45,life:l,max:l,c,sz})};
  if(t===3)sp(5,'#cfe8ff',220,.3,3);else if(t===6||t===10)sp(5,t===10?'#c0392b':'#b07a3e',180,.4,3.5);
- else if(lk.wl==='metal'||t===9){sp(4,'#ffe08a',320,.16,2.5);sp(1,'#fff6d0',120,.1,3)}
+ else if(lk.wl==='metal'){sp(4,'#ffe08a',320,.16,2.5);sp(1,'#fff6d0',120,.1,3)}
  else if(lk.wl==='wood'){sp(4,'#a0743e',170,.35,3)}
  else if(lk.wl==='ice'){sp(4,'#e8f7ff',200,.3,3)}
  else{sp(3,'#cfc6b6',150,.32,3);sp(2,mixC(theme.wa||'#888',.1),110,.45,4)}}
@@ -2607,7 +2614,7 @@ const DROPS={nuke:['NUKE','#ff5a4e'],ik:['INSTA-KILL','#ffd166'],x2:['DOUBLE CAS
 const ZPW={tough:1,sw:1,dt:1};
 const ZPERK={tough:['Tough','+75 max health'],hands:['Speed loader','reload almost twice as fast'],run:['Runner','move 12% faster'],sw:['Second wind','get back up once instead of going down'],dt:['Double tap','fire 25% faster']};
 const ZPC={tough:'#ff5a4e',hands:'#ffd166',run:'#7ae582',sw:'#7df9ff',dt:'#ff9f1c'};
-let zHB=0,zHF=null,useX=null,zKey='',pvSt='',arrowAt=null,zShT=0,zAI=-1,zAT=0,zAN='',pvLb=[],pvLR=[];
+let useX=null,zKey='',pvSt='',arrowAt=null,zShT=0,zAI=-1,zAT=0,zAN='',pvLb=[],pvLR=[];
 let pvWay=-1,pvClrT=0,CD={open:false,sel:-1,go:-1,later:-1,opts:null};
 let npcs=[],npcN=0,pvWave=-1,pvTook=-1,pvOpts=null,pvK=0,useSt=-1,pvSpawnT=0,pvHold=null,pvRe=0,pvEv=0,pvCash=-1,combo=0,comboT=0,shopWv=-1;
 const rep=[];
@@ -3185,8 +3192,6 @@ function ammoSpot(x,y){for(const [dx,dy] of [[0,1.15],[0,-1.15],[-2.5,0],[2.5,0]
 // prices: doors (shared) cost more with more players; everything you buy for yourself costs the same
 const zN=()=>Math.max(1,Math.min(4,humans().length));
 const zCost=st=>st.t==='door'?Math.round(st.cost*(1+.25*(zN()-1))/50)*50:st.cost;
-// heat: staying in one area during waves makes them break in faster there and send heavier dead (0..99 per area)
-const zHot=(x,y)=>{const pv=G&&G.pv,a=ZAREA?ZAREA[Math.floor(y/T)*MW+Math.floor(x/T)]:255;return pv&&pv.ht&&a!==255?(pv.ht[a]|0)/100:0};
 function dpStep(pv,dt,alive,hs){
  // power-ups dropped by the dead: first player to touch one sets it off for everyone
  for(let i=pv.dp.length-1;i>=0;i--){const d=pv.dp[i];d.t-=dt;const p=alive.find(e=>Math.hypot(e.x-d.x,e.y-d.y)<36);
@@ -3198,9 +3203,9 @@ function dpStep(pv,dt,alive,hs){
   else if(d.t<=0)pv.dp.splice(i,1)}
 }
 function pveInit(g){
- npcN=0;pvSpawnT=0;rep.length=0;zHF=null;
+ npcN=0;pvSpawnT=0;rep.length=0;
  const pv={wv:1,st:'rest',t:5,q:0,left:0,k:{},m:{},b:[],pt:null,gg:[],gn:0,dp:[],dn:0,ik:0,x2:0,pw:0,tr:[0,0,0,0],ev:[0,'']};
- if(g.m==='zom'){g.map=98;g.cm='';pv.b=Array(32).fill(5);pv.ht=Array(10).fill(0);pv.bx=Math.random()*3|0;pv.bu=0;pv.bl=3+(Math.random()*3|0)}
+ if(g.m==='zom'){g.map=98;g.cm='';pv.b=Array(32).fill(5);pv.bx=Math.random()*3|0;pv.bu=0;pv.bl=3+(Math.random()*3|0)}
  else{g.dd=S.dd?dayNum():0;pv.t=2.5;g.cm='';if(g.dd)g.seed=dseed(g.dd,1);g.map=97;pv.ft=0;pv.wo=[];pv.sel=-1;pv.cs=[]}
  g.pv=pv;
 }
@@ -3215,7 +3220,7 @@ function addNpc(type,x,y,el){
  e.x=e.tx=e.px=x;e.y=e.ty=e.py=y;e.al=1;e.prot=0;e.cd=1+Math.random();e.cd2=1+Math.random()*1.5;e.cd3=2;e.cd4=5;e.s=0;e.sT=0;e.a=Math.random()*6.28;npcs.push(e);ents.set(e.id,e);return e;
 }
 // which zombie comes next: walkers, then runners (wave 3), spitters (4), brutes (5), bombers (7). A player who has stayed long in one area draws more brutes and bombers
-function zType(wv,alive){const h=Math.max(...alive.map(e=>zHot(e.x,e.y)),0),r=Math.random(),pB=wv>=5?Math.min(.16,.012*wv)+.1*h:0,pX=wv>=7?Math.min(.08,.006*wv)+.08*h:0,pS=wv>=4?Math.min(.12,.012*wv):0,pR=wv>=3?Math.min(.32,.06*wv):0;
+function zType(wv,alive){const r=Math.random(),pB=wv>=5?Math.min(.16,.012*wv):0,pX=wv>=7?Math.min(.08,.006*wv):0,pS=wv>=4?Math.min(.12,.012*wv):0,pR=wv>=3?Math.min(.32,.06*wv):0;
  return r<pB?'b':r<pB+pX?'x':r<pB+pX+pS?'s':r<pB+pX+pS+pR?'r':'w'}
 function spawnNpc(zom,alive,room){
  const pv=G.pv,wv=pv.wv;let type,x,y,el=0;
@@ -3258,8 +3263,6 @@ function pveHost(dt){
  }
  if(!zom){dpStep(pv,dt,alive,hs);return}
  zBoxSync();
- // heat: rises in an area while someone fights there (full after about 100s), cools when it is empty
- if(pv.ht){const inA=new Set();for(const e of alive){const a=ZAREA[Math.floor(e.y/T)*MW+Math.floor(e.x/T)];if(a!==255)inA.add(a)}if(!zHF||zHF.length!==pv.ht.length)zHF=pv.ht.slice();for(let a=0;a<zHF.length;a++){zHF[a]=clamp(zHF[a]+(inA.has(a)?(pv.st==='fight'?dt:0):-dt*2.5),0,99);pv.ht[a]=Math.round(zHF[a])}}
  // once the power is on, each shortcut shutter opens (one at a time) as soon as the areas on both sides are open
  if(pv.pw){zShT=Math.max(0,zShT-dt);if(zShT<=0)for(let k=0;k<ZSHT.length;k++){const s=ZSHT[k];if(grid[s.tiles[0]]===8&&zAO(s.a)&&zAO(s.b)){if(!Array.isArray(G.cd))G.cd=[];for(const t of s.tiles)G.cd.push(t);pv.ev=[pv.ev[0]+1,'sh'+k];zShT=2.2;break}}}
  else zShT=2.5;
@@ -3347,7 +3350,7 @@ function npcStep(e,dt){
  if(!hold){
   if(clear&&d<90){if(d>R*(nt.big?2.4:2)+3){mx=Math.cos(ta);my=Math.sin(ta)}else e.a+=ad(ta,e.a)*tr}
   else if(e.path&&e.path.length){const n=e.path[0],dx=n[0]-e.x,dy=n[1]-e.y,dd=Math.hypot(dx,dy),ti=Math.floor(n[1]/T)*MW+Math.floor(n[0]/T);
-   if(zom&&grid[ti]===7&&boardsAt(ti)>0&&dd<52){e.tear=(e.tear||0)+dt*(nt.boss?3:1)*(1+1.5*(pv.ht?(pv.ht[ZWA.get(ti)]|0)/100:0));if(e.tear>=1.1){e.tear=0;const j=ZBR.indexOf(ti);if(j>=0)pv.b[j]=Math.max(0,pv.b[j]-1);const dc=Math.hypot(n[0]-cam.x,n[1]-cam.y);snd('hit',clamp(1-dc/600,0,1)*.6)}}
+   if(zom&&grid[ti]===7&&boardsAt(ti)>0&&dd<52){e.tear=(e.tear||0)+dt*(nt.boss?3:1);if(e.tear>=1.1){e.tear=0;const j=ZBR.indexOf(ti);if(j>=0)pv.b[j]=Math.max(0,pv.b[j]-1);const dc=Math.hypot(n[0]-cam.x,n[1]-cam.y);snd('hit',clamp(1-dc/600,0,1)*.6)}}
    else if(dd<12)e.path.shift();else{mx=dx/dd;my=dy/dd}}
   else if(clear){mx=Math.cos(ta);my=Math.sin(ta)}
  }
@@ -3662,7 +3665,7 @@ function pveClient(dt){
  }
  // the area name shows for a moment when you walk in
  if(zom&&ZAREA&&me.al){const ai=ZAREA[Math.floor(me.y/T)*MW+Math.floor(me.x/T)];if(ai!==255&&ai!==zAI){zAI=ai;zAN=ZAR[ai].nm;zAT=2.2}
-  if(pv.st==='fight'&&zHB!==pv.wv&&zHot(me.x,me.y)>=.7){zHB=pv.wv;banner('Stay too long and they break in faster',2.8)}}
+  }
  // Delve: a chamber's name shows for a moment when you walk in
  if(!zom&&G.map===97&&DL&&DL.sp&&me.al){const tx=Math.floor(me.x/T),ty=Math.floor(me.y/T),k=DL.sp.findIndex(q=>tx>q.x0&&tx<q.x1&&ty>q.y0&&ty<q.y1);if(k>=0&&k!==zAI){zAI=k;zAN=DL.sp[k].nm;zAT=2.2}else if(k<0)zAI=-1}zAT-=dt;
  // what can I use from here?
@@ -3711,7 +3714,7 @@ function pveDraw(tm,s){
  pvLb.length=0;
  // Zombies machine and door labels are pills drawn above the fog (pveTop); elsewhere plain text
  const nm=(P,st,t,c,dy,rg=150,ctr)=>{if(!zom)return nl(P.x,P.y,t,c,dy,rg);if(Math.hypot(P.x-me.x,P.y-me.y)<rg)pvLb.push({x:st.wl&&!ctr?(st.wl[0]+.5)*T:P.x,y:st.wl&&!ctr?(st.wl[1]+.5)*T:P.y,t,c,ctr})};
- if(zom)ZBR.forEach((i,j)=>{if(grid[i]!==7)return;winPlanks(C,i%MW,i/MW|0,pv.b[j]||0)});
+ if(zom)ZBR.forEach((i,j)=>{if(grid[i]===7)winPlanks(C,i%MW,i/MW|0,pv.b[j]||0);else if(grid[i]===9)winPlanks(C,i%MW,i/MW|0,5)});
  if(!zom&&G.map===97&&DL&&DL.trader){const t=DL.trader;
   // the trader's stall: a rug, an awning and a lantern
   C.fillStyle='rgba(120,60,30,.55)';rrect(t.x-T*1.9,t.y-T*.75,T*3.8,T*1.5,10);C.fill();C.strokeStyle='rgba(255,209,102,.35)';C.lineWidth=2;C.stroke();
@@ -3719,9 +3722,7 @@ function pveDraw(tm,s){
   C.fillStyle=`rgba(255,209,102,${.25+.1*Math.sin(tm*3)})`;C.beginPath();C.arc(t.x+T*1.95,t.y-T*.9,12,0,2*PI);C.fill();C.fillStyle='#ffd166';C.beginPath();C.arc(t.x+T*1.95,t.y-T*.9,4,0,2*PI);C.fill();
   nl(t.x,t.y,'TRADER','#ffd166',-62,190)}
  if(zom){
-  // windows where someone has stayed too long glow red: the dead break in faster there
-  if(pv.ht)ZBR.forEach(i=>{const h=(pv.ht[ZWA.get(i)]|0)/100;if(h<.4||grid[i]!==7)return;C.fillStyle=`rgba(255,70,50,${(h-.3)*.5*(.7+.3*Math.sin(tm*6))})`;C.fillRect((i%MW)*T-6,(i/MW|0)*T-6,T+12,T+12)});
-  for(const s of ZSHT)if(grid[s.tiles[0]]===8){glyph(s.x,s.y,'#ffd166',()=>{C.globalAlpha=.8;C.beginPath();C.moveTo(3,-12);C.lineTo(-7,2);C.lineTo(0,2);C.lineTo(-3,12);C.lineTo(7,-2);C.lineTo(0,-2);C.closePath();C.fill();C.globalAlpha=1});nl(s.x,s.y,pv.pw?'SHUTTER OPENS WHEN BOTH SIDES ARE OPEN':'SHORTCUT · NEEDS POWER','#ffd166',-34,150)}}
+  for(const s of ZSHT)if(grid[s.tiles[0]]===8){glyph(s.x,s.y,'#ffd166',()=>{C.globalAlpha=.8;C.beginPath();C.moveTo(3,-12);C.lineTo(-7,2);C.lineTo(0,2);C.lineTo(-3,12);C.lineTo(7,-2);C.lineTo(0,-2);C.closePath();C.fill();C.globalAlpha=1});nl(s.x,s.y,pv.pw?'OPENS WHEN BOTH ROOMS ARE OPEN':'SHORTCUT · NEEDS POWER','#ffd166',-34,150)}}
  ZST.forEach((st,i)=>{
   if(st.t==='cache'){const d=DCACHE[st.k],used=(pv.ca&&pv.ca[myId]|0)&(1<<st.j),c=used?'#5d6b62':d[1];
    // a small strapped box (a bigger one for a stash), its band in the cache's colour; empty and open once taken
@@ -4101,7 +4102,7 @@ $('rmDv').onclick=()=>dvOpen();
 $('rmStart').onclick=()=>{if(isHost&&G&&G.lob){initAudio();G=newG(G)}};
 $('rmLeave').onclick=()=>leave();
 const PAGES_URL='https://sheetghostdev.github.io/Blind-Corner/';
-function inviteUrl(code){let b=PAGES_URL;try{const l=location;if(!IS_APP&&!(window.claude&&window.claude.use)&&/^https?:$/.test(l.protocol)&&l.hostname&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(l.hostname))b=l.origin+l.pathname.replace(/[^\/]*$/,'')}catch(e){}return b+'?r='+code}
+function inviteUrl(code){let b=PAGES_URL;try{const l=location;if(!IS_APP&&!(window.claude&&window.claude.use)&&/^https?:$/.test(l.protocol)&&/\.github\.io$/.test(l.hostname))b=l.origin+l.pathname.replace(/[^\/]*$/,'')}catch(e){}return b+'?r='+code}
 $('rmInv').onclick=()=>shareText(`Join my Blind Corner room: ${inviteUrl(S.room)} It opens in the browser on any phone or computer, nothing to install. Room code: ${S.room}`);
 function shareText(t){
  try{if(window.BCNative&&window.BCNative.share){window.BCNative.share(t);return}}catch(e){}
@@ -4606,11 +4607,11 @@ tapBtn('useB',()=>useNow(),0);tapBtn('swapB',()=>swapGun(me),0);tapBtn('dashB',(
 function tuneText(){return 'Blind Corner control tuning: Turn style = '+(TU.aimMode?'Hold stick':'Swipe')+' (aimMode:'+TU.aimMode+'); '+TUNE_INFO.map(([k,l,,,,f])=>`${l} = ${f(TU[k])} (${k}:${+TU[k].toFixed(3)})`).join('; ')}
 let tBlkA=0;
 function tuneUI(){
- $('tList').innerHTML=`<div><span class="l" style="margin:0">Turn style</span><div class="seg" id="tAim"><button data-v="0" aria-pressed="${TU.aimMode===0}">Swipe to turn</button><button data-v="1" aria-pressed="${TU.aimMode===1}">Hold stick</button></div></div>`+TUNE_INFO.filter(t=>DEV||!t[6]).map(([k,l,mn,mx,st,f,lk])=>`<label for="t-${k}">${l}${lk?' (dev)':''}<span id="tv-${k}">${f(TU[k])}</span></label><input type="range" id="t-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${TU[k]}">`).map(x=>`<div>${x}</div>`).join('')+`<div><span class="l" style="margin:0">Graphics</span><div class="seg" id="tGfx"><button data-v="1" aria-pressed="${S.gfx!==0}">High</button><button data-v="0" aria-pressed="${S.gfx===0}">Low · faster</button></div></div><div><span class="l" style="margin:0">Hide bad words in chat</span><div class="seg" id="tFlt"><button data-v="1" aria-pressed="${S.flt!==0}">On</button><button data-v="0" aria-pressed="${S.flt===0}">Off</button></div></div>`+(BLK.length?`<div><span class="l" style="margin:0">Blocked players: ${BLK.length}</span><div class="seg" id="tBlk"><button>${tBlkA?'Tap again to unblock all':'Unblock all'}</button></div></div>`:'');
+ $('tList').innerHTML=(TOUCHY?`<div><span class="l" style="margin:0">Turn style</span><div class="seg" id="tAim"><button data-v="0" aria-pressed="${TU.aimMode===0}">Swipe to turn</button><button data-v="1" aria-pressed="${TU.aimMode===1}">Hold stick</button></div></div>`:'')+TUNE_INFO.filter(t=>(DEV||!t[6])&&(TOUCHY?t[0]!=='mouseSens':!/^(swipeSens|holdRate|aimDead|moveDead|stickSize)$/.test(t[0]))).map(([k,l,mn,mx,st,f,lk])=>`<label for="t-${k}">${l}${lk?' (dev)':''}<span id="tv-${k}">${f(TU[k])}</span></label><input type="range" id="t-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${TU[k]}">`).map(x=>`<div>${x}</div>`).join('')+`<div><span class="l" style="margin:0">Graphics</span><div class="seg" id="tGfx"><button data-v="1" aria-pressed="${S.gfx!==0}">High</button><button data-v="0" aria-pressed="${S.gfx===0}">Low · faster</button></div></div><div><span class="l" style="margin:0">Hide bad words in chat</span><div class="seg" id="tFlt"><button data-v="1" aria-pressed="${S.flt!==0}">On</button><button data-v="0" aria-pressed="${S.flt===0}">Off</button></div></div>`+(BLK.length?`<div><span class="l" style="margin:0">Blocked players: ${BLK.length}</span><div class="seg" id="tBlk"><button>${tBlkA?'Tap again to unblock all':'Unblock all'}</button></div></div>`:'');
 }
 $('tList').onclick=e=>{const b=e.target.closest('#tAim button');if(b){TU.aimMode=+b.dataset.v;saveTU();tuneUI()}const g=e.target.closest('#tGfx button');if(g){S.gfx=+g.dataset.v;saveS();tuneUI()}const f=e.target.closest('#tFlt button');if(f){S.flt=+f.dataset.v;saveS();tuneUI()}if(e.target.closest('#tBlk button')){if(tBlkA){BLK=[];saveBlk();tBlkA=0;toast('Nobody is blocked now')}else{tBlkA=1;setTimeout(()=>{if(tBlkA){tBlkA=0;if(!$('tune').hidden)tuneUI()}},4000)}tuneUI()}};
 $('tList').oninput=e=>{const k=e.target.dataset.k;if(!k)return;TU[k]=+e.target.value;$('tv-'+k).textContent=TUNE_INFO.find(t=>t[0]===k)[5](TU[k]);saveTU()};
-const openTune=()=>{tuneUI();$('tOut').textContent=TOUCHY?TOUT:'W A S D moves (hold Shift to walk quietly). Hold the mouse and drag to turn, or use the left and right arrows. Your gun fires by itself. Space: ability. E: use. Q: swap gun. R: reload. F: ping.';ovOpen('tune')},TOUT=$('tOut').textContent;
+const openTune=()=>{tuneUI();$('tOut').textContent=TOUCHY?TOUT:'W A S D moves (hold Shift to walk quietly). Move the mouse to turn. Your gun fires by itself. Space or right click: ability. E: use. Q or mouse wheel: swap gun. R: reload. F: ping. Esc: menu.';ovOpen('tune')},TOUT=$('tOut').textContent;
 $('tuneL').onclick=openTune;$('tuneB').onclick=()=>{for(const k of ['L','R'])sticks[k]=null;openTune()};
 $('tClose').onclick=()=>{$('tune').hidden=true};
 $('tReset').onclick=()=>{TU={...TUNE_DEF};saveTU();tuneUI()};
@@ -4625,8 +4626,10 @@ $('tCopy').onclick=()=>{const t=tuneText();let how='';
 // Each beat has one short line, one thing to do, and moves on only when the player does it.
 const TUTW=22,TUTH=26,TUT={on:0,b:-1,t:0,ok:0,z:null,done:0,ab0:0,redo:0};
 let TOUCHY=matchMedia('(pointer:coarse)').matches;// which wording to show: follows whatever the player last used
-addEventListener('pointerdown',e=>{TOUCHY=e.pointerType!=='mouse'},true);
-addEventListener('keydown',e=>{if(/^(Key[WASDEQ]|Arrow|Space)/.test(e.code)&&e.target.tagName!=='INPUT')TOUCHY=false},true);
+addEventListener('pointerdown',e=>{TOUCHY=e.pointerType!=='mouse';pcCls()},true);
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&TOUCHY){TOUCHY=false;pcCls()}},true);
+const pcCls=()=>document.body.classList.toggle('pc',!TOUCHY);pcCls();
+addEventListener('keydown',e=>{if(/^(Key[WASDEQ]|Arrow|Space)/.test(e.code)&&e.target.tagName!=='INPUT'){TOUCHY=false;pcCls()}},true);
 const tutC=(x,y)=>({x:(x+.5)*T,y:(y+.5)*T});
 function tutRows(){
  const g=Array.from({length:TUTH},()=>Array(TUTW).fill('#')),B=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g[y][x]=c};
@@ -4644,7 +4647,7 @@ function tutZ(x,y,still){const e=addNpc('w',x,y,0);e.still=still;e.a=Math.atan2(
 const tutFar=()=>!!(TUT.z&&TUT.z.al&&Math.hypot(TUT.z.x-me.x,TUT.z.y-me.y)>WP[me.w].rng*.92);
 const TBEAT=[
  {txt:t=>t?'Left thumb: walk to the ring':'W A S D: walk to the ring',hl:()=>'L',at:()=>tutC(5,19),go(){me.a=me.aimT=-PI/2;me.abCd=0},ok:()=>Math.hypot(me.x-tutC(5,19).x,me.y-tutC(5,19).y)<34},
- {txt:t=>t?'Right thumb: turn to find the zombie':'Hold the mouse and drag: find the zombie',hl:()=>'R',go(){const p=Math.cos(me.a)>.5?[2.4,20]:[9,19];TUT.z=tutZ((p[0]+.5)*T,(p[1]+.5)*T,1e9)},ok:()=>!TUT.z.al||TUT.z.vis},
+ {txt:t=>t?'Right thumb: turn to find the zombie':'Move the mouse: find the zombie',hl:()=>'R',go(){const p=Math.cos(me.a)>.5?[2.4,20]:[9,19];TUT.z=tutZ((p[0]+.5)*T,(p[1]+.5)*T,1e9)},ok:()=>!TUT.z.al||TUT.z.vis},
  {txt:()=>tutFar()?'Too far. Walk closer to it':'Point at it. Your gun fires by itself',hl:t=>tutFar()?'L':TUT.z&&TUT.z.al&&!inGun(me,TUT.z)?'R':'',ok:()=>!TUT.z.al&&TUT.t>1.6},
  {txt:()=>'The door is open. Walk through',hl:()=>'L',at:()=>tutC(6,12),go(){tutOpen(0)},ok:()=>Math.hypot(me.x-tutC(6,12).x,me.y-tutC(6,12).y)<40},
  // the next one comes from wherever the player is not looking
@@ -4698,7 +4701,7 @@ function helpTick(dt){// from hud(), ten times a second
   const sk=$('tutSk');sk.hidden=false;const sp=freeSpot(76,44,[[SW-50,34],[SW-50,90],[50,90],[SW-50,SH/2],[50,SH/2]],rs);putAt(sk,sp);rs.push(boxOf(sp,76,44));
   const B=TBEAT[TUT.b],good=TUT.ok>0;helpShow(B.txt(TOUCHY),good,1);const tb=$('tipB'),w=tb.offsetWidth,h=tb.offsetHeight,tp=freeSpot(w,h,[[SW/2,75],[SW/2,84],[SW/2,96],[SW/2,120],[SW*.3,84],[SW*.7,84],[SW*.3,120],[SW*.7,120],[SW*.3,28],[SW*.7,28],[SW*.28,150],[SW*.72,150],[SW/2,150],[SW*.28,SH*.92],[SW*.72,SH*.92],[SW/2,SH*.92]],rs);putAt(tb,tp);rs.push(boxOf(tp,w,h));if(B.at){const c=B.at();rs.push(boxOf(toScr(c.x,c.y),60,60))}
   const hl=good?'':B.hl();helpHl(hl);
-  for(const k of ['L','R']){const el=$('th'+k);const on=hl===k&&!sticks[k]&&!(k==='R'&&mouse.down);el.hidden=!on;if(!on)continue;el.classList.toggle('key',!TOUCHY);
+  for(const k of ['L','R']){const el=$('th'+k);const on=hl===k&&!sticks[k];el.hidden=!on;if(!on)continue;el.classList.toggle('key',!TOUCHY);
    const x0=k==='L'?.17:.8;putAt(el,freeSpot(120,96,[[SW*x0,SH*.62],[SW*x0,SH*.5],[SW*(k==='L'?.27:.68),SH*.6],[SW*(k==='L'?.25:.7),SH*.42],[SW*x0,SH*.78],[SW*x0,SH*.38],[SW*(k==='L'?.3:.66),SH*.76]],rs))}
   return}
  if(!running||!HP.first||!G||!G.pv||!PVE()||G.over||PAUSED||LY.on||CD.open||boardOpen||!me.al||!$('tune').hidden){helpHide();return}
@@ -4970,6 +4973,34 @@ function leave(){
  $('hud').hidden=true;$('dead').hidden=true;$('over').hidden=true;$('chatBox').hidden=true;$('room').hidden=true;inLobby=false;$('hud').classList.remove('inlob');scrNow='home';$('lob').hidden=false;$('lob').style.display='';lobbyUI();
 }
 
+// ---------- mouse on a computer: the game takes the pointer while you play and gives it back for every menu ----------
+const MG={self:false,ask:0,fail:false,want:false};
+// nothing on screen that needs a click
+function mouseWant(){
+ if(!running||TOUCHY||!me||PAUSED||LY.on||CD.open||boardOpen||(G&&(G.over||G.lob)))return false;
+ for(const id of ['lob','over','dead','room','chatBox','pause','tune','cards','dvs','match','edit','qm','tutEnd']){const el=$(id);if(el&&!el.hidden&&el.offsetWidth)return false}
+ return true}
+function mouseGrab(click){
+ if(!cv.requestPointerLock||document.pointerLockElement===cv||!mouseWant())return;
+ MG.ask=performance.now();
+ try{const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{if(click)MG.fail=true})}catch(e){MG.fail=true}}
+document.addEventListener('pointerlockchange',()=>{
+ if(document.pointerLockElement===cv){MG.fail=false;MG.self=false;return}
+ mouse.use=false;
+ if(MG.self){MG.self=false;return}
+ // the player pressed Esc (or left the window): that is the menu key
+ if(mouseWant()){MG.esc=performance.now();openPause()}});
+document.addEventListener('pointerlockerror',()=>{MG.fail=true});
+function mouseTick(dt){
+ const w=mouseWant(),lk=document.pointerLockElement===cv;
+ if(!w&&lk){MG.self=true;document.exitPointerLock()}
+ else if(w&&!MG.want)mouseGrab(0);
+ MG.want=w;$('msH').hidden=!(w&&!lk&&cv.requestPointerLock&&!MG.fail&&performance.now()-MG.ask>700);
+ // no pointer lock here (some embedded pages forbid it): the pointer turns you as it moves, and keeps turning you at the edge of the window
+ if(w&&!lk&&mouse.use&&me.al){const s=mouse.x<=6?-1:mouse.x>=SW-7?1:0;if(s)me.aimT=(me.aimT??me.a)+s*170*PI/180*dt}}
+addEventListener('keydown',e=>{if(e.code!=='Escape'||!running||e.target.tagName==='INPUT'||performance.now()-(MG.esc||0)<350)return;
+ if(!$('pause').hidden&&$('tune').hidden){closePause();e.preventDefault()}else if(!$('tune').hidden)$('tClose').click();else if(mouseWant()){openPause();e.preventDefault()}});
+let whT=0;addEventListener('wheel',e=>{if(!mouseWant()||Math.abs(e.deltaY)<4)return;const t=performance.now();if(t-whT<220)return;whT=t;swapGun(me)},{passive:true});
 // ---------- iPhone Safari helpers ----------
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function a2hInit(){try{const el=$('a2h');if(!IOS||IS_APP||window.claude||navigator.standalone||matchMedia('(display-mode:standalone)').matches||!/Safari/.test(navigator.userAgent)||/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent)||localStorage.getItem('bc-a2h'))return;el.hidden=false;$('a2hX').onclick=()=>{el.hidden=true;try{localStorage.setItem('bc-a2h','1')}catch(e){}}}catch(e){}}
@@ -4986,7 +5017,7 @@ function start(d){if(d&&d.S&&typeof d.S==='object'){Object.assign(S,d.S);S.dd=0;
  a2hInit();layApply();
  genMap(20261216,3,'',1);
  let last=performance.now();
- const loop=t=>{const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;try{const hs=HSTOP>0&&!online;if(hs)HSTOP-=dt;if(running&&!((PAUSED||CD.open||TUT.done)&&!online))step(hs?dt*.15:dt);draw(dt);uiFrame(dt);banT-=dt;hudT-=dt;if(hudT<=0){hudT=.1;hud()}}catch(err){console.error(err)}requestAnimationFrame(loop)};
+ const loop=t=>{const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;try{const hs=HSTOP>0&&!online;if(hs)HSTOP-=dt;if(running&&!((PAUSED||CD.open||TUT.done)&&!online))step(hs?dt*.15:dt);draw(dt);uiFrame(dt);mouseTick(dt);banT-=dt;hudT-=dt;if(hudT<=0){hudT=.1;hud()}}catch(err){console.error(err)}requestAnimationFrame(loop)};
  requestAnimationFrame(loop);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
