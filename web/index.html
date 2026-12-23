@@ -434,7 +434,7 @@ input:focus{border-color:var(--acc);outline:none}
 #pause{z-index:16;background:rgba(5,9,7,.93)}
 .pbody{flex:1;min-height:0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px}
 .pcol{display:grid;gap:8px;align-content:start}
-.pcol .btn{width:100%;justify-content:flex-start}#psWarn{margin:0;font-size:11px;line-height:1.25;color:var(--gold)}
+.pcol .btn{width:100%;justify-content:flex-start}.pcol .btn span{display:grid;gap:1px;text-align:left;min-width:0}.pcol .btn b{font-weight:700}.pcol .btn small{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pcol .btn.two{padding:0 12px;letter-spacing:.02em;font-size:13px}.pcol .btn.pri small{color:inherit;opacity:.85}
 .ppan{min-height:0;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,rgba(23,36,30,.92),rgba(11,18,15,.92));border:1px solid var(--line2);border-radius:14px;padding:8px 10px;overflow:hidden}
 .ptabs{display:flex;gap:6px;flex:none}
 .pv{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
@@ -474,11 +474,11 @@ input:focus{border-color:var(--acc);outline:none}
 #board div.me{background:rgba(255,209,102,.08);border-radius:8px}
 #board div span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #board div span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
-#board button{background:#3a1d18;border:1px solid #6b2f25;border-radius:8px;font-size:12px;padding:0 6px;min-height:28px}
+#board button{background:#3a1d18;border:1px solid #6b2f25;border-radius:8px;font-size:12px;padding:0 6px;min-height:26px;margin:-2px 0}
 #overB [hidden]{display:none}
 .cst{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cst[hidden]{display:none}.cst div{display:flex;align-items:baseline;justify-content:center;gap:7px;border:1px solid var(--line2);border-radius:10px;background:rgba(0,0,0,.22);padding:5px 4px}.cst b{font-size:19px;line-height:1.1;color:var(--gold);white-space:nowrap}.cst span{font-size:12px;line-height:1.1;color:var(--mut)}
 #over.win{background:radial-gradient(90% 80% at 50% 30%,rgba(255,209,102,.22),rgba(6,10,8,.62))}#over.win .pan{border-color:var(--gold);box-shadow:0 0 44px rgba(255,209,102,.28)}#over.win #overT{color:var(--gold);font-size:28px}
-#overS{grid-column:1/-1;color:var(--mut);margin:0;font-size:12px}
+#overS{grid-column:1/-1;color:var(--mut);margin:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #overB{grid-column:1/-1;display:flex;gap:8px}
 #overB>*{flex:1;padding:0 8px}#overB .go{flex:1.6}.dp #overB{gap:6px}.dp #overB>*{padding:0 4px;font-size:12px;letter-spacing:.02em}#overDp[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
 </style>
@@ -529,7 +529,7 @@ input:focus{border-color:var(--acc);outline:none}
  <p class="hint"><b id="layNm"></b> <span id="layMsg"></span></p>
 </div>
 <div id="dead" hidden><div class="dh"><b id="deadT"></b><span id="deadH"></span><span id="deadS"></span></div><div id="deadP" aria-label="Loadout for your next life" hidden></div></div>
-<div id="over" hidden><div class="pan"><div class="oh"><h2 id="overT"></h2><span id="overN" hidden></span></div><div id="overC" class="cst" hidden></div><div id="board"></div><div id="overE" hidden></div><p id="overS"></p><div id="overB"><button class="go" id="overDp" hidden>Go deeper</button><button class="go" id="overRe">Rematch</button><button class="btn" id="overClose">Close</button><button class="btn" id="overChat">Chat</button><button class="btn" id="overPl" hidden>Players</button><button class="btn" id="overShare">Share score</button><button class="btn" id="overLob">Room lobby</button><button class="btn" id="overMenu">Leave</button></div></div></div>
+<div id="over" hidden><div class="pan"><div class="oh"><h2 id="overT"></h2><span id="overN" hidden></span></div><div id="overC" class="cst" hidden></div><div id="board"></div><div id="overE" hidden></div><p id="overS"></p><div id="overB"><button class="go" id="overDp" hidden>Go deeper</button><button class="go" id="overRe">Rematch</button><button class="btn" id="overClose">Close</button><button class="btn" id="overChat">Chat</button><button class="btn" id="overPl" hidden>Players</button><button class="btn" id="overShare">Share score</button><button class="btn" id="overLob">Back to room</button><button class="btn" id="overMenu">Leave</button></div></div></div>
 <style>
 /* playable intro and first-run help */
 #tipB{position:fixed;z-index:6;transform:translate(-50%,-50%);pointer-events:none;background:rgba(8,14,11,.9);border:2px solid var(--gold);border-radius:12px;color:var(--ink);font-weight:700;font-size:18px;line-height:1.2;padding:6px 16px;white-space:nowrap;text-shadow:none;box-shadow:0 4px 18px rgba(0,0,0,.5);transition:border-color .15s}
@@ -636,7 +636,7 @@ input:focus{border-color:var(--acc);outline:none}
 <div id="pause" class="ovl" hidden>
  <div class="hdr"><button class="bk" id="psX" aria-label="Resume"><svg><use href="#i-back"/></svg></button><h2 id="psT">Paused</h2><span class="sp"></span><span class="hint" id="psN"></span><span class="crd"><svg><use href="#i-coin"/></svg><span class="crn">0</span></span></div>
  <div class="pbody">
-  <div class="pcol"><button class="btn pri" id="psRes"><svg class="ic"><use href="#i-play"/></svg>Resume</button><button class="btn" id="psSc">Scores</button><button class="btn" id="psCtl"><svg class="ic"><use href="#i-ctl"/></svg>Controls</button><button class="btn" id="psLeave"><svg class="ic"><use href="#i-join"/></svg>Leave match</button><p class="hint" id="psWarn" hidden></p></div>
+  <div class="pcol"><button class="btn pri" id="psRes"><svg class="ic"><use href="#i-play"/></svg>Resume</button><button class="btn" id="psSc">Scores</button><button class="btn" id="psCtl"><svg class="ic"><use href="#i-ctl"/></svg>Controls</button><button class="btn" id="psRoom" hidden></button><button class="btn" id="psLeave"></button></div>
   <div class="ppan"><div class="ptabs" id="psTabs" role="tablist"></div><div class="pv" id="psV"></div></div>
  </div>
 </div>
@@ -653,6 +653,8 @@ input:focus{border-color:var(--acc);outline:none}
 #rmList div{display:flex;justify-content:space-between;gap:6px;padding:5px 8px;border-bottom:1px solid var(--line2);font-size:14px;font-weight:600}
 .rb{text-align:left;width:100%;min-height:44px;padding:0 12px;overflow:hidden;text-overflow:ellipsis}
 #rmHost{gap:6px}
+#rmNote{margin:0 0 6px;font-size:13px;line-height:1.25;font-weight:700;color:var(--gold)}#rmWho{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--ink)}
+.inlob #ban,.inlob #useB,.inlob #swapB,.inlob #noise,.inlob #pop{display:none}
 #rot{position:fixed;inset:0;z-index:20;display:none;place-items:center;text-align:center;padding:24px;background:var(--bg)}
 #rot b{font-size:28px;display:block;margin-bottom:6px}
 #rot svg{width:90px;height:90px;margin:0 auto 12px;display:block}
@@ -702,13 +704,14 @@ input:focus{border-color:var(--acc);outline:none}
  <div class="pg2">
   <div class="col"><div id="rmList"></div><button class="sb rb" id="rmTeam" hidden></button><button class="sb rb" id="rmDv" hidden></button><p class="hint">Tap Invite to send a link. Your friends tap it and tap Join. The code is in the title above.</p></div>
   <div>
+   <p id="rmNote" hidden></p>
    <div id="rmHost" class="col">
     <button class="sb rb" id="rmMode"></button>
     <div class="row"><button class="sb rb" id="rmMap" style="flex:1.3"></button><button class="sb rb" id="rmMu" style="flex:1"></button></div>
     <div class="row"><div class="step"><button id="rmBm" aria-label="Fewer bots">−</button><span id="rmBn"></span><button id="rmBp" aria-label="More bots">+</button></div><button class="sb rb" id="rmDf" style="flex:1"></button></div>
     <button class="go" id="rmStart">Start match</button>
    </div>
-   <div id="rmWait" hidden><p class="hint" id="rmInfo" style="font-size:14px"></p></div>
+   <div id="rmWait" hidden><p id="rmWho"></p><p class="hint" id="rmInfo" style="font-size:14px"></p></div>
   </div>
  </div>
 </div></div>
@@ -1295,7 +1298,8 @@ function maxH(e){return isHunter(e)?110+95*Math.max(1,humans().length-1):e.perk=
 const VO=[VIS,{fov:80,rng:VIS.rng*1.18},{fov:VIS.fov,rng:VIS.rng*.62},{fov:80,rng:VIS.rng*1.18*.62},{fov:VIS.fov/2,rng:VIS.rng},{fov:VIS.fov/2,rng:VIS.rng*.62}];
 function visOf(e){return VO[G&&G.mu==='dark'?(e.dzT>0?5:2):e.dzT>0?4:0]}
 const muSpd=()=>G&&G.mu==='fast'?1.25:1;
-let inLobby=false;
+let inLobby=false,LG=null;// LG: the match this phone last saw running, so it knows what the room screen came after
+const RN={why:'',t:'',u:0};// room screen note: why = why we are here (stays), t = a passing line until u
 const gunRng=e=>Math.min((WP[e.w]||WP.rifle).rng,visOf(e).rng)*(e.mod==='sil'||e.mod==='chk'?.85:1);
 const gFov=e=>(WP[e.w]||WP.rifle).fov*(e.mod==='chk'?1.5:1);
 const score=id=>PVE()?((G.pv&&G.pv.k[id])||0):(STATS.K[id]||0)+(STATS.B[id]||0);
@@ -2014,6 +2018,9 @@ function onPeers(ch){
   if(ho&&Array.isArray(pr.z)&&!isHost)for(const o of pr.z.slice(0,40))upNpc(o,st);
   if(Array.isArray(pr.s)&&G)for(const s of pr.s.slice(0,12))if(shotOk(s,pr.id,ho))recvShot(s);
  }
+ // inside Claude the host is the earliest joiner, by each phone's own clock (jt). A phone that is still joining puts itself behind everybody who is already there,
+ // so a late joiner with a slow clock cannot take a running room over (it used to, and threw everyone out of their match)
+ if(joinT>0&&!(nr&&nr.hub))for(const p of others)if(p.jt<1e14&&p.jt>=joinedAt)joinedAt=p.jt+1;
  peerData=others;elect();
  for(const [id,e] of ents)if(!e.own&&e.seen!==st&&!(nr&&nr.waits&&nr.waits(id))){if(e.npc&&e.al)npcGore(e);ents.delete(id)}
 
@@ -2021,10 +2028,14 @@ function onPeers(ch){
 }
 function elect(){
  let best={id:myId,jt:joinedAt};for(const p of peerData)if(p.jt<best.jt||(p.jt===best.jt&&p.id<best.id))best=p;
- const hb=nr&&nr.hub?nr.hub():null;hostId=hb===null?best.id:hb;const was=isHost;isHost=hostId===myId;hostName=isHost?'You':(peerData.find(p=>p.id===hostId)?.n||'?');
+ const hb=nr&&nr.hub?nr.hub():null,oh=hostId;hostId=hb===null?best.id:hb;const was=isHost;isHost=hostId===myId;hostName=isHost?'You':(peerData.find(p=>p.id===hostId)?.n||'?');
  if(was&&!isHost){for(const b of [...bots,...npcs])ents.delete(b.id);bots=[];npcs=[]}
- if(!was&&isHost)hostTakeover()
+ if(!was&&isHost){hostAdopt();hostTakeover()}
+ // private room: the host is somebody else now and the old one is gone. Say who, so nobody wonders why the buttons changed
+ if(oh&&oh!==hostId&&oh!==myId&&online&&!QR&&running&&G&&joinT<=0&&!peerData.some(p=>p.id===oh)){const n=names.get(oh)||'The host';banner(isHost?n+' left. You are the host now':hostName==='?'?n+' left':n+' left. '+hostName+' is the host now',5)}
 }
+// a new host carries on with what the room was set to, not with whatever he last played on his own: the mode, and on the room screen (or in a versus match) the bots too
+function hostAdopt(){if(!online||QR||!G||!running)return;S.mode=modeOk(G.m);if(G.lob||!PVE()){S.bots=clamp(G.bots|0,0,6);S.df=[0,1,2].includes(G.df)?G.df:1}if(G.lob)S.mu=G.muS==='off'?'off':'rand'}
 function entOut(e){return{i:e.id,n:e.n,c:e.c,x:Math.round(e.x),y:Math.round(e.y),a:+e.a.toFixed(2),h:Math.round(e.h),mh:e.mh,r:Math.round(e.ar),w:e.w,al:e.al?1:0,p:e.prot>0?1:0,b:e.bot?1:0,kb:e.kb,bb:e.bb,st:e.st,hr:e.hero,tr:e.tr,kf:e.kf,sp:e.sp,pt:e.pet,rk:e.rk,ch:e.chat,ht:e.hat,sk:e.skin,tc:e.tcr,pn:e.pn,sd:e.side,pk:e.perk,ck:e.ck?1:0,au:e.au,wl:e.wl,dn:e.dn?1:0,rv:+(e.rv||0).toFixed(1),dt:Math.ceil(e.dnT||0),ab:e.ab||0,sh:e.shT>0?1:0,sw:e.slowT>0?1:0,bn:e.burnT>0?1:0,tb:e.tbT>0?1:0,pt:e===me?pvTook:0,dw:e===me&&G&&G.pv&&pvWay>=0?G.pv.wv*4+pvWay+1:0,pe:e.pet,dv:dvOut(e)||undefined,pf:pkBits(e)||undefined,mk:e.mkT>0?e.mkBy:undefined,bz:e.bz||undefined,...entAb(e),...cosOut(e)}}
 // ability and aim extras, only while they matter: ap = where the last ability landed, dc = my decoy, ln = Longshot aim laser [charge 0-9, angle*100]
 function entAb(e){const o={};if(e.ap)o.ap=e.ap;const d=decoys.find(q=>q.o===e.id&&q.own);if(d)o.dc=[Math.round(d.x),Math.round(d.y),Math.round(d.a*100)];const wp=WP[e.w];if(wp&&wp.aim&&e.aimC>0&&e.al)o.ln=[Math.ceil(e.aimC/wp.aim*9),Math.round((e.aimA??e.a)*100)];return o}
@@ -2063,10 +2074,10 @@ function step(dt){
  // room lobby: everyone waits here until the host starts the match
  if(G.lob){
   if(isHost)lobbySync(G);
-  if(!inLobby){inLobby=true;for(const b of bots)ents.delete(b.id);bots=[];me.al=0;me.dn=0;bul=[];zones=[];parts=[];fx=[];steps=[];curMid=-1;boardOpen=false;$('dead').hidden=true;$('over').hidden=true}
+  if(!inLobby){inLobby=true;roomEnter();for(const b of bots)ents.delete(b.id);bots=[];me.al=0;me.dn=0;bul=[];zones=[];parts=[];fx=[];steps=[];curMid=-1;boardOpen=false;$('dead').hidden=true;$('over').hidden=true}
   for(const f of feed)f.t-=dt;feed=feed.filter(f=>f.t>0);
   publish();return}
- inLobby=false;
+ inLobby=false;LG=G;RN.why='';
  if(G.mid!==curMid)onNewMatch();else if(mapKey!==gKey(G)){if(PVE())onFloor();else onNewMatch()}
  if(Array.isArray(G.cd)&&G.cd.length>cratesApplied)applyCrates();
  STATS=stats();
@@ -5487,7 +5498,7 @@ MONS.u=M=>MONS.Q(M);// the nest queen wears the Matron's shape
 
 // ---------- HUD ----------
 let boardOpen=false;
-function banner(t,secs){$('ban').textContent=t;banT=secs}
+function banner(t,secs){$('ban').textContent=t;banT=secs;if(running&&G&&G.lob){RN.t=t;RN.u=performance.now()+secs*1000}}// on the room screen the line shows in the panel (#rmNote): the banner itself is behind it
 function fmt(t){t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 function leader(val){let bi=null,bk=-1;for(const e of ents.values()){const k=val(e.id);if(k>bk){bk=k;bi=e.id}}return[bi,Math.max(0,bk)]}
 function showChat(e,t){e.chatTxt=t;e.chatT=4.5;feed.unshift({t:6,txt:(e.id===myId?'You':e.n)+': '+t,chat:1});feed.length=Math.min(feed.length,5);snd('chat',.5)}
@@ -5549,7 +5560,7 @@ function hud(){
   const E=$('overE'),mine=fin&&END&&END.mid===ovK();E.hidden=!mine;$('over').classList.toggle('fin',mine);$('over').classList.toggle('win',fin&&G.over.w==='win');$('overN').hidden=!(mine&&END.rec);if(mine)$('overN').textContent=END.rec;
   $('overC').hidden=!(mine&&DELV());
   if(mine&&E._k!==ovK()){E._k=ovK();E.innerHTML=endHtml();if(DELV())$('overC').innerHTML=chamStats();updCr();requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('endBar');if(b)b.style.width=b.dataset.w+'%'}))}
-  $('overS').textContent=!fin?'':(awards()+(online?(isHost?'Next match in ':'The host can start a rematch. Next match in ')+Math.max(0,Math.ceil(G.ot))+'s':'')).trim();$('overS').hidden=!$('overS').textContent;
+  $('overS').textContent=!fin?'':((online?(isHost||QR?'Next match in ':(hostName==='?'?'The host':hostName)+' is the host. Next match in ')+Math.max(0,Math.ceil(G.ot))+'s. ':'')+awards()).trim();$('overS').hidden=!$('overS').textContent;
   {const w=fin&&wonNow(),b=$('overDp'),all=humans().length,n=w?deepN():0;b.hidden=!w;$('over').classList.toggle('dp',w);if(w){const t=all<2?'Go deeper':(pvWay===0?'Waiting':'Go deeper')+(n?' '+n+'/'+all:'');if(b.textContent!==t)b.textContent=t;b.setAttribute('aria-pressed',pvWay===0)}}
   $('overShare').hidden=!(fin&&G.dd);$('overClose').hidden=fin;$('overRe').hidden=!(fin&&isHost);$('overLob').hidden=!(fin&&isHost&&online&&!QR);$('overChat').hidden=!online;$('overPl').hidden=!online;$('overPl').disabled=!crowd().length;
  }else $('over').hidden=true;
@@ -5561,7 +5572,7 @@ $('overClose').onclick=()=>{boardOpen=false};
 $('overRe').onclick=()=>{if(isHost&&G&&G.over){reNow=1;G.ot=0}};
 $('overDp').onclick=()=>{if(wonNow()){pvWay=pvWay===0&&humans().length>1?-1:0;snd('chat',.3)}};
 const ovK=()=>G.mid+'/'+(G.pv&&G.pv.bk?1:0);// a run that goes on after the win ends twice
-$('overLob').onclick=()=>{if(isHost&&online&&G)G=newLobby(G)};
+$('overLob').onclick=()=>{if(isHost&&online&&!QR&&G&&!G.lob)G=newLobby(G)};
 function awards(){
  if(PVE())return '';
  const es=[...ents.values()];if(es.length<2)return'';const {K,D}=STATS;let mvp=es[0],bag=es[0];
@@ -5571,6 +5582,22 @@ function awards(){
  return t;
 }
 // ---------- room lobby ----------
+// THE ROOM IS THE GROUP'S HOME. The host can bring everybody back here at any time (pause menu, or the end screen); nobody has to join again.
+// Nothing travels for this: every phone sees the host's state change from a match to the room (G.lob) and works out the rest itself, so old builds simply land in the room.
+// roomEnter runs once on every phone when the room screen comes up. LG = the match that was on (null = just joined).
+function roomEnter(){const g=LG,cut=!!(g&&!g.over&&!g.tut);LG=null;RN.t='';RN.why='';
+ for(const [id,e] of ents)if(e.npc)ents.delete(id);npcs=[];decoys=[];spec=null;replay=null;killPop=0;hudT=0;if(CD.open)cardsClose();closePause();helpHide();
+ if(g&&online){const rec=cut?matchCut(g):'';RN.why=(isHost?(peerData.length?'You brought everyone back.':'Back in the room.')+' Pick a mode and start.':hostName+' brought everyone back to the room.')+(rec?' '+rec+'.':'');snd('horn',.4)}
+ ctFlush(1)}
+// a match cut short by the host: no end screen and no match bonus (start-and-stop would pay), no win or loss counted. What you earned on the way is yours already
+// (kills, challenges, feats), and what you reached still counts as a record: Zombies wave, Delve floor and rooms, the daily result, most kills. Returns a line when a record fell
+function matchCut(g){const now=G;let rec='';G=g;
+ try{const old=endOld(),k=endK(),pv=PVE()?g.pv:null;
+  if(k>old.k){P.bk[bestK()]=k;if(old.k&&!pv)rec='New record: '+pl(k,'kill')}
+  if(pv&&g.m==='zom'&&pv.wv>1&&pv.wv>old.b){P.best.zom=pv.wv;rec=(old.b?'New record: wave ':'First record: wave ')+pv.wv}
+  if(pv&&g.m==='delve'&&pv.fl&&(pv.cc|0)>0){if(!(P.best.delve>=pv.fl))P.best.delve=pv.fl;rec=chamEnd(false).rec;if(g.dd){const d=dayStr(),v=runV(pv);if(!(P.dd[d]>=v))P.dd[d]=v}}
+  saveP()}catch(e){console.error(e)}
+ G=now;return rec}
 const mapOpts=()=>['auto'].concat(MAPN.map((n,i)=>String(i))).concat(P.maps.map((m,i)=>'c'+i));
 function roomTick(){
  const n=peerData.length+1;$('rmT').textContent=`Room ${S.room} · ${n} player${n>1?'s':''}`;
@@ -5581,8 +5608,9 @@ function roomTick(){
  $('rmTeam').hidden=!sq;$('rmTeam').textContent='My team: '+(S.tp===0?'Blue':S.tp===1?'Red':'Auto');$('rmTeam').style.color=S.tp===0||S.tp===1?TEAMC[S.tp]:'';
  {const dl=(isHost?S.mode:G.m)==='delve',b=$('rmDv');b.hidden=!dl;b.nextElementSibling.hidden=dl&&n>4;if(dl){const t='You: '+dvSum()+(P.dv.nw.length?' · new':'');if(b.textContent!==t)b.textContent=t}}
  $('rmHost').hidden=!isHost;$('rmWait').hidden=isHost;
+ {const nt=$('rmNote'),t=performance.now()<RN.u?RN.t:RN.why;nt.hidden=!t;if(nt.textContent!==t)nt.textContent=t}
  if(isHost){const pve=S.mode==='zom'||S.mode==='delve';$('rmMap').hidden=$('rmMu').hidden=pve;$('rmBm').parentNode.parentNode.hidden=pve;$('rmMode').textContent='Mode: '+MODES[S.mode].nm;$('rmMap').textContent='Map: '+mapLabel();$('rmBn').textContent=S.bots+' bot'+(S.bots===1?'':'s');$('rmDf').textContent='Bots: '+DFN[S.df];$('rmMu').textContent='Twists: '+(S.mu==='off'?'Off':'On')}
- else $('rmInfo').textContent=`${hostName} is setting up the match. ${MODES[G.m].nm}${PVE()?'':` · map: ${G.mapL||'Rotate'} · ${G.bots} bot${G.bots===1?'':'s'} (${DFN[G.df]}) · twists ${G.muS==='off'?'off':'on'}`}. ${MODES[G.m].d}`;
+ else{$('rmWho').textContent=hostName==='?'?'Waiting for the host':'Waiting for '+hostName+' to start';$('rmInfo').textContent=`${MODES[G.m].nm}${PVE()?'':` · map: ${G.mapL||'Rotate'} · ${G.bots} bot${G.bots===1?'':'s'} (${DFN[G.df]}) · twists ${G.muS==='off'?'off':'on'}`}. ${MODES[G.m].d}`}
 }
 const cyc=(arr,v)=>arr[(arr.indexOf(v)+1)%arr.length];
 $('rmMode').onclick=()=>{S.mode=cyc(MK,S.mode);saveS();roomTick()};
@@ -5867,8 +5895,8 @@ function showDead(){
 // ---- pause menu: resume, scores, controls, leave; my loadout, next life picker, Delve upgrades ----
 let PAUSED=false,psTab='load',upPg=0;
 function openPause(){if(!running)return;for(const k of ['L','R'])sticks[k]=null;mouse.down=false;PAUSED=true;if(me&&!me.al&&!me.dn&&psTab!=='ppl')psTab='next';const el=$('pause');el.hidden=false;el.classList.remove('in');void el.offsetWidth;el.classList.add('in');
- $('psN').textContent=online?'The match keeps going':'Game paused';$('psT').textContent=G&&G.tut?'Intro':G&&G.dd?'Daily run':G&&MODES[G.m]?MODES[G.m].nm:'Paused';psUI()}
-function closePause(){PAUSED=false;$('pause').hidden=true;if(psLvT){psLvT=0;$('psLeave').innerHTML=psLvH;$('psLeave').classList.remove('pri');$('psWarn').hidden=true}}
+ $('psN').textContent=G&&G.lob?'':online?'The match keeps going':'Game paused';$('psT').textContent=G&&G.lob?'Room '+S.room:G&&G.tut?'Intro':G&&G.dd?'Daily run':G&&MODES[G.m]?MODES[G.m].nm:'Paused';psAsk='';psOut();psUI()}
+function closePause(){PAUSED=false;$('pause').hidden=true;psAsk=''}
 function psTabs(){if(G&&G.tut)return[['load','Loadout']];const t=[['load','Loadout']];if(!(G&&G.dd))t.push(['next','Next life']);if(G&&G.m==='delve')t.push(['up','Upgrades'],['dv','Next run']);if(online)t.push(['ppl','Players']);return t}
 function psUI(){const tabs=psTabs();if(!tabs.find(t=>t[0]===psTab))psTab=tabs[0][0];updCr();
  $('psTabs').innerHTML=tabs.map(([k,n])=>`<button class="tab" role="tab" data-t="${k}" aria-selected="${k===psTab}">${n}</button>`).join('');
@@ -5920,12 +5948,23 @@ $('overPl').onclick=()=>{boardOpen=false;psTab='ppl';openPause()};
 $('psX').onclick=$('psRes').onclick=closePause;
 $('psSc').onclick=()=>{closePause();boardOpen=true};
 $('psCtl').onclick=()=>{closePause();openTune()};
-let psLvT=0,psLvH='';$('psLeave').onclick=()=>{const b=$('psLeave'),now=Date.now();if(!psLvH)psLvH=b.innerHTML;
- // leaving needs a second tap, so a slip of the thumb cannot end a game
- if(now-psLvT<4000){psLvT=0;b.innerHTML=psLvH;b.classList.remove('pri');$('psWarn').hidden=true;closePause();leave();return}
- psLvT=now;const others=[...ents.values()].filter(e=>!e.npc&&!e.bot&&e.id!==myId).length;
- b.textContent='Tap again to leave';b.classList.add('pri');const w=$('psWarn');w.textContent='You are hosting. The game carries on with another player as host.';w.hidden=!(others&&isHost);
- setTimeout(()=>{if(Date.now()-psLvT>=3900){b.innerHTML=psLvH;b.classList.remove('pri');$('psWarn').hidden=true}},4000)};
+// ---- the two ways out. In a private room the host has both: take everybody back to the room (to pick another mode), or go on his own while the others play on under the next host.
+// Each takes a second tap on the same button, and the button itself then says what that tap does (for the room one a tap within .4s does not count, so a slip cannot end everybody's match). Guests, solo and quick match only have Leave.
+let psAsk='',psAt=0;
+const psParty=()=>!!(online&&!QR&&isHost&&G&&!G.lob&&running);
+// who hosts next if I go: over PeerJS the member who has been in longest, inside Claude the earliest joiner
+function nextHost(){const o=nr&&nr.next?nr.next():null;if(o)return names.get(o)||'';let b=null;if(!(nr&&nr.hub))for(const p of peerData)if(!b||p.jt<b.jt||(p.jt===b.jt&&p.id<b.id))b=p;return b?b.n:''}
+function psOut(){const R=$('psRoom'),L=$('psLeave'),pt=psParty(),n=pt?crowd().length:0,lob=!!(G&&G.lob),k=[pt,n,lob,psAsk,pt&&n?nextHost():''].join();if(k===psOut.k&&!$('pause').hidden)return;psOut.k=k;
+ const set=(b,ask,ic,t,s)=>{b.classList.toggle('pri',ask);b.classList.toggle('two',!!s);b.innerHTML=(ic?`<svg class="ic"><use href="#i-${ic}"/></svg>`:'')+`<span><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}</span>`};
+ $('psSc').hidden=lob;R.hidden=!pt;if(pt)set(R,psAsk==='room','',psAsk==='room'?'Tap again to confirm':'Back to room',psAsk==='room'?(n?'Ends the match for everyone':'Ends this match'):n?'Everyone comes with you':'Pick another mode');
+ const nh=pt&&n?nextHost():'';
+ if(pt&&n)set(L,psAsk==='leave','',psAsk==='leave'?'Tap again to leave':'Leave on my own',psAsk==='leave'?(nh?'New host: '+nh:'The others get a new host'):'The others keep playing');
+ else set(L,psAsk==='leave',psAsk==='leave'?'':'join',psAsk==='leave'?'Tap again to leave':lob?'Leave room':'Leave match','')}
+function psTap(k,go){const now=Date.now();if(psAsk===k){if(k==='room'&&now-psAt<400)return;psAsk='';closePause();go();return}
+ psAsk=k;psAt=now;psOut();setTimeout(()=>{if(psAsk===k&&Date.now()-psAt>=3900){psAsk='';if(!$('pause').hidden)psOut()}},4000)}
+$('psLeave').onclick=()=>psTap('leave',leave);
+$('psRoom').onclick=()=>psTap('room',()=>{if(psParty())G=newLobby(G)});
+setInterval(()=>{if(!$('pause').hidden)psOut()},500);
 $('menuB').onclick=openPause;
 
 // ---------- match settings ----------
@@ -6400,7 +6439,7 @@ function peerRoom(q){
   if(!bye){try{const p=await need(),r=await Promise.any([KHUB+key+'-'+gen,q?slot:HUBP+code].filter(Boolean).map(i=>knock(p,i,2500,{back:1}).then(r=>r.c?r:Promise.reject())));if(dead){shut(r.c);return}if(r.h===oh){adopt(r);return}shut(r.c)}catch(e){}}
   if(rank)await nap(rank*900);
   for(let a=0;!dead&&a<5&&performance.now()-t0<12000;a++){
-   try{const p=await openPeer(id,6000,onConn);if(dead){shut(p);return}gen=g2;lead(null,'');back=p;if(!q)next=0;return}
+   try{const p=await openPeer(id,6000,onConn);if(dead){shut(p);return}gen=g2;lead(null,'');back=p;if(!q)next=performance.now()+500;return}
    catch(k){if(dead)return;
     if(k===TAKEN)try{const r=await knock(await need(),id,3500,{back:1});if(dead){shut(r.c);return}if(r.c){adopt(r);return}}catch(e){}}
    await nap(Math.min(9000,800*1.4**a)+Math.random()*600)}
@@ -6419,7 +6458,9 @@ function peerRoom(q){
   if(back&&(back.disconnected||back.destroyed)){old.push(back);back=null}
   // a private room keeps its code, or takes it back once the broker lets go of the old host's (a minute or so after a phone dies)
   if(!q){if(door&&!door.destroyed&&door.disconnected&&now>next){next=now+soon(++fails,60);try{door.reconnect()}catch(e){}}else if(door&&!door.disconnected)fails=0;
-   else if((!door||door.destroyed)&&now>next){next=now+soon(++fails,60);openPeer(HUBP+code,6000,onConn).then(p=>{if(dead||!hub)shut(p);else door=p},()=>{})}return}
+   // a new host after the old one went: a phone that said goodbye lets go of the code a moment later, one that died only when the broker notices (a minute or so).
+   // Until the code is ours, somebody who joins with it opens a room of his own beside this one. So: five quick tries (1.5s), then every 4s for two minutes, then ever slower
+   else if((!door||door.destroyed)&&now>next){next=now+(++fails<6?1500:fails<36?4000:soon(fails-35,60));openPeer(HUBP+code,6000,onConn).then(p=>{if(dead||!hub||(door&&!door.destroyed))shut(p);else door=p},()=>{})}return}
   if(door&&(door.disconnected||door.destroyed)){old.push(door);door=null;next=Math.max(next,now+soon(fails++))}
   if(now<next)return;
   if(!full()){if(!door&&free())list()}
@@ -6427,7 +6468,7 @@ function peerRoom(q){
   // while the public id is given back, members who lose their line still need a way in
   if(!door&&!back&&ins().length&&next<1e14){next=now+5000;openPeer(KHUB+key+'-'+gen,6000,onConn).then(p=>{if(dead||!hub)shut(p);else back=p},()=>{next=Math.max(next,performance.now()+soon(fails++))})}
  },1000);
- Object.assign(api,{ban:new Set(),hub:()=>hub?myId:hubId,waits:i=>wait.has(i)||(moving&&!hub),free,room:()=>seats(),listed:()=>!!door,
+ Object.assign(api,{ban:new Set(),hub:()=>hub?myId:hubId,next:()=>hub?(ins()[0]||{}).id||null:order.filter(i=>i!==hubId)[0]||null,waits:i=>wait.has(i)||(moving&&!hub),free,room:()=>seats(),listed:()=>!!door,
   presence(p){mine=p;if(hub)bcast();else if(!moving)send(hc,{t:'p',p});return Promise.resolve()},
   onPeers(f){ls.push(f);if(!hub&&others.length)setTimeout(fire,0);return()=>{const i=ls.indexOf(f);if(i>=0)ls.splice(i,1)}},
   // the hub removes somebody; the others get a new key, so the removed phone cannot turn up as the next host
@@ -6502,13 +6543,13 @@ async function play(daily,room,R){
   $('jerr').textContent='';
   $('lstat').textContent=online?'':'Could not reach the room (check your internet), so this is a solo match with bots.';
  }else $('lstat').textContent='';
- ents.clear();bots=[];G=null;curMid=-1;curRound=-1;bul=[];zones=[];parts=[];feed=[];fx=[];steps=[];frames=[];replay=null;peerData=[];prevKb.clear();prevBb.clear();prevSt.clear();seenShots.clear();myShots=[];isHost=true;hostId=myId;boardOpen=false;chatN=0;
+ ents.clear();bots=[];G=null;curMid=-1;curRound=-1;bul=[];zones=[];parts=[];feed=[];fx=[];steps=[];frames=[];replay=null;peerData=[];prevKb.clear();prevBb.clear();prevSt.clear();seenShots.clear();myShots=[];isHost=true;hostId=myId;boardOpen=false;chatN=0;LG=null;RN.why=RN.t='';inLobby=false;
  ldFix();me=mkEnt(myId,S.name,S.color,S.w,1);me.nextW=S.w;me.hero=me.nextHero=S.dd?'scout':S.hero;me.side=me.nextSide=S.side;me.perk=me.nextPerk=S.dd?'hands':S.perk;cosWear(me);me.rk=rankOf(P.tk);ents.set(myId,me);
  claim=null;claimQ=null;GCH=[];if(online){joinT=nr.hub&&nr.hub()===myId?.2:1.6;unsub=nr.onPeers(onPeers,()=>{});if(nr.hub){nr.onOut=()=>quitTo('The host removed you from the game.');elect()}}else joinT=0;
  $('lob').hidden=true;$('lob').style.display='none';closePause();$('a2h').style.display='none';$('hud').hidden=false;running=true;
 }
 function leave(){
- running=false;closePause();$('dvs').hidden=true;try{unsub&&unsub()}catch(e){}unsub=null;if(nr){nr.leave().catch(()=>{});nr=null}online=false;QR='';S.dd=0;if(TUT.on)tutOff();helpHide();replay=null;boardOpen=false;
+ running=false;LG=null;RN.why=RN.t='';closePause();$('dvs').hidden=true;try{unsub&&unsub()}catch(e){}unsub=null;if(nr){nr.leave().catch(()=>{});nr=null}online=false;QR='';S.dd=0;if(TUT.on)tutOff();helpHide();replay=null;boardOpen=false;
  for(const k of ['L','R'])sticks[k]=null;mouse.down=false;
  $('hud').hidden=true;$('dead').hidden=true;$('over').hidden=true;$('chatBox').hidden=true;$('room').hidden=true;inLobby=false;$('hud').classList.remove('inlob');scrNow='home';$('lob').hidden=false;$('lob').style.display='';lobbyUI();
 }
