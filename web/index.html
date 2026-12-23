@@ -334,6 +334,7 @@ input:focus{border-color:var(--acc);outline:none}
 #swapB{pointer-events:auto;position:absolute;right:calc(100px + var(--sar));bottom:calc(74px + var(--sab));width:64px;height:64px;border-radius:50%;background:rgba(233,241,234,.14);border:2px solid #e9f1ea;font-weight:700;font-size:12px;color:#e9f1ea;line-height:1.1;padding:2px}
 #swapB[hidden]{display:none}
 #swapB.empty{opacity:.45;border-color:#ff5a4e;color:#ff9f90;border-style:dashed}
+#ammo{position:relative;touch-action:none}#ammo::after{content:'';position:absolute;inset:-14px -14px -12px -8px}
 #ammo.dry{animation:dryp 1s steps(2) infinite}@keyframes dryp{50%{opacity:.55}}
 </style>
 
@@ -4812,7 +4813,6 @@ $('bm').onclick=()=>{S.bots=Math.max(0,S.bots-1);saveS();lobbyUI()};
 $('bp').onclick=()=>{S.bots=Math.min(6,S.bots+1);saveS();lobbyUI()};
 $('nm').oninput=()=>{S.name=$('nm').value.slice(0,12);saveS();hotSnap()};
 $('nm').onkeydown=e=>{if(e.key==='Enter')$('nm').blur()};
-$('ammo').onclick=manualReload;
 $('overMenu').onclick=()=>leave();
 $('overShare').onclick=()=>shareText(`Blind Corner daily run ${dayStr()}: I reached floor ${G&&G.pv?G.pv.wv:1}. Same floors for everyone today: ${inviteUrl('').replace(/\?r=$/,'')}`);
 $('daily').onclick=()=>play(true);
@@ -5137,10 +5137,13 @@ addEventListener('resize',()=>{layApply();if(LY.on)layTags()});
 // a tap on a HUD button; a swipe that starts on one turns into an aiming swipe instead (so the right thumb never presses it by accident)
 const TAPB={t:null};
 function tapBtn(id,fn,now){$(id).onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(LY.on||TAPB.t)return;TAPB.t={id:e.pointerId,x:e.clientX,y:e.clientY,fn,now,conv:0};if(now)fn()}}
-addEventListener('pointermove',e=>{const t=TAPB.t;if(!t||t.id!==e.pointerId)return;if(!t.conv&&Math.hypot(e.clientX-t.x,e.clientY-t.y)>9){t.conv=1;const side=t.x<SW/2?'L':'R';if(running&&!sticks[side])sticks[side]={id:t.id,ox:e.clientX,oy:e.clientY,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(t.id)}catch(x){}}if(t.conv)pmove(e)},true);
+addEventListener('pointermove',e=>{const t=TAPB.t;if(!t||t.id!==e.pointerId||t.now===2)return;if(!t.conv&&Math.hypot(e.clientX-t.x,e.clientY-t.y)>9){t.conv=1;const side=t.x<SW/2?'L':'R';if(running&&!sticks[side])sticks[side]={id:t.id,ox:e.clientX,oy:e.clientY,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(t.id)}catch(x){}}if(t.conv)pmove(e)},true);
 const tapEnd=e=>{const t=TAPB.t;if(!t||t.id!==e.pointerId)return;TAPB.t=null;if(t.conv)pup(e);else if(!t.now&&e.type==='pointerup')t.fn()};
 addEventListener('pointerup',tapEnd,true);addEventListener('pointercancel',tapEnd,true);
 tapBtn('useB',()=>useNow(),0);tapBtn('swapB',()=>swapGun(me),0);tapBtn('dashB',()=>ability(me),1);tapBtn('pingB',()=>doPing(me),1);
+// a "click" only happens for the first finger on the screen, so with a thumb on a stick these must react to the touch itself (now=2: at once, and the finger never turns into a stick)
+tapBtn('ammo',manualReload,2);
+for(const id of ['menuB','tuneB','chatB'])$(id).addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.isPrimary&&!LY.on){e.preventDefault();e.stopPropagation();setTimeout(()=>$(id).click(),60)}});
 
 // ---------- control tuning ----------
 function tuneText(){return 'Blind Corner control tuning: Turn style = '+(TU.aimMode?'Hold stick':'Swipe')+' (aimMode:'+TU.aimMode+'); '+TUNE_INFO.map(([k,l,,,,f])=>`${l} = ${f(TU[k])} (${k}:${+TU[k].toFixed(3)})`).join('; ')}
