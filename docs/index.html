@@ -39,6 +39,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <symbol id="i-shop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M8 4l-4.5 3 2 4 2-1V20h9V10l2 1 2-4L16 4c-.5 2-2 3-4 3S8.5 6 8 4z"/></symbol>
 <symbol id="i-day" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M10 14.5l1.5 1.5 3-3"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l4 5.5L16 3"/><circle cx="12" cy="14.5" r="6"/><path d="M10.8 13l1.4-1.2v5.4"/></symbol>
 <symbol id="i-ctl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h10M19 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
 <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M4 20l1-4.5L15.5 5a2 2 0 012.8 0l.7.7a2 2 0 010 2.8L8.5 19z"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -296,7 +297,7 @@ input:focus{border-color:var(--acc);outline:none}
     <button class="big" id="hJoin"><svg><use href="#i-join"/></svg><b>Join a room</b><span>Enter a code</span></button></div>
    </div>
   </div>
-  <div class="hf"><button class="btn" id="loadL"><svg class="ic"><use href="#i-load"/></svg>Loadout</button><button class="btn" id="profL"><svg class="ic"><use href="#i-shop"/></svg>Customize</button><button class="btn" id="opCar">Career</button><button class="btn" id="tuneL"><svg class="ic"><use href="#i-ctl"/></svg>Controls</button></div>
+  <div class="hf"><button class="btn" id="loadL"><svg class="ic"><use href="#i-load"/></svg>Loadout</button><button class="btn" id="profL"><svg class="ic"><use href="#i-shop"/></svg>Customize</button><button class="btn" id="opCar"><svg class="ic"><use href="#i-car"/></svg>Career</button><button class="btn" id="tuneL"><svg class="ic"><use href="#i-ctl"/></svg>Controls</button></div>
   <p id="lstat"></p>
  </div>
  <div id="modes" class="scr" hidden>
@@ -382,7 +383,7 @@ input:focus{border-color:var(--acc);outline:none}
 #arm{position:absolute;left:0;top:0;height:4px;background:#4cc9f0;width:0}
 #ammo{pointer-events:auto;background:rgba(15,23,19,.8);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:14px;white-space:nowrap}
 #msg{position:absolute;top:calc(50px + var(--sat));left:50%;transform:translateX(-50%);font-size:13px;color:var(--mut);white-space:nowrap}
-#ban{position:absolute;top:27%;left:50%;transform:translate(-50%,-50%);font-size:24px;font-weight:700;color:var(--gold);white-space:nowrap;opacity:0;transition:opacity .2s}
+#ban{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);font-size:24px;font-weight:700;color:var(--gold);white-space:nowrap;opacity:0;transition:opacity .2s}
 #pop{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);font-size:32px;font-weight:700;color:var(--acc);opacity:0}
 #dashB{pointer-events:auto;position:absolute;right:calc(22px + var(--sar));bottom:calc(86px + var(--sab));width:66px;height:66px;border-radius:50%;background:rgba(255,209,102,.25);border:2px solid var(--gold);font-weight:700;font-size:14px;color:var(--gold)}
 #dashB[hidden],#pingB[hidden]{display:none}
@@ -509,6 +510,11 @@ input:focus{border-color:var(--acc);outline:none}
 #msH{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:12px;background:rgba(10,20,17,.88);border:1px solid rgba(255,209,102,.5);color:#ffd166;font-weight:600;pointer-events:none;z-index:6}#msH[hidden]{display:none}
 .pc #dashB::before,.pc #useB::before,.pc #swapB::before,.pc #pingB::before{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);padding:1px 7px;border-radius:5px;border:1px solid rgba(233,241,234,.35);background:rgba(10,20,17,.85);color:#e9f1ea;font:600 11px/16px system-ui,sans-serif;white-space:nowrap}
 .pc #dashB::before{content:'Space'}.pc #useB::before{content:'E'}.pc #swapB::before{content:'Q'}.pc #pingB::before{content:'F'}
+#score{white-space:pre-line}
+@media (min-width:901px){#score.mv{max-width:330px}}
+@media (max-width:700px){#ban{font-size:20px}}
+#hud.boss #pwr{max-width:calc(50vw - 185px)}
+#hud.gone:not(.lay) #bar,#hud.gone:not(.lay) #pwr{visibility:hidden}
 #hud.lay{z-index:41}
 #hud.lay *{pointer-events:none!important}
 #hud.lay #swapB,#hud.lay #dashB,#hud.lay #pingB,#hud.lay #useB,#hud.lay #score,#hud.lay #noise,#hud.lay #tuneB,#hud.lay #ammo{display:block!important}
@@ -518,6 +524,7 @@ input:focus{border-color:var(--acc);outline:none}
 #layBar{position:fixed;z-index:42;left:50%;bottom:calc(70px + var(--sab));transform:translateX(-50%);width:min(400px,calc(100vw - 16px));background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:6px}
 #layBar .lr{display:flex;gap:6px;align-items:center}
 #layBar .sb,#layBar .go{min-height:44px;padding:4px 10px;font-size:14px}
+#layM,#layP{min-width:44px}
 #layBar input{flex:1;min-width:0;min-height:44px;font-size:13px;padding:2px 6px}
 #layBar .hint{margin:0;font-size:12px;min-height:15px;line-height:1.25}
 </style>
@@ -652,6 +659,7 @@ input:focus{border-color:var(--acc);outline:none}
 .col{display:grid;gap:6px;align-content:start}
 #rmList div{display:flex;justify-content:space-between;gap:6px;padding:5px 8px;border-bottom:1px solid var(--line2);font-size:14px;font-weight:600}
 .rb{text-align:left;width:100%;min-height:44px;padding:0 12px;overflow:hidden;text-overflow:ellipsis}
+#rmMode{position:relative;padding-right:96px}#rmMode::after{content:'Change \203A';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--gold,#ffd166);font-weight:700}
 #rmHost{gap:6px}
 #rmNote{margin:0 0 6px;font-size:13px;line-height:1.25;font-weight:700;color:var(--gold)}#rmWho{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--ink)}
 .inlob #ban,.inlob #useB,.inlob #swapB,.inlob #noise,.inlob #pop{display:none}
@@ -667,7 +675,7 @@ input:focus{border-color:var(--acc);outline:none}
 #edCv{touch-action:none;border-radius:8px;display:block}
 .eds{display:grid;gap:4px;align-content:start}
 .eds .stw{height:44px}#edTheme{grid-auto-columns:44px;gap:6px}
-#edSlots .chip{min-width:44px;padding:0 6px}
+#edSlots{flex:none}#edSlots .chip{min-width:34px;padding:0 4px}#edName{flex:1 1 0;min-width:0;width:auto}
 .eds .opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .eds .opt .chip{padding:0 4px;font-size:12px}
 .eds .sb{padding:0 10px}
@@ -726,6 +734,8 @@ input:focus{border-color:var(--acc);outline:none}
 .ppl{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 88px 104px 104px;gap:6px;align-items:center}
 .ppl b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ppl .btn{padding:0 4px;font-size:12px}
 #overPl:disabled{opacity:.45}
+/* big screens (PC): menus keep the phone layout in the middle of the screen instead of stretching thin */
+@media (min-width:1000px) and (min-height:560px){.scr,.ovl{padding:max(6px,calc(50vh - 290px)) max(12px,calc(50vw - 490px)) max(8px,calc(50vh - 290px))}}
 </style>
 <div id="qm" class="ovl" hidden role="dialog" aria-labelledby="qmT"><div class="pan"><h2 id="qmT"></h2><p id="qmS" role="status"></p><div class="xpw"><div></div></div><p class="hint">Up to 4 players, strangers included. If nobody is there you start alone and others can join you.</p><div class="row"><button class="btn" id="qmX">Cancel</button><button class="btn" id="qmA">Play alone now</button></div></div></div>
 <div id="chatBox" hidden><div id="qChips"></div><div class="row"><input id="chatIn" maxlength="60" autocomplete="off" placeholder="Say something" aria-label="Chat message"><button class="go" id="chatSend">Send</button><button class="sb" id="chatX" aria-label="Close chat">✕</button></div></div>
@@ -2269,13 +2279,17 @@ const YMAT={brick:['#2e1a14','#8a4f3c','#bd785d','brick'],hedge:['#12301a','#2f6
 function yardMat(x,y,W1){if(!ZAREA)return null;const A=(a,b)=>a>=0&&b>=0&&a<MW&&b<MH&&ZAREA[b*MW+a]===1;
  if(A(x,y)){let ox=x,oy=y;while(A(ox-1,oy)&&W1(ox-1,oy))ox--;while(A(ox,oy-1)&&W1(ox,oy-1))oy--;return mul(ox*131+oy*977)()<.35?YMAT.stone:YMAT.hedge}
  if(A(x-1,y)||A(x+1,y)||A(x,y-1)||A(x,y+1))return YMAT.brick;return null}
+// Zombies house: blocks standing inside a room are its furniture, so each room has its own (sofa, dining table with plates, workbench, kitchen worktop, steel lockers in the garage, shelves of boxes). Same blocks as before for the game: only the paint differs
+const FMAT={0:['#17282b','#3a6a6e','#69a09e','sofa'],2:['#24130b','#6b3f23','#a06a40','table'],3:['#2a2317','#84714c','#b39c6e','bench'],4:['#3b3d3a','#a9ab9e','#dcddd0','counter'],6:['#16222e','#3f5d78','#7096b6','locker'],7:['#241c10','#5d4a2c','#96804f','shelf']};
+const FMAT_T={sofa:1,table:1,bench:1,counter:1,locker:1,shelf:1},rrp=(g,x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)};
+function houseMat(x,y){if(!ZAREA||x<0||y<0||x>=MW||y>=MH)return null;return FMAT[ZAREA[y*MW+x]]||null}
 function paintWalls(g,X0,Y0,X1,Y1,lk,th){
  const G2=(x,y)=>x<0||y<0||x>=MW||y>=MH?1:grid[y*MW+x],W1=(x,y)=>isWall(G2(x,y)),ins=6,rad=lk.round?T*.42:3,cr=lk.round?T*.3:0;
  const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16&255)*.3+(n>>8&255)*.59+(n&255)*.11)/255},dkn=lum(th.wa)>.4?-.1:lum(th.wa)<.3?.08:0,side0=lk.wc?lk.wc[0]:mixC(th.wb,dkn-.22),cap0=lk.wc?lk.wc[1]:mixC(th.wa,dkn),top0=lk.wc?lk.wc[2]:mixC(th.wt,dkn);
  // drop shadow on the floor first (soft, down-right) then the wall bodies
  g.fillStyle='rgba(0,0,0,.28)';for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++)if(W1(x,y)){const o=lk.round?5:6;g.beginPath();if(g.roundRect)g.roundRect(x*T+o,y*T+o,T,T,lk.round?rad:2);else g.rect(x*T+o,y*T+o,T,T);g.fill()}
  for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){if(!W1(x,y))continue;
-  const n=W1(x,y-1),s=W1(x,y+1),w=W1(x-1,y),e=W1(x+1,y),X=x*T,Y=y*T,cv=(a,b,d)=>!a&&!b&&!d,YM=ZAREA?yardMat(x,y,W1):null,side=YM?YM[0]:side0,cap=YM?YM[1]:cap0,top=YM?YM[2]:top0,wl=YM?YM[3]:lk.wl;
+  const n=W1(x,y-1),s=W1(x,y+1),w=W1(x-1,y),e=W1(x+1,y),X=x*T,Y=y*T,cv=(a,b,d)=>!a&&!b&&!d,YM=ZAREA?yardMat(x,y,W1)||houseMat(x,y):null,side=YM?YM[0]:side0,cap=YM?YM[1]:cap0,top=YM?YM[2]:top0,wl=YM?YM[3]:lk.wl;
   const tl=cv(n,w,W1(x-1,y-1))?rad:0,tr=cv(n,e,W1(x+1,y-1))?rad:0,br=cv(s,e,W1(x+1,y+1))?rad:0,bl=cv(s,w,W1(x-1,y+1))?rad:0;
   g.fillStyle=side;g.beginPath();if(g.roundRect)g.roundRect(X,Y,T,T,[tl,tr,br,bl]);else g.rect(X,Y,T,T);g.fill();
   const cx=X+(w?0:ins),cy=Y+(n?0:ins),cw=T-(w?0:ins)-(e?0:ins),ch=T-(n?0:ins)-(s?0:ins),q=v=>v?Math.max(2,v-ins*.7):0;
@@ -2297,10 +2311,16 @@ function paintWalls(g,X0,Y0,X1,Y1,lk,th){
   else if(wl==='sand'){for(let b=0;b<5;b++){g.fillStyle=b%2?dk(.06):lt(.04);g.fillRect(X,Y+b*10+(r()-.5)*3,T,5+r()*4)}}
   else if(wl==='ice'){g.fillStyle=lt(.12);g.beginPath();g.moveTo(X,Y+T*.2+r()*10);g.lineTo(X+T,Y+r()*10);g.lineTo(X+T,Y+r()*10+7);g.lineTo(X,Y+T*.2+r()*10+11);g.fill();g.strokeStyle=lt(.3);g.lineWidth=.8;g.beginPath();let px=X+r()*T,py=Y+r()*T;g.moveTo(px,py);for(let q2=0;q2<3;q2++){px+=(r()-.5)*22;py+=(r()-.5)*22;g.lineTo(px,py)}g.stroke()}
   else if(wl==='hedge'){for(let q2=0;q2<26;q2++){g.fillStyle=r()<.5?dk(.22):lt(.09);g.beginPath();g.arc(X+r()*T,Y+r()*T,3+r()*5,0,2*PI);g.fill()}for(let q2=0;q2<5;q2++){g.fillStyle='#d94a5c';g.beginPath();g.arc(X+r()*T,Y+r()*T,1.4,0,2*PI);g.fill()}}
+  else if(wl==='table'){for(let b=0;b<3;b++){g.fillStyle=mixC(cap,(r()-.5)*.12);g.fillRect(X,Y+b*T/3,T,T/3-1.2);g.fillStyle=dk(.28);g.fillRect(X,Y+(b+1)*T/3-1.2,T,1.2)}if((x+y)%2===0){g.fillStyle=dk(.25);g.beginPath();g.arc(X+T/2+1,Y+T/2+1.5,8,0,2*PI);g.fill();g.fillStyle='#d6d0bf';g.beginPath();g.arc(X+T/2,Y+T/2,8,0,2*PI);g.fill();g.fillStyle='#b3ac99';g.beginPath();g.arc(X+T/2,Y+T/2,4.6,0,2*PI);g.fill()}}
+  else if(wl==='sofa'){g.fillStyle=dk(.22);rrp(g,X+4,Y+4,T-8,T-8,8);g.fill();g.fillStyle=mixC(cap,.1);rrp(g,X+4,Y+4,T-9.5,T-9.5,8);g.fill();g.fillStyle=lt(.1);rrp(g,X+7,Y+7,T-20,5,2.5);g.fill();g.fillStyle=dk(.35);g.beginPath();g.arc(X+T/2,Y+T/2,2.2,0,2*PI);g.fill()}
+  else if(wl==='bench'){for(let b=0;b<4;b++){g.fillStyle=mixC(cap,(r()-.5)*.12);g.fillRect(X+b*12.5,Y,11.3,T);g.fillStyle=dk(.25);g.fillRect(X+b*12.5+11.3,Y,1.2,T)}if(r()<.7){g.save();g.translate(X+T/2+(r()-.5)*10,Y+T/2+(r()-.5)*10);g.rotate(r()*3);g.fillStyle=dk(.3);g.fillRect(-9,-1,20,5);g.fillStyle='#9aa4ad';g.fillRect(-10,-2.5,20,5);g.fillStyle='#c94f3d';g.fillRect(-10,-2.5,8,5);g.restore()}}
+  else if(wl==='counter'){g.fillStyle=dk(.16);g.fillRect(X+T-1.2,Y,1.2,T);g.fillStyle=lt(.12);g.fillRect(X,Y,1.2,T);if(x%4===2){g.fillStyle='#565a58';rrp(g,X+9,Y+10,T-18,T-20,5);g.fill();g.fillStyle='#2f3231';rrp(g,X+11.5,Y+12.5,T-23,T-25,4);g.fill();g.fillStyle='#c9ccc2';g.fillRect(X+T/2-1.5,Y+6,3,9)}else if(x%4===0){g.strokeStyle='#33363a';g.lineWidth=2.4;for(const [a2,b2] of [[15,15],[35,15],[15,35],[35,35]]){g.beginPath();g.arc(X+a2,Y+b2,5.5,0,2*PI);g.stroke()}}}
+  else if(wl==='locker'){for(let a2=5;a2<T;a2+=10){g.fillStyle=dk(.2);g.fillRect(X+a2,Y,3,T);g.fillStyle=lt(.07);g.fillRect(X+a2+3,Y,1.2,T)}}
+  else if(wl==='shelf'){for(const bx of [3,26]){const bw=17+r()*4,bh=T-12-r()*10,by=Y+5+r()*4;g.fillStyle=dk(.3);g.fillRect(X+bx+1.5,by+2,bw,bh);g.fillStyle=mixC('#a9824c',(r()-.5)*.2);g.fillRect(X+bx,by,bw,bh);g.fillStyle='#d9c08c';g.fillRect(X+bx+bw/2-2,by,4,bh)}}
   else if(wl==='wood'){for(let b=0;b<4;b++){g.fillStyle=mixC(cap,(r()-.5)*.16);g.fillRect(X+b*12.5+.6,Y,11.3,T);g.fillStyle=dk(.25);g.fillRect(X+b*12.5+11.9,Y,1.2,T)}g.fillStyle=dk(.3);g.fillRect(X,Y+T*.3,T,2);g.fillRect(X,Y+T*.7,T,2)}
   if(lk.moss&&r()<.45){g.fillStyle='rgba(110,160,70,.35)';for(let q2=0;q2<4;q2++){const ex=r()<.5,px=ex?X+(r()<.5?0:T):X+r()*T,py=ex?Y+r()*T:Y+(r()<.5?0:T);g.beginPath();g.arc(px,py,3+r()*6,0,2*PI);g.fill()}}
   // chips on the cap edge
-  for(let q2=0;q2<3;q2++)if(r()<.5){const ed=r()*4|0,t=r()*T;g.fillStyle=side;const px=ed===0?X+t:ed===1?X+T:ed===2?X+t:X,py=ed===0?Y:ed===1?Y+t:ed===2?Y+T:Y+t;if((ed===0&&!n)||(ed===1&&!e)||(ed===2&&!s)||(ed===3&&!w)){g.beginPath();g.arc(px,py,2+r()*3.5,0,2*PI);g.fill()}}
+  if(!FMAT_T[wl])for(let q2=0;q2<3;q2++)if(r()<.5){const ed=r()*4|0,t=r()*T;g.fillStyle=side;const px=ed===0?X+t:ed===1?X+T:ed===2?X+t:X,py=ed===0?Y:ed===1?Y+t:ed===2?Y+T:Y+t;if((ed===0&&!n)||(ed===1&&!e)||(ed===2&&!s)||(ed===3&&!w)){g.beginPath();g.arc(px,py,2+r()*3.5,0,2*PI);g.fill()}}
   g.restore();
   if(lk.lk==='neon'&&(!n||!s||!w||!e)){g.strokeStyle=hx2((x+y)%3?lk.lc:lk.l2,.75);g.lineWidth=1.6;g.beginPath();if(!n){g.moveTo(cx+2,cy+1);g.lineTo(cx+cw-2,cy+1)}if(!s){g.moveTo(cx+2,cy+ch-1);g.lineTo(cx+cw-2,cy+ch-1)}if(!w){g.moveTo(cx+1,cy+2);g.lineTo(cx+1,cy+ch-2)}if(!e){g.moveTo(cx+cw-1,cy+2);g.lineTo(cx+cw-1,cy+ch-2)}g.stroke()}
  }
@@ -2462,6 +2482,9 @@ function drawSmk(dt){if(!SMK.length)return;const sp=puffS();for(let i=SMK.length
 
 // juice: a tiny hit-stop on your kills (solo only; see the loop in s7), sparks that match what was hit, blasts that leave a scorch
 let HSTOP=0,hsLast=0,lastPop=null;
+// low health or outside the ring: red creeps in from the edges of the screen, the middle stays clear (never a veil over the fight). One small picture, stretched over the quarter-size fog layer by fogOver.
+let LOWV=null;function lowEdge(a){if(!LOWV){LOWV=document.createElement('canvas');LOWV.width=96;LOWV.height=48;const c=LOWV.getContext('2d');c.setTransform(1,0,0,.5,0,0);const g=c.createRadialGradient(48,48,0,48,48,68);g.addColorStop(0,'rgba(215,22,22,0)');g.addColorStop(.5,'rgba(215,22,22,0)');g.addColorStop(.74,'rgba(215,22,22,.38)');g.addColorStop(1,'rgba(215,22,22,.8)');c.fillStyle=g;c.fillRect(0,0,96,96)}
+ F.globalAlpha=clamp(a,0,1);F.drawImage(LOWV,0,0,fog.width,fog.height);F.globalAlpha=1}
 function hitStop(){const t=performance.now();if(t-hsLast>400){HSTOP=.055;hsLast=t}}
 function impactFx(x,y,ca,sa,t,b,ti){const lk=LKN||{},hv=b&&b.dmg>=30;if(wallCv){pop(x-ca*2,y-sa*2,hv?10:5.5,t===3?'#dff2ff':'#fff0c8',.11);if((t===6||t===10||t===8)&&ti>=0&&PHIT.length<8&&!PHIT.some(p=>p.i===ti&&p.t<.06))PHIT.push({i:ti,t:0});if(hv){for(let k=0;k<3;k++)bit(x,y,Math.atan2(-sa,-ca)+(Math.random()-.5)*1.6,120+Math.random()*160,'r',3,lk.wl==='wood'||t===6?'#a0743e':mixC(theme.wa||'#888',.1));if(HIGH()&&SMK.length<26)SMK.push({x,y,vx:-ca*24,vy:-sa*24,t:.5,m:.5,s:5})}}const sp=(n,c,v,l,sz)=>{for(let k=0;k<n;k++)parts.push({x,y,vx:(Math.random()-.5)*v-ca*v*.45,vy:(Math.random()-.5)*v-sa*v*.45,life:l,max:l,c,sz})};
  if(t===3)sp(5,'#cfe8ff',220,.3,3);else if(t===6||t===10)sp(5,t===10?'#c0392b':'#b07a3e',180,.4,3.5);
@@ -2607,6 +2630,8 @@ function fogOver(vs,alpha){
  F.globalCompositeOperation='source-over';
  if(!vig||vig.w!==fog.width||vig.h!==fog.height){const w=fog.width,h=fog.height,g=F.createRadialGradient(w/2,h*.55,Math.min(w,h)*.45,w/2,h*.55,Math.max(w,h)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');vig={g,w,h}}
  F.fillStyle=vig.g;F.fillRect(0,0,fog.width,fog.height);
+ // low health or outside the ring: red creeps in from the edges, painted into the same small layer (no pass of its own). The middle of the screen stays clear
+ if(running&&G&&!G.lob&&me.al&&(me.h<me.mh*.35||me.zoneT>0))lowEdge(me.zoneT>0?.8:(.45+.55*(1-me.h/(me.mh*.35)))*(.82+.18*Math.sin(performance.now()*.0055)));
  C.setTransform(1,0,0,1,0,0);C.imageSmoothingEnabled=true;C.drawImage(fog,0,0,cv.width,cv.height);
  if(S.br){const v=S.br>1?86:48;C.globalCompositeOperation='color-dodge';C.fillStyle=`rgb(${v},${v},${v})`;C.fillRect(0,0,cv.width,cv.height);C.globalCompositeOperation='source-over'}// Brightness in Controls: x1.23 or x1.5; no cost on Normal
 }
@@ -3205,6 +3230,18 @@ function drawEnt(e,friendly){
   if(bty(e)){C.fillStyle='#ffd166';C.beginPath();const y0=-R-(e.ar>0?30:24);C.moveTo(-9,y0+8);C.lineTo(-9,y0);C.lineTo(-4,y0+4);C.lineTo(0,y0-2);C.lineTo(4,y0+4);C.lineTo(9,y0);C.lineTo(9,y0+8);C.closePath();C.fill()}
  });
 }
+// what monsters drop in Zombies and Delve: upright little pictures like the arena pickups (they were two flat discs). One shape per kind, so it reads without its label
+function drawDrop(d,c,tm){
+ const bob=Math.sin(tm*3+d.n),k=d.k;if(HIGH()){glu(d.x,d.y,44,c,.4+.1*bob);lite(d.x,d.y,110,c,.3)}
+ C.save();C.translate(d.x,d.y);C.strokeStyle=c;C.globalAlpha=.4+.25*Math.sin(tm*4+d.n);C.lineWidth=2;C.beginPath();C.arc(0,0,21+bob,0,2*PI);C.stroke();C.globalAlpha=1;C.rotate(-cam.r);
+ C.fillStyle='rgba(0,0,0,.4)';C.beginPath();C.ellipse(0,15,12-bob*1.5,4.4-bob*.5,0,0,2*PI);C.fill();C.translate(0,-2.5-bob*2.5);C.lineWidth=2;C.lineJoin=C.lineCap='round';C.strokeStyle='rgba(8,12,10,.9)';
+ if(k==='ammo'||k==='amb'){const w=k==='ammo'?13:10,h=k==='ammo'?10:8;C.fillStyle='#1f8f9c';rrect(-w,-h,2*w,2*h,3);C.fill();C.stroke();C.fillStyle='#7df9ff';rrect(-w,-h,2*w,6,3);C.fill();C.fillStyle='#0c3f46';for(let j=-1;j<=1;j++){C.fillRect(j*(w-5)-2,0,4,h-3);C.beginPath();C.arc(j*(w-5),0,2,PI,0);C.fill()}}
+ else if(k==='nuke'){C.fillStyle='#b3261c';C.beginPath();C.arc(0,2,10.5,0,2*PI);C.fill();C.stroke();C.fillStyle='#ff6a5c';C.beginPath();C.arc(-3.5,-1.5,4.5,0,2*PI);C.fill();C.fillStyle='#4a5058';rrect(-3.5,-12,7,5,1.5);C.fill();C.stroke();C.strokeStyle='#d9b06a';C.lineWidth=1.8;C.beginPath();C.moveTo(0,-12);C.quadraticCurveTo(4,-18,8,-15);C.stroke();C.fillStyle='#ffd166';C.beginPath();C.arc(8,-15,2.2+Math.sin(tm*18+d.n)*.8,0,2*PI);C.fill()}
+ else if(k==='ik'){C.fillStyle='#ffd166';C.beginPath();C.arc(0,-2,11,PI,0);C.lineTo(11,3);C.quadraticCurveTo(11,7,6,7);C.lineTo(6,11);C.lineTo(-6,11);C.lineTo(-6,7);C.quadraticCurveTo(-11,7,-11,3);C.closePath();C.fill();C.stroke();C.fillStyle='#fff0c0';C.beginPath();C.arc(-3,-6,4,PI,-.3);C.fill();C.fillStyle='#3a2a05';C.beginPath();C.arc(-4.5,0,3.1,0,2*PI);C.arc(4.5,0,3.1,0,2*PI);C.fill();C.beginPath();C.moveTo(0,3);C.lineTo(-1.6,6);C.lineTo(1.6,6);C.closePath();C.fill();C.fillRect(-2.8,8,1.3,3);C.fillRect(1.5,8,1.3,3)}
+ else if(k==='x2'){C.fillStyle='#3f9a4a';C.beginPath();C.arc(4.5,3,9,0,2*PI);C.fill();C.stroke();C.fillStyle='#7ae582';C.beginPath();C.arc(-3,-2,10,0,2*PI);C.fill();C.stroke();C.strokeStyle='#c9f7cf';C.lineWidth=1.4;C.beginPath();C.arc(-3,-2,7,PI*1.05,PI*1.6);C.stroke();C.fillStyle='#14401c';C.font="800 13px 'Chakra Petch',sans-serif";C.textAlign='center';C.fillText('$',-3,2.6)}
+ else{C.rotate(-.6);C.fillStyle='#c08a4e';rrect(-2.3,-5,4.6,18,2);C.fill();C.stroke();C.fillStyle='#9aa4ad';rrect(-10,-12,20,8.5,2);C.fill();C.stroke();C.fillStyle='#dbe3e8';C.fillRect(-8,-11,16,2.4);C.rotate(.6)}
+ {const g=Math.max(0,Math.sin(tm*2.3+d.n*1.7))**3*4.5;if(g>.4){C.fillStyle='#fff';C.beginPath();C.moveTo(-8,-9-g);C.lineTo(-6.8,-9);C.lineTo(-8,-9+g);C.lineTo(-9.2,-9);C.closePath();C.moveTo(-8-g,-9);C.lineTo(-8,-7.8);C.lineTo(-8+g,-9);C.lineTo(-8,-10.2);C.closePath();C.fill()}}
+ C.restore()}
 function drawCrate(p,i,tm){
  if(p.t==='m'){const k=G.mk&&G.mk[p.mj],md=MODS[k];if(!md)return;C.fillStyle='rgba(0,0,0,.45)';C.beginPath();C.arc(p.x,p.y,19,0,2*PI);C.fill();C.strokeStyle=md.c;C.lineWidth=2.5;C.beginPath();for(let j=0;j<6;j++){const a=tm*.6+j*PI/3;C.lineTo(p.x+Math.cos(a)*19,p.y+Math.sin(a)*19)}C.closePath();C.stroke();
   upr(p.x,p.y,()=>{C.fillStyle=md.c;C.fillRect(-9,-3,14,6);C.fillRect(5,-5,5,10);C.textAlign='center';C.font=`700 ${11/cam.s}px 'Chakra Petch',sans-serif`;C.fillText(md.nm.toUpperCase(),0,34)});return}
@@ -3300,7 +3337,6 @@ function draw(dt){
  C.setTransform(DPR,0,0,DPR,0,0);
  if(PVE())pveTop(tm);helpTop(tm);
  if(me.al&&me.hurtT>0){const [px,py]=toScr(me.x,me.y),ha=me.hitA+cam.r;C.strokeStyle=`rgba(255,60,50,${me.hurtT})`;C.lineWidth=7;C.beginPath();C.arc(px,py,62,ha-.45,ha+.45);C.stroke()}
- if(me.al&&(me.h<me.mh*.35||me.zoneT>0)){C.fillStyle=`rgba(200,20,20,${me.zoneT>0?.18:(1-me.h/(me.mh*.35))*.25})`;C.fillRect(0,0,SW,SH)}
  if(ARENA()&&me.al){const fb=fbPos(),held=sticks.R&&sticks.R.fire;C.fillStyle=held?'rgba(255,106,77,.75)':'rgba(255,106,77,.28)';C.beginPath();C.arc(fb.x,fb.y,fb.r,0,2*PI);C.fill();C.strokeStyle='rgba(255,200,180,.8)';C.lineWidth=2.5;C.stroke();
   C.fillStyle='#fff';C.textAlign='center';C.font="700 15px 'Chakra Petch',sans-serif";C.fillText(WP[me.w].melee?'SWING':'FIRE',fb.x,fb.y+5);
   if(held){C.font="600 12px 'Chakra Petch',sans-serif";C.fillStyle='rgba(255,255,255,.7)';C.fillText('drag to turn',fb.x,fb.y-fb.r-8)}}
@@ -4262,7 +4298,7 @@ function pveDraw(tm,s){
   if(st.t==='card'){const o=(pv.ca&&pv.ca[myId]|0)&16384,c=o?'#5d6b62':'#c77dff';ring(st.x,st.y,c,i,o);glyph(st.x,st.y,c,()=>{C.save();C.rotate(-.15);C.globalAlpha=.55;C.fillRect(-10,-10,13,19);C.rotate(.3);C.globalAlpha=1;C.fillRect(-4,-10,13,19);C.restore();C.fillStyle='#16211c';C.fillRect(0,-1.2,7,2.4);C.fillRect(2.3,-3.5,2.4,7)});nl(st.x,st.y,o?'SOLD':'EXTRA CARD · '+st.cost,c,36,isU(st)?150:0)}
  });
  for(const g of pv.gg||[]){ring(g.x,g.y,'#e9f1ea',g.n);gunIcon(g.x,g.y,-cam.r,g.w);nl(g.x,g.y,WP[g.w].nm.toUpperCase()+(g.u?' +'+g.u:'')+' · '+g.a+' | '+(g.r>9000?'∞':g.r),'#e9f1ea',36,110)}
- for(const d of pv.dp||[]){const dr=DROPS[d.k];if(!dr)continue;if(d.t<5&&Math.sin(tm*14)<0)continue;if(HIGH()){glu(d.x,d.y,44,dr[1],.45);lite(d.x,d.y,110,dr[1],.3)}C.fillStyle=dr[1];C.globalAlpha=.25;C.beginPath();C.arc(d.x,d.y,24+Math.sin(tm*5)*4,0,2*PI);C.fill();C.globalAlpha=1;C.beginPath();C.arc(d.x,d.y,11,0,2*PI);C.fill();lab(d.x,d.y,dr[0],dr[1],-26)}
+ for(const d of pv.dp||[]){const dr=DROPS[d.k];if(!dr)continue;if(d.t<5&&Math.sin(tm*14)<0)continue;drawDrop(d,dr[1],tm);lab(d.x,d.y,dr[0],dr[1],-28)}
 }
 // drawn in the world above the fog, so warnings are never hidden: a marksman's aim line, where a slam or a dash will land
 function pveFog(tm){
@@ -4290,17 +4326,20 @@ function pvWait(pv){
 }
 function areaName(){
  // the area's name: a HUD pill under any banner, and not over a station label (the label wins)
- C.font="700 15px 'Chakra Petch',sans-serif";C.textAlign='center';const t=zAN.toUpperCase(),w=C.measureText(t).width+24,y=banT>0?Math.round(SH*.27+20):90;
+ C.font="700 15px 'Chakra Petch',sans-serif";C.textAlign='center';const t=zAN.toUpperCase(),w=C.measureText(t).width+24,y=banT>0?Math.round(SH*.3+20):Math.max(90,pvBB?pvBB+8:0);
  if(pvLR.some(r=>Math.abs(r.x-SW/2)<(r.w+w)/2+4&&r.y+8>y-4&&r.y-12<y+28))return;
  C.globalAlpha=Math.min(1,zAT);C.fillStyle='rgba(4,8,6,.82)';rrect(SW/2-w/2,y,w,24,8);C.fill();C.strokeStyle='rgba(233,241,234,.3)';C.lineWidth=1;C.stroke();C.fillStyle='#e9f1ea';C.fillText(t,SW/2,y+17);C.globalAlpha=1}
+// where the health and ammo group and the score sit on screen, so labels drawn on the canvas keep clear of them (looked up twice a second)
+let pvBB=0;// bottom of the boss bar this frame (0 = none), so the room hint goes under it
+let HUDR=null,HUDRt=0;function hudBoxes(){const t=performance.now();if(!HUDR||t-HUDRt>500){HUDRt=t;HUDR=['bar','score'].map(k=>{const e=$(k),r=e?e.getBoundingClientRect():null;return r&&r.width?r:null})}return HUDR}
 function pveTop(tm){
  const pv=G.pv,f=me.al?me:spec;arrowAt=null;
- pvLR.length=0;
+ pvLR.length=0;pvBB=0;
  if(G.m==='zom'){const lb=pvLb.slice();
   if(me.al)for(const st of ZST)if(st.t==='gun'&&Math.hypot(st.x-me.x,st.y-me.y)<150){const own=me.w===st.w||me.w2===st.w;lb.push({x:(st.wl[0]+.5)*T,y:(st.wl[1]+.5)*T,t:WP[st.w].nm.toUpperCase()+(own?' · REFILL $'+(st.cost>>1):' · $'+st.cost),c:'#ffd166'})}
   // a white pill with a coloured dot and edge, like the wall guns; pills that would overlap are stacked upward
   C.font="700 12px 'Chakra Petch',sans-serif";C.textAlign='center';
-  for(const q of lb){const [sx,sy]=toScr(q.x,q.y);q.sx=sx;q.w=C.measureText(q.t).width+30;q.sy=q.ctr?sy-10:sy-cam.s*T*.8}
+  const [hb,hs]=hudBoxes();for(const q of lb){const [sx,sy]=toScr(q.x,q.y);q.sx=sx;q.w=C.measureText(q.t).width+30;q.sy=q.ctr?sy-10:sy-cam.s*T*.8;if(hb&&q.sy+8>hb.top&&q.sy-14<hb.bottom&&Math.abs(q.sx-hb.left-hb.width/2)<(hb.width+q.w)/2+4)q.sy=hb.top-10;if(hs&&q.sy-14<hs.bottom&&q.sy+8>hs.top&&Math.abs(q.sx-hs.left-hs.width/2)<(hs.width+q.w)/2+4)q.sy=hs.bottom+16}
   lb.sort((a,b)=>b.sy-a.sy);
   for(const q of lb){let g=0;while(g++<8&&pvLR.some(r=>Math.abs(r.x-q.sx)<(r.w+q.w)/2+2&&Math.abs(r.y-q.sy)<20))q.sy-=20;pvLR.push({x:q.sx,y:q.sy,w:q.w});
    if(q.sx<-q.w||q.sx>SW+q.w||q.sy<0||q.sy>SH+20)continue;
@@ -4308,8 +4347,8 @@ function pveTop(tm){
    C.fillStyle=q.c;C.beginPath();C.arc(q.sx-q.w/2+9,q.sy-3,3.5,0,2*PI);C.fill();C.fillStyle='#e9f1ea';C.textAlign='left';C.fillText(q.t,q.sx-q.w/2+17,q.sy+1);C.textAlign='center'}}
  {const h=pv&&!(tipOn()&&HP.id==='c3')&&pvWait(pv),hy=tipOn()?84:52;pvHB=h?hy+22:0;if(h){C.font="700 13px 'Chakra Petch',sans-serif";C.textAlign='center';const w=Math.min(C.measureText(h).width+22,SW-340);C.fillStyle='rgba(4,8,6,.65)';rrect(SW/2-w/2,hy,w,22,8);C.fill();C.fillStyle='#7df9ff';C.fillText(h,SW/2,hy+15,w-10)}}
  // the boss's name and health across the top of the screen
- if(pv){const b=[...ents.values()].find(e=>e.npc&&e.al&&NT[e.npc].boss);if(b){const nt=NT[b.npc],bw=Math.min(340,SW*.44,SW-400),bx=SW/2-bw/2,by=80,k=clamp(b.h/b.mh,0,1),p2=(b.own?nFl(b):(b.fl|0))&128;
-  C.fillStyle='rgba(4,8,6,.7)';rrect(bx-3,by-3,bw+6,13,4);C.fill();C.fillStyle='#3a1418';C.fillRect(bx,by,bw,7);C.fillStyle=p2?'#ff5a4e':'#ffd166';C.fillRect(bx,by,bw*k,7);C.fillStyle='rgba(255,255,255,.25)';C.fillRect(bx,by,bw*k,2);
+ if(pv){const b=[...ents.values()].find(e=>e.npc&&e.al&&NT[e.npc].boss);if(b){const nt=NT[b.npc],bw=Math.min(340,SW*.44,SW-400),bx=SW/2-bw/2,by=(pvHB||(tipOn()?88:62))+18,k=clamp(b.h/b.mh,0,1),p2=(b.own?nFl(b):(b.fl|0))&128;
+  pvBB=by+10;C.fillStyle='rgba(4,8,6,.7)';rrect(bx-3,by-3,bw+6,13,4);C.fill();C.fillStyle='#3a1418';C.fillRect(bx,by,bw,7);C.fillStyle=p2?'#ff5a4e':'#ffd166';C.fillRect(bx,by,bw*k,7);C.fillStyle='rgba(255,255,255,.25)';C.fillRect(bx,by,bw*k,2);
   C.font="700 11px 'Chakra Petch',sans-serif";C.textAlign='center';C.fillStyle='#fff2c2';C.fillText(nt.nm.toUpperCase()+(p2?' · ENRAGED':''),SW/2,by-6)}}
  if(me.al&&me.grT>0){const t='It has you! Shoot it to get free',y=SH*.3|0;C.font="700 15px 'Chakra Petch',sans-serif";C.textAlign='center';const w=C.measureText(t).width+26;C.fillStyle='rgba(60,8,4,.88)';rrect(SW/2-w/2,y,w,28,8);C.fill();C.fillStyle='#fff';C.fillText(t,SW/2,y+19)}
  if(pv&&DELV())chamTop(tm);
@@ -5465,7 +5504,7 @@ function chamTop(tm){const pv=G.pv,D=DL;if(!D||!D.ch)return;const s=cam.s;
   ps.sort((a,b)=>a.dd-b.dd);const put=[],ub=$('useB');if(!ub.hidden){const b=ub.getBoundingClientRect();put.push({x:b.left+b.width/2,y:b.top+b.height/2-8,w:b.width+8,h:b.height+20,u:1})}for(const q of ps){let n=0;while(n++<12&&put.some(o=>Math.abs(o.x-q.x)<(o.w+q.w)/2+4&&Math.abs(o.y-q.y)<((o.h||42)+42)/2))q.y+=q.y<SH/2?-6:6;if(q.y<40)q.y=40;put.push(q)}
   for(const q of put)if(!q.u)pill(q.x,q.y,q.w,q.t,q.sub,q.c,q.v)}
 // what is special about this room, for a few seconds under its name
- if(cHT>0&&D.ch.hint&&!(pv.wn>0)&&!(pv.st==='fight'&&[...ents.values()].some(e=>e.npc&&e.al&&(e.own?e.aw|0:(e.fl>>8)&3)===2&&Math.hypot(e.x-me.x,e.y-me.y)<330))&&!CD.open&&$('useB').hidden){const t=D.ch.hint;C.font="600 14px 'Chakra Petch',sans-serif";C.textAlign='center';const w=C.measureText(t).width+24,y=banT>.2?Math.round(SH*.27+24):tipOn()?84:64;C.globalAlpha=Math.min(1,cHT*2);C.fillStyle='rgba(4,8,6,.78)';rrect(SW/2-w/2,y,w,26,8);C.fill();C.fillStyle='#e9f1ea';C.fillText(t,SW/2,y+18);C.globalAlpha=1}
+ if(cHT>0&&D.ch.hint&&!(pv.wn>0)&&!(pv.st==='fight'&&[...ents.values()].some(e=>e.npc&&e.al&&(e.own?e.aw|0:(e.fl>>8)&3)===2&&Math.hypot(e.x-me.x,e.y-me.y)<330))&&!CD.open&&$('useB').hidden){const t=D.ch.hint;C.font="600 14px 'Chakra Petch',sans-serif";C.textAlign='center';const w=C.measureText(t).width+24,y=Math.max(pvBB?pvBB+6:0,banT>.2?Math.round(SH*.3+24):tipOn()?84:64);C.globalAlpha=Math.min(1,cHT*2);C.fillStyle='rgba(4,8,6,.78)';rrect(SW/2-w/2,y,w,26,8);C.fill();C.fillStyle='#e9f1ea';C.fillText(t,SW/2,y+18);C.globalAlpha=1}
  // the panels: they slide shut as you go through and open on the next room
  let k=cTr>0?Math.min(1,cTr*1.15):0;if(pv.st==='clear'&&pv.sel>=0&&pv.pt)k=Math.max(k,Math.min(1,pv.t/chLimit(pv)));
  if(k>0&&(cTr>0?cTk:rwK(pv.wo[Math.max(0,pv.sel)])===7)){// the stairs: steps close over the screen from the bottom, and the next floor opens from the top
@@ -5476,7 +5515,7 @@ function chamTop(tm){const pv=G.pv,D=DL;if(!D||!D.ch)return;const s=cam.s;
 // the line at the top of the screen
 function chamScore(pv){if(!DL||!DL.ch)return'';const c=' · '+(pv.m[myId]||0)+' coins',f=(G.dd?'Daily · floor ':'Floor ')+pv.fl;if(DL.ci===SHOPC)return f+' · shop'+c;
  if(DL.boss)return f+' · the '+NT[DL.boss].nm+c;const a=f+' · room '+pv.fn+' of '+RF;if(pv.st!=='fight')return a+c;
- return a+' · '+(pv.wn?'wave '+pv.wn+' of '+chamWaveN(pv)+' · ':'')+pv.left+' left'}
+ return a+(pv.wn?'\nwave '+pv.wn+' of '+chamWaveN(pv)+' · ':' · ')+pv.left+' left'}
 // first-run lines
 function chamTips(pv,busy){
  const calm=pv.st==='fight'&&!pv.wn&&![...ents.values()].some(e=>e.npc&&e.al&&(e.own?e.aw|0:(e.fl>>8)&3)===2);
@@ -5508,7 +5547,7 @@ function hud(){
  if(!running)return;
  if(online&&joinT>0){$('score').textContent='Joining room…';$('msg').textContent='';return}
  if(!G){$('score').textContent='Waiting for host…';return}
- $('hud').classList.toggle('inlob',!!G.lob);$('hud').classList.toggle('pve',PVE());$('room').hidden=!G.lob;
+ $('hud').classList.toggle('inlob',!!G.lob);$('hud').classList.toggle('gone',!G.lob&&!me.al&&!G.over);{let bs=false;if(PVE())for(const e of ents.values())if(e.npc&&e.al&&NT[e.npc]&&NT[e.npc].boss){bs=true;break}$('hud').classList.toggle('boss',bs)}$('hud').classList.toggle('pve',PVE());$('room').hidden=!G.lob;
  if(G.lob){roomTick();$('msg').textContent='';const fd=$('feed');fd.textContent='';for(const f of feed)if(f.txt){const d=document.createElement('div');d.textContent=f.txt;fd.append(d)}return}
  if(FROZEN())banner('Round '+G.ls.r+' starts in '+Math.ceil(3-G.ls.t),.3);
  const {K,D}=STATS,tg=G.tg||15;let sc='';
@@ -5819,7 +5858,7 @@ function dvOpen(from){dvMenu=from==='menu';dvTab='d';dvSel={d:P.dv.d,g:P.dv.g,c:
 function dvClose(){$('dvs').hidden=true;P.dv.nw=[];saveP();if(!$('pause').hidden)psUI()}
 const dvName=(t,k)=>t==='d'?DV[k].nm:t==='c'?DVC[k][0]:k==='pistol'?'Pistol only':WP[k].nm;
 function dvDraw(t,k,big){const D=DV[k];
- if(t==='g')return gunIco(k);if(t==='d')return scene({scene:'idle',w:D.gun||(big&&dvHas('g',P.dv.g)?P.dv.g:'pistol'),hat:D.hat||P.hat,skin:D.skin||P.skin,span:big?112:78,cy:big?.6:.58});
+ if(t==='g')return big?gunScene(k,330):gunIco(k);if(t==='d')return scene({scene:'idle',w:D.gun||(big&&dvHas('g',P.dv.g)?P.dv.g:'pistol'),hat:D.hat||P.hat,skin:D.skin||P.skin,span:big?112:78,cy:big?.6:.58});
  return (w,h)=>{const q=PCAT[DVC[k][2]];C.save();C.translate(w/2-h/2,0);C.scale(h/100,h/100);perkArtOn(C,k,q[1]);C.restore()}}
 function dvUI(){const T0=DVT[dvTab],t=dvTab,cur=t==='d'?P.dv.d:t==='g'?P.dv.g:'',own=DVT.c.ks.filter(k=>dvHas('c',k)).length;if(!dvSel[t])dvSel[t]=T0.ks[0];const sel=dvSel[t],dd=S.dd&&(dvMenu||isHost)||(online&&G&&G.dd&&!G.lob);
  $('dvGo').textContent=dvMenu?'Start':'Done';
