@@ -1884,7 +1884,7 @@ const mapLabel=()=>{const mp=String(S.map);return mp==='auto'?'Rotate':mp[0]==='
 // Squad Showdown alone against bots: Easy bots until the player's first Squad Showdown win, whatever is set (owner, 23 Dec). With other people in the room the setting counts
 const sqEasy=m=>m==='sq'&&!online&&!(P.sqw>0);
 function newLobby(prev){const g=newG(prev);g.lob=1;g.mu='';lobbySync(g);return g}
-function lobbySync(g){g.m=S.mode;g.duo=BRK(g.m)&&S.duo?1:0;if(g.m==='delve')g.map=101;else if(BRK(g.m))g.map=g.m==='sg'?103:102;else if(g.map>100)g.map=0;g.bots=S.bots;g.df=S.df;g.mapL=mapLabel();g.muS=S.mu}
+function lobbySync(g){g.m=S.mode;g.duo=BRK(g.m)&&S.duo?1:0;if(BRK(g.m)&&g.ls&&g.ls.pt==null)g.ls=null;/* the room was made for Squad Showdown and the host now picks a big-map mode: that round state is not the big map's, and packing it (brLsOut) threw in publish on every frame, so the host fell silent until he pressed Start */if(g.m==='delve')g.map=101;else if(BRK(g.m))g.map=g.m==='sg'?103:102;else if(g.map>100)g.map=0;g.bots=S.bots;g.df=S.df;g.mapL=mapLabel();g.muS=S.mu}
 function stats(){const K={},D={},B={};for(const e of ents.values()){for(const k in e.kb){const n=e.kb[k]|0;K[k]=(K[k]||0)+n;D[e.id]=(D[e.id]||0)+n}for(const k in e.bb)B[k]=(B[k]||0)+(e.bb[k]|0)}delete K.zone;delete K.fall;return{K,D,B}}
 function teamScores(){const s=[0,0];for(const e of ents.values()){const t=teamOf(e.id);if(t===0||t===1)s[t]+=score(e.id)}return s}
 const hostHk=new Map();
