@@ -1452,15 +1452,18 @@ const rdIn=(x,y)=>{const o=BRM&&BRM.rd.get(Math.floor(y/T)*MW+Math.floor(x/T));r
 function rdPush(e,i){const o=BRM&&BRM.rd.get(i);if(!o)return;const dx=e.x-o.x,dy=e.y-o.y,d=Math.hypot(dx,dy),m=R+o.r;if(d>=m)return;if(d>.01){e.x=o.x+dx/d*m;e.y=o.y+dy/d*m}else e.y=o.y+m}
 // how far along the ray (dx,dy is a unit vector) the circle in tile i is met; -1 = missed
 function rdHit(i,x,y,dx,dy){const o=BRM&&BRM.rd.get(i);if(!o)return -1;const ox=x-o.x,oy=y-o.y,b=ox*dx+oy*dy,c=ox*ox+oy*oy-o.r*o.r;if(c<=0)return 0;if(b>=0)return -1;const q=b*b-c;return q<0?-1:-b-Math.sqrt(q)}
+// a shut door of the big maps (tile 12): its leaf stands in the middle of the tile, so light, sight and bullets go up to the leaf, not only to the edge of the tile (owner, 25 Dec: "the gun cone doesn't go all the way to closed doors"). -1 = out at the side of this tile first
+function drHit(i,x,y,dx,dy){const hz=BRM&&BRM.dh?BRM.dh.get(i):undefined;if(hz===undefined)return -2;const X=(i%MW)*T,Y=(i/MW|0)*T,p=hz?y:x,v=hz?dy:dx,m=(hz?Y:X)+T/2;if(Math.abs(p-m)<=5.5)return 0;const h=((p<m?m-5.5:m+5.5)-p)/v;if(!(h>=0))return -1;const q=hz?x+dx*h-X:y+dy*h-Y;return q<0||q>T?-1:h}
 function ray(x,y,a,max,mask=BV){
  const dx=Math.cos(a),dy=Math.sin(a);let tx=Math.floor(x/T),ty=Math.floor(y/T);
  const sx=dx>0?1:-1,sy=dy>0?1:-1,ddx=Math.abs(T/dx),ddy=Math.abs(T/dy);
  let nx=dx>0?((tx+1)*T-x)/dx:dx<0?(tx*T-x)/dx:Infinity,ny=dy>0?((ty+1)*T-y)/dy:dy<0?(ty*T-y)/dy:Infinity,d=0;rayHit=-1;
  if(BRM&&BRM.rw){const ox=x-W/2,oy=y-H/2,b=ox*dx+oy*dy,c=ox*ox+oy*oy-BRM.rw*BRM.rw,h=c>=0?0:-b+Math.sqrt(b*b-c);if(h<max)max=h}
+ if(BRM&&grid[ty*MW+tx]===12&&mask[12]===1){const h=drHit(ty*MW+tx,x,y,dx,dy);if(h>=0){if(h<max)rayHit=ty*MW+tx;return Math.min(h,max)}}
  if(BRM&&grid[ty*MW+tx]>12&&mask[grid[ty*MW+tx]]===1){const h=rdHit(ty*MW+tx,x,y,dx,dy);if(h>=0){if(h<max)rayHit=ty*MW+tx;return Math.min(h,max)}}
  while(d<max){if(nx<ny){d=nx;nx+=ddx;tx+=sx}else{d=ny;ny+=ddy;ty+=sy}
   if(tx<0||ty<0||tx>=MW||ty>=MH)return Math.min(d,max);
-  if(mask[grid[ty*MW+tx]]===1){if(grid[ty*MW+tx]>12){const h=rdHit(ty*MW+tx,x,y,dx,dy);if(h<0)continue;d=h}if(d<max)rayHit=ty*MW+tx;return Math.min(d,max)}}
+  if(mask[grid[ty*MW+tx]]===1){if(grid[ty*MW+tx]>12){const h=rdHit(ty*MW+tx,x,y,dx,dy);if(h<0)continue;d=h}else if(grid[ty*MW+tx]===12){const h=drHit(ty*MW+tx,x,y,dx,dy);if(h===-1)continue;if(h>=0)d=h}if(d<max)rayHit=ty*MW+tx;return Math.min(d,max)}}
  return max;
 }
 const los=(a,b)=>{const d=Math.hypot(b.x-a.x,b.y-a.y);return ray(a.x,a.y,Math.atan2(b.y-a.y,b.x-a.x),d)>=d-R};
@@ -1544,13 +1547,18 @@ const wallEnds=z=>{const c=Math.cos(z.a),s=Math.sin(z.a);return[z.x-c*z.hl,z.y-s
 function barrierT(x1,y1,x2,y2){let bt=-1;for(const z of zones)if(z.k==='wl'){const q=wallEnds(z),t=segX(x1,y1,x2,y2,q[0],q[1],q[2],q[3]);if(t>=0&&(bt<0||t<bt))bt=t}return bt}
 function segDist(x1,y1,x2,y2,cx,cy){const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy,t=l?clamp(((cx-x1)*dx+(cy-y1)*dy)/l,0,1):0;return Math.hypot(x1+dx*t-cx,y1+dy*t-cy)}
 function smokeBlocks(x1,y1,x2,y2){if(Math.hypot(x2-x1,y2-y1)<60)return false;for(const z of zones)if(z.k==='sm'&&segDist(x1,y1,x2,y2,z.x,z.y)<z.r*Math.min(1,(6-z.t)*3,z.t))return true;return false}
+// cars, containers, boats and other things of the big maps take the light deeper than a wall; it never leaves the thing it fell on
+const LITO=84,LITW=20;// a prop comes back with .25 on the end: no bright edge is drawn along it, its picture does not fill its tiles
+function litIn(x,y,c,s,i){if(grid[i]===12)return 11;const o=BRM&&BRM.tr[i]===20,m=o?LITO:LITW;for(let k=6;k<m;k+=8){const j=((y+s*k)/T|0)*MW+((x+c*k)/T|0);if(j!==i&&!(BV[grid[j]]===1&&grid[j]!==12&&(!BRM||(BRM.tr[j]===20)===o)))return Math.max(3,k-4)+(o?.25:0)}return m+(o?.25:0)}
 function visPoly(v){
  const vo=visOf(v),h=vo.fov*PI/360,pts=[],a0=v.a;
- const P=(a,r)=>{const d=ray(v.x,v.y,a,r);pts.push(v.x+Math.cos(a)*d,v.y+Math.sin(a)*d)};
+ // lit: how far the light creeps over what stopped it (0 = nothing did). The thing still blocks sight: only its own side facing you is lit (owner, 25 Dec; drawn in fogOver)
+ const lit=v.lit||(v.lit=[]);let ln=0;
+ const P=(a,r)=>{const d=ray(v.x,v.y,a,r),c=Math.cos(a),s=Math.sin(a);pts.push(v.x+c*d,v.y+s*d);lit[ln++]=rayHit<0?0:litIn(v.x+c*d,v.y+s*d,c,s,rayHit)};
  P(a0-h,NEAR);const n=Math.max(8,Math.ceil(2*h/.018));
  for(let i=0;i<=n;i++)P(a0-h+2*h*i/n,vo.rng);
  P(a0+h,NEAR);for(let t=h+.12;t<2*PI-h;t+=.12)P(a0+t,NEAR);
- v.poly=pts;
+ v.poly=pts;lit.length=ln;
 }
 function inView(v,px,py){
  const vo=visOf(v),dx=px-v.x,dy=py-v.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
@@ -2234,7 +2242,7 @@ function cleanG(g){
  if(g.tm&&typeof g.tm==='object')for(const k of Object.keys(g.tm).slice(0,24)){const v=g.tm[k];if(v===0||v===1)tm[k]=v}
  let ls=null;if(g.ls&&typeof g.ls==='object'){if(BRK(g.m))brLsIn(g.ls);const w={};if(g.ls.w&&typeof g.ls.w==='object')for(const k of Object.keys(g.ls.w).slice(0,16))w[String(k).slice(0,12)]=clamp(num(g.ls.w[k])|0,0,9);
   ls={r:num(g.ls.r)|0,w,st:g.ls.st==='end'?'end':'play',t:num(g.ls.t),zx:clamp(num(g.ls.zx,800),-WX,2*WX),zy:clamp(num(g.ls.zy,550),-HX,2*HX),zr:clamp(num(g.ls.zr,ZR0),20,BRK(g.m)?BRR0:ZR0),win:String(g.ls.win||'').slice(0,12)};
-  if(BRK(g.m))Object.assign(ls,{zd:typeof g.ls.zd==='string'&&/^[0-9a-f]{0,8}$/.test(g.ls.zd)?g.ls.zd:'',rf:g.ls.rf?1:0,zw:typeof g.ls.zw==='string'&&/^[0-9a-f]{0,8}$/.test(g.ls.zw)?g.ls.zw:'',do:typeof g.ls.do==='string'&&/^[0-9a-f]{0,15}$/.test(g.ls.do)?g.ls.do:'',sg:clamp(num(g.ls.sg)|0,0,9),ph:g.ls.ph?1:0,pt:clamp(num(g.ls.pt),0,9999),nx:clamp(num(g.ls.nx),0,WX),ny:clamp(num(g.ls.ny),0,HX),nr:clamp(num(g.ls.nr),0,BRR0),ox:clamp(num(g.ls.ox),-WX,2*WX),oy:clamp(num(g.ls.oy),-HX,2*HX),or:clamp(num(g.ls.or),0,BRR0),n0:clamp(num(g.ls.n0)|0,0,24),na:clamp(num(g.ls.na)|0,0,24),pl:cleanNum(g.ls.pl,24),sp:cleanNum(g.ls.sp,BRN-1),dd:clamp(num(g.ls.dd)|0,0,9),dq:clamp(num(g.ls.dq),0,99),co:typeof g.ls.co==='string'&&/^[0-9a-f]{0,80}$/.test(g.ls.co)?g.ls.co:'',gn:clamp(num(g.ls.gn)|0,0,1e6),gg:Array.isArray(g.ls.gg)?g.ls.gg.slice(0,10).filter(q=>q&&typeof q==='object'&&WP[q.w]&&!WP[q.w].melee).map(q=>({n:clamp(num(q.n)|0,0,1e6),x:clamp(num(q.x)|0,0,WX),y:clamp(num(q.y)|0,0,HX),w:q.w,a:clamp(num(q.a)|0,0,999),r:clamp(num(q.r)|0,0,9999)})):[]})}
+  if(BRK(g.m))Object.assign(ls,{zd:typeof g.ls.zd==='string'&&/^[0-9a-f]{0,8}$/.test(g.ls.zd)?g.ls.zd:'',rf:g.ls.rf?1:0,zw:typeof g.ls.zw==='string'&&/^[0-9a-f]{0,8}$/.test(g.ls.zw)?g.ls.zw:'',do:typeof g.ls.do==='string'&&/^[0-9a-f]{0,15}$/.test(g.ls.do)?g.ls.do:'',sg:clamp(num(g.ls.sg)|0,0,9),ph:g.ls.ph?1:0,pt:clamp(num(g.ls.pt),0,9999),nx:clamp(num(g.ls.nx),0,WX),ny:clamp(num(g.ls.ny),0,HX),nr:clamp(num(g.ls.nr),0,BRR0),ox:clamp(num(g.ls.ox),-WX,2*WX),oy:clamp(num(g.ls.oy),-HX,2*HX),or:clamp(num(g.ls.or),0,BRR0),n0:clamp(num(g.ls.n0)|0,0,24),na:clamp(num(g.ls.na)|0,0,24),pl:cleanNum(g.ls.pl,24),sp:cleanNum(g.ls.sp,BRN-1),dd:clamp(num(g.ls.dd)|0,0,9),dq:clamp(num(g.ls.dq),0,99),co:typeof g.ls.co==='string'&&/^[0-9a-f]{0,80}$/.test(g.ls.co)?g.ls.co:'',gn:clamp(num(g.ls.gn)|0,0,1e6),gg:Array.isArray(g.ls.gg)?g.ls.gg.slice(0,30).filter(q=>q&&typeof q==='object'&&WP[q.w]&&!WP[q.w].melee).map(q=>({n:clamp(num(q.n)|0,0,1e6),x:clamp(num(q.x)|0,0,WX),y:clamp(num(q.y)|0,0,HX),w:q.w,a:clamp(num(q.a)|0,0,999),r:clamp(num(q.r)|0,0,9999)})):[]})}
  let dr=null;if(g.dr&&typeof g.dr==='object')dr={id:String(g.dr.id||'').slice(0,8),x:clamp(num(g.dr.x),0,WX),y:clamp(num(g.dr.y),0,HX),land:num(g.dr.land),on:g.dr.on?1:0,w:WP[g.dr.w]&&WP[g.dr.w].sp?g.dr.w:'lmg'};
  const mp=num(g.map)|0,cm=typeof g.cm==='string'&&g.cm.length<=420&&decodeMap(g.cm)?g.cm:'';
  return{st:g.st==='arena'?'arena':'echo',m:modeOk(g.m),duo:g.duo?1:0,mid:num(g.mid)|0,seed:num(g.seed)|0,map:mp===99&&cm?99:mp===98||mp===101||mp===102||mp===103?mp:clamp(mp,0,NMAPS-1),cm,tg:[10,15,25].includes(g.tg)?g.tg:15,ws:g.ws?1:0,left:num(g.left,MATCH),
@@ -2264,6 +2272,7 @@ function upRemote(o,st){
  // Zombies and Delve: whatever a phone says about its ability and perk is dropped here (a released build still sends them). hr0 = it does report one: that is how an old host is known (oldHost, s2)
  const co=PVE(),ow=co&&oldHost();e.hr0=co&&HEROES[o.hr]?1:0;
  e.prot=o.p?1:0;e.bot=!!o.b;e.kb=kb;e.bb=bb;e.st=clamp(num(o.st)|0,0,99);e.hero=co?'none':HEROES[o.hr]||o.hr==='none'?o.hr:'scout';e.tr=TRAILS[o.tr]?o.tr:'none';e.kf=KFX[o.kf]?o.kf:'burst';e.sp=SPN[o.sp]?o.sp:'none';e.pet=PETS[o.pe]?o.pe:'none';e.side=SIDE.includes(o.sd)?o.sd:'pistol';e.pf=co?0:clamp(num(o.pf)|0,0,31);e.mk=!co&&typeof o.mk==='string'?o.mk.slice(0,8):'';e.perk=!co&&LPERKS[o.pk]?o.pk:'';e.ln=Array.isArray(o.ln)?[clamp(num(o.ln[0])|0,0,9),num(o.ln[1])/100]:null;e.rk=clamp(num(o.rk)|0,0,RANKS.length-1);e.hat=HATS[o.ht]?o.ht:'none';e.skin=SKINS[o.sk]?o.sk:'plain';e.tcr=TRACERS[o.tc]?o.tc:'std';e.ck=o.ck?1:0;e.wl=clamp(num(o.wl)|0,0,5);e.dn=o.dn&&!al?1:0;e.rv=clamp(num(o.rv),0,3);e.dnT=num(o.dt);e.au=PW[o.au]?o.au:'';
+ e.dg=brDgIn(o.dg);// the guns of somebody who is out (BR, see brFell)
  cosIn(e,o);// back item, gun finish, name banner (optional; older builds do not send them)
  {const ab=num(o.ab)|0,ap=Array.isArray(o.ap)?[clamp(num(o.ap[0]),0,WX),clamp(num(o.ap[1]),0,HX),clamp(num(o.ap[2]),-700,700)]:null;if(ab!==e.ab){e.ab=ab;if(al&&e.abInit){if(!co)abilityRemote(e,ap);else if(ow&&ap&&rate('a'+id,.4,3))abilityPlace({id,hero:o.hr},ap)}}e.abInit=1;
   // a decoy: follow the owner's copy; gone from the list = popped
@@ -2309,7 +2318,7 @@ function elect(){
 }
 // a new host carries on with what the room was set to, not with whatever he last played on his own: the mode, and on the room screen (or in a versus match) the bots too
 function hostAdopt(){if(!online||QR||!G||!running)return;S.mode=modeOk(G.m);if(G.m==='zom'){const i=G.lob?ZMD.findIndex(m=>m.nm===G.mapL):G.map===98?zmOf(G.seed):-1;if(i>=0)S.zm=i}if(BRK(G.m))S.duo=G.duo?1:0;if(G.lob||!PVE()){S.bots=clamp(G.bots|0,0,6);S.df=[0,1,2].includes(G.df)?G.df:1}if(G.lob)S.mu=G.muS==='off'?'off':'rand'}
-function entOut(e){return{i:e.id,n:e.n,c:e.c,x:Math.round(e.x),y:Math.round(e.y),a:+e.a.toFixed(2),h:Math.round(e.h),mh:e.mh,r:Math.round(e.ar),w:e.w,al:e.al?1:0,p:e.prot>0?1:0,b:e.bot?1:0,kb:e.kb,bb:e.bb,st:e.st,hr:KITS()?e.hero:'none',tr:e.tr,kf:e.kf,sp:e.sp,pt:e.pet,rk:e.rk,ch:e.chat,ht:e.hat,sk:e.skin,tc:e.tcr,pn:e.pn,sd:e.side,pk:KITS()?e.perk:'',ck:e.ck?1:0,au:e.au,wl:e.wl,dn:e.dn?1:0,rv:+(e.rv||0).toFixed(1),dt:Math.ceil(e.dnT||0),ab:e.ab||0,sh:e.shT>0?1:0,sw:e.slowT>0?1:0,bn:e.burnT>0?1:0,tb:e.tbT>0?1:0,pt:e===me?pvTook:0,dw:e===me&&G&&G.pv&&pvWay>=0?G.pv.wv*4+pvWay+1:0,pe:e.pet,dv:dvOut(e)||undefined,pf:pkBits(e)||undefined,mk:e.mkT>0?e.mkBy:undefined,bz:e.bz||undefined,...entAb(e),...cosOut(e)}}
+function entOut(e){return{i:e.id,n:e.n,c:e.c,x:Math.round(e.x),y:Math.round(e.y),a:+e.a.toFixed(2),h:Math.round(e.h),mh:e.mh,r:Math.round(e.ar),w:e.w,al:e.al?1:0,p:e.prot>0?1:0,b:e.bot?1:0,kb:e.kb,bb:e.bb,st:e.st,hr:KITS()?e.hero:'none',tr:e.tr,kf:e.kf,sp:e.sp,pt:e.pet,rk:e.rk,ch:e.chat,ht:e.hat,sk:e.skin,tc:e.tcr,pn:e.pn,sd:e.side,pk:KITS()?e.perk:'',ck:e.ck?1:0,au:e.au,wl:e.wl,dn:e.dn?1:0,rv:+(e.rv||0).toFixed(1),dt:Math.ceil(e.dnT||0),ab:e.ab||0,sh:e.shT>0?1:0,sw:e.slowT>0?1:0,bn:e.burnT>0?1:0,tb:e.tbT>0?1:0,pt:e===me?pvTook:0,dw:e===me&&G&&G.pv&&pvWay>=0?G.pv.wv*4+pvWay+1:0,pe:e.pet,dg:BR()&&e===me&&!isHost&&!e.al?brGuns(e):undefined,dv:dvOut(e)||undefined,pf:pkBits(e)||undefined,mk:e.mkT>0?e.mkBy:undefined,bz:e.bz||undefined,...entAb(e),...cosOut(e)}}
 // ability and aim extras, only while they matter: ap = where the last ability landed, dc = my decoy, ln = Longshot aim laser [charge 0-9, angle*100]
 function entAb(e){const o={};if(e.ap)o.ap=e.ap;const d=decoys.find(q=>q.o===e.id&&q.own);if(d)o.dc=[Math.round(d.x),Math.round(d.y),Math.round(d.a*100)];const wp=WP[e.w];if(wp&&wp.aim&&e.aimC>0&&e.al)o.ln=[Math.ceil(e.aimC/wp.aim*9),Math.round((e.aimA??e.a)*100)];return o}
 function publish(){
@@ -2418,7 +2427,7 @@ function step(dt){
   e.chatT-=dt;
   petStep(e,dt);
   const wet=tileAt(e.x,e.y)===4;
-  if(e!==me&&!e.vis&&((e.perk!=='quiet'&&(e.spdE>150||(e.perk==='tough'&&e.spdE>40)||(wet&&e.spdE>40)))||(me.al&&pkStill(me)&&e.spdE>25&&Math.hypot(e.x-lx,e.y-ly)<(e.perk==='quiet'?PKN.loQ:PKN.loD)))&&!ally(myId,e.id)){e.stepT-=dt;if(e.stepT<=0){e.stepT=.42;steps.push({x:e.x,y:e.y,t:.8});const dd=Math.hypot(e.x-lx,e.y-ly);if(dd<520)snd('step',clamp(1-dd/520,0,1)*.8)}}
+  if(e!==me&&!e.vis&&((e.perk!=='quiet'&&(e.spdE>150||(e.perk==='tough'&&e.spdE>40)||(wet&&e.spdE>40)))||(me.al&&pkStill(me)&&e.spdE>25&&Math.hypot(e.x-lx,e.y-ly)<(e.perk==='quiet'?PKN.loQ:PKN.loD)))&&!ally(myId,e.id)){e.stepT-=dt;if(e.stepT<=0){e.stepT=.42;if(!BR())steps.push({x:e.x,y:e.y,t:.8});/* big maps: you hear steps in the dark, no ring shows where (owner, 25 Dec) */const dd=Math.hypot(e.x-lx,e.y-ly);if(dd<520)snd('step',clamp(1-dd/520,0,1)*.8)}}
   if(e.vis&&e.tr!=='none'&&e.spdE>60&&Math.random()<dt*28){
    trailFx(e,e.tr,parts,colOf(e));
   }
@@ -3163,6 +3172,11 @@ function fogOver(vs,alpha){
  F.setTransform(1,0,0,1,0,0);F.globalCompositeOperation='source-over';F.globalAlpha=1;F.clearRect(0,0,fog.width,fog.height);F.fillStyle=`rgba(${fg[0]},${fg[1]},${fg[2]},${alpha})`;F.fillRect(0,0,fog.width,fog.height);
  F.globalCompositeOperation='destination-out';{const q=fog.width/cv.width*DPR,s=cam.s*q;F.setTransform(s*cam.cr,s*cam.sr,-s*cam.sr,s*cam.cr,q*cam.ex,q*cam.ey)}F.fillStyle='#000';F.strokeStyle='rgba(0,0,0,.5)';F.lineWidth=hi?9/cam.s:0;F.lineJoin='round';// the soft edge: a wide half-strength line round the cone (no blur filter: slow, and iPhones never had it)
  for(const v of vs){const p=v.poly;if(!p)continue;F.beginPath();F.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)F.lineTo(p[i],p[i+1]);F.closePath();F.fill();if(hi)F.stroke()}
+ // what stopped the light is lit on the side that faces you: the cone again, each time a little deeper into it, so it fades across the thing. Then a warm edge where the light falls on it
+ if(running)for(const v of vs){const p=v.poly,q=v.lit;if(!p||!q||q.length*2!==p.length)continue;const n=hi?7:4,W=k=>{F.beginPath();let on=0;for(let i=0;i<q.length;i++){if(!q[i]){on=0;continue}const dx=p[i*2]-v.x,dy=p[i*2+1]-v.y,d=Math.hypot(dx,dy)||1,e=q[i]*k;if(!on){on=1;F.moveTo(p[i*2],p[i*2+1])}F.lineTo(p[i*2]+dx/d*e,p[i*2+1]+dy/d*e);if(!q[i+1]||i===q.length-1){for(let j=i;j>=0&&q[j];j--)F.lineTo(p[j*2],p[j*2+1]);F.closePath()}}F.fill()};
+  F.globalAlpha=hi?.36:.5;for(let k=1;k<=n;k++)W(k/n);F.globalCompositeOperation='source-over';F.fillStyle='#ffe9bf';F.globalAlpha=hi?.022:.035;for(let k=1;k<=n;k++)W(k/n*.8);F.fillStyle='#000';
+  F.globalAlpha=1;F.globalCompositeOperation='source-over';const g=F.createRadialGradient(v.x,v.y,20,v.x,v.y,VIS.rng);g.addColorStop(0,'rgba(255,240,208,.42)');g.addColorStop(1,'rgba(255,240,208,.06)');F.strokeStyle=g;F.lineWidth=3.5;F.beginPath();
+  for(let i=1;i<q.length;i++)if(q[i]&&q[i-1]&&q[i]%1===0&&q[i-1]%1===0&&Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1])<26){F.moveTo(p[i*2-2],p[i*2-1]);F.lineTo(p[i*2],p[i*2+1])}F.stroke();F.globalCompositeOperation='destination-out'}
  // High: the light falls off with distance (inside the cone too), and lamps, shots and blasts lift the dark around them
  if(hi&&running&&vs[0]){const v=vs[0],R2=VIS.rng*4;F.globalCompositeOperation='source-over';F.globalAlpha=(1-.75*lit)*.85;F.drawImage(depthS(fg),v.x-R2,v.y-R2,R2*2,R2*2);F.globalAlpha=1;
   F.globalCompositeOperation='destination-out';const cs=cutS(),bl=BRM&&BRLF===FRN;if(bl)F.drawImage(BRLM.cut,0,0,W,H);for(const l of LT){F.globalAlpha=Math.min(1,l[4]*.62);F.drawImage(cs,l[0]-l[2],l[1]-l[2],l[2]*2,l[2]*2)}
@@ -6574,6 +6588,7 @@ function brTry(seed,sg){
  const bi=new Uint8Array(N);bld.forEach((b,k)=>{for(let y=b[1];y<=b[3];y++)for(let x=b[0];x<=b[2];x++)bi[I(x,y)]=k+1});let nc=0,nw=0;for(let i=0;i<N;i++){if(g[i]===2)nc++;if(wk(g[i]))nw++}
  // DOORS: every house has one, two tiles wide (dr: its two tiles i and j, its middle in px, hz = it lies in a wall that runs east-west; dn: for every tile at or beside a door, which door + 1)
  const dr=[],dn=new Uint8Array(N);for(let k=0;k+1<dpt.length&&dr.length<60;k+=2){const a=dpt[k],b=dpt[k+1],hz=a.y===b.y?1:0;dr.push({i:I(a.x,a.y),j:I(b.x,b.y),x:(a.x+b.x+1)*T/2,y:(a.y+b.y+1)*T/2,hz});for(const c of [a,b])for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)dn[I(c.x+dx,c.y+dy)]=dr.length}
+ const dh=new Map();for(const d of dr){dh.set(d.i,d.hz);dh.set(d.j,d.hz)}
  // the round things: a trunk of 14 to 17 px, off the middle of its tile; its crown (R) is only drawn. h = 0..1, the same on every phone, for its look
  const rd=new Map();for(const c of ch)rd.set(I(c.x,c.y),{x:(c.x+.5)*T,y:(c.y+.5)*T,r:14});for(let i=0;i<N;i++)if(g[i]===13){const x=i%W,y=i/W|0,h=hr(seed*3+i*17),q=hr(seed+i*31),r2=14+3*hr(i*7+seed);const jt=tr[i]===7?0:T-2*r2-2;rd.set(i,{x:(x+.5)*T+(h-.5)*jt,y:(y+.5)*T+(q-.5)*jt,r:r2,R:54+12*hr(i*13+seed*5),h:hr(i*41+seed),k:tr[i]>1?tr[i]:qm[i]?[0,3,4,6,5][qm[i]]:nz(x,y,9,771)>.52?1:0})}
  for(const o of rd.values())if(o.k>5)o.R=0;// a cactus, a pillar: no crown
@@ -6581,7 +6596,7 @@ function brTry(seed,sg){
  // GREEN: gr says what one stands in (0 nothing, 30 bushes, 31 tall grass; a trunk in the middle of a thicket counts as thicket), pt which patch it is (tiles that touch, also at a corner, are one patch)
  const gr=new Uint8Array(N),pt=new Uint16Array(N);for(let i=0;i<N;i++)if(g[i]===2)gr[i]=tr[i];else if(g[i]===13){const q=[1,-1,W,-W].filter(d=>g[i+d]===2);if(q.length>2)gr[i]=tr[i+q[0]]}
  for(let i=0,n=0;i<N;i++)if(gr[i]&&!pt[i]){n++;const q=[i];pt[i]=n;for(let h=0;h<q.length;h++)for(const d of [1,-1,W,-W,W+1,W-1,1-W,-W-1]){const j=q[h]+d;if(gr[j]&&!pt[j]){pt[j]=n;q.push(j)}}}
- return{g,ar,tr,bi,zs,dr,dn,rd,gr,pt,cov:nc/nw,drs:lamps.filter(l=>l.k===1).map(l=>({x:l.x,y:l.y})),towns,bld,lm,ch,gl,lamps,sp,pr,seed,sg:sg?1:0,qm,rw:sg?BRRW*T:0,ok:!bad&&!cut&&!lost&&sp.length===BRN&&(sg?ch.length>=20&&sp.every(q=>seen[I(q.x,q.y)]):ch.length>=24&&['pond','yard','ruin','rocks','light'].every(k=>lm.some(l=>l.k===k))),bad,cut,lost}}
+ return{g,ar,tr,bi,zs,dr,dn,dh,rd,gr,pt,cov:nc/nw,drs:lamps.filter(l=>l.k===1).map(l=>({x:l.x,y:l.y})),towns,bld,lm,ch,gl,lamps,sp,pr,seed,sg:sg?1:0,qm,rw:sg?BRRW*T:0,ok:!bad&&!cut&&!lost&&sp.length===BRN&&(sg?ch.length>=20&&sp.every(q=>seen[I(q.x,q.y)]):ch.length>=24&&['pond','yard','ruin','rocks','light'].every(k=>lm.some(l=>l.k===k))),bad,cut,lost}}
 // the first variant of the seed that passes its own checks (nearly always the seed itself)
 function brGen(seed,sg){let m=null;for(let k=0;k<12;k++){m=brTry(((seed|0)+k*7919)|0,sg);m.k=k;if(m.ok)break}return m}
 // how the big map is painted: ground by BRM.ar, solid tiles by BRM.tr. Night: the whole picture is multiplied by BRLOOK.sh, lamps add warm pools (paintLight)
@@ -6690,7 +6705,7 @@ const brPlace=()=>{const L=G&&G.ls;return L&&L.pl&&L.pl[myId]?ordN(L.pl[myId])+'
 
 // ---------- battle royale: loot ----------
 // Loot spots = the chests (BRM.ch), then the loose loot in buildings (BRM.gl: lies open from the start). What a spot holds comes from the seed and its number (brSpots), so none of it is sent:
-// G.ls.co has one hex digit a spot: 1 = opened, 2 4 8 = its first, second, third thing is gone. Guns somebody put down are in G.ls.gg (at most 10, the oldest goes).
+// G.ls.co has one hex digit a spot: 1 = opened, 2 4 8 = its first, second, third thing is gone. Guns somebody put down or dropped when he died are in G.ls.gg (at most BRGN()).
 // Claims: 4000 + spot x 8 + (0 open, 1-3 take a thing), 3000 + n = a gun somebody put down. Guns are taken with Use; ammo, shield cells and medical kits by walking over them when they help.
 // survival games: what the chests and finds of a quarter lean to (6 times in 10) [plain guns, good guns, small things]: snow = rifles and medical kits, jungle = shotguns and gun parts, desert = hand cannons and ammunition, swamp = fast guns and shield cells
 const BRQG=[null,[['smg','hcan'],['rifle'],'h'],[['sawn'],['shot'],'m'],[['hcan'],['hcan','rifle'],'a'],[['mpis','smg'],['smg'],'s']];
@@ -6712,7 +6727,19 @@ function brSpots(){const rf=G&&G.ls&&G.ls.rf?1:0,key=mapKey+'/'+rf;if(BRLK===key
 const brSt=i=>{const L=G&&G.ls,c=L&&typeof L.co==='string'?parseInt(L.co[i],16):0,s=brSpots()[i];return(c||0)|(s&&s.t<0?1:0)};
 function brSet(i,bit){const L=G.ls,n=brSpots().length;let s=typeof L.co==='string'?L.co:'';if(s.length<n)s=s.padEnd(n,'0');const v=(parseInt(s[i],16)||0)|bit;L.co=s.slice(0,i)+v.toString(16)+s.slice(i+1)}
 // a gun on the ground. When there are more than 10 a Pistol goes first, then the oldest
-function brGG(x,y,w,a,r){const L=G.ls;if(!WP[w]||WP[w].melee||!Number.isFinite(x)||!Number.isFinite(y))return;if(!Array.isArray(L.gg))L.gg=[];L.gn=(L.gn|0)+1;L.gg.push({n:L.gn,x:Math.round(x),y:Math.round(y),w,a:clamp(num(a)|0,0,999),r:clamp(num(r)|0,0,9999)});if(L.gg.length>10){const k=L.gg.findIndex(q=>q.w==='pistol');L.gg.splice(k<0||k===L.gg.length-1?0:k,1)}}
+// how many guns may lie about: rows of G.ls.gg cost about 28 bytes each and a Claude room's row is full at 10; alone or through our own hub there is room for more. Too many: an empty one goes first, then the one farthest from every person
+const BRGN=()=>!online||(nr&&typeof nr.hub==='function')?30:10;
+function brGG(x,y,w,a,r){const L=G.ls;if(!WP[w]||WP[w].melee||!Number.isFinite(x)||!Number.isFinite(y))return;if(!Array.isArray(L.gg))L.gg=[];L.gn=(L.gn|0)+1;L.gg.push({n:L.gn,x:Math.round(x),y:Math.round(y),w,a:clamp(num(a)|0,0,999),r:clamp(num(r)|0,0,9999)});while(L.gg.length>BRGN()){let k=0,bd=-1;for(let i=0;i<L.gg.length-1;i++){const q=L.gg[i];let m=9e3;for(const e of ents.values())if(e.al&&!e.npc&&!e.bot)m=Math.min(m,Math.hypot(e.x-q.x,e.y-q.y));if(q.a+q.r<=0)m+=2e4;if(m>bd){bd=m;k=i}}L.gg.splice(k,1)}}
+// WHOEVER DIES DROPS HIS GUNS (owner, 25 Dec: "enemies should drop their weapons on death, with appropriate ammo amounts. Empty gun stays empty"): both guns, with exactly the rounds that were in them. The host lays them down; a guest's phone tells him the rounds in its row (`dg`, only while dead).
+// The Pistol is dropped in Survival games only, and only with rounds in it: in Battle royale everybody has an endless one. With a partner alive you are down first: the guns fall when you are out for good. brWA = seen alive in this match (a new host does not lay them down again)
+let BRDG={m:-1,al:null,dn:null};const brGuns=e=>[[e.w,e.ammo,e.res],...(e.w2?[[e.w2,e.am2,e.rs2]]:[])].map(q=>[q[0],clamp(num(q[1])|0,0,999),clamp(num(q[2])|0,0,9999)]);
+function brDgIn(o){return Array.isArray(o)?o.slice(0,2).filter(q=>Array.isArray(q)&&typeof q[0]==='string'&&WP[q[0]]&&!WP[q[0]].melee).map(q=>[q[0],clamp(num(q[1])|0,0,999),clamp(num(q[2])|0,0,9999)]):null}
+function brFell(){if(BRDG.m!==G.mid)BRDG={m:G.mid,al:new Set(),dn:new Set()};for(const e of ents.values()){if(e.npc)continue;if(e.al||e.dn){BRDG.al.add(e.id);continue}if(!BRDG.al.has(e.id)||BRDG.dn.has(e.id))continue;BRDG.dn.add(e.id);if(!isHost)continue;
+  const L=(e.own?brGuns(e):e.dg||[[e.w,0,0]]).filter(q=>q[0]!=='pistol'||(SG()&&q[1]+q[2]>0&&q[2]<9000)),a0=Math.random()*6.3;
+  L.forEach((q,i)=>{let x=e.x,y=e.y;if(L.length>1)for(let k=0;k<8;k++){const a=a0+i*PI+k*.8,X=e.x+Math.cos(a)*30,Y=e.y+Math.sin(a)*30;if(walk(tileAt(X,Y))&&tileAt(X,Y)!==4&&tileAt(X,Y)!==12){x=X;y=Y;break}}brGG(x,y,q[0],q[1],q[2])})}}
+// the same gun as one of yours lies there: you take its rounds by walking over it (up to four magazines spare)
+const brCap=w=>WP[w].mag*(WP[w].sp?3:4),brSame=(e,g)=>g.a+g.r>0&&((e.w===g.w&&e.res<9000&&e.res<brCap(g.w))||(e.w2===g.w&&e.rs2<9000&&e.rs2<brCap(g.w)));
+const brRds=g=>g.a+g.r<=0?'empty':g.a+' | '+(g.r>9000?'∞':g.r);
 function brPut(e,g){if(Array.isArray(g)&&g[0]!=='pistol')brGG(e.x+(Math.random()-.5)*30,e.y+(Math.random()-.5)*30,g[0],g[1],g[2])}
 // host: somebody opens a chest or takes a thing. Returns what he got ('' = no): o opened, a s h, g<gun> a fresh gun, G<gun>,<loaded>,<spare> a gun that was put down
 function brClaim(id,code,g){const e=ents.get(id),L=G.ls;if(!e||!e.al||!L)return '';
@@ -6725,7 +6752,7 @@ function brClaim(id,code,g){const e=ents.get(id),L=G.ls;if(!e||!e.al||!L)return 
 function brEquip(e,w,a,r){if(!WP[w])return;if(!e.w2){e.w2=e.w;e.am2=e.ammo;e.rs2=e.res;e.up2=e.up||0}e.w=w;e.ammo=a;e.res=r;e.up=0;e.rl=0;e.cd=.25;e.dry=0;e.aimC=0;if(e===me){pkPop={t:1.6,s:WP[w].nm.toUpperCase(),c:'#ffd166'};snd('horn',.5)}}
 function brGot(e,s){s=String(s);if(s==='o')return;if(s[0]==='m'){if(MODS[s.slice(1)])setMod(e,s.slice(1));return}
  if(s[0]==='g'){const w=s.slice(1);if(WP[w])brEquip(e,w,WP[w].mag,WP[w].mag*(WP[w].sp||SG()?1:2));return}
- if(s[0]==='G'){const a=s.slice(1).split(',');brEquip(e,a[0],clamp(+a[1]|0,0,999),clamp(+a[2]|0,0,9999));return}
+ if(s[0]==='G'){const a=s.slice(1).split(',');if(a[0]===e.w||a[0]===e.w2){const n=clamp(+a[1]|0,0,999)+clamp(+a[2]|0,0,9999),c=brCap(a[0]);if(a[0]===e.w){if(e.res<9000)e.res=Math.max(e.res,Math.min(c,e.res+n));e.dry=0}else if(e.rs2<9000)e.rs2=Math.max(e.rs2,Math.min(c,e.rs2+n));if(e===me){pkPop={t:1.1,s:'+'+n+' · '+WP[a[0]].nm,c:PKT.a.c};snd('kill',.6)}return}brEquip(e,a[0],clamp(+a[1]|0,0,999),clamp(+a[2]|0,0,9999));return}
  if(s==='a'||s==='s'||s==='h'){if(s==='a'&&WP[e.w].sp){e.res=Math.min(WP[e.w].mag*3,e.res+WP[e.w].mag);if(e===me){pkPop={t:1.1,s:'+Ammo · '+WP[e.w].nm,c:PKT.a.c};snd('kill',.6)}}else applyPk(e,{t:s})}}
 const brDropData=e=>e.w2?[e.w,e.ammo,e.res]:null;
 function brAsk(code,g){if(isHost){const w=brClaim(myId,code,g);if(w)brGot(me,w)}else sendClaim(()=>({i:code,t:1.5,d:0,o:'',g:g||null}))}
@@ -6750,17 +6777,19 @@ function brBotDoor(b){const c=brCov(b.x,b.y);if(c<2)return;for(let k=0;k<BRM.dr.
 let BRME={m:-1,zk:0,ch:0,dist:0,hid:0,ox:null,oy:0};
 // TRACKS (both modes): whoever runs leaves footprints that stay 18 s (survival games 24 s); who sneaks leaves none, nor does anybody in water. They lie on the ground, so you see them only where you look. Every phone works them out for itself from where people are.
 // Hunter bots that come across a fresh track follow it (brTrail). BRNS = shots heard lately from people you do not see (red blips on the corner map)
-let BRTK=[],BRTM=-1,BRNS=[];const BRTL=()=>SG()?24:18;
+let BRTF=0,BRTK=[],BRTM=-1,BRNS=[];const BRTL=()=>SG()?24:18;
 function brTracks(){const t=G.ls.t;if(BRTM!==G.mid){BRTM=G.mid;BRTK=[];BRNS=[]}const f=me.al?me:spec;
  for(const e of ents.values()){if(!e.al||e.npc)continue;
   if(f&&e!==f&&e.cvT>1.45&&!e.vis&&!ally(myId,e.id)&&(e._nsT||0)<t&&Math.hypot(e.x-f.x,e.y-f.y)<900){e._nsT=t+.6;BRNS.push({x:e.x,y:e.y,t});if(BRNS.length>12)BRNS.shift()}
   if(!(e.spdE>150)){e._tx=null;continue}if(e._tx==null){e._tx=e.x;e._ty=e.y;continue}const d=Math.hypot(e.x-e._tx,e.y-e._ty);if(d<46)continue;
   if(d<200&&tileAt(e.x,e.y)!==4)BRTK.push({x:(e.x+e._tx)/2,y:(e.y+e._ty)/2,a:Math.atan2(e.y-e._ty,e.x-e._tx),t,o:e.id,f:(e._tf=!e._tf)?1:-1});e._tx=e.x;e._ty=e.y}
  if(!P.brk&&me.al&&t>12){for(let i=BRTK.length-1;i>=0&&i>BRTK.length-80;i--){const p=BRTK[i];if(p.o!==myId&&!ally(myId,p.o)&&Math.hypot(p.x-me.x,p.y-me.y)<150&&Math.abs(ad(Math.atan2(p.y-me.y,p.x-me.x),me.a))<.5&&los(me,p)){P.brk=1;saveP();banner('Footprints: somebody ran through here',3.5);break}}}
+ // a print is drawn only once you (or your team) have had it in view (owner, 25 Dec: footprints in the dark give people away): `s`
+ if(!(++BRTF%5))for(const p of BRTK){if(p.s)continue;if(p.o===myId||ally(myId,p.o)){p.s=1;continue}for(const v of viewers)if(Math.abs(p.x-v.x)<700&&Math.abs(p.y-v.y)<700&&inView(v,p.x,p.y)){p.s=1;break}}
  const tl=BRTL();while(BRTK.length&&(t-BRTK[0].t>tl||BRTK.length>520))BRTK.shift()}
 function brTrail(b){const L=G.ls,t=L.t;if(b.bt!==1||b.tgt||b.hideT>0||(b.trT||0)>t||!(SG()||L.sg>0))return;let o='';for(let i=BRTK.length-1;i>=0;i--){const p=BRTK[i];if(t-p.t>10)break;if(p.o===b.id||Math.abs(p.x-b.x)>150||Math.abs(p.y-b.y)>150||!isEnemy(b.id,p.o))continue;o=p.o;break}
  if(!o)return;b.trT=t+5;for(let i=BRTK.length-1;i>=0;i--){const p=BRTK[i];if(p.o===o&&Math.hypot(p.x-b.x,p.y-b.y)<520){b.lastSeen={x:p.x,y:p.y};b.repT=Math.min(b.repT||0,.4);return}}}
-function brTick(dt){brZTick(dt);brX=null;if(BRM&&G.ls&&!G.over){
+function brTick(dt){brZTick(dt);brX=null;if(BRM&&G.ls&&!G.over){brFell();
  // being hit shows you like firing does: a bullet does it on every phone (hitGore), a bite or a blow is read from the health that is suddenly gone (the circle and fire take less at a time)
  for(const e of ents.values())if(!e.npc){const v=(e.h||0)+(e.ar||0);if(e.al&&e._hv!=null&&v<e._hv-4.5)e.hvT=1.6;e._hv=e.al?v:null}
  if(!P.brf&&me.al&&G.ls.t>(SG()?SGF:3)+9&&banT<=0&&!me.hurtT){P.brf=1;saveP();banner(TOUCHY?'Hold Fire to shoot at a place you only suspect':'Hold the left mouse button to shoot at a place you only suspect',4)}brDoors(dt);brTracks();if(BRME.m!==G.mid)BRME={m:G.mid,zk:0,ch:0,dist:0,hid:0,ox:null,oy:0};if(me.al&&G.ls.t>(SG()?SGF:3)){if(BRME.ox!=null){const d=Math.hypot(me.x-BRME.ox,me.y-BRME.oy);if(d<80)BRME.dist+=d}BRME.ox=me.x;BRME.oy=me.y;if(brHid(me))BRME.hid+=dt}}
@@ -6769,12 +6798,12 @@ function brTick(dt){brZTick(dt);brX=null;if(BRM&&G.ls&&!G.over){
  for(let i=0;i<S.length;i++){const s=S[i];if(Math.abs(s.x-me.x)>120||Math.abs(s.y-me.y)>120)continue;const st=brSt(i);
   if(!(st&1)){const d=Math.hypot(s.x-me.x,s.y-me.y);if(d<bd){bd=d;brX={k:'c',i}}continue}
   for(let j=0;j<s.it.length;j++){const q=s.it[j];if(st&(2<<j))continue;const d=Math.hypot(q.x-me.x,q.y-me.y);if(q.k==='g'){if(d<bd&&brOffer(me,q.w)){bd=d;brX={k:'g',i,j,w:q.w}}}else if(q.k==='m'){if(d<bd&&me.mod!==q.m){bd=d;brX={k:'m',i,j,m:q.m}}}else if(d<27&&brNeed(me,q.k)&&(isHost||!claim))brAsk(4000+i*8+j+1)}}
- for(const g of G.ls.gg||[]){if(!brOffer(me,g.w))continue;const d=Math.hypot(g.x-me.x,g.y-me.y);if(d<bd){bd=d;brX={k:'d',g}}}
+ for(const g of G.ls.gg||[]){if(brSame(me,g)){if(Math.hypot(g.x-me.x,g.y-me.y)<30&&(isHost||!claim)){brAsk(3000+g.n);break}continue}if(!brOffer(me,g.w))continue;const d=Math.hypot(g.x-me.x,g.y-me.y);if(d<bd){bd=d;brX={k:'d',g}}}
  if(!brX&&BRM.dr.length){const k=BRM.dn[(me.y/T|0)*MW+(me.x/T|0)]-1;if(k>=0&&grid[BRM.dr[k].i]!==12&&brDoorOpen(k)&&!brAtDoor(me,BRM.dr[k],R+15))brX={k:'r',i:k}}}
-function brUse(){const x=brX;if(!x)return null;if(x.k==='r')return['Shut the door',true];if(x.k==='m')return['Fit '+MODS[x.m].nm+(me.mod?' · takes off '+MODS[me.mod].nm:''),true];if(x.k==='c')return[brOp&&brOp.i===x.i?'Opening…':'Open the '+BRTN[brSpots()[x.i].t].toLowerCase(),true];const w=x.k==='d'?x.g.w:x.w,o=brOffer(me,w);return[(o===4?'Swap to ':'Pick up ')+WP[w].nm+(o>1?' · puts down your '+WP[o===3?me.w2:me.w].nm:''),true]}
+function brUse(){const x=brX;if(!x)return null;if(x.k==='r')return['Shut the door',true];if(x.k==='m')return['Fit '+MODS[x.m].nm+(me.mod?' · takes off '+MODS[me.mod].nm:''),true];if(x.k==='c')return[brOp&&brOp.i===x.i?'Opening…':'Open the '+BRTN[brSpots()[x.i].t].toLowerCase(),true];const w=x.k==='d'?x.g.w:x.w,o=brOffer(me,w);return[(o===4?'Swap to ':'Pick up ')+WP[w].nm+(x.k==='d'?' · '+brRds(x.g):'')+(o>1?' · puts down your '+WP[o===3?me.w2:me.w].nm:''),true]}
 function brUseNow(){const x=brX;if(!x||!me.al)return;if(x.k==='r'){brAsk(2000+x.i);return}if(x.k==='m'){brAsk(4000+x.i*8+x.j+1);return}if(x.k==='c'){if(!brOp||brOp.i!==x.i){brOp={i:x.i,t:0};snd('step',.5)}return}if(brOffer(me,x.k==='d'?x.g.w:x.w)===3)swapGun(me);if(x.k==='g')brAsk(4000+x.i*8+x.j+1,brDropData(me));else brAsk(3000+x.g.n,brDropData(me))}
 // bots (host): open what they stand at, take what helps, swap to a better gun
-function brBotLoot(b){for(const q of G.ls.gg||[])if(Math.abs(q.x-b.x)<60&&Math.abs(q.y-b.y)<60&&brOffer(b,q.w)>0&&brOffer(b,q.w)<4){if(brOffer(b,q.w)===3)swapGun(b);const w=brClaim(b.id,3000+q.n,brDropData(b));if(w)brGot(b,w);return}
+function brBotLoot(b){for(const q of G.ls.gg||[])if(brSame(b,q)&&Math.abs(q.x-b.x)<45&&Math.abs(q.y-b.y)<45){const w=brClaim(b.id,3000+q.n,null);if(w)brGot(b,w);return}else if(q.a+q.r>0&&Math.abs(q.x-b.x)<60&&Math.abs(q.y-b.y)<60&&brOffer(b,q.w)>0&&brOffer(b,q.w)<4){if(brOffer(b,q.w)===3)swapGun(b);const w=brClaim(b.id,3000+q.n,brDropData(b));if(w)brGot(b,w);return}
  const S=brSpots();for(let i=0;i<S.length;i++){const s=S[i];if(Math.abs(s.x-b.x)>70||Math.abs(s.y-b.y)>70)continue;const st=brSt(i);if(!(st&1)){if(b.opI!==i){b.opI=i;b.opN=0}if(++b.opN>3){brSet(i,1);brNoise(s.x,s.y,360);b.opI=-1}return}
   for(let j=0;j<s.it.length;j++){const q=s.it[j];if(st&(2<<j))continue;if(q.k==='g'?brOffer(b,q.w)>0&&brOffer(b,q.w)<4:q.k==='m'?!b.mod:brNeed(b,q.k)){if(q.k==='g'&&brOffer(b,q.w)===3)swapGun(b);const w=brClaim(b.id,4000+i*8+j+1,brDropData(b));if(w)brGot(b,w);return}}}}
 // where a bot would like to go for loot: the nearest chest still shut, or a thing on the ground that helps, within reach
@@ -6793,14 +6822,14 @@ function brDraw(tm,s){if(!BRM||!G.ls)return;const S=brSpots();
  for(let i=0;i<S.length;i++){const o=brSt(i)&1;if(o&&!BRSO[i]&&S[i].t>=0){BROA[i]=tm;BRRG.push({x:S[i].x,y:S[i].y,t:1,k:0});const d=Math.hypot(S[i].x-cam.x,S[i].y-cam.y);if(d<800)snd('chat',clamp(1.15-d/800,0,1)*.45);if(d<500)for(let k=0;k<10;k++){const a=k/10*2*PI;parts.push({x:S[i].x,y:S[i].y,vx:Math.cos(a)*120,vy:Math.sin(a)*120,life:.45,max:.45,c:['#e9d2a8','#bfe0ff','#ffd166'][S[i].t],sz:k%2?4:2.5,k:k%2?'star':'glow',r:a,sp:6})}}BRSO[i]=o}
  const rr=Math.hypot(SW,SH)/2/s+60,txt=(x,y,t,c)=>upr(x,y,()=>{C.textAlign='center';C.font=`700 ${12/cam.s}px 'Chakra Petch',sans-serif`;C.lineWidth=3/cam.s;C.strokeStyle='rgba(8,12,10,.85)';C.strokeText(t,0,34);C.fillStyle=c;C.fillText(t,0,34)});
  if(BRM.sg&&G.ls.t<SGF+6){const a=clamp((SGF+6-G.ls.t)/2,0,1);for(const q of BRM.sp){const x=(q.x+.5)*T,y=(q.y+.5)*T;if(Math.abs(x-cam.x)>rr||Math.abs(y-cam.y)>rr)continue;C.strokeStyle=`rgba(255,209,102,${.75*a})`;C.lineWidth=3;C.beginPath();C.arc(x,y,24+Math.sin(tm*4+q.x)*1.5,0,2*PI);C.stroke();if(HIGH())glu(x,y,34,'#ffd166',.22*a)}}
- const TC=['#c9d2cc','#c9d2cc','#6fb7ff','#ffd166'],gun=(x,y,w,i,sc=1)=>{const k=brRank(w),c=TC[k];if(k>2&&HIGH())glu(x,y,30,c,.28);C.globalAlpha=.3;C.fillStyle=c;C.beginPath();C.arc(x,y,20*sc,0,2*PI);C.fill();C.globalAlpha=1;C.strokeStyle=c;C.lineWidth=k>1?3:2;C.beginPath();C.arc(x,y,(20+Math.sin(tm*3+i))*sc,0,2*PI);C.stroke();if(sc>.6)gunIcon(x,y,-cam.r,w);if(me.al&&Math.hypot(x-me.x,y-me.y)<110)txt(x,y,WP[w].nm.toUpperCase(),c)};
+ const TC=['#c9d2cc','#c9d2cc','#6fb7ff','#ffd166'],gun=(x,y,w,i,sc=1,n='')=>{const k=brRank(w),c=TC[k];if(k>2&&HIGH())glu(x,y,30,c,.28);C.globalAlpha=.3;C.fillStyle=c;C.beginPath();C.arc(x,y,20*sc,0,2*PI);C.fill();C.globalAlpha=1;C.strokeStyle=c;C.lineWidth=k>1?3:2;C.beginPath();C.arc(x,y,(20+Math.sin(tm*3+i))*sc,0,2*PI);C.stroke();if(sc>.6)gunIcon(x,y,-cam.r,w);if(me.al&&Math.hypot(x-me.x,y-me.y)<110)txt(x,y,WP[w].nm.toUpperCase()+(n?' · '+n:''),n==='empty'?'#ff9d8a':c)};
  for(let k=0;k<BRM.dr.length;k++){const d=BRM.dr[k];if(Math.abs(d.x-cam.x)>rr||Math.abs(d.y-cam.y)>rr)continue;const an=clamp((performance.now()-(BRDA[k]||0))/170,0,1),o=grid[d.i]===12?1-an:an;C.save();C.translate(d.x,d.y);if(!d.hz)C.rotate(PI/2);C.lineJoin='round';
   for(const q of [-1,1]){C.save();C.translate(q*T,0);C.rotate(-q*o*1.45);const x0=q>0?-T+1.5:0;C.fillStyle='rgba(0,0,0,.3)';C.fillRect(x0+2,-3,T-1.5,11);C.fillStyle='#7d5230';C.strokeStyle='#17110b';C.lineWidth=2;C.beginPath();C.rect(x0,-5.5,T-1.5,11);C.fill();C.stroke();C.fillStyle='#a77a4a';C.fillRect(x0+3,-3.5,T-8,2.6);C.fillStyle='#e0c070';C.beginPath();C.arc(q>0?-T+8:T-8,1.5,2.4,0,2*PI);C.fill();C.restore()}C.restore()}
- {const tl=BRTL(),t=G.ls.t;for(const p of BRTK){if(Math.abs(p.x-cam.x)>rr||Math.abs(p.y-cam.y)>rr)continue;const k=1-(t-p.t)/tl;if(k<=0)continue;C.save();C.translate(p.x,p.y);C.rotate(p.a);C.fillStyle=`rgba(236,224,196,${.14+.36*k})`;C.beginPath();C.ellipse(1,p.f*6,6.5,3.3,0,0,2*PI);C.fill();C.beginPath();C.arc(-8,p.f*6,2.7,0,2*PI);C.fill();C.restore()}}
+ {const tl=BRTL(),t=G.ls.t;for(const p of BRTK){if(!p.s||Math.abs(p.x-cam.x)>rr||Math.abs(p.y-cam.y)>rr)continue;const k=1-(t-p.t)/tl;if(k<=0)continue;C.save();C.translate(p.x,p.y);C.rotate(p.a);C.fillStyle=`rgba(236,224,196,${.14+.36*k})`;C.beginPath();C.ellipse(1,p.f*6,6.5,3.3,0,0,2*PI);C.fill();C.beginPath();C.arc(-8,p.f*6,2.7,0,2*PI);C.fill();C.restore()}}
  for(let i=0;i<S.length;i++){const p=S[i];if(Math.abs(p.x-cam.x)>rr||Math.abs(p.y-cam.y)>rr)continue;const st=brSt(i);const an=BROA[i]!=null?clamp((tm-BROA[i])/.42,0,1):1;if(an>=1)delete BROA[i];if(p.t>=0)brChest(p.x,p.y,p.t,st&1,tm,i,an);
   if(st&1)for(let j=0;j<p.it.length;j++){const q=p.it[j];if(st&(2<<j))continue;const e=an<1?1-(1-an)*(1-an)*(1-2.2*an):1,x=p.x+(q.x-p.x)*e,y=p.y+(q.y-p.y)*e;if(q.k==='g')gun(x,y,q.w,i+j,.4+.6*an);else if(q.k==='m'){const md=MODS[q.m];C.fillStyle='rgba(0,0,0,.45)';C.beginPath();C.arc(x,y,17,0,2*PI);C.fill();C.strokeStyle=md.c;C.lineWidth=2.5;C.beginPath();for(let h=0;h<6;h++){const a=tm*.6+h*PI/3;C.lineTo(x+Math.cos(a)*17,y+Math.sin(a)*17)}C.closePath();C.stroke();upr(x,y,()=>{C.fillStyle=md.c;C.fillRect(-9,-3,14,6);C.fillRect(5,-5,5,10)});if(me.al&&Math.hypot(x-me.x,y-me.y)<110)txt(x,y,md.nm.toUpperCase(),md.c)}else drawCrate({x,y,t:q.k},i*4+j,tm)}
   if(brOp&&brOp.i===i&&!(st&1)){C.strokeStyle='rgba(8,12,10,.7)';C.lineWidth=7/s;C.beginPath();C.arc(p.x,p.y,27,0,2*PI);C.stroke();C.strokeStyle='#ffd166';C.lineWidth=4/s;C.beginPath();C.arc(p.x,p.y,27,-PI/2-cam.r,-PI/2-cam.r+2*PI*clamp(brOp.t/BROT,0,1));C.stroke()}}
- for(const g of G.ls.gg||[])if(Math.abs(g.x-cam.x)<rr&&Math.abs(g.y-cam.y)<rr)gun(g.x,g.y,g.w,g.n)}
+ for(const g of G.ls.gg||[])if(Math.abs(g.x-cam.x)<rr&&Math.abs(g.y-cam.y)<rr)gun(g.x,g.y,g.w,g.n,1,brRds(g))}
 // bots far from every human (1500 px) think and move in coarse steps: every fourth frame, with the time of four
 let BRF=0;function brFar(b){for(const e of ents.values())if(!e.bot&&!e.npc&&Math.hypot(e.x-b.x,e.y-b.y)<1500)return false;return true}
 
@@ -6952,7 +6981,7 @@ function brNameDraw(){if(!BRPN||!me.al)return;const now=performance.now();if(now
 // the zone and loot state on the wire: whole numbers, guns on the ground as rows, start spot and place of a player in one number (spot + 32 x place). brLsIn turns it back before cleanG checks every value
 function brLsOut(L){const o={},R=Math.round;for(const k of ['r','st','sg','ph','n0','na','dd','gn','win','co','rf','zd','zw','do'])if(L[k])o[k]=L[k];for(const k of ['zx','zy','zr','nx','ny','nr','ox','oy','or','dq'])if(L[k]!=null)o[k]=R(L[k]);o.t=+L.t.toFixed(1);o.pt=+L.pt.toFixed(1);
  const pm={};for(const k in L.sp)pm[k]=L.sp[k]|(L.pl[k]||0)<<5;o.pm=pm;if(L.gg&&L.gg.length)o.gg=L.gg.map(q=>[q.n,q.x,q.y,q.w,q.a,q.r]);return o}
-function brLsIn(l){if(Array.isArray(l.gg))l.gg=l.gg.slice(0,10).map(q=>Array.isArray(q)?{n:q[0],x:q[1],y:q[2],w:typeof q[3]==='string'?q[3]:'',a:q[4],r:q[5]}:q);if(l.pm&&typeof l.pm==='object'){const sp={},pl={};for(const k of Object.keys(l.pm).slice(0,16)){if(!/^[a-z0-9]{1,8}$/.test(k))continue;const v=clamp(num(l.pm[k])|0,0,1023);sp[k]=v&31;if(v>>5)pl[k]=v>>5}l.sp=sp;l.pl=pl}}
+function brLsIn(l){if(Array.isArray(l.gg))l.gg=l.gg.slice(0,30).map(q=>Array.isArray(q)?{n:q[0],x:q[1],y:q[2],w:typeof q[3]==='string'?q[3]:'',a:q[4],r:q[5]}:q);if(l.pm&&typeof l.pm==='object'){const sp={},pl={};for(const k of Object.keys(l.pm).slice(0,16)){if(!/^[a-z0-9]{1,8}$/.test(k))continue;const v=clamp(num(l.pm[k])|0,0,1023);sp[k]=v&31;if(v>>5)pl[k]=v>>5}l.sp=sp;l.pl=pl}}
 // the light of all lamps of the big map, worked out once: three pictures an eighth of the size (600 x 600): cut = how much the dark is lifted, col = its colour, haz = the haze and the glow. Drawing them costs the same however many lamps a town has
 let BRLM=null,BRLF=-1;
 function brLight(){if(BRLM&&BRLM.k===mapKey)return;const z=W>5000?10:8,mk=()=>{const c=document.createElement('canvas');c.width=W/z;c.height=H/z;const g=c.getContext('2d');g.scale(1/z,1/z);return[c,g]},[cut,a]=mk(),[col,b]=mk(),[haz,h]=mk(),sq=(g,s,x,y,r,al)=>{g.globalAlpha=al;g.drawImage(s,x-r,y-r,r*2,r*2)};h.globalCompositeOperation='lighter';
@@ -6962,11 +6991,11 @@ function brLight(){if(BRLM&&BRLM.k===mapKey)return;const z=W>5000?10:8,mk=()=>{c
 // OWNER (23 Dec): on the big outdoor map you can hide. Cover = bushes and tall grass (tile 2, BRM.tr 30 / 31) and the inside of a building with its roof on (BRM.bi).
 // Whoever stands in cover is not seen (brHid) unless the one looking is close enough (brSeen) or he fired (cvT, set by every shot) or was hit (hvT) in the last 1.6 s.
 // brSeen, green: people in the SAME patch (BRM.pt: tiles that touch) see each other within BRSI 220 px, from outside you see in at BRSO2 110 px (owner, 24 Dec: three people in one thicket could not see and so not shoot each other; it was 80 px for everybody).
-// Building: inside the same one, or within 90 px of its walls.
+// Building: inside the same one, or from outside within BRSE 90 px of its walls AND in your view, so only through a window or an open door (canSee asks inView first).
 // Running through the green does not show you, but it shakes (leaves fly, and the usual footstep rings). Your team always sees you. Bots use the same two functions, so they cannot see into cover either.
-const BRSI=220,BRSO2=110,brTi=(x,y)=>(y/T|0)*MW+(x/T|0),brCov=(x,y)=>{const i=brTi(x,y);return BRM.gr[i]?1:BRM.bi[i]&&BRM.g[i]!==1?BRM.bi[i]+1:0};// 0 in the open, 1 in the green, 2+ = building number + 1
+const BRSI=220,BRSO2=110,BRSE=90,brTi=(x,y)=>(y/T|0)*MW+(x/T|0),brCov=(x,y)=>{const i=brTi(x,y);return BRM.gr[i]?1:BRM.bi[i]&&BRM.g[i]!==1?BRM.bi[i]+1:0};// 0 in the open, 1 in the green, 2+ = building number + 1
 const brHid=e=>!!BRM&&!(e.cvT>0||e.hvT>0)&&brCov(e.x,e.y)>0;
-function brSeen(v,e,d){const c=brCov(e.x,e.y);if(c===1)return d<(BRM.pt[brTi(v.x,v.y)]===BRM.pt[brTi(e.x,e.y)]?BRSI:BRSO2);if(c<2)return true;if(brCov(v.x,v.y)===c)return true;const b=BRM.bld[c-2],dx=Math.max(b[0]*T-v.x,0,v.x-(b[2]+1)*T),dy=Math.max(b[1]*T-v.y,0,v.y-(b[3]+1)*T);return Math.hypot(dx,dy)<90}
+function brSeen(v,e,d){const c=brCov(e.x,e.y);if(c===1)return d<(BRM.pt[brTi(v.x,v.y)]===BRM.pt[brTi(e.x,e.y)]?BRSI:BRSO2);if(c<2)return true;if(brCov(v.x,v.y)===c)return true;const b=BRM.bld[c-2],dx=Math.max(b[0]*T-v.x,0,v.x-(b[2]+1)*T),dy=Math.max(b[1]*T-v.y,0,v.y-(b[3]+1)*T);return Math.hypot(dx,dy)<BRSE}
 // AUTO-FIRE IN COVER (decided on purpose): while you are hidden you hold your fire as long as your aiming thumb is off the screen (or no mouse button and no arrow key is held), so a hidden player does not give himself away by accident.
 // Touch the aim side and you shoot as always. You also shoot when the other one can see you anyway or has just hit you. BRHS: 0 not hidden, 1 hidden, 2 hidden and holding fire, 3 somebody you see is near enough to see you too (the sign above your health says which)
 // FIRE BY HAND (these two modes only): the Fire button (#fireB, hold), the left mouse button, Space or a gamepad's right trigger shoot straight ahead, also where nobody is seen. The gun, its rate and the ammunition are as always; somebody you see in the gun's cone is still aimed at by itself
@@ -7018,7 +7047,7 @@ function brHear(b,dt){b.hrT=(b.hrT||0)-dt;if(b.hrT<=0&&b.hideT>0&&b.path&&!b.pat
 // ...and leaves where a bullet goes through the green
 let BRLV=[],BRBD=[],BRBC=new Map(),BRRG=[],BRAT=0;
 function brAir(dt,tm,s){BRAT-=dt;if(BRAT<=0&&BR()&&G.ls&&!G.over){BRAT=.16;for(const e of ents.values()){if(!e.al||e.npc||!(e.spdE>150))continue;const c=brCov(e.x,e.y);
-   if(c===1&&Math.abs(e.x-cam.x)<900&&Math.abs(e.y-cam.y)<900)for(let k=0;k<3;k++){const a=Math.random()*2*PI;BRLV.push({x:e.x,y:e.y,vx:Math.cos(a)*70,vy:Math.sin(a)*70-30,t:.7,r:Math.random()*6})}
+   if(c===1&&(e===me||ally(myId,e.id)||viewers.some(v=>inView(v,e.x,e.y)))&&Math.abs(e.x-cam.x)<900&&Math.abs(e.y-cam.y)<900)for(let k=0;k<3;k++){const a=Math.random()*2*PI;BRLV.push({x:e.x,y:e.y,vx:Math.cos(a)*70,vy:Math.sin(a)*70-30,t:.7,r:Math.random()*6})}
    const tx=e.x/T|0,ty=e.y/T|0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const i=(ty+dy)*MW+tx+dx;if(BRM.g[i]!==13||hr(BRM.seed+i*2221)>.13)continue;const last=BRBC.get(i)||-99;if(G.ls.t-last<40||G.ls.t<5)continue;BRBC.set(i,G.ls.t);const x=(tx+dx+.5)*T,y=(ty+dy+.5)*T;
     for(let k=0;k<6;k++){const a=-PI/2+(Math.random()-.5)*2.2;BRBD.push({x,y,vx:Math.cos(a)*(90+Math.random()*70),vy:Math.sin(a)*(90+Math.random()*70),t:2.4,p:Math.random()*6})}BRRG.push({x,y,t:1.4,k:1});if(isHost)brNoise(x,y,330);const d=Math.hypot(x-cam.x,y-cam.y);if(d<900)snd('chat',clamp(1-d/900,0,1)*.35);
     if(isHost)for(const b of bots)if(b.al&&b!==e&&b.bt===1&&!b.tgt&&Math.hypot(b.x-x,b.y-y)<650&&isEnemy(b.id,e.id)&&G.ls.sg>0){b.lastSeen={x,y};b.repT=Math.min(b.repT||0,.5)}}}}
@@ -7029,8 +7058,8 @@ function brAir(dt,tm,s){BRAT-=dt;if(BRAT<=0&&BR()&&G.ls&&!G.over){BRAT=.16;for(c
  for(const p of BRBD){p.t-=dt;const cr=Math.cos(cam.r),sr=Math.sin(cam.r);p.x+=(p.vx*cr+p.vy*sr)*dt;p.y+=(-p.vx*sr+p.vy*cr)*dt;const k=clamp(p.t/.6,0,1),f=Math.sin(tm*22+p.p)*5;upr(p.x,p.y,()=>{C.strokeStyle=`rgba(14,18,22,${k})`;C.lineWidth=5/s;C.lineCap='round';C.beginPath();C.moveTo(-8,f-2);C.lineTo(0,2);C.lineTo(8,f-2);C.stroke();C.strokeStyle=`rgba(236,240,244,${k})`;C.lineWidth=2.4/s;C.stroke()})}BRBD=BRBD.filter(p=>p.t>0);
  for(const p of BRRG){p.t-=dt;const m=p.k?1.4:1,k=1-p.t/m;C.strokeStyle=p.k?`rgba(236,240,244,${(1-k)*.7})`:`rgba(255,209,102,${(1-k)*.85})`;C.lineWidth=(p.k?2:3)/s;C.beginPath();C.arc(p.x,p.y,12+k*(p.k?46:64),0,2*PI);C.stroke()}BRRG=BRRG.filter(p=>p.t>0)}
 
-// ROOFS: every building has one. It is on (and whoever is inside is hidden, brSeen) until the one you look through stands inside or within 90 px of the walls: then it fades away and you see in. The roof stops short of the wall's outer rim and is cut away over
-// the doorway, so you can find the door from outside. One small picture a building, made on first sight; drawing them costs a few drawImage calls a frame.
+// ROOFS: every building has one. Owner (25 Dec): standing at a wall must not show the inside; at a window or an open door you see in only as far as your own cone of vision goes; going in through the door shows the whole building.
+// So the roof fades away only for who stands inside; from outside, within BRSE px, it is cut open along the outline of what you see (visPoly). It stops short of the wall's outer rim and is cut away over the doorway, so you can find the door from outside. One small picture a building, made on first sight; drawing them costs a few drawImage calls a frame.
 let BRRF=new Map(),BRRK='',BRRA=[];
 function brRoof(k){let c=BRRF.get(k);if(c)return c;const b=BRM.bld[k],w=(b[2]-b[0]+1)*T,h=(b[3]-b[1]+1)*T,z=.5,m=BRM.tr[b[1]*MW+b[0]],P=m===11?['#4d5568','#3a4152','#687189','#232733']:m===12?['#7c3a30','#5c2a25','#9c5244','#2a1512']:m===13?['#566a72','#3f5058','#7d949c','#1c2529']:m===14?['#c9dbe8','#93adc2','#f6fbff','#3a4a5a']:m===15?['#c69a66','#96703f','#ecc996','#4a3018']:m===16?['#5f7056','#43523c','#8fa384','#1d261a']:['#8a4a34','#693626','#ab6a4c','#2b1710'];
  c=document.createElement('canvas');c.width=Math.ceil(w*z);c.height=Math.ceil(h*z);const g=c.getContext('2d');g.scale(z,z);const o=13,hz=w>=h,rd=hz?h/2:w/2;
@@ -7043,7 +7072,13 @@ function brRoof(k){let c=BRRF.get(k);if(c)return c;const b=BRM.bld[k],w=(b[2]-b[
  BRRF.set(k,c);return c}
 function brRoofs(dt){if(BRRK!==mapKey){BRRK=mapKey;BRRF=new Map();BRRA=[]}const f=me.al?me:spec,rr=Math.hypot(SW,SH)/2/cam.s+T;
  for(let k=0;k<BRM.bld.length;k++){const b=BRM.bld[k],x0=b[0]*T,y0=b[1]*T,x1=(b[2]+1)*T,y1=(b[3]+1)*T;if(x1<cam.x-rr||x0>cam.x+rr||y1<cam.y-rr||y0>cam.y+rr)continue;
-  const near=f?Math.hypot(Math.max(x0-f.x,0,f.x-x1),Math.max(y0-f.y,0,f.y-y1))<90:false,a=BRRA[k]=clamp((BRRA[k]==null?(near?0:1):BRRA[k])+(near?-1:1)*dt*4,0,1);if(a<.02)continue;C.globalAlpha=a;C.drawImage(brRoof(k),x0,y0,x1-x0,y1-y0);C.globalAlpha=1}}
+  const ds=v=>Math.hypot(Math.max(x0-v.x,0,v.x-x1),Math.max(y0-v.y,0,v.y-y1)),near=!!f&&brCov(f.x,f.y)===k+2,a=BRRA[k]=clamp((BRRA[k]==null?(near?0:1):BRRA[k])+(near?-1:1)*dt*4,0,1);if(a<.02)continue;
+  // outside: at a window or an open door the roof is cut open along what you see (and what your team sees), nothing more
+  const vs=[];for(const v of viewers){const q=v.poly?clamp((BRSE-ds(v))/30,0,1):0;if(q>0)vs.push([v,q])}
+  if(!vs.length){C.globalAlpha=a;C.drawImage(brRoof(k),x0,y0,x1-x0,y1-y0);C.globalAlpha=1;continue}
+  const mq=Math.max(...vs.map(v=>v[1]));if(mq<1){C.globalAlpha=a*(1-mq);C.drawImage(brRoof(k),x0,y0,x1-x0,y1-y0)}
+  C.save();for(const [v] of vs){const p=v.poly;C.beginPath();C.rect(x0-2,y0-2,x1-x0+4,y1-y0+4);C.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1]);C.closePath();C.clip('evenodd')}
+  C.globalAlpha=a;C.drawImage(brRoof(k),x0,y0,x1-x0,y1-y0);C.restore();C.globalAlpha=1}}
 
 // ---------- battle royale and survival games: the score line, watching after you are out, play again, a new host keeps the bots ----------
 // one short line, also on a small phone: "12 left · 2 kills · circle 1:26" (yellow in the last 15 s), "closing 0:42" (red), "last circle"
