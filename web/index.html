@@ -3816,6 +3816,8 @@ function tkAt(k,x,y,a,o,tr,u,q,tm){const K=TRK[k],v=o._k;if(K.s)return K.s(o,x,y
  const h=19*u*(K.z||1);tkPut(k,K.n?v%K.n:0,K.f?(tr/K.fp|0)%K.f:0,q*(K.z||1),x,y,r,h)}
 // a shaped look is on this bullet (piercing shots keep their own beam)
 const tkOn=b=>!!TRK[b.tc]&&!b.pierce;
+// SIZE IN A MATCH (owner, 25 Dec: "Some of the new bullets are much too large"): a shot is about as big as a player's body (26 css px at 844x390) and never much more: 34 long for the showpiece, the Sky dragon is longer but slim. TKF = how far a look's picture is brought down for that; measure a new look with size.py (PROJECT.md)
+const TKF={phoenix:.42,serp:.42,hole:.54,sakura:.6,dragon:.58,meteor:.56,galaxy:.55,koi:.56,fwork:.55,bub:.7,jelly:.6,lantern:.6,plasma:.62,crystal:.64,butter:.62,comet:.7,storm:.76,snow:.84,fish:.78,cane:.74,magic:.88,axe:.76,laser:.7,arrow:.76,pix:.78,shuri:.92,plane:.95,bees:.88,balloon:.85,bone:.9};Object.setPrototypeOf(TKF,null);
 const tkU=s=>Math.max(TKPX/s,13)/20;// world px per unit of a full shape: TKPX on the glass, larger where the picture is larger (PC)
 let TKH=[];const TKN={};// what a shot leaves on a wall for a moment; the counter for previews
 // ---------- what a shot leaves in the air (owner, 25 Dec: "more particles and they feel nice and floaty before disappearing") ----------
@@ -3878,14 +3880,14 @@ function drawTkp(dt,wy){const n=TKP.length;if(!n)return;dt=Math.min(dt,.05);cons
 // Somebody else's shot (not your team's) sits in a dark red disc inside a hot orange ring: the ring says danger, the thing keeps its colours
 function trcDraw(b,tm,hi,s){const K=TRK[b.tc];s=s||cam.s;
  if(b._k==null){const e=ents.get(b.o)||TKN,wp=WP[b.w]||WP.rifle;if(e._tk==null)e._tk=Math.random()*420|0;tkNew(b,K,e._tk=(e._tk+1)%840);b._z=wp.pel>1?.6:wp.rate<.1?.74:1;b._p=24+Math.random()*K.l[0]}
- const ca=Math.cos(b.a),sa=Math.sin(b.a),tr=b.tr||0,foe=b.o!==myId&&!ally(myId,b.o),g=Math.min(1,(tr+14)/36),u0=tkU(s),u=u0*b._z*b._i*g,bk=u*(K.z||1)*(K.m==='f'?8:7),cx=b.x-ca*bk,cy=b.y-sa*bk;
+ const ca=Math.cos(b.a),sa=Math.sin(b.a),tr=b.tr||0,foe=b.o!==myId&&!ally(myId,b.o),g=Math.min(1,(tr+14)/36),u0=tkU(s),ft=TKF[b.tc]||1,u=u0*b._z*b._i*g,bk=u*ft*(K.z||1)*(K.m==='f'?8:7),cx=b.x-ca*bk,cy=b.y-sa*bk;
  if(foe){const r=u*13.5;if(hi)glu(cx,cy,r*1.9,'#ff5a26',b._z<.7?.05:.26);C.beginPath();C.arc(cx,cy,r,0,2*PI);C.fillStyle='rgba(120,16,8,.66)';C.fill()}
- else if(hi)glu(cx,cy,u*19,K.c,b._z<.7?.07:.38);
- b._f=foe;const us=foe?u*Math.min(1,1.3/(K.z||1))*(K.e||1):b._z<1?u*Math.min(1,(b._z<.7?1.25:1.45)/(K.z||1)):u;tkAt(b.tc,cx,cy,b.a,b,tr,us,us*s*DPR,tm);
+ else if(hi)glu(cx,cy,u*19*Math.max(.7,ft),K.c,b._z<.7?.07:.38);
+ b._f=foe;const us=u*Math.min(ft,foe?Math.min(1,1.3/(K.z||1))*(K.e||1):b._z<1?Math.min(1,(b._z<.7?1.25:1.45)/(K.z||1)):1);tkAt(b.tc,cx,cy,b.a,b,tr,us,us*s*DPR,tm);
  if(foe){C.beginPath();C.arc(cx,cy,u*13.5,0,2*PI);if(hi){C.strokeStyle='rgba(40,6,2,.8)';C.lineWidth=4.8*u;C.stroke()}C.strokeStyle='#ff5a2c';C.lineWidth=2.8*u;C.stroke()}// the ring lies on top, with a dark edge, or a fiery look would swallow it; an enemy's large looks are drawn no larger than the others (e = smaller still), and yours are reined in on fast guns and shotguns
  // the trail: one every K.l[0] px flown, further apart on Low, for fast guns and shotguns, for others, and the fuller the air already is. An enemy's only where you can see that spot, and never close to his gun: it tells no more than the bullet did
  while(tr>=b._p){const q=TKP.length/TKPM(),d=tr-b._p;b._p+=K.l[0]*(.6+Math.random()*.8)*(b._z<.7?5:b._z<1?2.3:1)*(hi||b.pv?1:3)*(foe?1.5:1)*(1+2.5*q*q);const x=b.x-ca*(d+bk*1.5),y=b.y-sa*(d+bk*1.5);if(d>90||foe&&(tr<60||!viewers.some(v=>inView(v,x,y))))continue;
-  const n=b._n=(b._n==null?b._k:b._n)+1,o=(Math.random()-.5)*10*u0,v=40+Math.random()*95,w=(Math.random()-.5)*190;tkAdd(K.l[1+n%(K.l.length-1)],x-sa*o,y+ca*o,ca*v-sa*w,sa*v+ca*w,u0*(b._z<1?.85:1),K.vc?b._k:n*7+(n>>2),foe)}}
+  const n=b._n=(b._n==null?b._k:b._n)+1,o=(Math.random()-.5)*10*u0,v=40+Math.random()*95,w=(Math.random()-.5)*190;tkAdd(K.l[1+n%(K.l.length-1)],x-sa*o,y+ca*o,ca*v-sa*w,sa*v+ca*w,u0*(b._z<1?.85:1)*(ft<.7?.8:.92),K.vc?b._k:n*7+(n>>2),foe)}}
 // a shot that ends on a wall: the thing is seen at rest there for a third of a second (balloons, bubbles and snow burst) and a few bits of what it trails puff back. Never beside somebody, so it hides nobody
 function tkHit(b,x,y){if(!(b._k>=0)||!tkOn(b))return;const K=TRK[b.tc],ca=Math.cos(b.a),sa=Math.sin(b.a);if(!b.pv)for(const e of ents.values())if(e!==me&&e.al&&Math.hypot(e.x-x,e.y-y)<46)return;
  if(K.h==='boom'){tkBoom(b,x-ca*7,y-sa*7);return}
@@ -3897,7 +3899,7 @@ function tkBoom(b,x,y){const hi=b.pv||HIGH(),n=b._z<.7?3:(hi?15:6)*(b._z<1?.45:1
 // a shot that has flown as far as its gun reaches does not blink out: it shrinks on the spot (a firework goes off, bubbles pop)
 function tkEnd(b,x,y){if(!(b._k>=0)||!tkOn(b))return;const K=TRK[b.tc];if(!b.pv)for(const e of ents.values())if(e!==me&&e.al&&Math.hypot(e.x-x,e.y-y)<46)return;if(K.h==='boom')return tkBoom(b,x,y);if(b._z<.7){if(b._k%3===0)tkAdd(K.l[1],x,y,Math.cos(b.a)*60,Math.sin(b.a)*60,tkU(cam.s),b._k,b.o!==myId);return}if(b.tc==='bub')return tkAdd('burst',x,y,0,0,tkU(b.pv&&TKS||cam.s)*1.5,0);if(!b.pv&&!HIGH()||TKH.length>=10)return;const u=tkU(b.pv&&TKS||cam.s)*b._z*b._i,bk=u*(K.z||1)*(K.m==='f'?8:7),ca=Math.cos(b.a),sa=Math.sin(b.a);TKH.push({k:b.tc,_k:b._k,_r:b._r,_w:b._w,_z:b._z,z:b._z*b._i,x:x-ca*bk,y:y-sa*bk,vx:ca*130,vy:sa*130,a:b.a,tr:b.tr||0,t:.2,en:1})}
 let TKS=0;// the scale of a preview while it is drawn
-function drawTkh(dt,s){for(let i=TKH.length-1;i>=0;i--){const h=TKH[i];h.t-=dt;if(h.t<=0){TKH.splice(i,1);continue}const f=Math.exp(-dt*7);h.x+=h.vx*dt;h.y+=h.vy*dt;h.vx*=f;h.vy*=f;if(h.en)h.tr+=900*dt;const u=tkU(s)*h.z*(h.en?.35+.65*h.t/.2:h.t>.28?1.12:1);C.globalAlpha=Math.min(1,h.t/.16);tkAt(h.k,h.x,h.y,h.a,h,h.tr,u,u*s*DPR)}C.globalAlpha=1}
+function drawTkh(dt,s){for(let i=TKH.length-1;i>=0;i--){const h=TKH[i];h.t-=dt;if(h.t<=0){TKH.splice(i,1);continue}const f=Math.exp(-dt*7);h.x+=h.vx*dt;h.y+=h.vy*dt;h.vx*=f;h.vy*=f;if(h.en)h.tr+=900*dt;const u=tkU(s)*h.z*(TKF[h.k]||1)*(h.en?.35+.65*h.t/.2:h.t>.28?1.12:1);C.globalAlpha=Math.min(1,h.t/.16);tkAt(h.k,h.x,h.y,h.a,h,h.tr,u,u*s*DPR)}C.globalAlpha=1}
 // a preview of shots: its own lists, its own camera angle r and scale m for the time of fn
 function tkIn(st,r,m,fn){const sp=TKP,sh=TKH,sr=TKR,ss=TKS;TKP=st.tp||(st.tp=[]);TKH=st.h||(st.h=[]);TKR=r;TKS=m;try{fn()}finally{st.tp=TKP;st.h=TKH;TKP=sp;TKH=sh;TKR=sr;TKS=ss}}
 // spinners circle you all match: SPD[key](t) draws one at 0,0
