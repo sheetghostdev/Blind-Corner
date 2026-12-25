@@ -883,7 +883,7 @@ body.xmas .big.day{border-color:#3f8f5c!important;background:linear-gradient(180
 <div id="sld" class="ovl" hidden role="dialog" aria-labelledby="sldT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="sldT">Leaderboard</h2><span class="sp"></span><span class="hint" id="sldS" role="status"></span><div class="seg" id="ldSeg"><button data-f="0">Everyone</button><button data-f="1">Friends</button></div></div><div class="sldb"><div id="ldD" class="sscr"></div><div class="sldr"><div id="ldL" class="sscr"></div><div id="ldMe"></div></div></div></div>
 <div id="sfr" class="ovl" hidden role="dialog" aria-labelledby="sfrT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="sfrT">Friends</h2><span class="sp"></span><span class="hint" id="frS" role="status"></span><button class="btn" id="frAll" hidden>Invite all online</button><button class="btn" id="frMore"></button></div><div class="sfrb"><div class="sfa"><span class="l">Your code</span><div class="row"><span id="frC"></span><button class="btn" id="frSh">Share</button></div><span class="l">Add a friend</span><div class="row"><input id="frI" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="A friend's code"><button class="btn pri" id="frA">Add</button></div><p id="frM" role="status"></p><div id="frR"></div></div><div id="frL" class="sscr"></div></div></div>
 <div id="spl" class="ovl" hidden role="dialog" aria-labelledby="spT"><div class="span"><div class="sph"><h2 id="spT"></h2><button class="bk" data-x aria-label="Close"><svg><use href="#i-back"/></svg></button></div><canvas class="pcv" id="spC"></canvas><p class="hint" id="spS"></p><div class="row" id="spB"></div></div></div>
-<div id="sye" class="ovl" hidden role="dialog" aria-labelledby="syT"><div class="span"><h2 id="syT">Leaderboard and friends</h2><p>If you say yes, this phone sends your name, your card, your daily score and whether you are playing to our server.</p><p>Everybody can see your name, card and score. Your friends also see when you play.</p><p class="hint">No sign-up. You can delete it all again under Friends.</p><p id="syM" role="status"></p><div class="row"><button class="btn" id="syN" data-x>No</button><button class="btn pri" id="syY">Yes</button></div></div></div>
+<div id="sye" class="ovl" hidden role="dialog" aria-labelledby="syT"><div class="span"><h2 id="syT">Leaderboard and friends</h2><p>You turned this off. Turn it on again?</p><p>This phone then sends your name, your card, your daily score and whether you are playing to our server.</p><p>Everybody can see your name, card and score. Your friends also see when you play.</p><p class="hint">You can delete it all again under Friends.</p><p id="syM" role="status"></p><div class="row"><button class="btn" id="syN" data-x>Not now</button><button class="btn pri" id="syY">Turn on</button></div></div></div>
 <div id="sin" hidden role="status"><b id="sinT"></b><button class="btn" id="sinN">Not now</button><button class="btn pri" id="sinJ">Join</button></div>
 <div id="chatBox" hidden><div id="qChips"></div><div class="row"><input id="chatIn" maxlength="60" autocomplete="off" placeholder="Say something" aria-label="Chat message"><button class="go" id="chatSend">Send</button><button class="sb" id="chatX" aria-label="Close chat">✕</button></div></div>
 <div id="edit" class="ovl" hidden>
@@ -7929,10 +7929,10 @@ const SOC_URL='https://blind-corner-social.sheetghostdev.workers.dev';
 const SOC_ON=(()=>{try{return !!SOC_URL&&!window.claude&&typeof fetch==='function'&&typeof AbortController==='function'&&!!(window.crypto&&crypto.getRandomValues)}catch(e){return false}})();
 const SOCK='bc-soc',SOCR='bc-socr';
 // SOC = this phone's key {k key, i number, c friend code, u address, n name and cp card last sent, ct when, sd days whose score has arrived}, or null = not turned on. The key is made here and only ever goes to the service: not into rooms, links, Move save
-let SOC=null,SCM=[];// SCM: people from rooms lately [{c code, i number, n name}]
+let SOC=null,SOFF=0,SCM=[];// SOFF 1 = the player deleted his online data: nothing is made or sent again until he turns it on himself. SCM: people from rooms lately [{c code, i number, n name}]
 const SY={busy:0,due:0,last:0,wake:0,ask:null,ph:'',err:0,net:1,h:{},f:[],q:[],i:[],o:[],b:null,seen:new Set(),key:0,mt:0},SBC=new Map();// SY: what the service said last. net 0 = no connection just now
 const socMe=()=>!!(SOC_ON&&SOC&&SOC.i),sInt=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b?v:null,sCode=c=>typeof c==='string'&&/^[B-DF-HJ-NP-TV-Z2-9]{6}$/.test(c)?c:'',sL=(v,n)=>Array.isArray(v)?v.slice(0,n).filter(x=>x&&typeof x==='object'):[],sId=v=>sInt(v,1,Number.MAX_SAFE_INTEGER);
-const socSave=()=>{if(SOC)lsSet(SOCK,JSON.stringify(SOC));else lsDel(SOCK)};
+const socSave=()=>{if(SOC)lsSet(SOCK,JSON.stringify(SOC));else if(SOFF)lsSet(SOCK,'{"off":1}');else lsDel(SOCK)};
 // the card as it goes to the service: the card text of the rooms (14 fields) and three more: background, rank, colour
 const socCp=()=>cdStr()+'.'+(NBAN[P.nb]?P.nb:'none')+'.'+rankOf(P.tk).toString(36)+'.'+Math.max(0,COLS.indexOf(S.color)).toString(36);
 function socCard(t,n){const q=typeof t==='string'&&t.length<=90&&/^[0-9a-z.]*$/.test(t)?t.split('.'):[],nb=q[14],rk=parseInt(q[15],36),c=parseInt(q[16],36);return{card:q.length>=14?cdParse(q.slice(0,14).join('.')):null,n,c:COLS[c]||'#9aa7b5',nb:nb&&Object.prototype.hasOwnProperty.call(NBAN,nb)?nb:'none',rk:RANKS[rk]?rk:0}}
@@ -7965,7 +7965,9 @@ async function socScore(){if(!socMe()||SSC)return;SSC=1;
 const SMAT=6e4;// in a match: once a minute, so that an invite is seen during a long run and not only after it (project manager, 25 Dec)
 const socIn=()=>!!(running&&online&&!QR&&G&&S.room),socPh=()=>!running?'menu':!G?'':G.lob?'room':G.over?'over':'match';
 function socTick(){
- if(!SOC_ON||!SOC||document.hidden)return;const t=Date.now(),ph=socPh();if(!ph)return;
+ if(!SOC_ON||document.hidden)return;if(!SOC){if(SOFF||!socWant())return;socAuto()}
+ if(SOC.hi&&SOC.i&&socPh()==='menu'&&['fdO','sld','sfr','spl','sye'].every(k=>$(k).hidden)){delete SOC.hi;socSave();toast('You are on the leaderboard. Friends, My data turns it off')}
+const t=Date.now(),ph=socPh();if(!ph)return;
  if(ph!==SY.ph){const was=SY.ph;SY.ph=ph;if(was||ph!=='menu')SY.due=ph==='match'?1:Math.min(SY.due||0,t+400);socInv();socSign()}
  if(SY.day!==dayStr()){SY.day=dayStr();SBC.clear();SY.h={};if(!$('sld').hidden){SBD.d='';ldbUI()}socHome()}
  if(SY.busy||t<SY.due)return;if(ph==='match')SY.due=t+SMAT;
@@ -7991,9 +7993,12 @@ function socPaint(){socHome();socInv();socSign();if(!$('sfr').hidden)frUI();if(!
 function socHome(){if(!SOC_ON)return;const n=socMe()?sCnt():0,d=$('frN');d.hidden=!n;if(d.textContent!==String(n))d.textContent=n}
 
 // ---- turning it on: one question, the first time one of the two screens is opened
-let SYES=null;
-function socAsk(then){if(socMe()){then();return}SYES=then;$('syM').textContent='';$('syY').disabled=false;ovOpen('sye')}
-async function socYes(){$('syY').disabled=true;$('syM').textContent='One moment…';if(!SOC){const a=crypto.getRandomValues(new Uint8Array(20));SOC={k:[...a].map(b=>b.toString(16).padStart(2,'0')).join(''),i:0,c:'',sd:{}};socSave()}
+// OWNER, 25 Dec: "Forget about asking people to be on the leaderboard, just do it." So the key is made by itself as soon as there is something to send: a scored daily, a room with a code, or one of the two screens is opened (socAuto). Before that nothing is sent. The question #sye is only for somebody who deleted his online data and comes back
+function socAuto(){if(!SOC_ON||SOC||SOFF)return;const a=crypto.getRandomValues(new Uint8Array(20));SOC={k:[...a].map(b=>b.toString(16).padStart(2,'0')).join(''),i:0,c:'',sd:{},hi:1};socSave();SY.err=0;SY.due=0}
+const socWant=()=>{const n=fdDn(dayStr());return !!(P.fd[fdDs(n)]||P.fd[fdDs(n-1)]||P.fd[fdDs(n-2)])||socIn()};
+let SYES=null,SASK=0;
+function socAsk(then){if(socMe()){then();return}if(!SOFF){if(SASK)return;SASK=1;socAuto();socReg().then(e=>{SASK=0;if(e)toast(SERR[e]||SERR.net,1);else then()});return}SYES=then;$('syM').textContent='';$('syY').disabled=false;ovOpen('sye')}
+async function socYes(){$('syY').disabled=true;$('syM').textContent='One moment…';SOFF=0;socAuto();
  const e=await socReg();$('syY').disabled=false;if(e){$('syM').textContent=e==='slow'?'Too many new players from this network today. Try again tomorrow.':'No connection. It turns on by itself as soon as there is one.';return}
  $('sye').hidden=true;const f=SYES;SYES=null;if(f)f()}
 
@@ -8061,7 +8066,7 @@ function frUI(){
  const R=sRecent(),rk=JSON.stringify(R),rw=$('frR');if(rw._k!==rk){rw._k=rk;rw.textContent='';if(R.length){rw.append(sEl('span','l','Played with lately'));const g=sEl('div','sch');for(const x of R.slice(0,3)){const b=sEl('button','chip','+ '+x.n);b.dataset.c=x.c;g.append(b)}rw.append(g)}}
  $('frMore').textContent=FRV.v==='list'?'My data':'Friends list';
  const V=$('frL'),k=JSON.stringify([FRV.v,FRV.v==='list'?[SY.f,SY.q,sInvs(),SY.o,socIn(),SY.last>0,SY.f.map(f=>sHere(f.i))]:[FRV.bl,FRV.ask],SOC.pn,PN.st]);if(FRV.k===k)return;FRV.k=k;const top=V.scrollTop;V.textContent='';
- if(FRV.v!=='list'){V.append(sEl('p','sfp','The service has your name, your card, your daily scores, your friends and blocked players, your invites, and when you were last here.'),sEl('p','sfp','Clearing the app or losing the phone loses your friends list. Move save does not take it along.'));
+ if(FRV.v!=='list'){V.append(sEl('p','sfp','The service has your name, your card, your daily scores, your friends and blocked players, your invites, and when you were last here.'),sEl('p','sfp','Clearing the app or losing the phone loses your friends list. Move save does not take it along. Deleting your online data also takes you off the leaderboard.'));
   if(bcp()){const on=SOC.pn===1,no=on&&PN.st==='no',d=sEl('div','sfl two');d.append(sEl('b','',no?'Notifications are off in the phone\'s settings':on&&PN.st==='err'?'Notifications: no answer from Google yet':'Notification when a friend invites you'),no?sBtn('Settings','pns'):sBtn(on?'On':'Off',on?'pnn':'pny',on?'btn pri':'btn'));V.append(d)}
   const b=sBtn(FRV.ask?'Tap again to delete':'Delete my online data','wipe');if(FRV.ask)b.classList.add('pri');V.append(b,sEl('span','l','Blocked players'));if(!FRV.bl)V.append(sEl('p','hint','Loading…'));else if(!FRV.bl.length)V.append(sEl('p','hint','Nobody.'));else for(const x of FRV.bl){const d=sEl('div','sfl two');d.dataset.i=x.i;d.append(sEl('b','',x.n),sBtn('Unblock','unb'));V.append(d)}return}
  if(bcp()&&!SOC.pn&&SY.f.some(f=>!f.w)){const d=sEl('div','sfl rq pnq');d.append(sEl('b','','Get a notification when a friend invites you?'),sBtn('No','pnn'),sBtn('Yes','pny','btn pri'));V.append(d)}
@@ -8078,7 +8083,7 @@ async function frDo(a,i,row){
  const r=await soc('/friend',{do:a==='unb'?'unblock':a,i});if(!r.ok&&r.e!=='who'){frSay(sErr(r.e));return}
  if(a==='unb')FRV.bl=(FRV.bl||[]).filter(x=>x.i!==i);else{if(a==='yes'&&r.ok){const q=SY.q.find(x=>x.i===i);SY.f.push({...(q||{i,n:cleanName(r.n),cp:''}),w:0,s:0,l:null,k:null,t:null});frSay(cleanName(r.n)+' is your friend now.',1)}else SY.f=SY.f.filter(x=>x.i!==i);SY.q=SY.q.filter(x=>x.i!==i);delete SY.h.f;delete SY.h.q;socSoon()}frUI();socHome()}
 async function frMore(){FRV.v=FRV.v==='list'?'data':'list';FRV.ask=0;frUI();$('frL').scrollTop=0;if(FRV.v==='data'){const r=await soc('/friend',{do:'blocked'});FRV.bl=r.ok?sL(r.l,300).map(x=>({i:sId(x.i),n:cleanName(x.n)})).filter(x=>x.i):[];if(!r.ok)frSay(sErr(r.e));frUI()}}
-async function socWipe(){const r=await soc('/delete',{sure:true});if(!r.ok&&r.e!=='key'){frSay(sErr(r.e));return}if(SOC.pn===1)pnDo('off');SOC=null;STAP=null;PN.st='';socSave();SCM=[];sKeep();SBC.clear();Object.assign(SY,{h:{},f:[],q:[],i:[],o:[],b:null,last:0,due:0});SFC.clear();$('sfr').hidden=true;socInv();socHome();toast('Your online data is deleted')}
+async function socWipe(){const r=await soc('/delete',{sure:true});if(!r.ok&&r.e!=='key'){frSay(sErr(r.e));return}if(SOC.pn===1)pnDo('off');SOC=null;SOFF=1;STAP=null;PN.st='';socSave();SCM=[];sKeep();SBC.clear();Object.assign(SY,{h:{},f:[],q:[],i:[],o:[],b:null,last:0,due:0});SFC.clear();$('sfr').hidden=true;socInv();socHome();toast('Your online data is deleted and nothing more is sent')}
 
 // ---- people from the same room. The code travels in a player's own row (`fc` = code.number), only on the room screen of a room with a code, never in Quick match, and only when this is turned on
 const SFC=new Map(),socFc=()=>socMe()&&online&&!QR&&G&&G.lob?SOC.c+'.'+SOC.i.toString(36):'';
@@ -8138,10 +8143,10 @@ function roomFr(force){if(!SOC_ON)return;const on=running&&online&&!QR&&G&&G.lob
  if(!SY.f.some(f=>!f.w))V.append(sEl('p','hint',SY.net?'No friends yet. Your code is '+SOC.c+'.':'No connection.'),sBtn('Add a friend','on','btn'));else if(!SY.net)V.append(sEl('p','hint','No connection just now.'));V.scrollTop=top}
 
 // ---- wiring. Called once from start(), when everything else is there
-function socBack(){for(const k of ['spl','sye','sfr','sld'])if(!$(k).hidden){$(k).hidden=true;if(k==='sye'){SYES=null;if(SOC&&!SOC.i&&!SOC.u){SOC=null;socSave()}}return true}return false}
+function socBack(){for(const k of ['spl','sye','sfr','sld'])if(!$(k).hidden){$(k).hidden=true;if(k==='sye'){SYES=null;if(SOC&&!SOC.i&&!SOC.u){SOC=null;SOFF=1;socSave()}}return true}return false}
 function socInit(){
  if(!SOC_ON)return;document.body.classList.add('soc');for(const k of ['ldbB','frB'])$(k).hidden=false;$('mvFr').hidden=false;
- const o=lsObj(SOCK);if(o&&typeof o.k==='string'&&/^[0-9a-f]{40}$/.test(o.k)){SOC={k:o.k,i:sId(o.i)||0,c:sCode(o.c),u:SOC_URL,n:typeof o.n==='string'?o.n:'',cp:typeof o.cp==='string'?o.cp:'',ct:sInt(o.ct,0,1e14)||0,pn:sInt(o.pn,0,2)||0,pf:typeof o.pf==='string'?o.pf:'',pt:sInt(o.pt,0,1e14)||0,sd:o.sd&&typeof o.sd==='object'&&!Array.isArray(o.sd)?o.sd:{}};if(!SOC.c)SOC.i=0;if(o.u!==SOC_URL){SOC.sd={};socSave()}}
+ const o=lsObj(SOCK);if(o&&o.off===1)SOFF=1;if(o&&typeof o.k==='string'&&/^[0-9a-f]{40}$/.test(o.k)){SOC={k:o.k,i:sId(o.i)||0,c:sCode(o.c),u:SOC_URL,n:typeof o.n==='string'?o.n:'',cp:typeof o.cp==='string'?o.cp:'',ct:sInt(o.ct,0,1e14)||0,pn:sInt(o.pn,0,2)||0,pf:typeof o.pf==='string'?o.pf:'',pt:sInt(o.pt,0,1e14)||0,hi:o.hi===1?1:undefined,sd:o.sd&&typeof o.sd==='object'&&!Array.isArray(o.sd)?o.sd:{}};if(!SOC.c)SOC.i=0;if(o.u!==SOC_URL){SOC.sd={};socSave()}}
  const rs=(()=>{try{return JSON.parse(lsGet(SOCR)||'[]')}catch(e){return[]}})();SCM=sL(rs,8).map(x=>({c:sCode(x.c),i:sId(x.i),n:cleanName(x.n)})).filter(x=>x.c&&x.i);SY.day=dayStr();SY.due=Date.now()+1200;
  $('ldbB').onclick=()=>socBoard();$('frB').onclick=frOpen;for(const k of ['sld','sfr','spl','sye'])$(k).querySelector('[data-x]').onclick=socBack;
  $('ldSeg').onclick=e=>{const b=e.target.closest('[data-f]');if(b){SBD.fr=+b.dataset.f;ldbUI()}};$('ldD').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;SBD.w=b.dataset.v==='w'?1:0;SBD.d=SBD.w?dayStr():b.dataset.v;ldbUI()};

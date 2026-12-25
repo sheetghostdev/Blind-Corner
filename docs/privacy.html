@@ -12,10 +12,10 @@
 <p>Blind Corner is a free game made by an independent developer (GitHub: sheetghostdev). This policy covers the Android app, the iPhone app and the web version at sheetghostdev.github.io/Blind-Corner.</p>
 
 <h2>What we collect</h2>
-<p>Nothing, unless you turn on the leaderboard and friends (next section). There is no sign-in, no e-mail address, no ads, no analytics, no crash reporting and no tracking.</p>
+<p>Only what the leaderboard and friends need (next section), and you can turn that off. There is no sign-in, no e-mail address, no ads, no analytics, no crash reporting and no tracking.</p>
 
-<h2 id="online">Leaderboard and friends (only if you say yes)</h2>
-<p>The first time you open Leaderboard or Friends, the game asks you. If you say yes, it makes a random secret key on your phone, and the developer's service, which runs at Cloudflare, keeps this about you:</p>
+<h2 id="online">Leaderboard and friends</h2>
+<p>This starts by itself when you finish the daily, go into a room with a code, or open Leaderboard or Friends. The game then makes a random secret key on your phone, and the developer's service, which runs at Cloudflare, keeps this about you:</p>
 <ul>
 <li>your name in the game, your player card, a random player number and a friend code;</li>
 <li>your score of the daily: the days for about 9 days, weekly sums for about 3 weeks, and your newest one;</li>
@@ -27,16 +27,16 @@
 <p>Who sees it: everybody who uses the leaderboard can see your name, card and scores. Your friends also see whether you are playing and roughly when you were last there. The code of your room goes only to friends you invite. Players you block there see only a score without your name and card.</p>
 <p>The secret key stays on your phone; the service stores only a scrambled form of it. Your internet address is used only in a scrambled form that changes every day, to stop abuse, and is gone after about three days. Nothing is sold, used for ads or given to others. Cloudflare processes the data for the developer.</p>
 <p><b>Notifications (only in the apps, only if you turn them on):</b> Google's Firebase Cloud Messaging gives your phone an id, and our service keeps it to tell you when a friend invites you. The text of the notification, for example "Ann invites you to play Zombies", and the code of the room go through Google, and on an iPhone also through Apple. Turning notifications off or deleting your online data removes the id from our service.</p>
-<p>If you never say yes, none of this is sent.</p>
+<p><b>Turning it off:</b> in the game open Friends, My data, Delete my online data. Everything is deleted and nothing more is sent, unless you turn it on again yourself. If you do none of the things above, nothing is sent in the first place.</p>
 
 <h2>What stays on your device</h2>
-<p>Your name for the game, settings, progress, credits, cosmetics and saved maps are stored on your device (local storage inside the app). Only what is listed under Leaderboard and friends also goes to the service, and only if you turned that on. Uninstalling the app or clearing its data deletes them.</p>
+<p>Your name for the game, settings, progress, credits, cosmetics and saved maps are stored on your device (local storage inside the app). Only what is listed under Leaderboard and friends also goes to the service. Uninstalling the app or clearing its data deletes them.</p>
 
 <h2>Online play</h2>
 <p>If you choose to play online, the game connects players directly to each other (peer to peer) using the free public PeerJS service to introduce the phones to each other. When you host or join a room:</p>
 <ul>
 <li>The name you typed (up to 12 characters), your in-game choices and position, and any chat messages you send (quick chat or typed text) are sent to the other players in that room. They are not stored by the developer and are not saved after the match.</li>
-<li>If you turned on the leaderboard and friends, the players in a room you joined with a code also get your friend code, so that they can add you. In Quick match nobody gets it.</li>
+<li>Unless you turned the leaderboard and friends off, the players in a room you joined with a code also get your friend code, so that they can add you. In Quick match nobody gets it.</li>
 <li>Like any internet connection, the PeerJS service and the connection helper servers it uses (for example a public STUN server) can see your IP address while you connect. Their handling of data is described by their own policies. The developer does not control them.</li>
 <li>Do not type personal information in your name or in chat. Other players in a room can read what you send.</li>
 </ul>
@@ -46,10 +46,10 @@
 <p>Quick match puts you in a game with strangers. Your phone connects directly to theirs, so their devices can learn your IP address. They receive your player name, your in-game actions, the preset phrases you send and a random number made for this installation, which is used only so that players can block each other. You cannot type messages in Quick match.</p>
 <p>The list of players you block is stored on your device. Scrambled codes made from it are sent to the host of your game so that blocked players can be kept out. If you do not want to connect to strangers, play solo or in a private room with a code.</p>
 <h2>Fonts and other network requests</h2>
-<p>The web version loads a font from Google Fonts, which means your browser contacts Google. The Android and iPhone apps load PeerJS and the game from files inside the app; they connect to the internet only for online play and, if you turned it on, for the leaderboard and friends.</p>
+<p>The web version loads a font from Google Fonts, which means your browser contacts Google. The Android and iPhone apps load PeerJS and the game from files inside the app; they connect to the internet only for online play and for the leaderboard and friends.</p>
 
 <h2>Children</h2>
-<p>Blind Corner is intended for ages 13 and up. Please do not turn on the leaderboard and friends if you are younger.</p>
+<p>Blind Corner is intended for ages 13 and up. If you are younger, please do not play the daily or in rooms, or turn the leaderboard and friends off (above).</p>
 
 <h2 id="delete">Deleting your data</h2>
 <p><b>In the game:</b> Friends, My data, Delete my online data. Everything the service has about you is deleted at once: name, card, scores, friends, requests, blocks, invites and reports.</p>
@@ -66,7 +66,7 @@
 (function(){var b=document.getElementById('del'),t=document.getElementById('delS'),o=null;try{o=JSON.parse(localStorage.getItem('bc-soc')||'null')}catch(e){}
 if(!o||typeof o.k!=='string'||!/^[0-9a-f]{40}$/.test(o.k)||typeof o.u!=='string'||!/^https:\/\/[a-z0-9.-]+\.workers\.dev$|^http:\/\/localhost:\d+$/.test(o.u))return;
 b.hidden=false;t.textContent='';var sure=0;b.onclick=function(){if(!sure){sure=1;b.textContent='Really delete? Tap again';return}b.disabled=true;t.textContent='One moment…';
-fetch(o.u+'/delete',{method:'POST',headers:{Authorization:'Bearer '+o.k,'Content-Type':'application/json'},body:'{"sure":true}',credentials:'omit'}).then(function(r){return r.json()}).then(function(r){if(r.ok!==1&&r.e!=='key')throw 0;localStorage.removeItem('bc-soc');localStorage.removeItem('bc-socr');b.hidden=true;t.textContent='Deleted.'}).catch(function(){b.disabled=false;sure=0;b.textContent='Delete my online data';t.textContent='That did not work. Check your internet and try again.'})}})();
+fetch(o.u+'/delete',{method:'POST',headers:{Authorization:'Bearer '+o.k,'Content-Type':'application/json'},body:'{"sure":true}',credentials:'omit'}).then(function(r){return r.json()}).then(function(r){if(r.ok!==1&&r.e!=='key')throw 0;localStorage.setItem('bc-soc','{"off":1}');localStorage.removeItem('bc-socr');b.hidden=true;t.textContent='Deleted.'}).catch(function(){b.disabled=false;sure=0;b.textContent='Delete my online data';t.textContent='That did not work. Check your internet and try again.'})}})();
 </script>
 </body>
 </html>
