@@ -44,6 +44,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M4 20l1-4.5L15.5 5a2 2 0 012.8 0l.7.7a2 2 0 010 2.8L8.5 19z"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-pod" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M9 20V6h6v14M9 11H3.500v9h17v-6H15"/></symbol>
+<symbol id="i-frs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 19.500c.5-4 3-6 6.500-6s6 2 6.500 6"/><path d="M15.500 5.300a3.400 3.400 0 010 6.400M18 14.200c2 .8 3.200 2.600 3.500 5.300"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6-4.5-4.1 6.1-.7z" fill="currentColor"/></symbol>
 </defs></svg>
 <style>
@@ -308,14 +310,14 @@ body.xmas .big.day{border-color:#3f8f5c!important;background:linear-gradient(180
    </div>
    <div class="hr">
     <button class="big pri" id="hSolo"><svg><use href="#i-play"/></svg><b>Play</b><span id="soloS"></span></button>
-    <button class="big day" id="daily"><svg><use href="#i-day"/></svg><b>Daily: Four Doors</b><span id="dayS"></span></button>
+    <div class="dlr"><button class="big day" id="daily"><svg><use href="#i-day"/></svg><b>Daily: Four Doors</b><span id="dayS"></span></button><button class="big day" id="ldbB" hidden><svg><use href="#i-pod"/></svg><span>Leaderboard</span></button></div>
     <div class="h2">
     <button class="big" id="hHost"><svg><use href="#i-host"/></svg><b>Host a room</b><span>Invite your friends</span></button>
     <button class="big" id="hJoin"><svg><use href="#i-join"/></svg><b>Join a room</b><span>Enter a code</span></button></div>
    </div>
   </div>
   <div id="again" hidden></div>
-  <div class="hf"><button class="btn" id="loadL"><svg class="ic"><use href="#i-load"/></svg>Loadout</button><button class="btn" id="profL"><svg class="ic"><use href="#i-shop"/></svg>Customize</button><button class="btn" id="opCar"><svg class="ic"><use href="#i-car"/></svg>Career</button><button class="btn" id="tuneL"><svg class="ic"><use href="#i-ctl"/></svg>Controls</button></div>
+  <div class="hf"><button class="btn" id="loadL"><svg class="ic"><use href="#i-load"/></svg>Loadout</button><button class="btn" id="profL"><svg class="ic"><use href="#i-shop"/></svg>Customize</button><button class="btn" id="opCar"><svg class="ic"><use href="#i-car"/></svg>Career</button><button class="btn" id="frB" hidden><svg class="ic"><use href="#i-frs"/></svg>Friends<b class="sdot" id="frN" hidden></b></button><button class="btn" id="tuneL"><svg class="ic"><use href="#i-ctl"/></svg>Controls</button></div>
   <p id="lstat"></p>
  </div>
  <div id="modes" class="scr" hidden>
@@ -518,7 +520,7 @@ body.xmas .big.day{border-color:#3f8f5c!important;background:linear-gradient(180
 #overB{grid-column:1/-1;display:flex;gap:8px}
 #overB>*{flex:1;padding:0 8px}#overB .go{flex:1.6}.dp #overB{gap:6px}.dp #overB>*{padding:0 4px;font-size:12px;letter-spacing:.02em}#overDp[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
 </style>
-<div id="hud" hidden>
+<div id="hud" hidden><div id="sig" hidden><svg><use href="#i-frs"/></svg><span></span></div>
  <div id="topB"><button class="hb" id="menuB">Menu</button><button class="hb" id="tuneB">Controls</button><button class="hb" id="chatB">Chat</button></div>
  <div id="score"></div>
  <canvas id="mini" width="184" height="184" hidden></canvas>
@@ -785,7 +787,7 @@ body.xmas .big.day{border-color:#3f8f5c!important;background:linear-gradient(180
 <div id="room" hidden><div class="pan">
  <div class="hdr"><h2 id="rmT"></h2><span class="sp"></span><button class="go" id="rmInv">Invite</button><button class="btn" id="rmLeave">Leave</button></div>
  <div class="pg2">
-  <div class="col"><div id="rmList"></div><button class="sb rb" id="rmTeam" hidden></button><button class="sb rb" id="rmDv" hidden></button><p class="hint" id="rmHint">Tap Invite to send a link. Your friends tap it and tap Join. The code is in the title above.</p></div>
+  <div class="col"><div id="rmTabs" class="seg" hidden><button></button><button></button></div><div id="rmFr" hidden></div><div id="rmList"></div><button class="sb rb" id="rmTeam" hidden></button><button class="sb rb" id="rmDv" hidden></button><p class="hint" id="rmHint">Tap Invite to send a link. Your friends tap it and tap Join. The code is in the title above.</p></div>
   <div>
    <p id="rmNote" hidden></p>
    <div id="rmHost" class="col">
@@ -849,11 +851,37 @@ body.xmas .big.day{border-color:#3f8f5c!important;background:linear-gradient(180
 <div id="ldr" class="ovl" hidden role="dialog" aria-label="Player kills"><div class="hdr"><button class="bk" id="ldX" aria-label="Back"><svg><use href="#i-back"/></svg></button><h2>Player kills</h2></div><div class="cbody"><div class="cpan" id="ldK"></div><div class="cpan" id="ldS"></div><div class="cpan" id="ldG"></div></div></div>
 <div id="mv" class="ovl" hidden role="dialog" aria-labelledby="mvT">
  <div class="hdr"><button class="bk" id="mvX" aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="mvT">Move your save</h2></div>
- <div class="mvb"><div class="cpan"><span class="l">Take it with you</span><span class="hint" id="mvMe"></span><textarea id="mvOut" readonly aria-label="Your save code" placeholder="Your code shows here"></textarea><div class="row"><button class="btn pri" id="mvCopy">Copy my save</button></div></div>
+ <div class="mvb"><div class="cpan"><span class="l">Take it with you</span><span class="hint" id="mvMe"></span><span class="hint" id="mvFr" hidden>Your online friends do not move along. Add them again with their codes.</span><textarea id="mvOut" readonly aria-label="Your save code" placeholder="Your code shows here"></textarea><div class="row"><button class="btn pri" id="mvCopy">Copy my save</button></div></div>
  <div class="cpan"><span class="l">Bring it here</span><span class="hint">Paste the code from your other phone.</span><textarea id="mvIn" aria-label="Paste a save code" placeholder="BCS1:…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button class="btn" id="mvLoad">Load a save</button><button class="btn pri" id="mvAsk" hidden>Replace mine</button><button class="btn" id="mvNo" hidden>Keep mine</button><button class="btn" id="mvUndo" hidden>Undo</button></div></div></div>
  <p id="mvMsg" role="status"></p>
 </div>
 <div id="qm" class="ovl" hidden role="dialog" aria-labelledby="qmT"><div class="pan"><h2 id="qmT"></h2><p id="qmS" role="status"></p><div class="xpw"><div></div></div><p class="hint">Up to 4 players, strangers included. If nobody is there you start alone and others can join you.</p><div class="row"><button class="btn" id="qmX">Cancel</button><button class="btn" id="qmA">Play alone now</button></div></div></div>
+<style>/* online: leaderboard, friends, invites (s9) */
+.dlr{display:grid;gap:8px;min-height:0}.soc .dlr{grid-template-columns:minmax(0,1fr) 88px}.soc .hf{grid-template-columns:repeat(5,minmax(0,1fr))}
+#ldbB{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px}#ldbB span{color:var(--gold);font-weight:700;font-size:12.5px;line-height:1.1}#ldbB svg{width:28px;height:28px}
+#frB{position:relative}.sdot{position:absolute;top:-5px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--acc);color:#1d0e09;font-size:12.5px;line-height:20px;text-align:center;letter-spacing:0;box-shadow:0 0 0 2px #0b120e}
+@media (max-width:720px){.soc .hf .btn{gap:4px;padding:0 3px;letter-spacing:.02em}.soc #daily{grid-template-columns:28px minmax(0,1fr);column-gap:8px;padding:6px 10px}.soc .dlr{grid-template-columns:minmax(0,1fr) 82px}.soc #daily b{font-size:16px}}
+#sld,#sfr{z-index:21}#spl{z-index:22}#sye{z-index:23}#spl,#sye{align-items:center;justify-content:center;background:rgba(5,8,7,.8)}
+.span{width:min(470px,100%);display:grid;gap:10px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:18px;padding:16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.55)}.span h2{margin:0;font-size:20px;letter-spacing:.05em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.span p{margin:0;font-size:14px;line-height:1.35}.span .row .btn{flex:1;min-width:0;padding:0 6px}#syM{color:var(--gold)}#syM:empty{display:none}.sph{display:flex;align-items:center;gap:10px}.sph h2{flex:1}
+.sscr{min-height:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}.sscr button{touch-action:pan-y}
+.sldb{flex:1;min-height:0;display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px}#ldD{display:flex;flex-direction:column;gap:6px;padding-right:2px}#ldD .chip{flex:none;min-height:42px;padding:0 6px;font-size:13px}.sldr{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px}#ldL{display:flex;flex-direction:column;gap:4px}#ldL .hint{margin:auto;text-align:center;padding:10px}#ldMe{display:flex;align-items:center;gap:10px;min-height:46px;border-top:1px solid var(--line);padding-top:6px}#ldMe .hint{flex:1}
+#ldSeg{flex:0 0 220px}#sldS,#frS{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow{flex:none;width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 62px 58px;align-items:center;gap:8px;height:42px;padding:0 8px 0 0;border:1px solid var(--line2);border-radius:10px;background:#0f1813;color:var(--ink);text-align:left;overflow:hidden}.srow>i{font-style:normal;font-weight:700;font-size:15px;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}.srow>b{font-size:18px;text-align:right;font-variant-numeric:tabular-nums}.srow>u{text-decoration:none;font-size:14px;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums}.srow.me{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.srow.me>i{color:var(--gold)}.sgap{margin:0;text-align:center;color:var(--mut);line-height:12px;flex:none}
+.sbar{position:relative;display:flex;align-items:center;gap:8px;min-width:0;height:100%;padding:0 10px 0 48px;overflow:hidden}.sbar canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.sbar b,.sbar i{position:relative;min-width:0;white-space:nowrap;text-shadow:0 1px 3px #000}.sbar b{font-size:15px;overflow:hidden;text-overflow:ellipsis}.sbar i{flex:none;font-style:normal;font-size:12px;font-weight:600;color:#f0dfa0}
+.sfrb{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:12px}.sfa{min-height:0;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,rgba(23,36,30,.92),rgba(11,18,15,.92));border:1px solid var(--line2);border-radius:14px;padding:9px 11px}.sfa .btn{padding:0 12px}#frC{flex:1;font-size:26px;line-height:44px;font-weight:700;letter-spacing:.06em;color:var(--gold);white-space:nowrap;-webkit-user-select:text;user-select:text}#frI{text-transform:uppercase}#frI::placeholder{text-transform:none}#frM{margin:0;font-size:13px;line-height:1.2;min-height:16px;color:#ff9f80}#frM.ok{color:var(--ok)}.sch{display:flex;gap:5px;margin-top:4px}.sch .chip{min-width:0;flex:1;min-height:40px;padding:0 5px;font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+#frL,#rmFr{display:flex;flex-direction:column;gap:5px}#frL>.hint{margin:auto;text-align:center;padding:10px}#frL>.l+.hint{margin:0;text-align:left;padding:0}#frL>.btn,#rmFr>.btn{flex:none}#rmFr .sfl:not(.two){grid-template-columns:minmax(0,1fr) 86px}#rmFr .sfl>u{display:none}.sfp{margin:0;font-size:14px;line-height:1.35}
+.sfl{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 62px 86px;gap:6px;align-items:center}.sfl.rq{grid-template-columns:minmax(0,1fr) 54px 92px}.sfl.two{grid-template-columns:minmax(0,1fr) 104px}.sfl>u{text-decoration:none;font-size:12px;line-height:1.15;color:var(--gold);text-align:center}.sfl>b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sfl>em{font-style:normal;font-size:13px;font-weight:700;color:var(--ok);text-align:center}.sfl .btn{padding:0 4px;font-size:12px;letter-spacing:.02em}.sfl .btn.did{color:var(--mut);background:none}.sfb{min-width:0;height:44px;padding:0;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#0f1813;color:var(--ink);text-align:left}.sfb .sbar{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}.sfb .sbar b,.sfb .sbar i{max-width:100%;line-height:1.2}.sfb .sbar i{overflow:hidden;text-overflow:ellipsis;color:#c3cfc7}.sfb.on{border-color:#4f9a58}.sfb.on .sbar i{color:var(--ok)}
+.sfl.pnq>b{font-size:13.5px;line-height:1.2;white-space:normal}.sfl.two>b{white-space:normal;line-height:1.2}#sin{position:fixed;z-index:24;left:50%;transform:translateX(-50%);top:calc(4px + var(--sat));width:min(520px,calc(100vw - 2*max(62px,var(--sal) + 58px)));display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#2a2512,#16140c);border:1px solid var(--gold);border-radius:14px;padding:4px 5px 4px 14px;box-shadow:0 8px 26px rgba(0,0,0,.6)}#sin.in{animation:sinI .25s cubic-bezier(.2,.8,.2,1)}@keyframes sinI{from{opacity:0;margin-top:-14px}}#sin b{flex:1;font-size:14px;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#sin .btn{min-height:42px;padding:0 12px;font-size:13px}
+.sinc{flex:none;display:flex;gap:5px;margin-left:auto}.sinc .btn{min-height:40px;padding:0 10px;font-size:13px;letter-spacing:.02em}.sinc .btn:last-child{width:42px;padding:0}.sinc .btn:first-child{max-width:170px;overflow:hidden;text-overflow:ellipsis;display:block}
+#sig{position:absolute;left:calc(8px + var(--sal));top:46%;display:flex;align-items:center;gap:5px;max-width:120px;padding:3px 9px 3px 5px;border-radius:13px;background:rgba(15,23,19,.72);font-size:12px;font-weight:700;color:var(--gold);opacity:.85}#sig svg{width:17px;height:17px;flex:none}#sig span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sig[hidden]{display:none}
+#rmTabs{flex:none}#rmTabs button{min-height:40px}.soc #rmList,#rmFr{max-height:calc(100dvh - 180px - var(--sat) - var(--sab));overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior-y:contain;scrollbar-width:thin}#room.fr #rmList,#room.fr #rmHint,#room.fr #rmTeam,#room.fr #rmDv{display:none}
+.fdlb{width:100%;min-height:40px;font-size:13px;text-transform:none;letter-spacing:.01em;border-color:#5e4c1c;color:var(--gold)}.fdlb span{overflow:hidden;text-overflow:ellipsis}
+</style>
+<div id="sld" class="ovl" hidden role="dialog" aria-labelledby="sldT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="sldT">Leaderboard</h2><span class="sp"></span><span class="hint" id="sldS" role="status"></span><div class="seg" id="ldSeg"><button data-f="0">Everyone</button><button data-f="1">Friends</button></div></div><div class="sldb"><div id="ldD" class="sscr"></div><div class="sldr"><div id="ldL" class="sscr"></div><div id="ldMe"></div></div></div></div>
+<div id="sfr" class="ovl" hidden role="dialog" aria-labelledby="sfrT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="sfrT">Friends</h2><span class="sp"></span><span class="hint" id="frS" role="status"></span><button class="btn" id="frAll" hidden>Invite all online</button><button class="btn" id="frMore"></button></div><div class="sfrb"><div class="sfa"><span class="l">Your code</span><div class="row"><span id="frC"></span><button class="btn" id="frSh">Share</button></div><span class="l">Add a friend</span><div class="row"><input id="frI" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="A friend's code"><button class="btn pri" id="frA">Add</button></div><p id="frM" role="status"></p><div id="frR"></div></div><div id="frL" class="sscr"></div></div></div>
+<div id="spl" class="ovl" hidden role="dialog" aria-labelledby="spT"><div class="span"><div class="sph"><h2 id="spT"></h2><button class="bk" data-x aria-label="Close"><svg><use href="#i-back"/></svg></button></div><canvas class="pcv" id="spC"></canvas><p class="hint" id="spS"></p><div class="row" id="spB"></div></div></div>
+<div id="sye" class="ovl" hidden role="dialog" aria-labelledby="syT"><div class="span"><h2 id="syT">Leaderboard and friends</h2><p>If you say yes, this phone sends your name, your card, your daily score and whether you are playing to our server.</p><p>Everybody can see your name, card and score. Your friends also see when you play.</p><p class="hint">No sign-up. You can delete it all again under Friends.</p><p id="syM" role="status"></p><div class="row"><button class="btn" id="syN" data-x>No</button><button class="btn pri" id="syY">Yes</button></div></div></div>
+<div id="sin" hidden role="status"><b id="sinT"></b><button class="btn" id="sinN">Not now</button><button class="btn pri" id="sinJ">Join</button></div>
 <div id="chatBox" hidden><div id="qChips"></div><div class="row"><input id="chatIn" maxlength="60" autocomplete="off" placeholder="Say something" aria-label="Chat message"><button class="go" id="chatSend">Send</button><button class="sb" id="chatX" aria-label="Close chat">✕</button></div></div>
 <div id="edit" class="ovl" hidden>
  <div class="hdr"><button class="bk" id="edClose" aria-label="Done"><svg><use href="#i-back"/></svg></button><h2>Map editor</h2><span class="sp"></span><span class="crd"><svg><use href="#i-coin"/></svg><span class="crn">0</span></span></div>
@@ -2365,7 +2393,7 @@ function upRemote(o,st){
  e.prot=o.p?1:0;e.bot=!!o.b;e.kb=kb;e.bb=bb;e.st=clamp(num(o.st)|0,0,99);e.hero=co?'none':HEROES[o.hr]||o.hr==='none'?o.hr:'scout';e.tr=TRAILS[o.tr]?o.tr:'none';e.kf=KFX[o.kf]?o.kf:'burst';e.sp=SPN[o.sp]?o.sp:'none';e.pet=PETS[o.pe]?o.pe:'none';e.side=SIDE.includes(o.sd)?o.sd:'pistol';e.pf=co?0:clamp(num(o.pf)|0,0,31);e.mk=!co&&typeof o.mk==='string'?o.mk.slice(0,8):'';e.perk=!co&&LPERKS[o.pk]?o.pk:'';e.ln=Array.isArray(o.ln)?[clamp(num(o.ln[0])|0,0,9),num(o.ln[1])/100]:null;e.rk=clamp(num(o.rk)|0,0,RANKS.length-1);e.hat=HATS[o.ht]?o.ht:'none';e.skin=SKINS[o.sk]?o.sk:'plain';e.tcr=TRACERS[o.tc]?o.tc:'std';e.ck=o.ck?1:0;e.wl=clamp(num(o.wl)|0,0,5);e.dn=o.dn&&!al?1:0;e.rv=clamp(num(o.rv),0,3);e.dnT=num(o.dt);e.au=PW[o.au]?o.au:'';
  e.dg=brDgIn(o.dg);// the guns of somebody who is out (BR, see brFell)
  cosIn(e,o);// back item, gun finish, name banner (optional; older builds do not send them)
- if(!e.bot)cdIn(id,o.cp);// his player card, now and then
+ if(!e.bot)socFcIn(id,o.fc);if(!e.bot)cdIn(id,o.cp);// his player card, now and then
  {const ab=num(o.ab)|0,ap=Array.isArray(o.ap)?[clamp(num(o.ap[0]),0,WX),clamp(num(o.ap[1]),0,HX),clamp(num(o.ap[2]),-700,700)]:null;if(ab!==e.ab){e.ab=ab;if(al&&e.abInit){if(!co)abilityRemote(e,ap);else if(ow&&ap&&rate('a'+id,.4,3))abilityPlace({id,hero:o.hr},ap)}}e.abInit=1;
   // a decoy: follow the owner's copy; gone from the list = popped
   if(al&&(!co||ow)&&Array.isArray(o.dc)){const x=clamp(num(o.dc[0]),0,WX),y=clamp(num(o.dc[1]),0,HX),a=num(o.dc[2])/100;let d=decoys.find(q=>q.o===id);if(!d)d=mkDecoy(e,x,y,a,false);d.tx=x;d.ty=y;d.ta=a}else if(decoys.some(q=>q.o===id))popDecoy(id);e.sh=o.sh&&!co?1:0;e.slowT=o.sw?1:0;e.bn=o.bn?1:0;e.tb=o.tb&&(!co||ow)?1:0;e.ptk=num(o.pt,-1)|0;e.dw=clamp(num(o.dw)|0,0,4003);e.dv=cleanDvN(o.dv)}
@@ -2423,6 +2451,7 @@ function publish(){
  const pl={v:25,id:myId,d:DEVID,jt:joinedAt,tp:S.tp,e:(BR()?[me]:[me,...bots]).map(entOut),bq:BR()&&bots.length?bots.map(brBotOut):undefined,bp:BR()&&BRBP&&bots.length?BRBP:undefined,zq:BR()&&isHost?brZOut():undefined,s:myShots.map(q=>q.s),cl:claim?{i:claim.i,n:claim.n,d:claim.d,o:claim.o,g:claim.g}:null,z:isHost&&npcs.length?npcs.map(npcOut):undefined,
   g:isHost&&G?{...G,left:Math.round(G.left),ot:+G.ot.toFixed(1),pk:(G.pk||[]).map(v=>Math.ceil(v)),ls:G.ls?(BR()?brLsOut(G.ls):{...G.ls,t:+G.ls.t.toFixed(1),zr:Math.round(G.ls.zr)}):null,dr:G.dr?{...G.dr,land:+G.dr.land.toFixed(1)}:null}:null};
  if(cdDue(pl))pl.e[0].cp=cdStr();
+ {const f=socFc();if(f&&pl.e&&pl.e[0])pl.e[0].fc=f}// room screen of a room with a code only (s9)
  nr.presence(pl).catch(()=>{pl.s=[];nr&&nr.presence(pl).catch(()=>{})});
 }
 
@@ -7811,7 +7840,7 @@ const fdStreak=()=>P.ct.dl&&fdDn(dayStr())-fdDn(P.ct.dl)<=1?P.ct.ds|0:0;
 // a scored run is over (or was cut off): it is written down once, for the day it was started on
 function fdSettle(o){lsDel(FDKEY);if(!o||!FDDAY.test(o.d)||P.fd[o.d])return;const q=fdClean({[o.d]:o})[o.d];P.fd[o.d]=q;P.fd=fdClean(P.fd);if(fdBeat(q,P.fb))P.fb={k:q.k,t:q.t};
  const c=P.ct;if(c.dl!==o.d){c.ds=c.dl&&fdDn(o.d)-fdDn(c.dl)===1?(c.ds|0)+1:1;c.dl=o.d;ctAdd('dy',1);ctAdd('sb',c.ds,1)}if(q.t>=FDB.long)ctAdd('dyw',1);if(o.d===dayStr())chAdd('dd',1);CT.dirty=1;ctFlush(1);saveP();
- try{if(typeof holDaily==='function')holDaily(o.d)}catch(e){console.error(e)}}
+ try{if(typeof holDaily==='function')holDaily(o.d)}catch(e){console.error(e)}socScore()}
 function fdBoot(){const o=lsObj(FDKEY);if(!o){lsDel(FDKEY);return}fdSettle({...o,by:''});lobbyUI()}
 // the run on screen is over: called once (step, s5), and by leave() when you walk out
 function fdDone(){const F=FDR;if(!F||F.end||!G)return;const id=me.lastBy;F.by=me.al?'':id&&id[0]==='#'?(NT[F.nm.get(id)]||{}).nm||'Zombie':'';const o={d:G.fd,tw:G.tw,k:G.pv&&G.pv.k[myId]|0,t:F.t,by:F.by,sq:F.sq};F.end=o;
@@ -7837,15 +7866,15 @@ function fdOpen(v){const el=$('fdO'),day=dayStr(),F=FDR,run=running&&FD()&&F&&F.
 <div class="fdr"><p class="one"><b>This one counts</b>One scored try a day, the same for everybody. After it you can practice as often as you like.</p><p>Your health does not grow back. When you die it is over.</p><div class="fdb"><button class="btn" data-a="x">Back</button><button class="go" data-a="go"><svg class="ic"><use href="#i-play"/></svg>&nbsp;Start</button></div></div></div>`}
  else{const o=run?F.end:P.fd[day];if(!o)return;FDO.o=o;const sc=P.fd[d],pr=FDO.pr,st=P.ct.dl&&fdDn(d)>=fdDn(P.ct.dl)&&fdDn(d)-fdDn(P.ct.dl)<=1?P.ct.ds|0:0,tot=P.ct.dy|0,n0=fdDn(d),W7=[6,5,4,3,2,1,0].map(i=>fdDs(n0-i)),mx=Math.max(1,...W7.map(q=>P.fd[q]?P.fd[q].k:0)),wd=q=>'SMTWTFS'[(fdDn(q)+4)%7];
   const sub=pr?(sc?`Practice. Your scored result today: <b>${sc.k} in ${fdT(sc.t)}</b>${F.pb&&!fdBeat(o,F.pb)?` · best practice ${F.pb.k}`:' · <b class="ok">best practice so far</b>'}`:'Practice'):F&&run&&F.rec?'<b class="ok">New record</b>':P.fb&&!(P.fb.k===o.k&&P.fb.t===Math.floor(o.t))?`Your record: <b>${P.fb.k} in ${fdT(P.fb.t)}</b>`:'Your best so far';
-  h=`<div class="fdh"><h2>Four Doors</h2><span class="tag${pr?' pr':''}">${pr?'Practice':fdMon(d)}</span><span class="tag tw">${esc(FDT[o.tw][0])}</span></div><div class="fdg"><div class="fdl"><div class="fdn"><b>${o.k}</b><span>${o.k===1?'kill':'kills'}</span><b class="s">${fdT(o.t)}</b></div><div class="fdq">${[...fdSqs(o)].map(c=>`<i style="background:${FDSQ[c]}"></i>`).join('')}</div><p>${o.by?'Got by '+fdBy('<b>'+esc(o.by)+'</b>'):run&&!me.al?'Got by a <b>Zombie</b>':'You left before the end'}</p><p>${sub}</p></div>
+  h=`<div class="fdh"><h2>Four Doors</h2><span class="tag${pr?' pr':''}">${pr?'Practice':fdMon(d)}</span><span class="tag tw">${esc(FDT[o.tw][0])}</span></div><div class="fdg"><div class="fdl"><div class="fdn"><b>${o.k}</b><span>${o.k===1?'kill':'kills'}</span><b class="s">${fdT(o.t)}</b></div><div class="fdq">${[...fdSqs(o)].map(c=>`<i style="background:${FDSQ[c]}"></i>`).join('')}</div><p>${o.by?'Got by '+fdBy('<b>'+esc(o.by)+'</b>'):run&&!me.al?'Got by a <b>Zombie</b>':'You left before the end'}</p><p>${sub}</p>${fdLbH()}</div>
 <div class="fdr"><div class="fd7">${W7.map(q=>{const r=P.fd[q];return `<div class="${q===d?'me':''}"><span>${r?r.k:''}</span><i style="height:${r?Math.max(8,Math.round(r.k/mx*100)):0}%"></i><em>${wd(q)}</em></div>`}).join('')}</div>
 <div class="fds"><p><b class="n">${st}</b> ${st===1?'day':'days'} in a row<span>${fdNext(FDLAD,Math.max(st,0))}</span></p><p><b class="n">${tot}</b> ${tot===1?'day':'days'} played<span>${fdNext(FDTOT,tot)}</span></p></div></div></div>
 <div class="fdb"><button class="go" data-a="sh"><svg class="ic"><use href="#i-host"/></svg>&nbsp;Share</button><button class="btn" data-a="pic" hidden>Picture</button><button class="btn" data-a="pr">${pr?'Practice again':'Practice'}</button><button class="btn" data-a="x">Menu</button></div>`}
- el.innerHTML=`<div class="pan${x?' xm':''}">${x?'<div class="fdx">'+'<i></i>'.repeat(15)+'</div>':''}${h}</div>`;el.hidden=false;fdIcos(el);if(FDO.o)setTimeout(fdPicPrep,60)}
+ el.innerHTML=`<div class="pan${x?' xm':''}">${x?'<div class="fdx">'+'<i></i>'.repeat(15)+'</div>':''}${h}</div>`;el.hidden=false;fdIcos(el);socRes();socInv();if(FDO.o)setTimeout(fdPicPrep,60)}
 function fdShut(){$('fdO').hidden=true;$('fdO').textContent='';FDO.v='';FDO.pic=null}
 $('fdO').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='x'){fdShut();if(running)leave();return}
  if(a==='go'||a==='pr'){if(performance.now()-(FDO.at||0)<400)return;fdShut();fdPlay(a==='pr');return}
- if(a==='sh'){fdSend(fdText(FDO.d,FDO.o));return}if(a==='pic')fdPicSend()};
+ if(a==='lb'){socBoard(FDO.d);return}if(a==='sh'){fdSend(fdText(FDO.d,FDO.o));return}if(a==='pic')fdPicSend()};
 $('daily').onclick=()=>{initAudio();fdOpen(P.fd[dayStr()]?'res':'ask')};
 function fdPlay(pr){FDPR=pr?1:0;if(running&&FD()){S.dd=1;G=newG(G);return}play(true)}
 function fdSend(t){const nat=window.BCNative&&window.BCNative.share||(TOUCHY&&navigator.share&&!window.claude);if(nat){shareText(t);return}try{navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it in Discord'),()=>fdShow(t))}catch(e){fdShow(t)}}
@@ -7878,6 +7907,241 @@ const fdBasePic=tw=>tw==='shot'?'sawn':tw==='iron'?'hcan':'pistol';
 function fdCard(){const d=dayStr(),t=P.fd[d],n=fdStreak();$('dayS').textContent=FDT[fdTwist(d)][0]+' · '+(t?pl(t.k,'kill')+' in '+fdT(t.t):'Not played yet')+(n>1?' · '+n+(innerWidth<720?'':' days')+' in a row':'')}
 function fdCareer(){const ds=Object.entries(P.fd).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,4),od=Object.entries(P.dd).filter(q=>FDDAY.test(q[0])).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,Math.max(0,3-ds.length));// od: the Delve dailies from before
  return ds.map(([d,o])=>`<div class="kv"><span>${fdMon(d)}</span><b>${pl(o.k,'kill')}, ${fdT(o.t)}</b></div>`).join('')+(P.fb&&P.fb.k?`<div class="kv"><span>Best</span><b>${pl(P.fb.k,'kill')}, ${fdT(P.fb.t)}</b></div>`:'')+od.map(([d,v])=>`<div class="kv"><span>${fdMon(d)}, Delve</span><b>${esc(runTxt(v))}</b></div>`).join('')}
+// ---------- ONLINE: leaderboard of the daily, friends, invites (PROJECT.md "Online: leaderboard, friends, invites") ----------
+// The service is /home/claude/social (in the repo: server/). SOC_URL is its address, in this one place; '' = everything here stays hidden and nothing is ever asked. Never inside claude.ai (that page may not reach other servers).
+// Rules: the game never waits for it, an error is one quiet line in these screens and nothing anywhere else, a match asks once a minute (SMAT) for invites, nothing else,
+// and what comes from the service is checked bit by bit like what comes from another phone: names through cleanName, cards through cdParse, on the page as text and never as HTML.
+const SOC_URL='';
+const SOC_ON=(()=>{try{return !!SOC_URL&&!window.claude&&typeof fetch==='function'&&typeof AbortController==='function'&&!!(window.crypto&&crypto.getRandomValues)}catch(e){return false}})();
+const SOCK='bc-soc',SOCR='bc-socr';
+// SOC = this phone's key {k key, i number, c friend code, u address, n name and cp card last sent, ct when, sd days whose score has arrived}, or null = not turned on. The key is made here and only ever goes to the service: not into rooms, links, Move save
+let SOC=null,SCM=[];// SCM: people from rooms lately [{c code, i number, n name}]
+const SY={busy:0,due:0,last:0,wake:0,ask:null,ph:'',err:0,net:1,h:{},f:[],q:[],i:[],o:[],b:null,seen:new Set(),key:0,mt:0},SBC=new Map();// SY: what the service said last. net 0 = no connection just now
+const socMe=()=>!!(SOC_ON&&SOC&&SOC.i),sInt=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b?v:null,sCode=c=>typeof c==='string'&&/^[B-DF-HJ-NP-TV-Z2-9]{6}$/.test(c)?c:'',sL=(v,n)=>Array.isArray(v)?v.slice(0,n).filter(x=>x&&typeof x==='object'):[],sId=v=>sInt(v,1,Number.MAX_SAFE_INTEGER);
+const socSave=()=>{if(SOC)lsSet(SOCK,JSON.stringify(SOC));else lsDel(SOCK)};
+// the card as it goes to the service: the card text of the rooms (14 fields) and three more: background, rank, colour
+const socCp=()=>cdStr()+'.'+(NBAN[P.nb]?P.nb:'none')+'.'+rankOf(P.tk).toString(36)+'.'+Math.max(0,COLS.indexOf(S.color)).toString(36);
+function socCard(t,n){const q=typeof t==='string'&&t.length<=90&&/^[0-9a-z.]*$/.test(t)?t.split('.'):[],nb=q[14],rk=parseInt(q[15],36),c=parseInt(q[16],36);return{card:q.length>=14?cdParse(q.slice(0,14).join('.')):null,n,c:COLS[c]||'#9aa7b5',nb:nb&&Object.prototype.hasOwnProperty.call(NBAN,nb)?nb:'none',rk:RANKS[rk]?rk:0}}
+const socOwn=()=>({...cdOwn(),n:S.name||'Player'});
+// one question to the service: 7 seconds, never thrown, always an object. {e:'net'} = no answer that makes sense
+async function soc(path,o,keep){
+ if(!SOC_ON||!SOC)return{e:'off'};const ac=new AbortController(),t=setTimeout(()=>ac.abort(),7000);
+ try{const r=await fetch(SOC_URL+path,{method:'POST',headers:{Authorization:'Bearer '+SOC.k,'Content-Type':'application/json'},body:JSON.stringify(o),signal:ac.signal,credentials:'omit',cache:'no-store',redirect:'error',keepalive:!!keep}),x=await r.text();
+  const j=x.length<200000?JSON.parse(x):null;if(!j||typeof j!=='object'||Array.isArray(j)||(j.ok!==1&&typeof j.e!=='string'))throw 0;
+  if(j.e==='busy')SY.net=0;else SY.net=1;if(j.e==='key'&&path!=='/register')socLost();return j}
+ catch(e){if(!keep)SY.net=0;return{e:'net'}}finally{clearTimeout(t)}}
+// the service does not know the key any more (unused for a year): it is made known again, at most once an hour
+function socLost(){if(!SOC||!SOC.i||Date.now()-SY.key<36e5)return;SY.key=Date.now();SOC.i=0;SOC.sd={};SY.h={};SY.due=0}
+let SREG=null;
+function socReg(){return SREG=SREG||(async()=>{const n=S.name||'Player',cp=socCp(),r=await soc('/register',{n,cp}),i=sId(r.i),c=sCode(r.c);
+ if(r.ok&&i&&c&&SOC){Object.assign(SOC,{i,c,u:SOC_URL,pf:'',n:r.new?n:'',cp:r.new?cp:'',ct:Date.now()});socSave();SY.due=0;socScore();return''}return r.ok?'net':r.e})().finally(()=>{SREG=null})}
+// what went wrong, in words
+const SERR={net:'No connection. Try again in a moment.',busy:'The service is resting. Try again later.',slow:'That was a lot in a short time. Try again later.',code:'A code has 6 letters and numbers.',none:'Nobody has this code.',self:'That is your own code.',full:'Your friends list is full.',many:'Too many open requests. Take some back first.',theirs:'That player cannot take more requests right now.',blocked:'You blocked this player. Unblock first.',who:'That did not work. The list is new now.',room:'That did not work.',day:'That day is too long ago.'};
+const sErr=e=>SERR[e]||'That did not work. Try again later.';
+
+// ---- the daily's scored result goes up once a day: whatever P.fd has of the last three days and has not arrived. Practice is never in P.fd
+let SSC=0;
+async function socScore(){if(!socMe()||SSC)return;SSC=1;
+ try{const n=fdDn(dayStr()),sd=SOC.sd&&typeof SOC.sd==='object'?SOC.sd:SOC.sd={};for(const d of Object.keys(sd))if(!(fdDn(d)>n-9))delete sd[d];
+  for(const d of [fdDs(n),fdDs(n-1),fdDs(n-2)]){const o=P.fd[d];if(!o||sd[d]||!SOC)continue;const r=await soc('/score',{d,k:o.k,t:Math.floor(o.t),by:o.by||'',tw:o.tw,sq:o.sq||''});
+   if(r.ok||r.e==='day'||r.e==='score'){if(!SOC)break;SOC.sd[d]=1;socSave();SBC.clear();if(d===SRES.d)socRes()}else break}}
+ finally{SSC=0}}
+
+// ---- the round of questions. Where the player is: menu, room, over (end screen), match. Only a change of it, or the time the service asked for (nx), makes a request; once a minute while a match runs, none while the page is hidden
+const SMAT=6e4;// in a match: once a minute, so that an invite is seen during a long run and not only after it (project manager, 25 Dec)
+const socIn=()=>!!(running&&online&&!QR&&G&&S.room),socPh=()=>!running?'menu':!G?'':G.lob?'room':G.over?'over':'match';
+function socTick(){
+ if(!SOC_ON||!SOC||document.hidden)return;const t=Date.now(),ph=socPh();if(!ph)return;
+ if(ph!==SY.ph){const was=SY.ph;SY.ph=ph;if(was||ph!=='menu')SY.due=ph==='match'?1:Math.min(SY.due||0,t+400);socInv();socSign()}
+ if(SY.day!==dayStr()){SY.day=dayStr();SBC.clear();SY.h={};if(!$('sld').hidden){SBD.d='';ldbUI()}socHome()}
+ if(SY.busy||t<SY.due)return;if(ph==='match')SY.due=t+SMAT;
+ if(!SOC.i){SY.due=t+socWait();SY.busy=1;socReg().then(e=>{SY.busy=0;if(!e){SY.err=0;if(!$('sye').hidden)socYes()}})}else socSync(ph)}
+const socWait=()=>Math.min(600,30*2**Math.min(5,SY.err++))*1000;
+async function socSync(ph){
+ SY.busy=1;const st=ph==='over'?'match':ph,o={st,d:dayStr(),h:SY.h},t0=Date.now();if(socIn()){o.room=S.room;o.mode=G.lob&&isHost?S.mode:G.m;if(!MODES[o.mode])o.mode='zom'}else if(st==='room')o.st='menu';
+ const n=S.name||'Player',cp=socCp(),ren=n!==SOC.n&&document.activeElement!==$('nm')&&document.activeElement!==$('jnm'),rec=cp!==SOC.cp&&t0-(SOC.ct||0)>3e5;if(ren)o.n=n;if(rec||ren&&cp!==SOC.cp)o.cp=cp;
+ const r=await soc('/sync',o);SY.busy=0;if(!SOC)return;
+ if(!r.ok){SY.due=ph==='match'?Date.now()+3*SMAT:Date.now()+Math.max(socWait(),1000*(sInt(r.nx,1,3600)||0));socPaint();socTap(0,t0);return}
+ if(o.n!==undefined)SOC.n=n;if(o.cp!==undefined){SOC.cp=cp;SOC.ct=t0}if(o.n!==undefined||o.cp!==undefined)socSave();
+ SY.err=0;SY.last=Date.now();if(SY.ph===ph&&ph!=='match')SY.due=SY.last+1000*(sInt(r.nx,5,900)||30);
+ const take=(k,f)=>{const v=r[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&Array.isArray(v.l)){SY[k]=f(v.l);if(typeof v.h==='string'&&v.h.length<40)SY.h[k]=v.h}},who=x=>({i:sId(x.i),n:cleanName(x.n),cp:typeof x.cp==='string'?x.cp.slice(0,90):''});
+ take('f',l=>sL(l,140).map(x=>({...who(x),w:x.w===1?1:0,s:sInt(x.s,0,3)||0,l:sInt(x.l,0,9999),k:sInt(x.k,0,99999),t:sInt(x.t,0,36000)})).filter(x=>x.i));
+ take('q',l=>sL(l,60).map(who).filter(x=>x.i));take('o',l=>sL(l,140).map(x=>({i:sId(x.i),s:['sent','seen','push','no'].includes(x.s)?x.s:'sent'})).filter(x=>x.i));
+ take('i',l=>sL(l,60).map(x=>({i:sId(x.i),n:cleanName(x.n),room:typeof x.room==='string'&&/^[a-z0-9]{1,10}$/.test(x.room)?x.room:'',mode:MODES[x.mode]?x.mode:'',e:sInt(x.e,1,9e9)||0,at:Date.now()})).filter(x=>x.i&&x.room));
+ take('b',l=>l.length===2&&l.every(x=>sInt(x,0,9e9)!==null)?l:null);
+ socScore();socPaint();socTap(1,t0)}
+const socSoon=ms=>{if(SY.ph!=='match')SY.due=Date.now()+(ms||0)};
+// what may be shown of the invites: not older than ten minutes, not to the room you are in
+const sInvs=()=>SY.i.filter(v=>Date.now()-v.at<6e5&&!(socIn()&&S.room===v.room)),sCnt=()=>SY.q.length+sInvs().length;
+function socPaint(){socHome();socInv();socSign();if(!$('sfr').hidden)frUI();if(!$('spl').hidden&&SPL&&!SPL.me){const f=SY.f.find(x=>x.i===SPL.i);if(f)SPL.s=f.s}}
+function socHome(){if(!SOC_ON)return;const n=socMe()?sCnt():0,d=$('frN');d.hidden=!n;if(d.textContent!==String(n))d.textContent=n}
+
+// ---- turning it on: one question, the first time one of the two screens is opened
+let SYES=null;
+function socAsk(then){if(socMe()){then();return}SYES=then;$('syM').textContent='';$('syY').disabled=false;ovOpen('sye')}
+async function socYes(){$('syY').disabled=true;$('syM').textContent='One moment…';if(!SOC){const a=crypto.getRandomValues(new Uint8Array(20));SOC={k:[...a].map(b=>b.toString(16).padStart(2,'0')).join(''),i:0,c:'',sd:{}};socSave()}
+ const e=await socReg();$('syY').disabled=false;if(e){$('syM').textContent=e==='slow'?'Too many new players from this network today. Try again tomorrow.':'No connection. It turns on by itself as soon as there is one.';return}
+ $('sye').hidden=true;const f=SYES;SYES=null;if(f)f()}
+
+// ---- one line of a list: the player's background and emblem, the name on it. Drawn only when it can be seen
+const sObs=typeof IntersectionObserver==='function'?new IntersectionObserver(L=>{for(const x of L)if(x.isIntersecting){sObs.unobserve(x.target);sDraw(x.target)}},{rootMargin:'60px'}):null;
+function sDraw(cv){const K=cv._K;smPut(cv,(w,h,d)=>{const W=Math.max(w,h*3.2),H=W/3.2;C.drawImage(cdBack(K.nb,K.c,W,H,d),0,-(H-h)*.45,W,H);const g=C.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(8,12,18,.8)');g.addColorStop(.6,'rgba(8,12,18,.6)');g.addColorStop(1,'rgba(8,12,18,.12)');C.fillStyle=g;C.fillRect(0,0,w,h);const e=K.card?K.card.e:['helm',0];cdEmb(e[0],e[1],h*.52+1,h/2,h*.92,K.c)})}
+function sBar(K,sub){const s=document.createElement('span'),c=document.createElement('canvas'),b=document.createElement('b');s.className='sbar';b.textContent=K.n;c._K=K;s.append(c,b);if(sub){const i=document.createElement('i');i.textContent=sub;s.append(i)}if(sObs)sObs.observe(c);else requestAnimationFrame(()=>sDraw(c));return s}
+const sEl=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const sBtn=(t,a,c)=>{const b=sEl('button',c||'btn',t);b.dataset.a=a;return b};
+
+// ---- LEADERBOARD
+const SBD={d:'',w:0,fr:0,k:'',no:0};
+const socDay=d=>{const n=fdDn(dayStr())-fdDn(d);return n===0?'Today':n===1?'Yesterday':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][(fdDn(d)+4)%7]+' '+fdMon(d)};
+function socBoard(d){socAsk(()=>{const n=fdDn(dayStr());SBD.d=d&&FDDAY.test(d)&&n-fdDn(d)<7&&n>=fdDn(d)?d:'';SBD.w=0;SBD.k='';ovOpen('sld');ldbUI()})}
+async function ldbGet(d,w,f){const k=[d,w,f].join(),o=SBC.get(k);if(o&&Date.now()-o.at<25000)return o;const r=await soc('/board',{d,...(w?{w:1}:{}),...(f?{f:1}:{})});if(!r.ok)return o||{e:r.e};
+ const ln=l=>Array.isArray(l)?l.slice(0,110).filter(x=>Array.isArray(x)&&x.length>=6).map(x=>({p:sInt(x[0],1,1e7)||0,i:sId(x[1])||0,n:cleanName(x[2]),cp:typeof x[3]==='string'?x[3]:'',k:sInt(x[4],0,1e7)||0,t:sInt(x[5],0,1e7)||0})):[],m=r.me&&typeof r.me==='object'?r.me:null;
+ const v={at:Date.now(),n:sInt(r.n,0,1e7)||0,l:ln(r.l),a:ln(r.a),me:m?{p:sInt(m.p,1,1e7)||0,k:sInt(m.k,0,1e7)||0,t:sInt(m.t,0,1e7)||0,held:m.held===1?1:0}:null};if(SBC.size>30)SBC.clear();SBC.set(k,v);return v}
+const sTime=t=>t>=3600?(t/3600|0)+':'+String((t%3600)/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0'):fdT(t);
+function sRow(x,own){const K=own?socOwn():socCard(x.cp,x.n),b=sEl('button','srow'+(own?' me':''));b.dataset.i=x.i||0;b.append(sEl('i','',x.p||'–'),sBar(K,own?'You':SY.f.some(f=>f.i&&f.i===x.i&&!f.w)?'Friend':''),sEl('b','',x.k),sEl('u','',sTime(x.t)));b._x=own?{me:1,K}:{i:x.i,n:x.n,K,k:x.k,t:x.t};return b}
+async function ldbUI(){
+ const td=dayStr();if(!SBD.d||fdDn(td)-fdDn(SBD.d)>6||fdDn(SBD.d)>fdDn(td))SBD.d=td;const {d,w,fr}=SBD,n0=fdDn(td),no=++SBD.no;
+ for(const b of $('ldSeg').children)b.setAttribute('aria-pressed',+b.dataset.f===fr);
+ const D=$('ldD');if(D._k!==td){D._k=td;D.textContent='';const add=(t,v)=>{const b=sEl('button','chip',t);b.dataset.v=v;D.append(b)};add('Today',td);add('Yesterday',fdDs(n0-1));add('This week','w');for(let i=2;i<7;i++)add(socDay(fdDs(n0-i)),fdDs(n0-i))}
+ for(const b of D.children)b.setAttribute('aria-pressed',b.dataset.v===(w?'w':d));
+ const L=$('ldL'),M=$('ldMe'),say=t=>{L.textContent='';L.append(sEl('p','hint',t))},k=[d,w,fr].join();if(SBD.k!==k){SBD.k=k;L.scrollTop=0;const o=SBC.get(k);if(o)ldbPut(o);else{say('Loading…');M.textContent=''}}
+ $('sldS').textContent='';const o=await ldbGet(d,w,fr);if(no!==SBD.no||$('sld').hidden)return;
+ if(o.e){say(sErr(o.e));M.textContent='';return}if(!SY.net)$('sldS').textContent='No connection';ldbPut(o)}
+function ldbPut(o){const {d,w,fr}=SBD,L=$('ldL'),M=$('ldMe'),mine=o.me,td=dayStr(),key=JSON.stringify([o,SBD.k,S.name,P.nb]);if(L._k===key)return;L._k=key;
+ L.textContent='';for(const x of o.l)L.append(sRow(x,x.i&&x.i===SOC.i));if(o.a.length){L.append(sEl('p','sgap','· · ·'));for(const x of o.a)L.append(sRow(x,x.i===SOC.i))}
+ if(!o.l.length)L.append(sEl('p','hint',fr?(SY.f.some(f=>!f.w)?'None of your friends has played yet.':'You have no friends here yet. Add them under Friends.'):w?'Nobody has played this week yet.':d===td?'Nobody has played today yet.':'Nobody played that day.'));
+ M.textContent='';if(mine){M.append(sRow({p:mine.p,i:SOC.i,k:mine.k,t:mine.t},1));$('sldS').textContent=mine.held?'Runs over 20 minutes are looked at before others see them':(SY.net?'':'No connection · ')+mine.p+' of '+o.n}
+ else{const q=!w&&P.fd[d],p=sEl('p','hint',q?'Your '+pl(q.k,'kill')+' in '+fdT(q.t)+(SOC.sd&&SOC.sd[d]?' did not count here.':' are not sent yet.'):w?'You have not played this week.':d===td?'You have not played today.':'You did not play that day.');M.append(p);if(!q&&d===td&&!w&&!running){M.append(sBtn('Play it','play','btn gold'))}$('sldS').textContent=o.n?pl(o.n,'player'):''}}
+// the daily's result screen: your place among all and among friends, and the way to the board
+const SRES={d:''};
+async function socRes(){const b=$('fdLb');if(!b)return;const d=FDO.d;SRES.d=d;const set=t=>{const x=$('fdLb');if(x&&FDO.d===d)x.lastElementChild.textContent=t};
+ if(!socMe()){set('See your place on the leaderboard');return}if(!P.fd[d]){set('Leaderboard');return}set(SY.net?'Leaderboard':'Leaderboard · no connection');
+ if(!(SOC.sd&&SOC.sd[d])){socScore();return}
+ const a=await ldbGet(d,0,0),f=SY.f.some(x=>!x.w)?await ldbGet(d,0,1):null;if(a.e||!a.me){set('Leaderboard'+(a.e?' · no connection':''));return}
+ set(a.me.held?'Your run is looked at first':'Place '+a.me.p+' of '+a.n+(f&&f.me&&f.n>1?' · friends '+f.me.p+' of '+f.n:''))}
+const fdLbH=()=>SOC_ON?'<button class="btn fdlb" id="fdLb" data-a="lb"><svg class="ic"><use href="#i-pod"/></svg><span>Leaderboard</span></button>':'';
+
+// ---- one player: the whole card, and what can be done
+let SPL=null,SPA='';
+function splOpen(x){SPL=x;SPA='';ovOpen('spl');splUI()}
+function splUI(){const x=SPL;if(!x)return;const f=SY.f.find(q=>q.i===x.i),B=$('spB'),again=(a,t)=>{const b=sBtn(SPA===a?'Tap again':t,a);if(SPA===a)b.classList.add('pri');return b};$('spT').textContent=x.K.n;cdPut($('spC'),x.K);B.textContent='';
+ $('spS').textContent=x.me?'This is how others see you. Change it under Customize, Card.':[f&&f.w?'No answer yet':f?sState(f):'',f&&f.k!=null?'Today '+pl(f.k,'kill')+' in '+fdT(f.t):x.k!=null?pl(x.k,'kill')+' in '+sTime(x.t):''].filter(Boolean).join(' · ');
+ if(x.me)return;if(!x.i){$('spS').textContent='This player is hidden.';return}if(f&&f.w)B.append(again('drop','Take back'));else if(f)B.append(...(sHere(f.i)?[]:[sBtn('Invite','inv','btn pri')]),again('drop','Remove'));B.append(again('block','Block'),again('rep','Report'))}
+async function splDo(a){const x=SPL;if(!x)return;if(a==='inv'){$('spl').hidden=true;socInvite(x.i);return}if(SPA!==a){SPA=a;splUI();setTimeout(()=>{if(SPA===a&&SPL===x){SPA='';if(!$('spl').hidden)splUI()}},4000);return}SPA='';
+ const r=await(a==='rep'?soc('/report',{i:x.i}):soc('/friend',{do:a,i:x.i}));$('spl').hidden=true;SBC.clear();
+ toast(r.ok?(a==='rep'?'The name is reported. Thank you':a==='block'?x.K.n+' is blocked':a==='drop'?x.K.n+' is off your list':''):sErr(r.e),!r.ok);if(r.ok&&a!=='rep'){SY.f=SY.f.filter(f=>f.i!==x.i);SY.q=SY.q.filter(f=>f.i!==x.i);SY.i=SY.i.filter(f=>f.i!==x.i);delete SY.h.f;delete SY.h.q;delete SY.h.i}socSoon();socPaint();if(!$('sld').hidden)ldbUI()}
+
+// ---- FRIENDS
+const FRV={v:'list',k:'',bl:null,m:'',md:0};
+const sState=f=>f.s===1?'In the menu':f.s===2?'In a match':f.s===3?'In a room':f.l==null||f.l<1?'Was here just now':f.l<24?'Was here '+f.l+' h ago':'Was here '+pl(Math.floor(f.l/24),'day')+' ago';
+const sHere=i=>socIn()&&[...SFC.entries()].some(([id,x])=>x.i===i&&peerData.some(p=>p.id===id));// in the same room now
+function frOpen(){socAsk(()=>{FRV.v='list';FRV.k='';FRV.m='';FRV.bl=null;ovOpen('sfr');frUI();if(Date.now()-SY.last>3000)socSoon()})}
+const frSay=(t,ok)=>{FRV.m=t;FRV.md=ok?1:0;const e=$('frM');e.textContent=t;e.classList.toggle('ok',!!ok)};
+const frSort=()=>[...SY.f].sort((a,b)=>(a.w-b.w)||(!!b.s-!!a.s)||(b.s===3)-(a.s===3)||(a.l||0)-(b.l||0)||a.n.localeCompare(b.n));
+// one friend in a list, with the one thing to do: join his room, or ask him into yours
+function frRow(f){const d=sEl('div','sfl'),v=sInvs().find(x=>x.i===f.i),o=socIn()&&SY.o.find(x=>x.i===f.i),b=sEl('button','sfb');d.dataset.i=f.i;b.dataset.a='see';b.append(sBar(socCard(f.cp,f.n),f.w?'No answer yet':sState(f)));if(f.s)b.classList.add('on');d.append(b);
+ d.append(sEl('u','',f.k!=null?pl(f.k,'kill')+' today':''));if(f.w)d.append(sBtn('Take back','drop'));else if(v)d.append(sBtn('Join','join','btn pri'));else if(sHere(f.i))d.append(sEl('em','','Here'));
+ else{const t=o?{sent:'Invited',push:'Invited',seen:'Seen',no:'Not now'}[o.s]:'Invite',x=sBtn(t,'inv');if(o)x.classList.add('did');d.append(x)}return d}
+function frUI(){
+ if(!SOC)return;$('frC').textContent=SOC.c?SOC.c.slice(0,3)+' '+SOC.c.slice(3):'';$('frS').textContent=SY.net?'':'No connection';$('frAll').hidden=!SY.f.some(f=>f.s&&!f.w&&!sHere(f.i));
+ const R=sRecent(),rk=JSON.stringify(R),rw=$('frR');if(rw._k!==rk){rw._k=rk;rw.textContent='';if(R.length){rw.append(sEl('span','l','Played with lately'));const g=sEl('div','sch');for(const x of R.slice(0,3)){const b=sEl('button','chip','+ '+x.n);b.dataset.c=x.c;g.append(b)}rw.append(g)}}
+ $('frMore').textContent=FRV.v==='list'?'My data':'Friends list';
+ const V=$('frL'),k=JSON.stringify([FRV.v,FRV.v==='list'?[SY.f,SY.q,sInvs(),SY.o,socIn(),SY.last>0,SY.f.map(f=>sHere(f.i))]:[FRV.bl,FRV.ask],SOC.pn,PN.st]);if(FRV.k===k)return;FRV.k=k;const top=V.scrollTop;V.textContent='';
+ if(FRV.v!=='list'){V.append(sEl('p','sfp','The service has your name, your card, your daily scores, your friends and blocked players, your invites, and when you were last here.'),sEl('p','sfp','Clearing the app or losing the phone loses your friends list. Move save does not take it along.'));
+  if(bcp()){const on=SOC.pn===1,no=on&&PN.st==='no',d=sEl('div','sfl two');d.append(sEl('b','',no?'Notifications are off in the phone\'s settings':on&&PN.st==='err'?'Notifications: no answer from Google yet':'Notification when a friend invites you'),no?sBtn('Settings','pns'):sBtn(on?'On':'Off',on?'pnn':'pny',on?'btn pri':'btn'));V.append(d)}
+  const b=sBtn(FRV.ask?'Tap again to delete':'Delete my online data','wipe');if(FRV.ask)b.classList.add('pri');V.append(b,sEl('span','l','Blocked players'));if(!FRV.bl)V.append(sEl('p','hint','Loading…'));else if(!FRV.bl.length)V.append(sEl('p','hint','Nobody.'));else for(const x of FRV.bl){const d=sEl('div','sfl two');d.dataset.i=x.i;d.append(sEl('b','',x.n),sBtn('Unblock','unb'));V.append(d)}return}
+ if(bcp()&&!SOC.pn&&SY.f.some(f=>!f.w)){const d=sEl('div','sfl rq pnq');d.append(sEl('b','','Get a notification when a friend invites you?'),sBtn('No','pnn'),sBtn('Yes','pny','btn pri'));V.append(d)}
+ for(const v of sInvs())if(!SY.f.some(f=>f.i===v.i)){const d=sEl('div','sfl two');d.dataset.i=v.i;d.append(sEl('b','',v.n+' invites you'),sBtn('Join','join','btn pri'));V.append(d)}
+ for(const q of SY.q){const d=sEl('div','sfl rq');d.dataset.i=q.i;const b=sEl('button','sfb');b.dataset.a='see';b.append(sBar(socCard(q.cp,q.n),'Wants to be friends'));d.append(b,sBtn('No','no'),sBtn('Accept','yes','btn pri'));V.append(d)}
+ for(const f of frSort())V.append(frRow(f));
+ if(!SY.f.length&&!SY.q.length)V.append(sEl('p','hint',SY.last||!SY.net?(SY.net?'Nobody here yet. Send your code to a friend, or type the code you got.':'No connection. Your friends show here as soon as there is one.'):'Loading…'));V.scrollTop=top}
+async function frAdd(c){const r=await soc('/friend',{do:'add',c});if(r.ok){const n=cleanName(r.n);frSay(r.s==='friends'?n+' is your friend now.':'Asked. '+n+' has to accept.',1);$('frI').value='';const i=sId(r.i);SCM=SCM.filter(x=>x.c!==c);sKeep();if(i&&!SY.f.some(f=>f.i===i))SY.f.push({i,n,cp:'',w:r.s==='friends'?0:1,s:0,l:null,k:null,t:null});delete SY.h.f;delete SY.h.q;socSoon()}else frSay(sErr(r.e));frUI();return r}
+async function frDo(a,i,row){
+ if(a==='join'){const v=sInvs().find(x=>x.i===i);if(v)socJoin(v);return}if(a==='inv'){socInvite(i);return}
+ if(a==='pny'||a==='pnn'){pnSet(a==='pny');return}if(a==='pns'){pnDo('set');return}
+ if(a==='see'){const f=SY.f.find(x=>x.i===i)||SY.q.find(x=>x.i===i);if(f)splOpen({i,n:f.n,K:socCard(f.cp,f.n)});return}
+ if(a==='wipe'){if(!FRV.ask){FRV.ask=1;frUI();setTimeout(()=>{if(FRV.ask){FRV.ask=0;if(!$('sfr').hidden)frUI()}},4000);return}FRV.ask=0;await socWipe();return}
+ const r=await soc('/friend',{do:a==='unb'?'unblock':a,i});if(!r.ok&&r.e!=='who'){frSay(sErr(r.e));return}
+ if(a==='unb')FRV.bl=(FRV.bl||[]).filter(x=>x.i!==i);else{if(a==='yes'&&r.ok){const q=SY.q.find(x=>x.i===i);SY.f.push({...(q||{i,n:cleanName(r.n),cp:''}),w:0,s:0,l:null,k:null,t:null});frSay(cleanName(r.n)+' is your friend now.',1)}else SY.f=SY.f.filter(x=>x.i!==i);SY.q=SY.q.filter(x=>x.i!==i);delete SY.h.f;delete SY.h.q;socSoon()}frUI();socHome()}
+async function frMore(){FRV.v=FRV.v==='list'?'data':'list';FRV.ask=0;frUI();$('frL').scrollTop=0;if(FRV.v==='data'){const r=await soc('/friend',{do:'blocked'});FRV.bl=r.ok?sL(r.l,300).map(x=>({i:sId(x.i),n:cleanName(x.n)})).filter(x=>x.i):[];if(!r.ok)frSay(sErr(r.e));frUI()}}
+async function socWipe(){const r=await soc('/delete',{sure:true});if(!r.ok&&r.e!=='key'){frSay(sErr(r.e));return}if(SOC.pn===1)pnDo('off');SOC=null;STAP=null;PN.st='';socSave();SCM=[];sKeep();SBC.clear();Object.assign(SY,{h:{},f:[],q:[],i:[],o:[],b:null,last:0,due:0});SFC.clear();$('sfr').hidden=true;socInv();socHome();toast('Your online data is deleted')}
+
+// ---- people from the same room. The code travels in a player's own row (`fc` = code.number), only on the room screen of a room with a code, never in Quick match, and only when this is turned on
+const SFC=new Map(),socFc=()=>socMe()&&online&&!QR&&G&&G.lob?SOC.c+'.'+SOC.i.toString(36):'';
+function socFcIn(id,t){if(!SOC_ON||typeof t!=='string'||QR)return;const o=SFC.get(id);if(o&&o.t===t)return;const m=/^([B-DF-HJ-NP-TV-Z2-9]{6})\.([0-9a-z]{1,11})$/.exec(t),i=m&&sId(parseInt(m[2],36));if(!i)return;if(SFC.size>40)SFC.clear();SFC.set(id,{t,c:m[1],i});
+ const e=ents.get(id);if(e&&socMe()&&i!==SOC.i){SCM=[{c:m[1],i,n:e.n},...SCM.filter(x=>x.i!==i)].slice(0,8);sKeep()}}
+const sKeep=()=>lsSet(SOCR,JSON.stringify(SCM)),sRecent=()=>SCM.filter(x=>!SY.f.some(f=>f.i===x.i)&&!SY.q.some(f=>f.i===x.i));
+
+// ---- invites: sending. From Home it opens a room first
+async function socInvite(i){
+ if(!socMe())return;if(!socIn()){if(running)return;for(const k of ['sfr','spl','sld'])$(k).hidden=true;if(!$('fdO').hidden)fdShut();show('home');JOINC=0;await play(false,RW[Math.random()*RW.length|0]+(10+Math.random()*90|0));if(!running||!online)return}
+ const mode=G&&!G.lob&&G.m||S.mode,r=await soc('/invite',{do:'send',i,room:S.room,mode:MODES[mode]?mode:'zom'});if(!r.ok){toast(r.e==='who'?'That player is not on your list any more':sErr(r.e),1);return}
+ const R=r.r&&typeof r.r==='object'?r.r:{},L=Object.keys(R).map(k=>[sId(+k),R[k]]).filter(x=>x[0]);for(const [k,v] of L)if(v!=='wait'){SY.o=SY.o.filter(x=>x.i!==k);SY.o.push({i:k,s:v==='push'?'push':'sent'})}delete SY.h.o;
+ const n=k=>(SY.f.find(f=>f.i===k)||{n:'Your friend'}).n,one=L.length===1?L[0]:null;toast(!L.length?'None of your friends is online right now':one?(one[1]==='wait'?'Just asked. Try again in a minute':one[1]==='later'?n(one[0])+' is not in the menu. The invite waits 10 minutes':n(one[0])+' is invited'):'Invited '+pl(L.filter(x=>x[1]!=='wait').length,'friend'),one&&one[1]==='wait');
+ socSoon(3000);socPaint();roomFr(1)}
+// ---- invites: receiving. In the menus a strip on top; on an end screen a button in its title line; in a match a small sign at the edge for five seconds, and nothing to tap
+let SIN=null;
+function socInv(){if(!SOC_ON)return;const ph=socPh(),L=!SOC?[]:ph==='match'?sInvs().filter(x=>SY.ask&&x.i===SY.ask.i&&x.room===SY.ask.room):sInvs().filter(v=>!SY.seen.has(v.i+v.room+'x')),v=L[0]||null,el=$('sin'),fd=$('fdO').querySelector('.fdh'),host=v?ph==='over'&&!FD()?$('over').querySelector('.oh'):!$('fdO').hidden&&fd?fd:null:null;
+ for(const q of document.querySelectorAll('.sinc'))if(q.parentNode!==host||!v||q._i!==v.i+v.room)q.remove();
+ if(host){if(!host.querySelector('.sinc')){const s=sEl('span','sinc');s._i=v.i+v.room;const b=sBtn('Join '+v.n,'join','btn pri');b.onclick=e=>{e.stopPropagation();socJoin(v)};const x=sBtn('✕','no');x.setAttribute('aria-label','Not now');x.onclick=e=>{e.stopPropagation();socNo(v)};s.append(b,x);host.append(s)}el.hidden=true;SIN=null;return}
+ if(!v){el.hidden=true;SIN=null;SY.ask=null;return}
+ const k=v.i+v.room;if(!SIN||SIN.k!==k){SIN={k,v,t:Date.now()};$('sinT').textContent=v.n+' invites you'+(v.mode?' · '+MODES[v.mode].nm:'')+(ph==='match'?'. Leave this match and join?':'');snd('horn',.3);el.hidden=false;el.classList.remove('in');void el.offsetWidth;el.classList.add('in')}
+ else if(Date.now()-SIN.t>(ph==='match'?2e4:25e3)&&!el.hidden){el.hidden=true;if(ph==='match')SY.ask=null}}// it stays under Friends, with the number on the button
+async function socNo(v){SY.ask=null;SY.i=SY.i.filter(x=>!(x.i===v.i&&x.room===v.room));delete SY.h.i;socPaint();await soc('/invite',{do:'no',i:v.i})}
+let SSG=0;
+function socSign(){const el=$('sig');if(!el)return;const v=socPh()==='match'&&!SY.ask?sInvs()[0]:null;if(!v){el.hidden=true;return}const k=v.i+v.room;if(el._k===k)return;el._k=k;el.lastElementChild.textContent=v.n;el.hidden=false;clearTimeout(SSG);SSG=setTimeout(()=>{el.hidden=true},5000)}
+// ---- notifications: only in the apps, and only in a build that has them (window.BCPush: get, ask, off, set; the native side is Push.java and Push.swift). It answers through bcPush: {st:'on',fid,os} = this phone can be
+// reached under that id, 'no' = the phone's settings forbid it, 'err' = Google could not be reached. SOC.pn: 0 not asked yet, 1 on, 2 off. The game asks first, in the friends list once there is a friend; only a yes there makes the system ask
+const PN={st:'',busy:0},bcp=()=>{const b=window.BCPush;return b&&typeof b.get==='function'?b:null},pnDo=(f,x)=>{const b=bcp();if(b)try{if(x===undefined)b[f]();else b[f](x)}catch(e){console.error(e)}};
+window.bcPush=o=>{try{if(!SOC_ON||!o||typeof o!=='object'||!['on','no','err'].includes(o.st))return;PN.st=o.st;const f=typeof o.fid==='string'&&/^[A-Za-z0-9_-]{16,64}$/.test(o.fid)?o.fid:'';if(o.st==='on'&&f)pnSend(f,o.os==='i'?'i':'a');if(!$('sfr').hidden)frUI()}catch(e){console.error(e)}};
+// the id goes to the service when it is new, and once a week, in case the service has dropped it
+async function pnSend(f,os){if(!socMe()||SOC.pn!==1||PN.busy||SOC.pf===f&&Date.now()-(SOC.pt||0)<6*864e5)return;PN.busy=1;const r=await soc('/push',{do:'on',fid:f,os});PN.busy=0;if(r.ok&&SOC&&SOC.pn===1){SOC.pf=f;SOC.pt=Date.now();socSave()}}
+function pnSet(on){if(!SOC)return;SOC.pn=on?1:2;if(on){PN.st='';pnDo('ask')}else{if(SOC.pf)soc('/push',{do:'off',fid:SOC.pf});SOC.pf='';pnDo('off')}socSave();frUI()}
+// a notification came while the game is open, or one was tapped (tap, r the room). Either way the service is asked at once, and only what it says counts: a tapped invite that it does not know (any more) is over
+let STAP=null;
+window.bcInvite=o=>{try{if(!socMe()||!o||typeof o!=='object')return;if(o.tap)STAP={r:typeof o.r==='string'&&/^[a-z0-9]{1,10}$/.test(o.r)?o.r:'',t:Date.now()};SY.err=0;SY.due=0;SY.wake=Date.now()}catch(e){}};
+// t0 = when the question went out: an answer from before the notification says nothing about it, so it is asked again
+function socTap(ok,t0){if(SY.wake>=t0)SY.due=0;const t=STAP;if(!t||t.t>=t0)return;STAP=null;if(Date.now()-t.t>6e4||socIn()&&S.room===t.r)return;if(!ok){toast('No connection. The invite is under Friends when there is one',1);return}
+ const v=SY.i.find(x=>x.room===t.r);if(!v){toast('That invite is over',1);return}if(socPh()==='match'){SY.ask=v;socSign();socInv()}else socJoin(v)}
+// into the friend's room, from wherever the player is. It never opens a room itself: when nobody is there any more it says so
+async function socJoin(v){
+ if(QM)return;if(running&&socPh()==='match'&&!(SY.ask&&SY.ask.room===v.room))return;SY.ask=null;SY.seen.add(v.i+v.room+'x');socInv();
+ for(const k of ['sfr','spl','sld','sye','lk','ldr','mv','dvs','tune','match','edit','chatBox'])$(k).hidden=true;if(!$('fdO').hidden)fdShut();if(CD.open)cardsClose();if(LY.on)layClose();if(running)leave();show('home');initAudio();
+ const q=QM={mode:'',R:null,stop:0,alone(){},cancel(){q.stop=1;if(q.R)q.R.leave();end();SY.seen.delete(v.i+v.room+'x')}},end=()=>{if(QM===q)QM=null;$('qm').hidden=true;$('qm').classList.remove('rj')};
+ $('qm').classList.add('rj');$('qmT').textContent=v.n+"'s room";$('qmS').textContent='Joining…';ovOpen('qm');let why='';
+ try{await peerLib();if(q.stop)return;myId=rid();joinedAt=Date.now();q.R=peerRoom('');const R=await q.R.back(v.room,'',0,17000);if(q.stop||!R)return;end();S.room=S.lj=v.room;saveS();JOINC=0;await play(false,'',R);socSoon(500);return}
+ catch(e){why=e&&e.message;if(q.R)q.R.leave();if(q.stop)return;end();if(why==='empty'||why==='full'||why==='out')SY.i=SY.i.filter(x=>!(x.i===v.i&&x.room===v.room));else SY.seen.delete(v.i+v.room+'x');socPaint();
+  const t=why==='out'?'The host removed you from that room.':why==='full'?'That room is full.':why==='empty'?v.n+"'s room is closed.":'Could not reach the room. Check your internet and try again.';$('lstat').textContent=t;setTimeout(()=>{if($('lstat').textContent===t)$('lstat').textContent=''},7000)}}
+
+// ---- the room screen: Players and Friends share the left side
+let RTB='',RTK='',RTN=null;
+function roomFr(force){if(!SOC_ON)return;const on=running&&online&&!QR&&G&&G.lob,T=$('rmTabs');T.hidden=!on;if(!on){$('rmFr').hidden=true;return}if(RTN!==nr){RTN=nr;RTB=RTK=''}
+ const n=SY.f.filter(f=>f.s&&!f.w).length;if(!RTB)RTB=socMe()&&SY.f.some(f=>!f.w)&&isHost&&!peerData.length?'f':'p';const [a,b]=T.children,ta='Players '+(peerData.length+1),tb='Friends'+(n?' · '+n+' online':'');if(a.textContent!==ta)a.textContent=ta;if(b.textContent!==tb)b.textContent=tb;a.setAttribute('aria-pressed',RTB==='p');b.setAttribute('aria-pressed',RTB==='f');
+ $('room').classList.toggle('fr',RTB==='f');const V=$('rmFr');V.hidden=RTB!=='f';if(RTB!=='f')return;
+ const k=JSON.stringify([socMe(),SY.f,sInvs(),SY.o,SY.net,SY.f.map(f=>sHere(f.i))]);if(k===RTK&&V.firstChild&&!force)return;RTK=k;const top=V.scrollTop;V.textContent='';
+ if(!socMe()){V.append(sEl('p','hint','Invite friends with one tap instead of a link.'),sBtn('Turn on friends','on','btn'));return}
+ if(SY.f.some(f=>f.s&&!f.w&&!sHere(f.i)))V.append(sBtn('Invite all online','all','btn pri'));for(const f of frSort())if(!f.w)V.append(frRow(f));
+ if(!SY.f.some(f=>!f.w))V.append(sEl('p','hint',SY.net?'No friends yet. Your code is '+SOC.c+'.':'No connection.'),sBtn('Add a friend','on','btn'));else if(!SY.net)V.append(sEl('p','hint','No connection just now.'));V.scrollTop=top}
+
+// ---- wiring. Called once from start(), when everything else is there
+function socBack(){for(const k of ['spl','sye','sfr','sld'])if(!$(k).hidden){$(k).hidden=true;if(k==='sye'){SYES=null;if(SOC&&!SOC.i&&!SOC.u){SOC=null;socSave()}}return true}return false}
+function socInit(){
+ if(!SOC_ON)return;document.body.classList.add('soc');for(const k of ['ldbB','frB'])$(k).hidden=false;$('mvFr').hidden=false;
+ const o=lsObj(SOCK);if(o&&typeof o.k==='string'&&/^[0-9a-f]{40}$/.test(o.k)){SOC={k:o.k,i:sId(o.i)||0,c:sCode(o.c),u:SOC_URL,n:typeof o.n==='string'?o.n:'',cp:typeof o.cp==='string'?o.cp:'',ct:sInt(o.ct,0,1e14)||0,pn:sInt(o.pn,0,2)||0,pf:typeof o.pf==='string'?o.pf:'',pt:sInt(o.pt,0,1e14)||0,sd:o.sd&&typeof o.sd==='object'&&!Array.isArray(o.sd)?o.sd:{}};if(!SOC.c)SOC.i=0;if(o.u!==SOC_URL){SOC.sd={};socSave()}}
+ const rs=(()=>{try{return JSON.parse(lsGet(SOCR)||'[]')}catch(e){return[]}})();SCM=sL(rs,8).map(x=>({c:sCode(x.c),i:sId(x.i),n:cleanName(x.n)})).filter(x=>x.c&&x.i);SY.day=dayStr();SY.due=Date.now()+1200;
+ $('ldbB').onclick=()=>socBoard();$('frB').onclick=frOpen;for(const k of ['sld','sfr','spl','sye'])$(k).querySelector('[data-x]').onclick=socBack;
+ $('ldSeg').onclick=e=>{const b=e.target.closest('[data-f]');if(b){SBD.fr=+b.dataset.f;ldbUI()}};$('ldD').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;SBD.w=b.dataset.v==='w'?1:0;SBD.d=SBD.w?dayStr():b.dataset.v;ldbUI()};
+ $('sld').addEventListener('click',e=>{if(e.target.closest('[data-a=play]')){$('sld').hidden=true;initAudio();fdOpen('ask');return}const r=e.target.closest('.srow');if(r&&r._x)splOpen(r._x)});
+ $('spB').onclick=e=>{const b=e.target.closest('[data-a]');if(b)splDo(b.dataset.a)};$('syY').onclick=socYes;$('syN').onclick=socBack;
+ $('frL').onclick=$('rmFr').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const r=b.closest('[data-i]'),a=b.dataset.a;if(a==='on'){frOpen();return}if(a==='all'){socInvite('all');return}b.disabled=true;Promise.resolve(frDo(a,r?+r.dataset.i:0)).finally(()=>{b.disabled=false})};
+ $('frAll').onclick=()=>socInvite('all');$('frMore').onclick=frMore;$('frSh').onclick=()=>shareText('Add me in Blind Corner: open Friends and type my code '+SOC.c+'. '+PAGES_URL);
+ const add=()=>{const c=$('frI').value.toUpperCase().replace(/[^A-Z0-9]/g,'');$('frI').blur();if(!sCode(c)){frSay(SERR.code);return}frSay('');$('frA').disabled=true;frAdd(c).finally(()=>{$('frA').disabled=false})};$('frA').onclick=add;$('frI').onkeydown=e=>{if(e.key==='Enter')add()};
+ $('frR').onclick=e=>{const b=e.target.closest('[data-c]');if(b){b.disabled=true;frAdd(b.dataset.c).finally(()=>{b.disabled=false})}};
+ $('sinJ').onclick=()=>{if(SIN)socJoin(SIN.v)};$('sinN').onclick=()=>{const v=SIN&&SIN.v;if(v)socNo(v)};
+ $('rmTabs').onclick=e=>{const b=e.target.closest('button');if(b){RTB=b===$('rmTabs').firstElementChild?'p':'f';roomFr(1)}};
+ // left the app: friends see it at once. In a match only when the page is really closed
+ const away=()=>{if(socMe()&&SY.ph)soc('/sync',{st:'away',d:dayStr()},1)};document.addEventListener('visibilitychange',()=>{if(document.hidden){if(SY.ph!=='match')away()}else{SY.err=0;socSoon(600)}});addEventListener('pagehide',away);
+ setInterval(()=>{try{socTick();if(SIN)socInv()}catch(e){console.error(e)}},500);socHome();socScore();if(bcp())pnDo('get',!!(socMe()&&SOC.pn===1))}
 
 // ---------- HUD ----------
 let boardOpen=false;
@@ -7999,7 +8263,7 @@ function roomTick(){
   if(sq&&(r.tp===0||r.tp===1))a.style.color=TEAMC[r.tp];const b=document.createElement('b');const de=!r.you&&ents.get(r.id);nbOn(a,r.you?P.nb:de&&de.nb,sq&&(r.tp===0||r.tp===1)?TEAMC[r.tp]:'');if(BR()&&G.duo&&(r.tp===0||r.tp===1))a.textContent+=' · team '+'AB'[r.tp];b.textContent=G.m==='delve'&&(r.you||de)?DV[r.you?P.dv.d:DVK[de.dv&7]||'digger'].nm:(G.sw&&G.sw[r.n])?G.sw[r.n]+' win'+(G.sw[r.n]>1?'s':''):'';b.style.color='var(--gold)';d.dataset.p=r.id;if(!b.textContent){b.textContent='Card';b.style.color='var(--mut)'}d.append(a,b);box.append(d)}
  const duo=BR()&&G.duo;$('rmTeam').hidden=!sq&&!duo;$('rmTeam').textContent='My team: '+(S.tp===0?(duo?'A':'Blue'):S.tp===1?(duo?'B':'Red'):'Auto');$('rmTeam').style.color=S.tp===0||S.tp===1?TEAMC[S.tp]:'';
  {const dl=(isHost?S.mode:G.m)==='delve',b=$('rmDv');b.hidden=!dl;b.nextElementSibling.hidden=dl&&n>4;if(dl){const t='You: '+dvSum()+(P.dv.nw.length?' · new':'');if(b.textContent!==t)b.textContent=t}}
- $('rmHost').hidden=!isHost;$('rmWait').hidden=isHost;
+ $('rmHost').hidden=!isHost;$('rmWait').hidden=isHost;roomFr();
  // builds with different protocols cannot see each other (the room id carries the version), so nothing can tell the other phone to update: this phone says it. Typed a code and nobody is there after 5 s = wrong code or different versions
  {const al=!peerData.length,jn=JOINC>0&&al&&performance.now()-JOINC>5000,t=jn?'Nobody else is in this room. Check the code with your friend. If the code is right and you still cannot find each other, one of you needs to update the game.':'Tap Invite to send a link. Your friends tap it and tap Join. The code is in the title above.'+(al?' If a friend cannot find the room, one of you needs to update the game.':''),h=$('rmHint');if(h.textContent!==t){h.textContent=t;h.style.color=jn?'#ffd166':''}}
  {const nt=$('rmNote'),t=performance.now()<RN.u?RN.t:RN.why;nt.hidden=!t;if(nt.textContent!==t)nt.textContent=t}
@@ -8921,7 +9185,7 @@ ${END&&END.close?`<p class="cl">${esc(END.close)}</p>`:''}${(Array.isArray(ex)?e
 const IS_APP=/BlindCornerApp/.test(navigator.userAgent);
 const roomP=(window.claude&&window.claude.use)?window.claude.use('room').catch(()=>null):Promise.resolve(null);
 $('lkX').onclick=()=>{$('lk').hidden=true};$('lk').onclick=e=>{if(e.target===$('lk'))$('lk').hidden=true};
-window.bcBack=()=>{if(!$('fdO').hidden){fdShut();if(running)leave();return true}if(!$('lk').hidden){$('lk').hidden=true;return true}if(!$('ldr').hidden){$('ldr').hidden=true;return true}if(LY.on){layClose();return true}if(QM){QM.cancel();return true}if(!$('mv').hidden){$('mvX').click();return true}if(!$('dvs').hidden){dvClose();return true}if(!$('tutEnd').hidden){$('teMd').onclick();return true}for(const id of ['chatBox','tune','edit','match'])if(!$(id).hidden){if(id==='match'||id==='edit')$(id==='match'?'mClose':'edClose').onclick();else $(id).hidden=true;return true}if(!$('pause').hidden){closePause();return true}if(boardOpen){boardOpen=false;return true}if(running){openPause();return true}if(scrNow!=='home'){goBack();return true}return false};
+window.bcBack=()=>{if(SOC_ON&&socBack())return true;if(!$('fdO').hidden){fdShut();if(running)leave();return true}if(!$('lk').hidden){$('lk').hidden=true;return true}if(!$('ldr').hidden){$('ldr').hidden=true;return true}if(LY.on){layClose();return true}if(QM){QM.cancel();return true}if(!$('mv').hidden){$('mvX').click();return true}if(!$('dvs').hidden){dvClose();return true}if(!$('tutEnd').hidden){$('teMd').onclick();return true}for(const id of ['chatBox','tune','edit','match'])if(!$(id).hidden){if(id==='match'||id==='edit')$(id==='match'?'mClose':'edClose').onclick();else $(id).hidden=true;return true}if(!$('pause').hidden){closePause();return true}if(boardOpen){boardOpen=false;return true}if(running){openPause();return true}if(scrNow!=='home'){goBack();return true}return false};
 // ---------- online rooms over PeerJS (web page and apps). The free public PeerJS broker only introduces phones; play runs phone to phone ----------
 // One phone is the hub: the others connect to it, it relays what they say and it is always the host. Private rooms: the hub's id is the room code.
 // Quick match: a hub sits on one of QSLOTS public ids per mode while its game can be joined, and gives the id back when the game is full or too far along.
@@ -9035,9 +9299,9 @@ function peerRoom(q){
     if(!cli)cli=await openPeer(null,8000).catch(k=>{throw new Error(k)});const r=await knock(cli,id,8000);if(r.c){order=[r.h,myId];adopt(r);return api}why=r.no;if(why==='full'||why==='out')break;await nap(400+Math.random()*800)}throw new Error(why||'timeout')},
   // back into a private room this phone fell out of (rejoin): the room code, then the ids the members meet on when the host went (made from the room key). It never opens a room: with nobody there it gives up
   key:()=>key,gen:()=>gen,
-  async back(c,k,g,ms){code=c;key=k;gen=g;const t0=performance.now();let gone=0;cli=await openPeer(null,8000).catch(e=>{throw new Error(e)});
-   while(!dead&&performance.now()-t0<ms){for(const id of [HUBP+c,KHUB+k+'-'+(g+1),KHUB+k+'-'+g,KHUB+k+'-'+(g+2)]){if(dead)return null;const r=await knock(cli,id,2500,{back:1});if(dead){if(r.c)shut(r.c);return null}
-     if(r.c){order=[r.h,myId];adopt(r);return api}if(r.no==='full'||r.no==='out')throw new Error(r.no);
+  async back(c,k,g,ms){const inv=!k;/* no key = asked in by a friend: only the code's own id, and the broker's "no such phone" ends it */code=c;key=k;gen=g;const t0=performance.now();let gone=0;cli=await openPeer(null,8000).catch(e=>{throw new Error(e)});
+   while(!dead&&performance.now()-t0<ms){for(const id of inv?[HUBP+c]:[HUBP+c,KHUB+k+'-'+(g+1),KHUB+k+'-'+g,KHUB+k+'-'+(g+2)]){if(dead)return null;const r=await knock(cli,id,inv?7000:2500,{back:1});if(dead){if(r.c)shut(r.c);return null}
+     if(r.c){order=[r.h,myId];adopt(r);return api}if(r.no==='full'||r.no==='out')throw new Error(r.no);if(inv&&r.no==='none')throw new Error('empty');
      if(r.no==='gone'&&++gone===1){myId=rid();RJR=null}}// somebody holds the old id and it is not known to be ours: come in as a new player
     if(cli.disconnected||cli.destroyed){old.push(cli);cli=await openPeer(null,6000).catch(e=>{throw new Error(e)})}await nap(600)}
    if(dead)return null;throw new Error('empty')},
@@ -9124,7 +9388,7 @@ const MG={self:false,ask:0,fail:false,want:false};
 // nothing on screen that needs a click
 function mouseWant(){
  if(!running||TOUCHY||!me||PAUSED||LY.on||CD.open||boardOpen||(G&&(G.over||G.lob)))return false;
- for(const id of ['lob','over','dead','room','chatBox','pause','tune','cards','dvs','match','edit','qm','tutEnd','lk']){const el=$(id);if(el&&!el.hidden&&el.offsetWidth)return false}
+ for(const id of ['lob','over','dead','room','chatBox','pause','tune','cards','dvs','match','edit','qm','tutEnd','lk','sld','sfr','spl','sye']){const el=$(id);if(el&&!el.hidden&&el.offsetWidth)return false}
  return true}
 function mouseGrab(click){
  if(!cv.requestPointerLock||document.pointerLockElement===cv||!mouseWant())return;
@@ -9311,7 +9575,7 @@ function swInit(){try{if(!/\.github\.io$/.test(location.hostname)||IS_APP||windo
 // ---- a gamepad (standard layout: Xbox, PlayStation, most Bluetooth ones). Left stick moves, right stick turns, the gun fires by itself. A use, X reload, Y swap (or watch the next teammate), B or RB ability,
 // LB ping, View scores, Menu pause. In menus the cross or the left stick goes to the next button that way, A presses it, B goes back. Nothing plugged in, or a page that may not look: nothing happens ----
 const GP={x:0,y:0,rx:0,off:0,b:[],nav:0,el:null,t:0,top:'',ix:0};
-const GPO=['chatBox','qm','mv','tutEnd','tune','dvs','match','edit','cards','pause','over','dead','room','lob'],gpTop=()=>{for(const id of GPO){const e=$(id);if(e&&!e.hidden&&e.offsetWidth&&!(id==='dead'&&!kitOpen()))return e}return null};
+const GPO=['chatBox','sye','spl','sld','sfr','qm','mv','tutEnd','tune','dvs','match','edit','cards','pause','over','dead','room','lob'],gpTop=()=>{for(const id of GPO){const e=$(id);if(e&&!e.hidden&&e.offsetWidth&&!(id==='dead'&&!kitOpen()))return e}return null};
 const gpBtns=r=>[...r.querySelectorAll('button,input,[data-i],.card')].filter(e=>{if(e.disabled||e.type==='range')return false;const q=e.getBoundingClientRect();return q.width>4&&q.height>4&&q.right>0&&q.left<innerWidth&&q.bottom>0&&q.top<innerHeight&&!e.closest('[hidden]')});
 function gpSet(e){if(GP.el!==e){if(GP.el)GP.el.classList.remove('gpf');GP.el=e;if(e){e.classList.add('gpf');try{e.scrollIntoView({block:'nearest',inline:'nearest'})}catch(x){}}}}
 function gpGo(r,dx,dy){const L=gpBtns(r),c=e=>{const q=e.getBoundingClientRect();return[(q.left+q.right)/2,(q.top+q.bottom)/2]};if(!GP.el||!L.includes(GP.el)){gpSet(L.find(e=>e.matches('.pcd,.big.pri,.go,.pri,[aria-pressed=true]'))||L[0]||null);return}
@@ -9341,7 +9605,7 @@ for(const t of [WP,MODES,MODS,MUT,HEROES,LPERKS,TRAILS,KFX,HATS,SKINS,TRACERS,SP
 function hotSnap(){try{window.claude?.hot?.snapshot(()=>({S}))}catch(e){}}
 function start(d){if(d&&d.S&&typeof d.S==='object'){Object.assign(S,d.S);S.dd=0;delete S.daily;S.mode=modeOk(S.mode);ldFix()}lobbyUI();
  try{const rq=new URLSearchParams(location.search).get('r'),rc=String(rq||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10);if(rc&&!running){S.room=S.lj=rc;$('rc').value=rc;$('jnm').value=S.name;scrNow='join';show('join');$('jnBack').onclick=()=>{S.name=($('nm').value||'').trim().slice(0,12);saveS();show('home')}}}catch(e){}
- fdBoot();a2hInit();layApply();setTimeout(swInit,1500);
+ socInit();fdBoot();a2hInit();layApply();setTimeout(swInit,1500);
  genMap(20261216,3,'',1);
  let last=performance.now();
  const loop=t=>{const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;try{const hs=HSTOP>0&&!online;if(hs)HSTOP-=dt;qolTick(dt);if(running&&!qHold())step(hs?dt*.15:dt);draw(dt);uiFrame(dt);mouseTick(dt);banT-=dt;hudT-=dt;if(hudT<=0){hudT=.1;hud()}}catch(err){console.error(err)}requestAnimationFrame(loop)};
