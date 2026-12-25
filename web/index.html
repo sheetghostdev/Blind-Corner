@@ -7231,7 +7231,8 @@ function fdInit(g,pv){const d=dayStr(),p=fdPlan(d);g.map=104;g.cm='';g.seed=p.n;
 // the scored try counts from the moment it starts: what it has reached is on the phone all the time, and the next start of the app settles it (fdBoot)
 const FDKEY='bc-fd';
 function fdSave(g,F,k){lsSet(FDKEY,JSON.stringify({d:g.fd,tw:g.tw,k,t:Math.round(F.t*10)/10,sq:F.sq,by:F.by}))}
-function fdEnter(){pveSpawn(me);const b=fdBase();me.w=b;me.ammo=WP[b].mag;me.res=9999;me.prot=1.5;if(G.tw==='glass')me.mh=Math.round(me.mh/2);me.h=me.mh;me.a=me.aimT=-PI/2;me.kb={};pvK=0}
+// the same start for everybody (owner, 25 Dec: "It should all be equal among players"): one spot, and nothing of your loadout or match settings is left on you
+function fdEnter(){pveSpawn(me);me.x=me.tx=me.px=me.petX=ZHM.x;me.y=me.ty=me.py=me.petY=ZHM.y;me.side='pistol';me.am2=me.rs2=me.up2=0;me.w2='';me.hero='none';me.perk='';me.mod='';G.df=1;G.mu='';const b=fdBase();me.w=b;me.ammo=WP[b].mag;me.res=9999;me.prot=1.5;if(G.tw==='glass')me.mh=Math.round(me.mh/2);me.h=me.mh;me.a=me.aimT=-PI/2;me.kb={};pvK=0}
 function fdHello(){moment('Four Doors',FDT[G.tw][0]+': '+FDT[G.tw][1],3);if(FDM&&FDM.x)fdBells();else snd('horn',.5)}
 const fdMs=(k,t,s,h)=>{if(FDR.ms&k)return;FDR.ms|=k;moment(t,s||'',1.6,h)};
 function fdHost(dt,pv,hs,alive){const F=FDR,p=FDP;
