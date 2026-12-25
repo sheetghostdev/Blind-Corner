@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added to src/main/AndroidManifest.xml only when the build has Firebase values (build.gradle). The library brings the POST_NOTIFICATIONS permission itself. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- one game at a time: a tapped notification goes to the running one (onNewIntent) instead of starting it again -->
+        <activity android:name="com.sheetghost.blindcorner.MainActivity" android:launchMode="singleTask" />
+        <service android:name="com.sheetghost.blindcorner.InviteService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <!-- nothing is registered with Google before the player says yes -->
+        <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false" />
+        <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
+        <meta-data android:name="firebase_messaging_installation_id_enabled" android:value="true" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="invites" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_note" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/accent" />
+    </application>
+</manifest>

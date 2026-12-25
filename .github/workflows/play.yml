@@ -67,6 +67,8 @@ jobs:
           PLAY_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
           PLAY_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
           PLAY_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+          # turns notifications on; not set = nothing of Firebase in the bundle
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
           export VERSION_CODE=$(( RUN_NO * 10 + RUN_TRY - 1 ))
           echo "versionCode $VERSION_CODE"

@@ -30,6 +30,13 @@ else
   rm -f "$PEER"
 fi
 
+# Notifications only when asked for: IOS_PUSH=1 (codemagic.yaml, the workflows with "push" in their name).
+SPEC=project.yml
+if [ "${IOS_PUSH:-0}" = "1" ]; then
+  python3 ios/scripts/push_plist.py
+  SPEC=push.yml
+fi
+
 if [ "$(uname)" != "Darwin" ]; then
   echo "Not a Mac: skipping XcodeGen (the web files are ready)."
   exit 0
@@ -40,5 +47,5 @@ if ! command -v xcodegen >/dev/null 2>&1; then
   HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_ENV_HINTS=1 brew install xcodegen
 fi
 xcodegen --version
-(cd ios && xcodegen generate --spec project.yml)
-echo "Generated ios/BlindCorner.xcodeproj"
+(cd ios && xcodegen generate --spec "$SPEC")
+echo "Generated ios/BlindCorner.xcodeproj from $SPEC"

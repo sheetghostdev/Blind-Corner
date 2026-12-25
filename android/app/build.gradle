@@ -8,6 +8,22 @@ def playStore = System.getenv('PLAY_KEYSTORE_FILE')
 def playReady = playStore && System.getenv('PLAY_KEYSTORE_PASSWORD') &&
         System.getenv('PLAY_KEY_ALIAS') && System.getenv('PLAY_KEY_PASSWORD')
 
+// Notifications (invites). GOOGLE_SERVICES_JSON = the text of the google-services.json that the Firebase console gives for this app.
+// Without it nothing of Firebase is in the app: no library, no service, no permission; src/nopush stands in for src/push.
+def pushText = System.getenv('GOOGLE_SERVICES_JSON')?.trim()
+def push = null
+if (pushText) {
+    try {
+        def j = new groovy.json.JsonSlurper().parseText(pushText)
+        def c = j.client.find { it.client_info.android_client_info?.package_name == 'com.sheetghost.blindcorner' }
+        push = [google_app_id: c.client_info.mobilesdk_app_id, google_api_key: c.api_key[0].current_key,
+                gcm_defaultSenderId: j.project_info.project_number, project_id: j.project_info.project_id]
+        if (push.values().any { !it }) throw new Exception()
+    } catch (Exception e) {
+        throw new GradleException('GOOGLE_SERVICES_JSON is set, but it is not the google-services.json of an app named com.sheetghost.blindcorner. Paste the whole file, or delete the secret to build without notifications.')
+    }
+}
+
 android {
     namespace 'com.sheetghost.blindcorner'
     compileSdk 36
@@ -17,7 +33,9 @@ android {
         targetSdk 36
         versionCode vc
         versionName vn
+        if (push) push.each { k, v -> resValue 'string', k, v.toString() }
     }
+    if (push) buildFeatures { resValues true }
     signingConfigs {
         release {
             storeFile file('blindcorner.keystore')
@@ -43,6 +61,14 @@ android {
             if (playReady) signingConfig signingConfigs.play
         }
     }
+    sourceSets {
+        main.java.srcDir push ? 'src/push/java' : 'src/nopush/java'
+        if (push) {
+            main.res.srcDir 'src/push/res'
+            // on top of src/main/AndroidManifest.xml, for every kind of build
+            for (t in ['debug', 'release', 'play']) getByName(t).manifest.srcFile 'src/push/AndroidManifest.xml'
+        }
+    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -59,4 +85,5 @@ gradle.taskGraph.whenReady { graph ->
 dependencies {
     implementation 'androidx.webkit:webkit:1.11.0'
     implementation 'androidx.core:core:1.13.1'
+    if (push) implementation 'com.google.firebase:firebase-messaging:25.1.3'
 }

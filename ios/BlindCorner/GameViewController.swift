@@ -54,6 +54,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         let content = config.userContentController
         content.add(WeakScriptMessageHandler(self), name: Self.bridgeName)
         content.addUserScript(WKUserScript(source: Self.bridgeJS, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        #if BC_PUSH
+        content.addUserScript(WKUserScript(source: Push.bridgeJS, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        #endif
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = self
@@ -86,6 +89,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
 
         webView = web
         view = web
+        #if BC_PUSH
+        Push.shared.web = web
+        #endif
     }
 
     override func viewDidLoad() {
@@ -122,6 +128,10 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
             let ms = (body["ms"] as? NSNumber)?.doubleValue ?? 0
             let pattern = (body["pattern"] as? NSNumber)?.boolValue ?? false
             haptic(ms: ms, pattern: pattern)
+        #if BC_PUSH
+        case "push":
+            Push.shared.page(body["do"] as? String ?? "", want: (body["want"] as? NSNumber)?.boolValue ?? false)
+        #endif
         default:
             break
         }

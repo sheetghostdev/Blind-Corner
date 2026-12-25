@@ -14,6 +14,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.rootViewController = GameViewController()
         window.makeKeyAndVisible()
         self.window = window
+        #if BC_PUSH
+        if let tap = connectionOptions.notificationResponse { Push.shared.tapped(tap.notification.request) }
+        #endif
     }
 
     // Keep the screen awake while the game is on screen (the Android app does

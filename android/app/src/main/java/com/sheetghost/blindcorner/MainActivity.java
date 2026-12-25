@@ -22,6 +22,7 @@ import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends Activity {
     private WebView web;
+    private Push push;
     private OnBackInvokedCallback backCb;
 
     @Override
@@ -78,7 +79,21 @@ public class MainActivity extends Activity {
                 });
             }
         }, "BCNative");
+        push = new Push(this, web);   // does nothing in a build without Firebase values
         web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        if (push != null) push.intent(i);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] names, int[] results) {
+        super.onRequestPermissionsResult(code, names, results);
+        if (push != null) push.result(code);
     }
 
     private void hideBars() {
