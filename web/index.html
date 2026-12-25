@@ -7911,7 +7911,7 @@ function fdCareer(){const ds=Object.entries(P.fd).sort((a,b)=>b[0].localeCompare
 // The service is /home/claude/social (in the repo: server/). SOC_URL is its address, in this one place; '' = everything here stays hidden and nothing is ever asked. Never inside claude.ai (that page may not reach other servers).
 // Rules: the game never waits for it, an error is one quiet line in these screens and nothing anywhere else, a match asks once a minute (SMAT) for invites, nothing else,
 // and what comes from the service is checked bit by bit like what comes from another phone: names through cleanName, cards through cdParse, on the page as text and never as HTML.
-const SOC_URL='';
+const SOC_URL='https://blind-corner-social.sheetghostdev.workers.dev';
 const SOC_ON=(()=>{try{return !!SOC_URL&&!window.claude&&typeof fetch==='function'&&typeof AbortController==='function'&&!!(window.crypto&&crypto.getRandomValues)}catch(e){return false}})();
 const SOCK='bc-soc',SOCR='bc-socr';
 // SOC = this phone's key {k key, i number, c friend code, u address, n name and cp card last sent, ct when, sd days whose score has arrived}, or null = not turned on. The key is made here and only ever goes to the service: not into rooms, links, Move save
