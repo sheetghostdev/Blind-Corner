@@ -7,3 +7,5 @@ ios/BlindCorner/Web/
 ios/BlindCorner.xcodeproj/
 ios/build/
 /build/
+ios/Push/Info.plist
+ios/Push/GoogleService-Info.plist

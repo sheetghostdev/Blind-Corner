@@ -3,9 +3,14 @@
 # here: the Apple API key and the signing key are stored in Codemagic's
 # website (see ios/README.md, steps 6 and 7).
 #
-# Two workflows:
+# Two workflows for every day:
 #   ios-simulator-check  free compile check, no Apple account needed
 #   ios-testflight       signed App Store build, uploaded to TestFlight
+#
+# Two more for notifications (PUSH.md). They differ in one variable, IOS_PUSH: "1".
+# The first two do not know it, so nothing of Firebase or the push entitlement is in their builds:
+#   ios-push-check       free compile check with made-up Firebase values
+#   ios-testflight-push  signed build with notifications; needs the new profile
 #
 # Neither runs on ordinary pushes (to save build minutes). Start them with
 # "Start new build" on the app page in Codemagic, or push a tag such as
@@ -16,7 +21,7 @@ workflows:
   # ---------------------------------------------------------------------------
   # 1) Proves the project compiles. No signing, no Apple account, no upload.
   # ---------------------------------------------------------------------------
-  ios-simulator-check:
+  ios-simulator-check: &simcheck
     name: iOS simulator check (no signing)
     instance_type: mac_mini_m2     # the Mac included in the free plan
     max_build_duration: 25         # minutes; stops a stuck build early
@@ -55,7 +60,7 @@ workflows:
   # ---------------------------------------------------------------------------
   # 2) Signed App Store build, uploaded to App Store Connect / TestFlight.
   # ---------------------------------------------------------------------------
-  ios-testflight:
+  ios-testflight: &testflight
     name: iOS TestFlight
     instance_type: mac_mini_m2
     max_build_duration: 45
@@ -66,10 +71,10 @@ workflows:
     environment:
       # The certificate and profile are uploaded once in Codemagic's website
       # (Settings > codemagic.yaml settings > Code signing identities).
-      ios_signing:
+      ios_signing: &signing
         distribution_type: app_store
         bundle_identifier: com.sheetghost.blindcorner
-      vars:
+      vars: &vars
         BUNDLE_ID: com.sheetghost.blindcorner
         XCODE_PROJECT: ios/BlindCorner.xcodeproj
         XCODE_SCHEME: BlindCorner
@@ -86,15 +91,18 @@ workflows:
         - pattern: 'ios-*'
           include: true
     scripts:
-      - name: Copy the game into the app and generate the Xcode project
+      - &step_prepare
+        name: Copy the game into the app and generate the Xcode project
         script: ios/scripts/prepare.sh
 
-      - name: Set up code signing (uses the certificate and profile stored in Codemagic)
+      - &step_sign
+        name: Set up code signing (uses the certificate and profile stored in Codemagic)
         script: |
           set -e
           xcode-project use-profiles --project "$XCODE_PROJECT"
 
-      - name: Pick a build number higher than anything already uploaded, then build the signed .ipa
+      - &step_build
+        name: Pick a build number higher than anything already uploaded, then build the signed .ipa
         script: |
           APP_ID="${APP_STORE_APPLE_ID:-}"
           if [ -z "$APP_ID" ]; then
@@ -119,7 +127,8 @@ workflows:
             --scheme "$XCODE_SCHEME" \
             --archive-xcargs "COMPILER_INDEX_STORE_ENABLE=NO CURRENT_PROJECT_VERSION=$NEXT MARKETING_VERSION=$APP_VERSION"
 
-      - name: Check the .ipa holds the current game page
+      - &step_check
+        name: Check the .ipa holds the current game page
         script: |
           set -e
           rm -rf /tmp/ipa_check && mkdir -p /tmp/ipa_check
@@ -141,3 +150,53 @@ workflows:
         # external testers (for example a public TestFlight link).
         submit_to_testflight: false
         submit_to_app_store: false
+
+  # ---------------------------------------------------------------------------
+  # 3) Like 1), with notifications: proves that the push code compiles.
+  #    Made-up Firebase values, no signing, no Apple account, no upload.
+  # ---------------------------------------------------------------------------
+  ios-push-check:
+    <<: *simcheck
+    name: iOS simulator check with notifications (no signing)
+    environment:
+      xcode: latest
+      vars:
+        IOS_PUSH: "1"
+        IOS_PUSH_TEST: "1"
+
+  # ---------------------------------------------------------------------------
+  # 4) Like 2), with notifications. Only after the steps in PUSH.md:
+  #    push capability on the App ID, the new profile in Codemagic, and the
+  #    variable IOS_FIREBASE_PLIST in the group "firebase".
+  # ---------------------------------------------------------------------------
+  ios-testflight-push:
+    <<: *testflight
+    name: iOS TestFlight with notifications
+    environment:
+      groups:
+        - firebase
+      ios_signing: *signing
+      vars:
+        <<: *vars
+        IOS_PUSH: "1"
+      xcode: latest
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'iospush-*'
+          include: true
+    scripts:
+      - *step_prepare
+      - *step_sign
+      - *step_build
+      - *step_check
+      - name: Check that the app may get notifications
+        script: |
+          set -e
+          APP=/tmp/ipa_check/Payload/BlindCorner.app
+          test -f "$APP/GoogleService-Info.plist"
+          codesign -d --entitlements - --xml "$APP" 2>/dev/null > /tmp/ent.plist
+          /usr/libexec/PlistBuddy -c 'Print :aps-environment' /tmp/ent.plist | grep -q production || {
+            echo "ERROR: the signed app has no push entitlement. The provisioning profile in Codemagic is from before the Push Notifications capability: make and fetch a new one (PUSH.md, step 3)."; exit 1; }
+          echo "Push entitlement: production"

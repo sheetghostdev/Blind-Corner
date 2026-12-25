@@ -1,0 +1,26 @@
+# The normal project (project.yml) plus notifications. Used only when IOS_PUSH=1 (ios/scripts/prepare.sh); project.yml itself knows nothing of it.
+# Push/Info.plist and Push/GoogleService-Info.plist are made on the build Mac by ios/scripts/push_plist.py and are never in git.
+include:
+  - project.yml
+
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    exactVersion: 12.19.0
+
+targets:
+  BlindCorner:
+    sources:
+      - path: Push/GoogleService-Info.plist
+        buildPhase: resources
+    dependencies:
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseMessaging
+    settings:
+      base:
+        INFOPLIST_FILE: Push/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Push/BlindCorner.entitlements
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) BC_PUSH
+        OTHER_LDFLAGS: $(inherited) -ObjC

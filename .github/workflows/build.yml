@@ -1,5 +1,10 @@
 name: Build APK
 
+# On main (every push, or by hand): builds the APK and makes the release that Obtainium installs.
+# By hand on any other branch (Actions > Build APK > Run workflow > Branch): builds only, makes NO release. The APKs are at the bottom of the run's page.
+# There it first builds once with made-up Firebase values, to see that the notification code compiles too.
+# The secret GOOGLE_SERVICES_JSON (the text of google-services.json) turns notifications on. Without it the app has nothing of Firebase in it.
+
 on:
   push:
     branches: [main]
@@ -31,16 +36,46 @@ jobs:
           curl -fsSL https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js -o android/app/src/main/assets/peerjs.min.js \
             || curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o android/app/src/main/assets/peerjs.min.js
 
+      - name: Try it with made-up Firebase values (not on main)
+        if: github.ref != 'refs/heads/main'
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          GOOGLE_SERVICES_JSON: '{"project_info":{"project_number":"123456789012","project_id":"made-up"},"client":[{"client_info":{"mobilesdk_app_id":"1:123456789012:android:0123456789abcdef","android_client_info":{"package_name":"com.sheetghost.blindcorner"}},"api_key":[{"current_key":"made-up"}]}]}'
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace
+          APK=app/build/outputs/apk/release/app-release.apk
+          unzip -p "$APK" 'classes*.dex' | grep -aq 'Lcom/google/firebase/messaging/FirebaseMessaging;' || { echo "::error::The push build has no Firebase in it"; exit 1; }
+          TOOL=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$TOOL" dump xmltree --file AndroidManifest.xml "$APK" > /tmp/m.txt
+          for w in POST_NOTIFICATIONS com.sheetghost.blindcorner.InviteService launchMode firebase_messaging_installation_id_enabled; do grep -q "$w" /tmp/m.txt || { echo "::error::Missing in the manifest: $w"; exit 1; }; done
+          cp "$APK" "$GITHUB_WORKSPACE/try-made-up-firebase.apk"
+
       - name: Build signed APK
         working-directory: android
         env:
           VERSION_CODE: ${{ github.run_number }}
-        run: gradle assembleRelease --no-daemon --stacktrace
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace
+          if [ -z "$GOOGLE_SERVICES_JSON" ] && unzip -p app/build/outputs/apk/release/app-release.apk 'classes*.dex' | grep -aq 'Lcom/google/firebase/'; then
+            echo "::error::No Firebase values, but Firebase is in the app"; exit 1; fi
+          echo "Notifications: $([ -n "$GOOGLE_SERVICES_JSON" ] && echo on || echo off)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Name the APK
         run: cp android/app/build/outputs/apk/release/app-release.apk "BlindCorner-1.0.${{ github.run_number }}.apk"
 
+      - uses: actions/upload-artifact@v4
+        if: github.ref != 'refs/heads/main'
+        with:
+          name: BlindCorner-${{ github.ref_name }}
+          path: |
+            BlindCorner-*.apk
+            try-made-up-firebase.apk
+          retention-days: 14
+
       - uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main'
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Blind Corner 1.0.${{ github.run_number }}
