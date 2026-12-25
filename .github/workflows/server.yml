@@ -1,0 +1,82 @@
+name: Online service
+
+# This file belongs in .github/workflows/server.yml of the game's repository; the service itself in server/.
+# It runs only when something in server/ changes on main, or by hand (Actions > Online service > Run workflow).
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. A third, FCM_SERVICE_ACCOUNT, turns notifications on.
+# Without the first two it does nothing and says so. See server/README.md.
+on:
+  push:
+    branches: [main]
+    paths: ['server/**', '.github/workflows/server.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: online-service
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NAME: blind-corner-social
+      WRANGLER: wrangler@4.162.0
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Are the secrets there?
+        id: have
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$T" ] && [ -n "$A" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "::notice title=Nothing done::The secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are not both set, so the online service was not deployed. The game works without it."
+          echo "Nothing done: add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions, then run this again." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/checkout@v4
+        if: steps.have.outputs.ok
+
+      - uses: actions/setup-node@v4
+        if: steps.have.outputs.ok
+        with:
+          node-version: '22'
+
+      - name: Test
+        if: steps.have.outputs.ok
+        working-directory: server
+        run: npm test
+
+      - name: Find or make the database, bring it up to date, deploy
+        if: steps.have.outputs.ok
+        id: deploy
+        working-directory: server
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bash tools/deploy.sh
+
+      - name: Notifications
+        if: steps.have.outputs.ok
+        working-directory: server
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          FCM: ${{ secrets.FCM_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$FCM" ]; then echo "::notice title=Notifications are off::FCM_SERVICE_ACCOUNT is not set. Everything else works."; exit 0; fi
+          printf '%s' "$FCM" | npx --yes "$WRANGLER" secret put FCM_SERVICE_ACCOUNT
+
+      - name: Is it alive?
+        if: steps.have.outputs.ok
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            R=$(curl -sS -m 20 -A blind-corner-deploy "$URL/health" || true); echo "$R"
+            if printf '%s' "$R" | grep -q '"ok":1,"db":1'; then echo "The online service runs at $URL and answers: $R" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            sleep 12
+          done
+          echo "::error::$URL/health does not answer as it should. A brand new workers.dev address can take a few minutes: run this again."; exit 1

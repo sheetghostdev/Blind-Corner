@@ -1,0 +1,37 @@
+# The online part of Blind Corner: daily board, friends, invites. Cloudflare Worker + D1, free plan.
+# Nothing secret belongs in this file. server.yml puts the real database id in the place of the word below when it deploys.
+name = "blind-corner-social"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "blind-corner-social"
+database_id = "FILLED_IN_BY_THE_WORKFLOW"
+migrations_dir = "migrations"
+
+[vars]
+# 100 = the normal pace of /sync (15 s with friends around). 200 = half as many requests. Raise it when the free plan gets tight.
+SYNC_PACE = "100"
+# more web addresses the game may run on, with commas between them
+EXTRA_ORIGINS = ""
+
+# Quick limits, counted by Cloudflare in memory, at no cost in D1. "period" can only be 10 or 60.
+[[ratelimits]]
+name = "RL_IP"
+namespace_id = "71001"
+simple = { limit = 240, period = 60 }
+
+[[ratelimits]]
+name = "RL_KEY"
+namespace_id = "71002"
+simple = { limit = 60, period = 60 }
+
+# cleaning up: old boards, old invites, players unused for a year
+[triggers]
+crons = ["23 */6 * * *"]
+
+[observability]
+enabled = false

@@ -3,6 +3,7 @@ name: Build APK
 on:
   push:
     branches: [main]
+    paths-ignore: ['server/**', '.github/workflows/server.yml']   # the online service has a workflow of its own
   workflow_dispatch:
 
 permissions:

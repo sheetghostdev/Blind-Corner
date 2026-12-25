@@ -1,0 +1,6 @@
+{
+  "name": "blind-corner-social",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --no-warnings --test test/*.test.mjs" }
+}
