@@ -129,6 +129,9 @@ input:focus{border-color:var(--acc);outline:none}
 .h2{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
 .h2 .big{grid-template-columns:26px minmax(0,1fr);column-gap:8px;padding:4px 10px}
 .h2 .big b{font-size:14px;letter-spacing:.03em;white-space:nowrap}.h2 .big svg{width:24px;height:24px}.h2 .big span{font-size:12px}
+#holC{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}#holC[hidden],#holB[hidden]{display:none}
+#holB{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;font-weight:700;color:#fff3d6;white-space:nowrap;overflow:hidden}#holB svg{width:20px;height:20px;flex:none}#holB span{overflow:hidden;text-overflow:ellipsis}
+body.xmas .big.day{border-color:#3f8f5c!important;background:linear-gradient(180deg,#1c5a38,#103522)!important}body.xmas #opc{border-color:#2f5a44}
 .big.day{border-color:#5e4c1c;background:linear-gradient(180deg,#2a2512,#16140c)}.big.day svg,.big.day b{color:var(--gold)}
 .logo{font-size:22px;font-weight:700;letter-spacing:.08em;line-height:1;white-space:nowrap}
 .logo em{font-style:normal;color:var(--acc)}
@@ -290,8 +293,9 @@ input:focus{border-color:var(--acc);outline:none}
 </style>
 <canvas id="cv"></canvas>
 <div id="lob">
+ <canvas id="holC" aria-hidden="true" hidden></canvas>
  <div id="home" class="scr">
-  <div class="hdr"><div class="logo">BLIND <em>CORNER</em></div><span class="sp"></span><span class="lvp" id="lvl"></span><span class="crd"><svg><use href="#i-coin"/></svg><span class="crn">0</span></span></div>
+  <div class="hdr"><div class="logo">BLIND <em>CORNER</em></div><span class="sp"></span><span id="holB" hidden></span><span class="sp"></span><span class="lvp" id="lvl"></span><span class="crd"><svg><use href="#i-coin"/></svg><span class="crn">0</span></span></div>
   <div class="hbody">
    <div class="opc" id="opc">
     <div class="opt"><canvas id="opCv" aria-hidden="true"></canvas><div id="today"></div></div>
@@ -939,7 +943,7 @@ const COLLV=[1,1,1,1,1,1,2,3,5,7,9,11];
 // Keys travel to other phones and sit in saves: never rename or reuse one; an older build shows none/plain for a key it does not know ----------
 const TRAILS={none:['None',0,'l',0],spark:['Sparks',0,'l',2],smoke:['Smoke',0,'l',4],neon:['Neon',0,'l',8],steps:['Footprints',0,'l',12],ember:['Embers',1,'f','zk100'],petal:['Petals',1,'c',450],leaf:['Leaves',1,'c',450],snow:['Snow',1,'c',450],bubble:['Bubbles',1,'f','rm10','sea'],star:['Star dust',2,'f','vw15','wizard'],pixel:['Pixels',2,'f','on40','robot'],volt:['Live wire',2,'f','bg5','cyber'],comet:['Stardust',2,'f','dy10'],fire:['Fire steps',3,'f','z25']};
 const KFX={burst:['Burst',0,'l',0],confetti:['Confetti',0,'l',3],wave:['Shockwave',0,'l',6],ghost:['Ghost',0,'l',10],shatter:['Shatter',0,'l',13],stars:['Starburst',0,'l',17],hearts:['Hearts',1,'f','r3'],bubbles:['Bubble pop',1,'f','q2','sea'],vanish:['Vanish',1,'f','b5','ninja'],pixels:['Deleted',1,'f','gp10','robot'],coins:['Loot',1,'f','m8','pirate'],fireworks:['Fireworks',2,'f','r6','royal'],bolt:['Thunderbolt',2,'f','q3','wizard'],beam:['Beamed up',2,'f','gp40','astro'],tomb:['Tombstone',2,'f','b15','bones'],hole:['Black hole',3,'f','el25'],phoenix:['Phoenix',3,'f','znd']};
-const HATS={none:['None',0,'l',0],cap:['Cap',0,'l',2],beanie:['Beanie',0,'l',3],bandana:['Bandana',0,'l',5],headset:['Headset',0,'l',7],hardhat:['Hard hat',0,'l',9],party:['Party hat',0,'l',11],beret:['Beret',0,'l',14],
+const HATS={none:['None',0,'l',0],cap:['Cap',0,'l',2],beanie:['Beanie',0,'l',3],bandana:['Bandana',0,'l',5],headset:['Headset',0,'l',7],hardhat:['Hard hat',0,'l',9],party:['Party hat',0,'l',11],beret:['Beret',0,'l',14],santa:['Santa hat',2,'f','xm26'],
  horns:['Viking helm',1,'f','ws1'],bunny:['Bunny ears',1,'c',450],cowboy:['Cowboy hat',1,'f','wf1','west'],mohawk:['Mohawk',1,'c',450],tophat:['Top hat',1,'c',500],pirate:['Pirate hat',1,'f','ch10','pirate'],halo:['Halo',1,'f','rv5'],chef:['Chef hat',1,'c',450],flower:['Flower crown',1,'c',450],
  wizard:['Wizard hat',2,'f','dy3','wizard'],crown:['Crown',2,'f','wf10','royal'],samurai:['Samurai helm',2,'f','ws10'],knight:['Knight helm',2,'f','dw3','knight'],astro:['Space helmet',2,'f','zem2','astro'],hazmat:['Hazmat hood',2,'f','z15','hazmat'],diver:['Diving helmet',2,'f','rm75','sea'],skull:['Skull mask',2,'f','zk3','bones'],robot:['Robot head',2,'f','nh15','robot'],ninja:['Ninja hood',2,'f','sn150','ninja'],
  cyber:['Scanner visor',3,'f','bg10','cyber'],warden:["Warden's crown",2,'f','dw1'],medic:['Medic helmet',2,'f','rv25'],general:["General's cap",2,'f','vw25'],laurel:['Golden laurel',3,'f','dnd'],demon:['Burning horns',3,'f','z30'],oni:['Oni mask',3,'f','b150']};
@@ -949,7 +953,7 @@ const SKINS={plain:['Plain',0,'l',0],stripe:['Stripes',0,'l',2],digital:['Pixel 
  veteran:['Veteran',2,'f','vw10'],gilded:['Gilded',3,'f','dw5'],lava:['Molten',3,'f','fl6']};
 const TRACERS={std:['Standard',0,'l',0],cyan:['Ice',0,'l',3],pink:['Pink',0,'l',6],green:['Toxic',0,'l',10],gold:['Gold',1,'c',450],violet:['Violet',1,'c',450],red:['Crimson',1,'c',450],white:['White',1,'c',400],orange:['Orange',1,'c',400],blue:['Blue',1,'c',400],
  plane:['Paper planes',1,'f','p10'],notes:['Music notes',1,'f','p25'],snow:['Snowflakes',1,'f','p50'],fish:['Little fish',2,'f','p75'],bub:['Bubbles',2,'f','p100','sea'],pix:['Blocks',2,'f','p140','robot'],cards:['Playing cards',2,'f','p175','west'],bone:['Bones',2,'f','p250','bones'],coins:['Gold coins',2,'f','p325','pirate'],bees:['Bees',2,'f','p400'],arrow:['Arrows',2,'f','p500','knight'],plasma:['Plasma',2,'f','p600','cyber'],laser:['Laser',2,'f','p700','astro'],magic:['Magic',2,'f','p800','wizard'],comet:['Comets',3,'f','p1000'],
- shuri:['Throwing stars',2,'f','b40'],phantom:['Phantom',2,'f','nh25'],storm:['Lightning',2,'f','br3'],axe:['Axes',2,'f','sg3'],balloon:['Balloons',2,'f','fe1'],dragon:['Dragon fire',3,'f','dw10'],fskull:['Fire skulls',3,'f','z20']};
+ shuri:['Throwing stars',2,'f','b40'],phantom:['Phantom',2,'f','nh25'],storm:['Lightning',2,'f','br3'],axe:['Axes',2,'f','sg3'],cane:['Candy canes',2,'f','xd26'],balloon:['Balloons',2,'f','fe1'],dragon:['Dragon fire',3,'f','dw10'],fskull:['Fire skulls',3,'f','z20']};
 const SPN={none:['None',0,'l',0],star:['Star',0,'l',4],moon:['Moon',0,'l',9],shuriken:['Shuriken',1,'f','sn40','ninja'],flame:['Flame',1,'f','z12'],orbit:['Orbit',1,'c',550],comet:['Comet',1,'c',550],skull:['Skull',1,'f','zk750','bones'],coin:['Doubloon',1,'f','ch20','pirate'],gear:['Cog',1,'c',450,'robot'],planet:['Planet',2,'f','t20','astro'],sword:['Sword',2,'f','ws5','knight'],atom:['Atom',2,'f','zf20','hazmat'],cube:['Data cube',2,'f','mt60','cyber'],rune:['Rune stone',2,'f','dy15','wizard'],gem:['Crown jewel',2,'f','mt150','royal'],eye:['Watching eye',3,'f','dy20']};
 const PETS={none:['None',0,'l',0],pup:['Pup',0,'l',6],chick:['Chick',0,'l',12],cat:['Cat',1,'c',550],bird:['Bird',1,'f','bf3'],fox:['Fox',1,'f','gf3'],drone:['Drone',1,'f','dy1'],slime:['Slime',1,'c',500],bunny:['Bunny',1,'c',550],frog:['Frog',1,'c',500],penguin:['Penguin',1,'f','zk250'],crab:['Crab',1,'f','rm25','sea'],parrot:['Parrot',2,'f','ch50','pirate'],raccoon:['Raccoon',2,'f','ch120'],ufo:['Saucer',2,'f','ze3','astro'],spider:['Spider bot',2,'f','rm250','cyber'],owl:['Owl',2,'f','dy7','wizard'],whelp:['Dragon whelp',3,'f','nd3'],bat:['Bat',2,'f','zk'],wolf:['Lone wolf',3,'f','ls20'],phoenix:['Phoenix',3,'f','dyw3']};
 // worn on the back; the finish of your gun; the banner behind your name in lists
@@ -965,6 +969,8 @@ const CKK={};for(const c of CK){CKK[c.k]=c;Object.setPrototypeOf(c.T,null)}
 // feats: t = the deed, n = how many, g = where the number comes from (a record the game keeps anyway, or a counter in P.ct)
 // Player kills are real people only (P.pk, below). ladder(prefix, steps, words, where the number is) makes a run of steps
 const CFEAT={
+ // hol: can only be earned on that holiday's own day; in the lists only on that day, or if you have it
+ xm26:{t:'Play on Christmas Day 2026',n:1,c:'xm26',hol:'xmas'},xd26:{t:'Play the Christmas daily, 25 December 2026',n:1,c:'xd26',hol:'xmas'},
  dw1:{t:'Win a Delve run',n:1,g:()=>P.run&&P.run.w},dnd:{t:'Win a Delve run without going down',n:1,c:'nd'},nd3:{t:'Win 3 Delve runs without going down',n:3,c:'nd'},
  z20:{t:'Reach wave 20 in Zombies',n:20,g:()=>P.best.zom},znd:{t:'Reach wave 15 in Zombies without going down',n:15,c:'zn'},
  zk1:{t:'Kill 1,000 zombies',n:1000,c:'zk'},zk2:{t:'Kill 2,000 zombies',n:2000,c:'zk'},zk3:{t:'Kill 3,000 zombies',n:3000,c:'zk'},zk:{t:'Kill 5,000 zombies',n:5000,c:'zk'},
@@ -982,7 +988,7 @@ const CFEAT={
  L('dy',[3,5,7,10,15,20,25],'Finish # Daily runs',c('dy'));L('vw',[10,15,25,30,50],'Win # versus matches',c('vw'));L('ws',[5,10],'Win # Squad Showdown matches',c('ws'));L('wf',[10],'Win # Free for all matches',c('wf'));
  L('bg',[5,10],'Win # Battle royale or Survival games',g(()=>(P.ct.bw|0)+(P.ct.gw|0)));L('t',[5,10,20],'Top three # times in Battle royale or Survival games',c('t3'));L('ch',[10,20,25,50,120],'Open # chests in Battle royale or Survival games',c('ch'));
  L('rv',[5,25,100],'Revive # teammates',c('rv'));L('on',[20,40],'Finish # matches online with other players',c('on'));L('mt',[30,60,150],'Finish # matches, any mode',c('mt'))}
-const CTK=['nd','zn','zk','dy','dyw','ds','sb','vw','bs','rv','ls','on','bw','gw','bf','gf','t3','ch','ws','wf','mt'];
+const CTK=['nd','zn','zk','dy','dyw','ds','sb','vw','bs','rv','ls','on','bw','gw','bf','gf','t3','ch','ws','wf','mt','xm26','xd26'];
 const zEsc=k=>Array.isArray(P.ze)&&P.ze[k]?P.ze[k].n|0:0,pkTop=()=>{let w='',n=0;for(const k in P.pk.g)if(P.pk.g[k]>n){n=P.pk.g[k];w=k}return[w,n]};// the gun with the most player kills
 const RANKS=[[0,'Recruit'],[25,'Private'],[75,'Corporal'],[150,'Sergeant'],[300,'Captain'],[500,'Major'],[800,'Colonel'],[1200,'General'],[2000,'Legend']];
 const TAUNTS=['gg','too easy','sit down','where were you aiming?','nice try','lol','not today','again?','get good','oops'];
@@ -1188,7 +1194,9 @@ function cosBuy(k,key){const r=cosRow(k,key),p=cosPrice(k,key);if(!r||r[2]!=='c'
 // how to get a thing, in words; and how far along the player is [have, need]
 function cosHow(k,key){const r=cosRow(k,key);if(!r)return{t:'',a:0,b:0};if(r[2]==='f'){const f=CFEAT[r[3]],w=k==='gf'&&r[3]!=='gg5'?pkTop()[0]:'';return{t:f.t+(w?' (best: '+WP[w].nm+')':''),a:Math.min(f.n,featNow(f)),b:f.n}}if(r[2]==='c'){const p=cosPrice(k,key);return{t:p+' credits',a:Math.min(p,P.cr),b:p}}return{t:r[3]?'Level '+r[3]:'Free',a:Math.min(r[3],lvl()),b:r[3]}}
 // everything still to earn, closest first: [kind, key, row, how]. Player-kill goals count like all others
-function cosNear(){const o=[];for(const c of CK)for(const key in c.T){const r=c.T[key];if(r[2]!=='f'||cosOwn(c.k,key))continue;const h=cosHow(c.k,key);o.push([c.k,key,r,h])}return o.sort((x,y)=>y[3].a/y[3].b-x[3].a/x[3].b||x[3].b-y[3].b)}
+// a holiday look you do not have, on any other day: not shown at all
+const cosHid=(k,key)=>{const r=cosRow(k,key),f=r&&r[2]==='f'&&CFEAT[r[3]];return !!(f&&f.hol&&!holDay(f.hol)&&!cosOwn(k,key))};
+function cosNear(){const o=[];for(const c of CK)for(const key in c.T){const r=c.T[key];if(r[2]!=='f'||cosOwn(c.k,key)||cosHid(c.k,key))continue;const h=cosHow(c.k,key);o.push([c.k,key,r,h])}return o.sort((x,y)=>y[3].a/y[3].b-x[3].a/x[3].b||x[3].b-y[3].b)}
 // a look that is earned now but was bought (or came easier) before 1.0.53 must not claim a deed: every phone says which of its own looks those are (`cx`, one bit for each row of CK). A phone that says nothing is older than that: all of them
 function cosDid(k,key,w){const r=cosRow(k,key);if(!r||r[2]!=='f')return true;return k==='gf'&&r[3]!=='gg5'?(P.pk.g[w]|0)>=CFEAT[r[3]].n:featDone(r[3])}
 const cosOld=e=>{let b=0;CK.forEach((c,i)=>{if(e[c.p]&&!cosDid(c.k,e[c.p],e.w))b|=1<<i});return b};
@@ -1224,7 +1232,7 @@ function chAdd(id,n,top){if(TUT.on)return;const c=chNow(),L=chDay(c.d);for(let i
 // ---------- counting for feats and daily challenges: every phone counts its own player, from what it sees anyway. Nothing counts in the intro or in a room's lobby ----------
 const CT={mid:'',k:0,down:0,fdown:0,fl:0,wv:0,over:'',lsw:'',np:0,rm:0,nh:0,chk:0,dirty:0,sv:0,pm:0,pr:0,pt:[],pl:'',chn:0};
 function cosKill(v){if(PVE()||TUT.on||(G&&G.tut))return;pkKill(v);chAdd('vk',1);chAdd('kk',1);if(me.w==='pistol')chAdd('pk',1);if(Math.abs(ad(Math.atan2(me.y-v.y,me.x-v.x),v.a))>2.2){ctAdd('bs',1);chAdd('vb',1)}}
-function cosTick(dt){if(CT.chk>0&&--CT.chk===0){CT.dirty=1;ctFlush(1)}else ctFlush();if(!G||G.lob||G.tut||TUT.on||!me||!running)return;if(online)pkWatch(dt||0);if(!me.al)CT.pr=0;const pve=PVE(),pv=G.pv,mid=String(G.mid||'')+G.m,c=P.dv.c;
+function cosTick(dt){if(CT.chk>0&&--CT.chk===0){CT.dirty=1;ctFlush(1)}else ctFlush();if(!G||G.lob||G.tut||TUT.on||!me||!running)return;if(online)pkWatch(dt||0);if(!me.al)CT.pr=0;if(holDay('xmas')&&!G.over&&(HOLP+=dt||0)>15)ctAdd('xm26',1,1);const pve=PVE(),pv=G.pv,mid=String(G.mid||'')+G.m,c=P.dv.c;
  if(CT.mid!==mid){CT.mid=mid;CT.k=pve&&pv&&pv.k?pv.k[myId]|0:0;CT.down=CT.fdown=CT.np=0;CT.fl=pv?pv.fl|0:0;CT.wv=pv&&G.m==='zom'?pv.wv|0:0;CT.over='';CT.lsw='';CT.pm=CT.pr=0;CT.pt=[];CT.pl='';CT.chn=0;UNL=[];CT.rm=c.rm|0;CT.nh=c.nh|0}
  if(pve&&(me.dn||!me.al)&&me.respT!==undefined&&(me.dn||me.h<=0))CT.down=CT.fdown=1;
  if(pve&&pv){const k=pv.k?pv.k[myId]|0:0;if(k>CT.k){const n=k-CT.k;if(G.m==='zom'){ctAdd('zk',n);chAdd('zk',n)}chAdd('kk',n);if(me.w==='pistol')chAdd('pk',n)}CT.k=k;
@@ -1255,6 +1263,14 @@ function wkNow(){const w=wkDays()[0];let k=P.wk;if(!k||typeof k!=='object'||k.w!
 function wkMark(){if(TUT.on)return 0;const k=wkNow(),d=dayStr();if(k.d.includes(d))return 0;k.d.push(d);let pay=0;WKN.forEach((n,i)=>{if(k.d.length>=n&&!(k.g>>i&1)){k.g|=1<<i;pay+=WKP[i]}});if(pay){P.cr+=pay;MT.cr+=pay}saveP();return pay}
 function rival(name,k){if(!name||name==='?')return;if(!Object.prototype.hasOwnProperty.call(P.riv,name)){if(name==='__proto__'||Object.keys(P.riv).length>=80)return;P.riv[name]=[0,0]}P.riv[name][k]++;saveP()}
 function dayNum(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+// HOLIDAYS (owner, 25 Dec: "Let's also do holiday specials"): the phone's own date decides. hol() = '' or a key; the home screen, the daily and the monsters dress up for it. day = the one day its own look can be earned
+const HOLS=[{k:'xmas',nm:'Christmas',from:'12-24',to:'12-26',day:'2026-12-25'}];
+let HOLT='';/* tests set this to a key */
+function hol(){if(HOLT)return HOLT==='-'?'':HOLT;const d=dayStr().slice(5),h=HOLS.find(q=>d>=q.from&&d<=q.to);return h?h.k:''}
+let HOLP=0;/* seconds played today, for the look of the day */
+// called when a scored daily ends
+function holDaily(){if(holDay('xmas'))ctAdd('xd26',1,1)}
+const holDay=k=>{const h=HOLS.find(q=>q.k===k);return !!h&&dayStr()===h.day};
 function dayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 
 // ---------- utils ----------
@@ -3339,6 +3355,11 @@ const HTD={
   kE(r*.02,0,r*1.02,r*.84);kF('rgba(8,12,16,.32)');kB([r*.82,0,r*.6,-r*.62,-r*.5,-r*.74,-r*1.08,-r*.4,-r*1.08,r*.4,-r*.5,r*.74,r*.6,r*.62]);kFO('#c79457');kB([r*.82,0,r*.6,-r*.62,-r*.5,-r*.74,-r*1.08,-r*.4,-r*1.08,r*.4,-r*.5,r*.74,r*.6,r*.62]);C.save();C.clip();C.beginPath();C.ellipse(-r*.14,0,r*1.0,r*.76,0,0,2*PI);kS('#4a2f16',2.6);C.restore();
   kL([-r*.72,0,r*.3,0]);kS('#8a5a2b',1.6);for(const s of [-1,1]){kE(r*.34,s*r*.24,r*.22,r*.12,s*.5);kF('#8a5a2b')}kC(-r*.2,r*.7,1.4);kFO(PALK.gold,INKD,.9)},
  mohawk(r){for(let i=0;i<5;i++){const x=-r*1.25+i*r*.5;kP([x+r*.62,0,x+r*.2,-r*.5,x-r*.42,0,x+r*.2,r*.5]);kFO(i%2?'#ff9ad6':PALK.pink,INKD,1.5)}kL([-r*1.3,0,r*.8,0]);kS('#b8327f',1.5)},
+ santa(r){kC(0,0,r*1.3);kFO('#ffffff',INKD,1.7);kC(0,0,r*1.12);kS('#d5e2ec',2);
+  // the tail hangs over the fur, straight back and a little to one side; then the round top covers its root
+  kP([r*.1,-r*.62,-r*1.0,-r*.62,-r*2.0,r*.34,-r*1.62,r*.86,-r*.6,r*.66,r*.1,r*.5]);kFO('#c81e2b',INKD,1.8);kP([-r*.7,-r*.36,-r*1.72,r*.42,-r*1.52,r*.6,-r*.7,r*.1]);kF('#e2323f');
+  kC(0,0,r*.94);kF('#e5303d');C.beginPath();C.arc(0,0,r*.94,-2.3,2.3);kS('#9c1420',1.5);kC(r*.22,-r*.24,r*.4);kF('#f4606b');
+  kC(-r*1.86,r*.72,r*.54);kFO('#ffffff',INKD,1.7);kC(-r*1.98,r*.84,r*.24);kF('#d5e2ec')},
  tophat(r){kC(0,0,r*1.42);kFO('#4a5563');C.beginPath();C.arc(0,0,r*1.16,0,2*PI);kS('#6a7586',1.4);kC(r*.16,0,r*.98);kF('rgba(8,12,16,.45)');const wall=()=>kB([r*.9,0,r*.7,-r*.8,-r*.4,-r*.92,-r*1.24,-r*.84,-r*1.24,r*.84,-r*.4,r*.92,r*.7,r*.8]);wall();kFO('#20262e');C.save();wall();C.clip();C.fillStyle=PALK.red;C.fillRect(r*.3,-r,r*.44,r*2);C.restore();wall();kS(INKD,1.6);
   kC(-r*.34,0,r*.86);kFO('#333c48');C.beginPath();C.arc(-r*.34,0,r*.54,PI*.65,PI*1.35);kS('#5d6878',1.8)},
  pirate(r){kB([-r*.5,-r*.3,-r*1.5,-r*.9,-r*2.3,-r*.2,-r*1.4,r*.1]);kFO(PALK.red,INKD,1.4);kL([-r*.7,-r*.3,-r*1.9,-r*.3]);kS(PALK.redH,1.2);const tri=()=>kB([r*1.9,0,r*.35,-r*.62,-r*1.15,-r*1.85,-r*.82,0,-r*1.15,r*1.85,r*.35,r*.62]);tri();kFO('#232833');C.save();tri();C.clip();tri();kS(PALK.gold,2.6);C.restore();tri();kS(INKD,1.8);
@@ -3550,6 +3571,7 @@ const TRK={
  fish:{m:'f',z:1.25,n:3,f:2,fp:45,c:'#a8e6ff',d(v,f){const c=[['#ff8a1f','#ffd9a0'],['#1fc3b4','#c4fbf0'],['#ffd23c','#fff6cc']][v],w=f?1.8:-1.8;tkI([[()=>kP([-3.4,0,-11.4,-7+w,-9,w*.6,-11.4,7+w]),c[0]],[()=>kP([2.6,-3.4,-2.2,-7.4,-3,-2.6]),c[0]],[()=>kB([10.6,0,7,-4.4,0,-5.4,-5,0,0,5.4,7,4.4]),c[0]]]);kE(2.6,2.2,4.6,1.7);kF(c[1]);kC(6,-1.2,1.9);kF('#ffffff');kC(6.4,-1.2,1.1);kF(INKD)}},
  bees:{m:'f',z:1.12,f:2,fp:30,q:.3,c:'#ffd23c',d(v,f){for(const s of [-1,1]){kE(f?.5:-1,s*6.4,f?3.4:4,5,s*(f?.25:-.35));kFO('#e6f6ff',INKD,1.4)}kE(0,0,9,5);kFO('#ffc91f',INKD,1.8);C.save();kE(0,0,8.2,4.2);C.clip();C.fillStyle=INKD;C.fillRect(-6.4,-6,2.8,12);C.fillRect(-1.4,-6,2.8,12);C.fillRect(5,-6,5,12);C.restore();for(const s of [-1,1]){kC(6.4,s*1.8,1.1);kF('#fff')}}},
  storm:{m:'f',z:1.4,f:2,fp:60,c:'#ffe75a',p:b=>tkS(b,{k:'zap',c:'#fff3a0',sz:4.6,life:.2,max:.2}),d(v,f){const s=f?-1:1;kP([-11,2.4*s,.8,-7.6*s,2,-2*s,11.4,-3.6*s,-1.4,7.8*s,-2.4,1.8*s]);kFO('#ffdc1f',INKD,1.5);kP([-5,.6*s,.4,-4*s,1.2,.4*s,6.4,-1.2*s,-.4,4*s,-1.4,-.2*s]);kF('#fffce4')}},
+ cane:{m:'s',a0:.7,w:.0036,z:1.18,c:'#ff5a64',d(){const p=()=>{C.beginPath();C.moveTo(-10.5,3.4);C.lineTo(4,3.4);C.arc(4,-1.4,4.8,PI/2,-PI*.62,true)};C.lineCap='round';p();kS(INKD,8.2);p();kS('#ffffff',5);C.lineCap='butt';C.setLineDash([3,3.2]);p();kS('#e8202e',5);C.setLineDash([]);C.lineCap='round'}},
  axe:{m:'s',a0:.9,w:.0042,z:1.22,c:'#e3cfae',d(){tkL([-10,0,8,0],'#a8662c',2.8);kP([2.6,-3,8.8,-3,8.2,2.4,11.4,8.4,6,10.2,.4,8.4,3.2,2.4]);kFO('#c3d0dc',INKD,1.7);C.beginPath();C.moveTo(10.4,8);C.quadraticCurveTo(6,10.6,1.4,8);kS('#ffffff',1.7)}},
  balloon:{m:'u',n:4,z:1.2,h:'pop',c:'#ffd0d6',d(v){const c=[['#ff3f55','#ff9aa4'],['#2f9bff','#a3d4ff'],['#ffc928','#fff0a8'],['#3fcf5e','#b2f5bd']][v];C.beginPath();C.moveTo(0,5);C.quadraticCurveTo(3,8,0,11);kS(INKD,3.4);kS('#ffffff',1.3);kP([0,3.4,2.4,6.6,-2.4,6.6]);kFO(c[0],INKD,1.4);kE(0,-3.4,6.8,8);kFO(c[0],INKD,1.8);kE(-2.4,-6.2,1.7,2.6,.4);kF(c[1])}},
  comet:{m:'f',z:1.24,f:2,fp:65,c:'#8fd8ff',p:b=>{tkS(b,{k:'star',c:Math.random()<.5?'#bfeaff':'#d9b3ff',sz:4.6,life:.6,max:.6});tkS(b,{k:'dot',c:'#fff',sz:2.6,life:.6,max:.6})},d(v,f){const s=f?-1:1,T=(y,w,e,q,c,o)=>{C.beginPath();C.moveTo(6,(y-w)*s);C.quadraticCurveTo(-4,(y*1.5-w)*s,e,q*s);C.quadraticCurveTo(-3,(y*1.5+w)*s,6,(y+w)*s);C.closePath();if(o)kS(INKD,3.4);kF(c)},A=[[-3.4,2,-10,-5.6,'#8a5cff'],[3.4,2,-9.4,8.6,'#8a5cff'],[0,2.8,-14,2.6,'#2fb0ff']];for(const o of [1,0])for(const q of A)T(...q,o);kC(5.4,0,6);kFO('#bff0ff',INKD,1.7);kC(6,0,3.7);kF('#ffffff')}},
@@ -7431,8 +7453,33 @@ function stripUpd(sw,dots){const st=sw.querySelector('.strip'),mx=st.scrollWidth
 function stripTo(sw,el){const st=sw.querySelector('.strip');if(!el||!st)return;const r=el.offsetLeft-st.offsetLeft;if(r<st.scrollLeft||r+el.offsetWidth>st.scrollLeft+st.clientWidth){st.style.scrollBehavior='auto';st.scrollLeft=Math.max(0,r-8);st.style.scrollBehavior=''}}
 
 // ---- screens ----
+// ---------- HOLIDAY LOOK OF THE MENU (hol() in s1). Christmas: a string of lights along the top, snow falling, snow lying on the buttons, a hat on the logo, and what today brings in the middle of the top bar. One canvas over the home and mode screens that takes no touches; it runs at 30 a second and only while one of them is open
+const HU={on:'',raf:0,t:0,fl:[],cap:null,key:'',tw:0};
+function holUI(){const h=hol(),b=$('holB');document.body.classList.toggle('xmas',h==='xmas');if(h!=='xmas'){b.hidden=true;$('holC').hidden=true;HU.on='';return}
+ const got=cosOwn('hat','santa'),day=holDay('xmas');b.hidden=false;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8303c" d="M3 11h18v10H3z"/><path fill="#ff5a64" d="M2 7h20v5H2z"/><path fill="#ffd166" d="M10 7h4v14h-4zM12 7C9 7 6 5.500 7 3.500S11.500 4 12 7c.5-3 4-5 5-3.500S15 7 12 7z"/></svg><span>${day&&!got?'Play today: get the Santa hat':'Merry Christmas'}</span>`;
+ $('holC').hidden=false;HU.on=h;HU.key='';if(!HU.raf)HU.raf=requestAnimationFrame(holDraw)}
+function holDraw(now){HU.raf=0;const cv=$('holC');if(!HU.on||running||document.hidden||(scrNow!=='home'&&scrNow!=='modes')){cv.hidden=true;HU.t=0;return}HU.raf=requestAnimationFrame(holDraw);if(now-HU.t<32)return;cv.hidden=false;
+ const dt=Math.min(.1,HU.t?(now-HU.t)/1000:.03);HU.t=now;const W=innerWidth,H=innerHeight,k=Math.min(2,devicePixelRatio||1),key=[W,H,scrNow,$('again').hidden].join();if(cv.width!==Math.round(W*k)||cv.height!==Math.round(H*k)){cv.width=Math.round(W*k);cv.height=Math.round(H*k);HU.key=''}
+ if(HU.key!==key){HU.key=key;HU.cap=holCaps(W,H,k);HU.n=0}else if(HU.n<20&&++HU.n===20)HU.cap=holCaps(W,H,k);/* once more when the screen has slid into place */
+ const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.drawImage(HU.cap,0,0);g.setTransform(k,0,0,k,0,0);
+ // bulbs: each glows for itself, softly
+ for(const [i,b] of HU.bl.entries()){const a=.45+.55*Math.pow(.5+.5*Math.sin(now/700+i*1.9),2),q=g.createRadialGradient(b.x,b.y+4,0,b.x,b.y+4,17);q.addColorStop(0,b.c);q.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=a*.55;g.fillStyle=q;g.fillRect(b.x-18,b.y-14,36,36);g.globalAlpha=a*.75;g.fillStyle='#fff';g.beginPath();g.ellipse(b.x-.6,b.y+3.4,1.2,2,0,0,2*PI);g.fill()}
+ // flakes
+ const N=Math.round(W*H/7000);while(HU.fl.length<N)HU.fl.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*1.7,p:Math.random()*6});
+ g.fillStyle='#fff';for(const f of HU.fl){f.y+=dt*(12+f.r*15);f.x+=Math.sin(now/1300+f.p)*dt*9;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}g.globalAlpha=.22+f.r*.17;g.beginPath();g.arc(f.x,f.y,f.r,0,2*PI);g.fill()}g.globalAlpha=1}
+// what stands still: the wire with its bulbs, snow on the panels, the hat on the logo
+function holCaps(W,H,k){const cv=document.createElement('canvas');cv.width=Math.round(W*k);cv.height=Math.round(H*k);const g=cv.getContext('2d'),r=mul(77),CO=['#ff4a4a','#ffd166','#4fe08a','#5ab8ff'];g.scale(k,k);HU.bl=[];
+ const n=Math.max(4,Math.round(W/150)),sw=W/n;g.strokeStyle='#22382c';g.lineWidth=2;for(let i=0;i<n;i++){const x=i*sw;g.beginPath();g.moveTo(x,-1);g.quadraticCurveTo(x+sw/2,15,x+sw,-1);g.stroke();for(let j=1;j<6;j++){const t=j/6,bx=x+sw*t,by=2*(1-t)*t*16-1;HU.bl.push({x:bx,y:by+1,c:CO[(i*5+j)%4]})}}
+ for(const b of HU.bl){g.fillStyle='#16241c';g.fillRect(b.x-1.6,b.y-1.500,3.2,3);g.fillStyle=b.c;g.strokeStyle='rgba(6,12,9,.7)';g.lineWidth=1;g.beginPath();g.ellipse(b.x,b.y+4.500,2.7,3.900,0,0,2*PI);g.fill();g.stroke()}
+ // snow lying on the top edge of every panel and button: a lumpy band, thickest away from the corners
+ for(const el of document.querySelectorAll(scrNow==='home'?'#opc,#home .big,#home .hf .btn':'#modes .mc')){const q=el.getBoundingClientRect();if(q.width<20)continue;const x0=q.left+7,x1=q.right-7,L=[];for(let x=x0;x<x1;){const w=9+r()*15;L.push([x,Math.min(w,x1-x)]);x+=w}
+  g.beginPath();g.moveTo(x0-3,q.top+3);for(const [x,w] of L){const e=Math.min(1,(x+w/2-x0)/26,(x1-x-w/2)/26);g.quadraticCurveTo(x+w/2,q.top-(2.500+r()*3.500)*e-1,x+w,q.top-1.500*e)}g.lineTo(x1+3,q.top+3);for(let i=L.length-1;i>=0;i--){const [x,w]=L[i];g.quadraticCurveTo(x+w/2,q.top+2.500+r()*4.500,x,q.top+2)}g.closePath();
+  const f=g.createLinearGradient(0,q.top-6,0,q.top+7);f.addColorStop(0,'#ffffff');f.addColorStop(1,'#c3d9ea');g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=3*k;g.shadowOffsetY=1.500*k;g.fillStyle=f;g.fill();g.shadowColor='transparent'}
+ if(scrNow==='home'){const q=document.querySelector('#home .logo').getBoundingClientRect(),x=q.left+7,y=q.top+q.height/2-8;g.save();g.translate(x,y);g.rotate(-.2);g.lineJoin='round';g.lineWidth=1.600;g.strokeStyle='#0a100d';g.fillStyle='#e02a36';g.beginPath();g.moveTo(-10,0);g.quadraticCurveTo(-6,-14,5,-14);g.quadraticCurveTo(15,-13,16,-4);g.quadraticCurveTo(12,-8,8,-7);g.quadraticCurveTo(10,-4,10,0);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.roundRect(-12,-2.500,24,6,3);g.fill();g.stroke();g.beginPath();g.arc(16,-2.500,3.600,0,2*PI);g.fill();g.stroke();g.restore()}
+ return cv}
+addEventListener('visibilitychange',()=>{if(!document.hidden&&HU.on&&!HU.raf)HU.raf=requestAnimationFrame(holDraw)});
 let scrNow='home';const SCR=['home','modes','join','load','pick','shop','career'];
-function show(s,back){if(s==='home'&&!running&&UNL.length){const [a,b]=UNL[UNL.length-1].split(':'),r=cosRow(a,b);if(r)setTimeout(()=>toast('Unlocked: '+r[0]+(LVSX[a]||'')+(UNL.length>1?' and '+(UNL.length-1)+' more':'')),350),setTimeout(()=>{UNL=[]},400)}scrNow=s;for(const k of SCR){const el=$(k),on=k===s;if(el.hidden===on){el.hidden=!on;if(on){el.classList.remove('in','back');void el.offsetWidth;el.classList.add(back?'back':'in')}}}$('a2h').style.display=s==='home'?'':'none';updCr()}
+function show(s,back){if(HU.on&&!HU.raf)HU.raf=requestAnimationFrame(holDraw);if(s==='home'&&!running&&UNL.length){const [a,b]=UNL[UNL.length-1].split(':'),r=cosRow(a,b);if(r)setTimeout(()=>toast('Unlocked: '+r[0]+(LVSX[a]||'')+(UNL.length>1?' and '+(UNL.length-1)+' more':'')),350),setTimeout(()=>{UNL=[]},400)}scrNow=s;for(const k of SCR){const el=$(k),on=k===s;if(el.hidden===on){el.hidden=!on;if(on){el.classList.remove('in','back');void el.offsetWidth;el.classList.add(back?'back':'in')}}}$('a2h').style.display=s==='home'?'':'none';updCr()}
 function goBack(){if(scrNow==='pick'){ldUI();show('load',1)}else if(scrNow!=='home'){S.name=($('nm').value||'').trim().slice(0,12);saveS();lobbyUI();show('home',1)}}
 function lobbyUI(){
  S.mode=modeOk(S.mode);ldFix();
@@ -7449,7 +7496,7 @@ function lobbyUI(){
  {const b=$('zmB'),z=S.mode==='zom';b.hidden=!z;if(pve)$('botStep').style.display='none';if(z){const h='Map: '+esc(ZMD[zmS()].nm)+'<small>'+esc(zRecTxt(zmS(),1))+'</small>';if(b._h!==h)b.innerHTML=b._h=h}}
  {const td=P.dd[dayStr()];$('dayS').textContent=td?'Your best today: '+runTxt(td):'The same Delve run for everyone today'}$('soloS').textContent=needIntro()?'Starts with a one-minute intro':MODES[S.mode].nm+' and '+(MK.length-1)+' more modes';
  ldUI();
- show(scrNow);againUI();hotSnap();
+ show(scrNow);againUI();hotSnap();holUI();
 }
 $('hSolo').onclick=()=>{if(needIntro())startIntro();else show('modes')};
 let JOINC=0;// when the player last typed a room code and pressed Join (0 = he is hosting)
@@ -7655,7 +7702,7 @@ const SLOTPR=200,SHT=[['col','Colour'],['skin','Skin'],['hat','Hat'],['bk','Back
 const setPieces=st=>{const o=[];for(const c of CK)for(const key in c.T)if(c.T[key][4]===st)o.push([c.k,key]);return o},setLook=st=>{const b={};for(const [k,key] of setPieces(st))if(!b[CKK[k].p])b[CKK[k].p]=key;return b};
 const SHBL={col:'Your colour. In Squad Showdown teams show blue and red.',skin:'Painted on your shoulders and pack.',hat:'Worn on your helmet.',bk:'Worn on your back.',gf:'Each gun earns its own finishes.',pet:'Follows you. Only for show.',tcr:'How your bullets look in flight. Player kills earn them: real people, not bots.',tr:'Left behind you when you run.',kf:'Plays when you take somebody out.',sp:'Circles round you all match.',nb:'Behind your name on the scoreboard and in the room.',set:'Things that go together. Each piece is got on its own.',ext:'Slots to save maps you build.'};
 let shCat='col',shFil=0;const shSel={},shPage={};
-function shItems(k){if(k==='col')return COLS.map((c,i)=>({k:c,nm:hueName(c),r:0,way:'l',v:COLLV[i]>1?COLLV[i]:0}));if(k==='ext')return[{k:'slot',nm:'Map slot',r:1,way:'x',v:SLOTPR}];if(k==='set')return Object.keys(CSETS).map(st=>({k:st,nm:CSETS[st],r:2,way:'s',v:0}));const T=CKK[k].T;return Object.keys(T).map(key=>({k:key,nm:T[key][0],r:T[key][1],way:T[key][2],v:T[key][3],set:T[key][4]}))}
+function shItems(k){if(k==='col')return COLS.map((c,i)=>({k:c,nm:hueName(c),r:0,way:'l',v:COLLV[i]>1?COLLV[i]:0}));if(k==='ext')return[{k:'slot',nm:'Map slot',r:1,way:'x',v:SLOTPR}];if(k==='set')return Object.keys(CSETS).map(st=>({k:st,nm:CSETS[st],r:2,way:'s',v:0}));const T=CKK[k].T;return Object.keys(T).filter(key=>!cosHid(k,key)).map(key=>({k:key,nm:T[key][0],r:T[key][1],way:T[key][2],v:T[key][3],set:T[key][4]}))}
 const shOwn=(k,it)=>k==='col'?lvl()>=it.v:k==='ext'?P.slots>=5:k==='set'?setPieces(it.k).every(q=>cosOwn(q[0],q[1])):cosOwn(k,it.k),shGet=k=>k==='col'?S.color:k==='ext'||k==='set'?'':P[CKK[k].p];
 function shPut(k,key){if(k==='col'){S.color=key;saveS()}else if(CKK[k]){P[CKK[k].p]=key;saveP();if(me)cosWear(me)}}
 // what the preview shows for a thing: your own look with that one thing swapped in
