@@ -846,6 +846,9 @@ body.xmas .big.day{border-color:#3f8f5c!important;background:linear-gradient(180
 #dead.kcd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px}#dead.kcd #deadC{width:230px;height:72px;aspect-ratio:auto}#dead.kcd.kbig #deadC{width:320px;height:100px}#dead.kcd .dh{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}#dead.kcd .dh>*{max-width:100%;overflow:hidden;text-overflow:ellipsis}#dead.kcd #deadP,#dead.kcd #deadW{grid-column:1/-1}#dead.kcd b#deadT{font-size:17px}#deadC[hidden]{display:none}
 @media(max-width:720px){#dead.kcd.kbig #deadC{width:300px;height:94px}}
 .wkc{display:grid;gap:3px}.wkc span{font-size:12px;font-weight:700;color:var(--gold);line-height:1.1}#over.un .wkc canvas{aspect-ratio:auto;height:64px}#over .wkc.two canvas{aspect-ratio:auto;height:43px}#over.wk.un #overU p{display:none}#over.wk #overE p:not(.ok):not(.cl){display:none}#over.wk.un #overE p:not(.ok){display:none}#over.wk #overE{gap:4px}#over.wk2.un #overE>.el,#over.wk2.un #overE>.xpw{display:none}@media(max-width:720px){#over.wkt #overE .cl{display:none!important}#over.win #overT{font-size:24px}}
+
+/* panFit (s7): what an end screen gives up when it is too high for the phone, least important first */
+#over.ft1 .wkc span,#over.ft1 #overU p{display:none}#over.ft2 #overU div>span:not(.nbs){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#over.ft3 .wkc canvas{aspect-ratio:auto;height:52px}#over.ft3 .wkc.two canvas{height:36px}#over.ft3 .eg b{font-size:20px}#over.ft4 .pin{display:none}#over.ft4 .pan{row-gap:4px;padding-top:7px;padding-bottom:7px}#over.ft5 #board div{min-height:22px;padding-top:0;padding-bottom:0;font-size:13px}#over.ft6 #overS{display:none}
 </style>
 <div id="lk" class="ovl" hidden role="dialog" aria-labelledby="lkT"><div class="hdr"><button class="bk" id="lkX" aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="lkT"></h2><span class="sp"></span><span class="hint">What the looks were given for</span></div><div id="lkB"></div></div>
 <div id="ldr" class="ovl" hidden role="dialog" aria-label="Player kills"><div class="hdr"><button class="bk" id="ldX" aria-label="Back"><svg><use href="#i-back"/></svg></button><h2>Player kills</h2></div><div class="cbody"><div class="cpan" id="ldK"></div><div class="cpan" id="ldS"></div><div class="cpan" id="ldG"></div></div></div>
@@ -1667,16 +1670,16 @@ function barrierT(x1,y1,x2,y2){let bt=-1;for(const z of zones)if(z.k==='wl'){con
 function segDist(x1,y1,x2,y2,cx,cy){const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy,t=l?clamp(((cx-x1)*dx+(cy-y1)*dy)/l,0,1):0;return Math.hypot(x1+dx*t-cx,y1+dy*t-cy)}
 function smokeBlocks(x1,y1,x2,y2){if(Math.hypot(x2-x1,y2-y1)<60)return false;for(const z of zones)if(z.k==='sm'&&segDist(x1,y1,x2,y2,z.x,z.y)<z.r*Math.min(1,(6-z.t)*3,z.t))return true;return false}
 // cars, containers, boats and other things of the big maps take the light deeper than a wall; it never leaves the thing it fell on
-const LITO=84,LITW=20;// a prop comes back with .25 on the end: no bright edge is drawn along it, its picture does not fill its tiles
-function litIn(x,y,c,s,i){if(grid[i]===12)return 11;const o=BRM&&BRM.tr[i]===20,m=o?LITO:LITW;for(let k=6;k<m;k+=8){const j=((y+s*k)/T|0)*MW+((x+c*k)/T|0);if(j!==i&&!(BV[grid[j]]===1&&grid[j]!==12&&(!BRM||(BRM.tr[j]===20)===o)))return Math.max(3,k-4)+(o?.25:0)}return m+(o?.25:0)}
+const LITW=20;// the things of the big maps are lit by brShine (s8); here only the few px of ground up to their picture (.25 on the end: no bright edge along them)
+function litIn(x,y,c,s,i){if(grid[i]===12)return 11;if(BRM&&BRM.tr[i]===20)return 7.25;const m=LITW;for(let k=6;k<m;k+=8){const j=((y+s*k)/T|0)*MW+((x+c*k)/T|0);if(j!==i&&!(BV[grid[j]]===1&&grid[j]!==12))return Math.max(3,k-4)}return m}
 function visPoly(v){
  const vo=visOf(v),h=vo.fov*PI/360,pts=[],a0=v.a;
  // lit: how far the light creeps over what stopped it (0 = nothing did). The thing still blocks sight: only its own side facing you is lit (owner, 25 Dec; drawn in fogOver)
- const lit=v.lit||(v.lit=[]);let ln=0;
- const P=(a,r)=>{const d=ray(v.x,v.y,a,r),c=Math.cos(a),s=Math.sin(a);pts.push(v.x+c*d,v.y+s*d);lit[ln++]=rayHit<0?0:litIn(v.x+c*d,v.y+s*d,c,s,rayHit)};
+ const lit=v.lit||(v.lit=[]),pi=BRM?brPi():null,pl=pi?new Map():null;let ln=0,rw=1;v.pl=pl;
+ const P=(a,r)=>{const d=ray(v.x,v.y,a,r),c=Math.cos(a),s=Math.sin(a);pts.push(v.x+c*d,v.y+s*d);if(pi&&rayHit>=0&&pi[rayHit]){const k=pi[rayHit]-1,q=pl.get(k)||[0,0,0],X=v.x+c*d,Y=v.y+s*d;q[0]+=X*rw;q[1]+=Y*rw;q[2]+=rw;pl.set(k,q)}lit[ln++]=rayHit<0?0:litIn(v.x+c*d,v.y+s*d,c,s,rayHit)};
  P(a0-h,NEAR);const n=Math.max(8,Math.ceil(2*h/.018));
  for(let i=0;i<=n;i++)P(a0-h+2*h*i/n,vo.rng);
- P(a0+h,NEAR);for(let t=h+.12;t<2*PI-h;t+=.12)P(a0+t,NEAR);
+ rw=5;P(a0+h,NEAR);for(let t=h+.12;t<2*PI-h;t+=.12)P(a0+t,NEAR);
  v.poly=pts;lit.length=ln;
 }
 function inView(v,px,py){
@@ -3303,6 +3306,7 @@ function fogOver(vs,alpha){
   F.globalAlpha=hi?.36:.5;for(let k=1;k<=n;k++)W(k/n);F.globalCompositeOperation='source-over';F.fillStyle='#ffe9bf';F.globalAlpha=hi?.022:.035;for(let k=1;k<=n;k++)W(k/n*.8);F.fillStyle='#000';
   F.globalAlpha=1;F.globalCompositeOperation='source-over';const g=F.createRadialGradient(v.x,v.y,20,v.x,v.y,VIS.rng);g.addColorStop(0,'rgba(255,240,208,.42)');g.addColorStop(1,'rgba(255,240,208,.06)');F.strokeStyle=g;F.lineWidth=3.5;F.beginPath();
   for(let i=1;i<q.length;i++)if(q[i]&&q[i-1]&&q[i]%1===0&&q[i-1]%1===0&&Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1])<26){F.moveTo(p[i*2-2],p[i*2-1]);F.lineTo(p[i*2],p[i*2+1])}F.stroke();F.globalCompositeOperation='destination-out'}
+ if(running&&BRM)brShine(vs,hi);
  // High: the light falls off with distance (inside the cone too), and lamps, shots and blasts lift the dark around them
  if(hi&&running&&vs[0]){const v=vs[0],R2=VIS.rng*4;F.globalCompositeOperation='source-over';F.globalAlpha=(1-.75*lit)*.85;F.drawImage(depthS(fg),v.x-R2,v.y-R2,R2*2,R2*2);F.globalAlpha=1;
   F.globalCompositeOperation='destination-out';const cs=cutS(),bl=BRM&&BRLF===FRN;if(bl)F.drawImage(BRLM.cut,0,0,W,H);for(const l of LT){F.globalAlpha=Math.min(1,l[4]*.62);F.drawImage(cs,l[0]-l[2],l[1]-l[2],l[2]*2,l[2]*2)}
@@ -7292,6 +7296,19 @@ function brSol(g,path,c,o={}){const z=o.z??8,e=o.e??3.2,lw=o.lw??3.2,sh=(a)=>BRU
 const BRPC={cloth:[['#c8443c','#8c2c2a','#ee7f70'],['#3f8f5b','#2a6340','#79c48f'],['#3d78b8','#28527f','#7cb0e4'],['#d9a23a','#97701f','#f5cd76']],car:[['#b8453b','#7f2c2b','#e98a78'],['#3f73a8','#284c78','#82b2de'],['#c9c6b8','#8f8d86','#f6f5ec'],['#4f7d55','#33553b','#8cbd8b']],wood:['#7a4f28','#4e3118','#b07c46'],steel:['#8d9299','#5d636b','#c6cbd1'],rock:['#6b7078','#43474e','#a4a9b0'],hay:['#c79a3c','#8c6a22','#f0cd78'],
  box:[['#b5483a','#7c2d26','#e2806c'],['#2f6f8f','#1d485f','#6aa9c6'],['#c18a2c','#80590f','#ecc06a'],['#4d7a4a','#30502f','#86b480']]};
 // what stands about (BRM.pr, solid tiles tr 20): painted into the map pieces after the walls. Each picture is drawn lying (w wide, h high in tiles, k = T) and turned when the thing stands upright on the map
+// THE LIGHT ON THINGS (cars, containers, rocks ...): each thing hit by the light is lit as a whole, softly, brightest where the light falls on it, in its own outline (owner, 25 Dec: lines across the cars where the edges of the cone ran).
+// visPoly gathers in v.pl for every thing (BRM.pi: tile -> its number + 1) where the rays met it and how many; here that is eased from frame to frame, so nothing jumps. The mask is the thing's own picture, made once
+let BRLS2=new Map(),BRLK2='',BRLT=0,BRLC=null;const BRMSK=new Map();
+function brPi(){if(BRM.pi)return BRM.pi;const A=BRM.pi=new Int16Array(MW*MH);BRM.pr.forEach((o,k)=>{for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)if(BRM.g[y*MW+x]===1)A[y*MW+x]=k+1});return A}
+function brMask(k){let c=BRMSK.get(k);if(c)return c;const o=BRM.pr[k],pr=BRM.pr,rw=BRM.rw;c=document.createElement('canvas');c.width=Math.ceil((o.w*T+16)/2);c.height=Math.ceil((o.h*T+16)/2);const g=c.getContext('2d');g.scale(.5,.5);g.translate(8-o.x*T,8-o.y*T);BRM.pr=[o];BRM.rw=0;try{brProps(g,o.x,o.y,o.x+o.w-1,o.y+o.h-1)}finally{BRM.pr=pr;BRM.rw=rw}if(BRMSK.size>60)BRMSK.clear();BRMSK.set(k,c);return c}
+function brShine(vs,hi){if(BRLK2!==mapKey){BRLK2=mapKey;BRLS2=new Map();BRMSK.clear()}const now=performance.now(),e=1-Math.exp(-Math.min(.1,(now-BRLT)/1000)*11);BRLT=now;const H=new Map();
+ for(const v of vs)if(v.pl)for(const [k,q] of v.pl){const w=Math.min(1,q[2]/9),o=H.get(k);if(!o||o[2]<w)H.set(k,[q[0]/q[2],q[1]/q[2],w])}
+ for(const [k,h] of H){const q=BRLS2.get(k);if(!q)BRLS2.set(k,[h[0],h[1],0]);else if(q[2]<.05){q[0]=h[0];q[1]=h[1]}else{q[0]+=(h[0]-q[0])*e;q[1]+=(h[1]-q[1])*e}}
+ if(!BRLC){BRLC=document.createElement('canvas');BRLC.width=BRLC.height=256}const g=BRLC.getContext('2d');
+ for(const [k,q] of BRLS2){const h=H.get(k);q[2]+=((h?h[2]:0)-q[2])*e;if(q[2]<.02){if(!h)BRLS2.delete(k);continue}const o=BRM.pr[k];if(!o){BRLS2.delete(k);continue}const m=brMask(k),X=o.x*T-8,Y=o.y*T-8,R2=80+.26*Math.max(o.w,o.h)*T,w=Math.min(256,m.width),z=Math.min(256,m.height);
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,w,z);const cx=(q[0]-X)/2,cy=(q[1]-Y)/2,G2=g.createRadialGradient(cx,cy,0,cx,cy,R2/2);G2.addColorStop(0,'rgba(255,233,191,.96)');G2.addColorStop(.3,'rgba(255,233,191,.8)');G2.addColorStop(.65,'rgba(255,233,191,.34)');G2.addColorStop(1,'rgba(255,233,191,0)');g.fillStyle=G2;g.fillRect(0,0,w,z);g.globalCompositeOperation='destination-in';g.drawImage(m,0,0);
+  F.globalCompositeOperation='destination-out';F.globalAlpha=q[2];F.drawImage(BRLC,0,0,w,z,X,Y,w*2,z*2);F.globalCompositeOperation='source-over';F.globalAlpha=q[2]*.13;F.drawImage(BRLC,0,0,w,z,X,Y,w*2,z*2)}
+ F.globalAlpha=1;F.globalCompositeOperation='destination-out'}
 function brProps(g,X0,Y0,X1,Y1){if(BRM.rw)brRing(g,X0,Y0,X1,Y1);const rr=(x,y,w,h,r)=>()=>{if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)},ci=(x,y,r)=>()=>{g.moveTo(x+r,y);g.arc(x,y,r,0,2*PI)},S=(p,c,o)=>brSol(g,p,c,o),
   box=(x,y,w,h,r,c,lw=2)=>{g.beginPath();rr(x,y,w,h,r)();if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=BRK2;g.lineWidth=lw;g.stroke()}},cir=(x,y,r,c,lw=2)=>{g.beginPath();g.arc(x,y,r,0,2*PI);if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=BRK2;g.lineWidth=lw;g.stroke()}},bar=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
  // ploughed field: furrows and small sprouts (flat on the ground, nobody can hide in them)
@@ -7401,11 +7418,14 @@ function brLight(){if(BRLM&&BRLM.k===mapKey)return;const z=W>5000?10:8,mk=()=>{c
 // OWNER (23 Dec): on the big outdoor map you can hide. Cover = bushes and tall grass (tile 2, BRM.tr 30 / 31) and the inside of a building with its roof on (BRM.bi).
 // Whoever stands in cover is not seen (brHid) unless the one looking is close enough (brSeen) or he fired (cvT, set by every shot) or was hit (hvT) in the last 1.6 s.
 // brSeen, green: people in the SAME patch (BRM.pt: tiles that touch) see each other within BRSI 220 px, from outside you see in at BRSO2 110 px (owner, 24 Dec: three people in one thicket could not see and so not shoot each other; it was 80 px for everybody).
-// Building: inside the same one, or from outside within BRSE 90 px of its walls AND in your view, so only through a window or an open door (canSee asks inView first).
+// Building: inside the same one, or from outside right at a window or an open door (brPeek); and in your view as always (canSee asks inView first).
 // Running through the green does not show you, but it shakes (leaves fly, and the usual footstep rings). Your team always sees you. Bots use the same two functions, so they cannot see into cover either.
-const BRSI=220,BRSO2=110,BRSE=90,brTi=(x,y)=>(y/T|0)*MW+(x/T|0),brCov=(x,y)=>{const i=brTi(x,y);return BRM.gr[i]?1:BRM.bi[i]&&BRM.g[i]!==1?BRM.bi[i]+1:0};// 0 in the open, 1 in the green, 2+ = building number + 1
+const BRSI=220,BRSO2=110,brTi=(x,y)=>(y/T|0)*MW+(x/T|0),brCov=(x,y)=>{const i=brTi(x,y);return BRM.gr[i]?1:BRM.bi[i]&&BRM.g[i]!==1?BRM.bi[i]+1:0};// 0 in the open, 1 in the green, 2+ = building number + 1
 const brHid=e=>!!BRM&&!(e.cvT>0||e.hvT>0)&&brCov(e.x,e.y)>0;
-function brSeen(v,e,d){const c=brCov(e.x,e.y);if(c===1)return d<(BRM.pt[brTi(v.x,v.y)]===BRM.pt[brTi(e.x,e.y)]?BRSI:BRSO2);if(c<2)return true;if(brCov(v.x,v.y)===c)return true;const b=BRM.bld[c-2],dx=Math.max(b[0]*T-v.x,0,v.x-(b[2]+1)*T),dy=Math.max(b[1]*T-v.y,0,v.y-(b[3]+1)*T);return Math.hypot(dx,dy)<BRSE}
+function brSeen(v,e,d){const c=brCov(e.x,e.y);if(c===1)return d<(BRM.pt[brTi(v.x,v.y)]===BRM.pt[brTi(e.x,e.y)]?BRSI:BRSO2);if(c<2)return true;return brCov(v.x,v.y)===c||brPeek(v,c-2)}
+// standing right at a window or an open door of building k, outside (owner, 25 Dec, second round: "change the building back so you can see the whole inside, but you have to be right next to a window or door"): BRPK px from the opening's tile, a player is 16 px thick
+const BRPK=34;function brOps(k){const A=BRM.op||(BRM.op=[]);if(A[k])return A[k];const b=BRM.bld[k],L=[];for(let y=b[1];y<=b[3];y++)for(let x=b[0];x<=b[2];x++)if(x===b[0]||x===b[2]||y===b[1]||y===b[3]){const i=y*MW+x;if(BRM.g[i]===3||BRM.g[i]===0)L.push([x*T,y*T,i])}return A[k]=L}
+function brPeek(v,k){const b=BRM.bld[k];if(!b||v.x<b[0]*T-BRPK||v.y<b[1]*T-BRPK||v.x>(b[2]+1)*T+BRPK||v.y>(b[3]+1)*T+BRPK)return false;for(const o of brOps(k))if(grid[o[2]]!==12&&Math.hypot(Math.max(o[0]-v.x,0,v.x-o[0]-T),Math.max(o[1]-v.y,0,v.y-o[1]-T))<BRPK)return true;return false}
 // AUTO-FIRE IN COVER (decided on purpose): while you are hidden you hold your fire as long as your aiming thumb is off the screen (or no mouse button and no arrow key is held), so a hidden player does not give himself away by accident.
 // Touch the aim side and you shoot as always. You also shoot when the other one can see you anyway or has just hit you. BRHS: 0 not hidden, 1 hidden, 2 hidden and holding fire, 3 somebody you see is near enough to see you too (the sign above your health says which)
 // FIRE BY HAND (these two modes only): the Fire button (#fireB, hold), the left mouse button, Space or a gamepad's right trigger shoot straight ahead, also where nobody is seen. The gun, its rate and the ammunition are as always; somebody you see in the gun's cone is still aimed at by itself
@@ -7468,8 +7488,8 @@ function brAir(dt,tm,s){BRAT-=dt;if(BRAT<=0&&BR()&&G.ls&&!G.over){BRAT=.16;for(c
  for(const p of BRBD){p.t-=dt;const cr=Math.cos(cam.r),sr=Math.sin(cam.r);p.x+=(p.vx*cr+p.vy*sr)*dt;p.y+=(-p.vx*sr+p.vy*cr)*dt;const k=clamp(p.t/.6,0,1),f=Math.sin(tm*22+p.p)*5;upr(p.x,p.y,()=>{C.strokeStyle=`rgba(14,18,22,${k})`;C.lineWidth=5/s;C.lineCap='round';C.beginPath();C.moveTo(-8,f-2);C.lineTo(0,2);C.lineTo(8,f-2);C.stroke();C.strokeStyle=`rgba(236,240,244,${k})`;C.lineWidth=2.4/s;C.stroke()})}BRBD=BRBD.filter(p=>p.t>0);
  for(const p of BRRG){p.t-=dt;const m=p.k?1.4:1,k=1-p.t/m;C.strokeStyle=p.k?`rgba(236,240,244,${(1-k)*.7})`:`rgba(255,209,102,${(1-k)*.85})`;C.lineWidth=(p.k?2:3)/s;C.beginPath();C.arc(p.x,p.y,12+k*(p.k?46:64),0,2*PI);C.stroke()}BRRG=BRRG.filter(p=>p.t>0)}
 
-// ROOFS: every building has one. Owner (25 Dec): standing at a wall must not show the inside; at a window or an open door you see in only as far as your own cone of vision goes; going in through the door shows the whole building.
-// So the roof fades away only for who stands inside; from outside, within BRSE px, it is cut open along the outline of what you see (visPoly). It stops short of the wall's outer rim and is cut away over the doorway, so you can find the door from outside. One small picture a building, made on first sight; drawing them costs a few drawImage calls a frame.
+// ROOFS: every building has one. It fades away for who stands inside or right at a window or an open door (brPeek), then the whole inside shows; standing at a plain wall shows nothing. (On 25 Dec it was tried to cut it open along your own cone only; the owner took that back the same day.)
+// It stops short of the wall's outer rim and is cut away over the doorway, so you can find the door from outside. One small picture a building, made on first sight; drawing them costs a few drawImage calls a frame.
 let BRRF=new Map(),BRRK='',BRRA=[];
 function brRoof(k){let c=BRRF.get(k);if(c)return c;const b=BRM.bld[k],w=(b[2]-b[0]+1)*T,h=(b[3]-b[1]+1)*T,z=.5,m=BRM.tr[b[1]*MW+b[0]],P=m===11?['#4d5568','#3a4152','#687189','#232733']:m===12?['#7c3a30','#5c2a25','#9c5244','#2a1512']:m===13?['#566a72','#3f5058','#7d949c','#1c2529']:m===14?['#c9dbe8','#93adc2','#f6fbff','#3a4a5a']:m===15?['#c69a66','#96703f','#ecc996','#4a3018']:m===16?['#5f7056','#43523c','#8fa384','#1d261a']:['#8a4a34','#693626','#ab6a4c','#2b1710'];
  c=document.createElement('canvas');c.width=Math.ceil(w*z);c.height=Math.ceil(h*z);const g=c.getContext('2d');g.scale(z,z);const o=13,hz=w>=h,rd=hz?h/2:w/2;
@@ -7482,13 +7502,7 @@ function brRoof(k){let c=BRRF.get(k);if(c)return c;const b=BRM.bld[k],w=(b[2]-b[
  BRRF.set(k,c);return c}
 function brRoofs(dt){if(BRRK!==mapKey){BRRK=mapKey;BRRF=new Map();BRRA=[]}const f=me.al?me:spec,rr=Math.hypot(SW,SH)/2/cam.s+T;
  for(let k=0;k<BRM.bld.length;k++){const b=BRM.bld[k],x0=b[0]*T,y0=b[1]*T,x1=(b[2]+1)*T,y1=(b[3]+1)*T;if(x1<cam.x-rr||x0>cam.x+rr||y1<cam.y-rr||y0>cam.y+rr)continue;
-  const ds=v=>Math.hypot(Math.max(x0-v.x,0,v.x-x1),Math.max(y0-v.y,0,v.y-y1)),near=!!f&&brCov(f.x,f.y)===k+2,a=BRRA[k]=clamp((BRRA[k]==null?(near?0:1):BRRA[k])+(near?-1:1)*dt*4,0,1);if(a<.02)continue;
-  // outside: at a window or an open door the roof is cut open along what you see (and what your team sees), nothing more
-  const vs=[];for(const v of viewers){const q=v.poly?clamp((BRSE-ds(v))/30,0,1):0;if(q>0)vs.push([v,q])}
-  if(!vs.length){C.globalAlpha=a;C.drawImage(brRoof(k),x0,y0,x1-x0,y1-y0);C.globalAlpha=1;continue}
-  const mq=Math.max(...vs.map(v=>v[1]));if(mq<1){C.globalAlpha=a*(1-mq);C.drawImage(brRoof(k),x0,y0,x1-x0,y1-y0)}
-  C.save();for(const [v] of vs){const p=v.poly;C.beginPath();C.rect(x0-2,y0-2,x1-x0+4,y1-y0+4);C.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1]);C.closePath();C.clip('evenodd')}
-  C.globalAlpha=a;C.drawImage(brRoof(k),x0,y0,x1-x0,y1-y0);C.restore();C.globalAlpha=1}}
+  const near=!!f&&(brCov(f.x,f.y)===k+2||brPeek(f,k)),a=BRRA[k]=clamp((BRRA[k]==null?(near?0:1):BRRA[k])+(near?-1:1)*dt*5,0,1);if(a<.02)continue;C.globalAlpha=a;C.drawImage(brRoof(k),x0,y0,x1-x0,y1-y0);C.globalAlpha=1}}
 
 // ---------- battle royale and survival games: the score line, watching after you are out, play again, a new host keeps the bots ----------
 // one short line, also on a small phone: "12 left · 2 kills · circle 1:26" (yellow in the last 15 s), "closing 0:42" (red), "last circle"
@@ -7870,7 +7884,7 @@ function fdOpen(v){const el=$('fdO'),day=dayStr(),F=FDR,run=running&&FD()&&F&&F.
 <div class="fdr"><div class="fd7">${W7.map(q=>{const r=P.fd[q];return `<div class="${q===d?'me':''}"><span>${r?r.k:''}</span><i style="height:${r?Math.max(8,Math.round(r.k/mx*100)):0}%"></i><em>${wd(q)}</em></div>`}).join('')}</div>
 <div class="fds"><p><b class="n">${st}</b> ${st===1?'day':'days'} in a row<span>${fdNext(FDLAD,Math.max(st,0))}</span></p><p><b class="n">${tot}</b> ${tot===1?'day':'days'} played<span>${fdNext(FDTOT,tot)}</span></p></div></div></div>
 <div class="fdb"><button class="go" data-a="sh"><svg class="ic"><use href="#i-host"/></svg>&nbsp;Share</button><button class="btn" data-a="pic" hidden>Picture</button><button class="btn" data-a="pr">${pr?'Practice again':'Practice'}</button><button class="btn" data-a="x">Menu</button></div>`}
- el.innerHTML=`<div class="pan${x?' xm':''}">${x?'<div class="fdx">'+'<i></i>'.repeat(15)+'</div>':''}${h}</div>`;el.hidden=false;fdIcos(el);socRes();socInv();if(FDO.o)setTimeout(fdPicPrep,60)}
+ el.innerHTML=`<div class="pan${x?' xm':''}">${x?'<div class="fdx">'+'<i></i>'.repeat(15)+'</div>':''}${h}</div>`;el.hidden=false;el._ft='';fdIcos(el);socRes();socInv();panFit(el,'fd');if(FDO.o)setTimeout(fdPicPrep,60)}
 function fdShut(){$('fdO').hidden=true;$('fdO').textContent='';FDO.v='';FDO.pic=null}
 $('fdO').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='x'){fdShut();if(running)leave();return}
  if(a==='go'||a==='pr'){if(performance.now()-(FDO.at||0)<400)return;fdShut();fdPlay(a==='pr');return}
@@ -8217,7 +8231,7 @@ function hud(){
   {const n=mine?UNL.length:0,k=n+ovK(),x=$('overU');if(x._k!==k){x._k=k;x.hidden=!n;$('over').classList.toggle('un',n>0);const m=DELV()||$('over').classList.contains('wk')?1:2,L=UNL.slice(-m);x.innerHTML=n?L.map(u=>{const q=unlI(u);return `<div style="--rc:${q.c}"><canvas></canvas><b>${esc(q.n)}</b><span>${esc(q.t)}</span></div>`}).join('')+(n>m?`<p>and ${n-m} more in Customize</p>`:''):'';if(n){const cs=x.querySelectorAll('canvas');L.forEach((u,i)=>{const [a,b]=u.split(':');if(a==='em')emPut(cs[i],b,cdTier(b));else if(a==='nb')bgPut(cs[i],b);else{const o=shO(a,b,1);pvSet(cs[i],scene({...o,cy:o.scene==='hat'?.55:.52}))}});snd('horn',.5);buzz(20)}cdWinPut(mine?cdWin():[])}}
   $('overS').textContent=!fin?'':((online?(isHost||QR?'Next match in ':(hostName==='?'?'The host':hostName)+' is the host. Next match in ')+Math.max(0,Math.ceil(G.ot))+'s. ':'')+awards()).trim();$('overS').hidden=!$('overS').textContent;
   {const w=fin&&wonNow(),b=$('overDp'),all=humans().length,n=w?deepN():0;b.hidden=!w;$('over').classList.toggle('dp',w);if(w){const gd=G.m==='zom'?'Keep playing':'Go deeper',t=all<2?gd:(pvWay===0?'Waiting':gd)+(n?' '+n+'/'+all:'');if(b.textContent!==t)b.textContent=t;b.setAttribute('aria-pressed',pvWay===0)}}
-  $('overClose').hidden=fin;$('overRe').hidden=!(fin&&isHost);{const t=PVE()||(BR()&&!online)?'Play again':'Rematch',b=$('overRe');if(b.textContent!==t)b.textContent=t}$('overLob').hidden=!(fin&&isHost&&online&&!QR);$('overChat').hidden=!online;$('overPl').hidden=!online;$('overPl').disabled=!crowd().length;
+  $('overClose').hidden=fin;$('overRe').hidden=!(fin&&isHost);{const t=PVE()||(BR()&&!online)?'Play again':'Rematch',b=$('overRe');if(b.textContent!==t)b.textContent=t}$('overLob').hidden=!(fin&&isHost&&online&&!QR);$('overChat').hidden=!online;$('overPl').hidden=!online;$('overPl').disabled=!crowd().length;panFit($('over'),[E._k,$('overU')._k,boardK.length,$('overS').hidden,$('overS').textContent.length>90,$('overE').hidden].join());
  }else $('over').hidden=true;
 }
 let boardK='';
@@ -9174,6 +9188,11 @@ function endCalc(won,old){
  if(!pinInfo()){const q=cosNear().find(x=>x[3].a>0);if(q)close.push([q[3].a/q[3].b*.97,nearTxt(q)])}
  {const v=lvInfo(),nx=lvRewards().find(r=>r[0]>v.L);if(!nx||nx[0]!==v.L+1||!close.length)close.push([v.into/v.need*.9,(v.need-v.into)+' XP from level '+(v.L+1)])}
  close.sort((a,b)=>b[0]-a[0]);END={mid:ovK(),rec,close:close[0]?close[0][1]:'',won}}
+// THE END SCREENS ALWAYS FIT (owner, 25 Dec, a win screen whose buttons were cut off): the panel is measured on the phone itself, with its real font, and while it is too high it gives up the least important thing first (classes ft1 to ft6, css); if that is not enough it is drawn a little smaller. Nothing here scrolls
+let FTK='';function panFit(el,k){const p=el.querySelector('.pan');if(!p)return;const key=k+'|'+innerWidth+'x'+innerHeight+'|'+(document.fonts?document.fonts.status:'')+'|'+p.scrollHeight;if(el._ft===key)return;const st=getComputedStyle(el),av=el.clientHeight-parseFloat(st.paddingTop)-parseFloat(st.paddingBottom);if(av<100)return;
+ p.style.zoom='';for(let i=1;i<7;i++)el.classList.remove('ft'+i);for(let i=1;i<7&&p.offsetHeight>av;i++)el.classList.add('ft'+i);
+ if(p.offsetHeight>av)for(let z=.97;z>.6;z-=.03){p.style.zoom=z;if(p.getBoundingClientRect().height<=av)break}
+ el._ft=k+'|'+innerWidth+'x'+innerHeight+'|'+(document.fonts?document.fonts.status:'')+'|'+p.scrollHeight}
 function endHtml(){
  const v=lvInfo(),up=v.L>MT.lv0,p0=up?0:Math.max(0,(MT.xp0-lvAt(v.L))/v.need*100),p1=Math.min(100,v.into/v.need*100),got=lvRewards().filter(r=>r[0]>MT.lv0&&r[0]<=v.L),nx=lvRewards().find(r=>r[0]>v.L),ex=endExtra();
  return `<div class="eg"><span><b>+${MT.xp}</b> XP</span><span class="c">${icoU('coin')}<b>+${MT.cr}</b> credits</span></div>
