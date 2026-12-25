@@ -4265,7 +4265,7 @@ function spawnNpc(alive){
  addNpc(type,x,y,0);return true;
 }
 function pveHost(dt){
- const pv=G.pv;if(!pv)return;const hs=humans(),alive=hs.filter(e=>e.al),zom=G.m==='zom';
+ const pv=G.pv;if(!pv)return;zClk+=dt;const hs=humans(),alive=hs.filter(e=>e.al),zom=G.m==='zom';
  for(const e of hs)if(pv.m[e.id]==null){pv.m[e.id]=zom?500:joinCoins(pv);pv.k[e.id]=pv.k[e.id]||0}
  if(alive.length)pv.go=1;if(FD()){fdHost(dt,pv,hs,alive);return}
  if(pv.go&&!alive.length){G.over={t:zom?'Overrun on wave '+pv.wv:fellTxt(pv),w:''};G.ot=zom?12:18;return}
@@ -4562,7 +4562,7 @@ function foeHop(e,dt,c,per,mv,k){const{d,ta,clear}=c;e.hT=(e.hT||0)-dt;if(e.hT<=
 const ZF={
  // Crawler: low and quick, weaves, bites and scuttles back
  C(e,dt,c){const{d,ta,clear}=c;if(e.bkT>0){e.bkT-=dt;foeDir(e,ta+PI+(e.sd||1)*.6,1.1,dt);return 1}if(clear&&d<42){e.nT=(e.nT||0)+dt;if(e.nT>.14){e.nT=0;e.bkT=.7;e.sd=-(e.sd||1)}}
-  if(clear&&d<240&&d>48){e.zz=(e.zz||0)+dt*6;foeDir(e,ta+Math.sin(e.zz)*.9,1.15,dt);return 1}return 0},
+  if(clear&&d<240&&d>48){e.zz=(e.zz||0)+dt*6;foeDir(e,ta+Math.sin(e.zz)*.6,1.1,dt);return 1}return 0},
  // Screamer: stops, screams, and every zombie that hears it runs until it is dead
  S(e,dt,c){const{d,ta,clear,see}=c;let n=0;
   if(e.s===9){e.sT-=dt;foeTurn(e,ta,dt);if(e.sT<=0){foeWind(e,4,.6);for(const o of npcs)if(o!==e&&!NT[o.npc].boss&&o.npc!=='S'&&Math.hypot(o.x-e.x,o.y-e.y)<420){o.rgT=7;o.rgB=e.id}}return 1}
@@ -4579,6 +4579,26 @@ const ZF={
   if(foeLunge(e,dt,c)){if(e.s===0)e.bkT=0;return 1}
   e.cd2-=dt;if(clear&&d<150&&d>50&&e.cd2<=0){foeWind(e,2,.7);return 1}return 0}
 };
+// ---- how zombies walk (Zombies and Four Doors). OWNER 25 Dec: "Zombies should come straight for you but if they get too close to other zombies they should spread out a bit, cluster up, rather than hide behind each other ... its weird when some seemingly go out of the way to come at you from an odd angle."
+// So: 1 straight at you whenever a body fits through. 2 else the truly shortest way (one field of distances per player, shared by all of them, diagonals count), cut short to the farthest point it can walk straight to. 3 only when another one is close in front it steps aside, so they come as a front, not as a queue. No angle of its own, no private detours
+let zClk=0;const Z8=[[1,0,10],[0,1,10],[-1,0,10],[0,-1,10],[1,1,14],[-1,1,14],[-1,-1,14],[1,-1,14]];
+function zField(t){const g=Math.floor(t.y/T)*MW+Math.floor(t.x/T),n=MW*MH;let F=t._zf;if(F&&F.g===g&&F.n===n&&F.m===mapKey&&zClk>=F.t&&zClk-F.t<.5)return F.d;
+ if(!F||F.n!==n)F=t._zf={n,d:new Int32Array(n)};F.g=g;F.m=mapKey;F.t=zClk;const d=F.d;d.fill(1e8);if(g<0||g>=n)return d;d[g]=0;const B=Array.from({length:15},()=>[]);B[0].push(g);let left=1;
+ for(let c=0;left>0;c++){const b=B[c%15];for(let h=0;h<b.length;h++){const i=b[h];left--;if(d[i]!==c)continue;const x=i%MW,y=i/MW|0;
+   for(const [dx,dy,w] of Z8){const j=(y+dy)*MW+x+dx;if(x+dx<0||x+dx>=MW||j<0||j>=n||d[j]<=c+w||!walkZ(grid[j]))continue;if(w>10){const p=grid[y*MW+x+dx],q=grid[(y+dy)*MW+x];if(!walkZ(p)||!walkZ(q)||p===7||q===7||grid[i]===7||grid[j]===7)continue}
+    d[j]=c+w;B[(c+w)%15].push(j);left++}}b.length=0}
+ return d}
+// where to walk now: null = straight at him, else [x, y, 1 if it is a window]
+const zPull=[12,8,5,3,2,1];
+function zWay(e,t,d,ta){if(d<620&&foeClr(e,ta,Math.max(0,d-12)))return null;const D=zField(t);let c=Math.floor(e.y/T)*MW+Math.floor(e.x/T);if(!(D[c]<1e8))return null;const L=[];
+ for(let k=0;k<13&&D[c]>0;k++){let b=-1,bd=D[c];const x=c%MW,y=c/MW|0;for(const [dx,dy,w] of Z8){const j=(y+dy)*MW+x+dx;if(j<0||j>=D.length||D[j]+w>D[c]||D[j]>=bd)continue;if(w>10){const p=grid[y*MW+x+dx],q=grid[(y+dy)*MW+x];if(!walkZ(p)||!walkZ(q)||p===7||q===7||grid[c]===7||grid[j]===7)continue}bd=D[j];b=j}if(b<0)break;c=b;L.push(c);if(grid[c]===7)break}
+ if(!L.length)return null;const P=i=>[(i%MW+.5)*T,((i/MW|0)+.5)*T];const w=grid[L[L.length-1]]===7?L.length-1:L.length;
+ if(w===0){return[...P(L[0]),1]}
+ for(const k of zPull)if(k<w){const p=P(L[k]),dx=p[0]-e.x,dy=p[1]-e.y;if(foeClr(e,Math.atan2(dy,dx),Math.hypot(dx,dy)))return p}
+ const p=P(L[0]);/* on the last tile before a window: line up with it first */if(w===1&&L.length>1&&Math.hypot(p[0]-e.x,p[1]-e.y)<14)return[...P(L[1]),1];return p}
+// one close in front, on the way: how far to turn aside (-1..1), toward the side it is already on
+function zAside(e,mx,my){let l=0;for(const o of npcs){if(o===e)continue;const dx=o.x-e.x,dy=o.y-e.y;if(dx>100||dx<-100||dy>100||dy<-100)continue;const f=dx*mx+dy*my;if(f<3)continue;const q=dy*mx-dx*my,d=Math.hypot(dx,dy),W=NT[o.npc].big?42:34;if(d>100||Math.abs(q)>W)continue;
+  l-=(Math.abs(q)<2?(+e.id.slice(1)&1?1:-1):Math.sign(q))*(1-d/108)*(1.15-Math.abs(q)/W)}return clamp(l*2.2,-1,1)}
 const FC={};
 function npcStep(e,dt){
  const nt=NT[e.npc],zom=G.m==='zom',pv=G.pv;
@@ -4595,7 +4615,7 @@ function npcStep(e,dt){
  if(dv&&e.s!==3&&e.s!==7&&e.s!==8&&npcSense(e,dt,nt)){e.s=0;return}
  e.repT=(e.repT||0)-dt;
  if(dv){if(e.repT<=0&&!br){e.repT=.45+Math.random()*.3;e.path=bfs(e.x,e.y,e.lx,e.ly,walkP)}}
- else if(e.repT<=0||!e.tg||!e.tg.al){e.repT=.45+Math.random()*.3;let bd=1e9,t=null;for(const o of ents.values())if(!o.npc&&o.al){const d=Math.hypot(o.x-e.x,o.y-e.y);if(d<bd){bd=d;t=o}}e.tg=t;e.path=t&&(zom||!br)?bfs(e.x,e.y,t.x,t.y,zom?walkZ:walkP,G.tut?0:npcN&&+e.id.slice(1)&3):null}
+ else if(e.repT<=0||!e.tg||!e.tg.al){e.repT=.45+Math.random()*.3;let bd=1e9,t=null;for(const o of ents.values())if(!o.npc&&o.al){const d=Math.hypot(o.x-e.x,o.y-e.y);if(d<bd){bd=d;t=o}}e.tg=t;e.path=t&&(zom&&G.tut||!zom&&!br)?bfs(e.x,e.y,t.x,t.y,zom?walkZ:walkP,G.tut?0:npcN&&+e.id.slice(1)&3):null}
  const t=e.tg;if(!t)return;
  const d=Math.hypot(t.x-e.x,t.y-e.y);if(hunt&&!nt.boss)chamStray(e,t,d,dt);const ta=Math.atan2(t.y-e.y,t.x-e.x);let mx=0,my=0,hold=false;
  const clear=d<(nt.ai||br?460:320)&&ray(e.x,e.y,ta,d,BZ)>=d-R;
@@ -4612,6 +4632,10 @@ function npcStep(e,dt){
  const tr=Math.min(1,dt*(nt.tr||8));
  if(!hold){
   if(clear&&d<90){if(d>R*(nt.big?2.4:2)+3){mx=Math.cos(ta);my=Math.sin(ta)}else e.a+=ad(ta,e.a)*tr}
+  else if(zom&&!G.tut){e.wyT=(e.wyT||0)-dt;if(e.wyT<=0||(e.wy&&!e.wy[2]&&Math.hypot(e.wy[0]-e.x,e.wy[1]-e.y)<14)){e.wyT=.12;e.wy=zWay(e,t,d,ta)}
+   const w=e.wy;if(!w){mx=Math.cos(ta);my=Math.sin(ta)}else{const dx=w[0]-e.x,dy=w[1]-e.y,dd=Math.hypot(dx,dy)||1,ti=Math.floor(w[1]/T)*MW+Math.floor(w[0]/T);
+    if(w[2]&&grid[ti]===7&&boardsAt(ti)>0&&dd<74){e.tear=(e.tear||0)+dt*(nt.boss?3:1);if(e.tear>=1.1){e.tear=0;const j=ZBR.indexOf(ti);if(j>=0)pv.b[j]=Math.max(0,pv.b[j]-1);const dc=Math.hypot(w[0]-cam.x,w[1]-cam.y);snd('hit',clamp(1-dc/600,0,1)*.6)}}
+    else if(dd<6)e.wyT=0;else{mx=dx/dd;my=dy/dd}}}
   else if(e.path&&e.path.length){const n=e.path[0],dx=n[0]-e.x,dy=n[1]-e.y,dd=Math.hypot(dx,dy),ti=Math.floor(n[1]/T)*MW+Math.floor(n[0]/T);
    if(zom&&grid[ti]===7&&boardsAt(ti)>0&&dd<(G.tut?52:74)){e.tear=(e.tear||0)+dt*(nt.boss?3:1);if(e.tear>=1.1){e.tear=0;const j=ZBR.indexOf(ti);if(j>=0)pv.b[j]=Math.max(0,pv.b[j]-1);const dc=Math.hypot(n[0]-cam.x,n[1]-cam.y);snd('hit',clamp(1-dc/600,0,1)*.6)}}
    else if(dd<12)e.path.shift();else{mx=dx/dd;my=dy/dd}}
@@ -4619,9 +4643,10 @@ function npcStep(e,dt){
  }
  if(nt.tr)e.a+=ad(ta,e.a)*tr;
  if(mx||my){if(!(nt.rng&&clear)&&!nt.tr)e.a+=ad(Math.atan2(my,mx),e.a)*tr;let sp=npcSpd(e,nt)*(hunt&&d>340?Math.max(1.8,190/nt.spd):1);
-  if(zom&&!G.tut){// no two walk alike: each has its own pace, walkers lurch, runners come in bursts, and near you they spread out instead of queueing. The last two of a wave hurry
+  if(zom&&!G.tut){// no two walk alike: each has its own pace, walkers lurch, runners come in bursts. The last two of a wave hurry
    if(!nt.boss){if(pv.q<=0&&npcs.length<3&&d>350)sp*=1.5;sp*=(.92+.2*e.gt)*(e.rgT>0?1.5:1);const q=performance.now()/1000*(e.npc==='r'?1.7:2.6)+e.gt*40;if(e.npc==='w')sp*=1+.4*Math.sin(q);else if(e.npc==='r')sp*=1+.25*Math.sin(q)}
-   if(clear&&d>70&&d<300&&e.npc!=='s'){const o=(e.gt-.5)*2*Math.min(.55,(d-70)/200),c=Math.cos(o),s=Math.sin(o),x=mx*c-my*s,y=mx*s+my*c;if(tileAt(e.x,e.y)!==7&&foeClr(e,Math.atan2(y,x),64)){mx=x;my=y}}}
+   const al=(e.wy&&e.wy[2])||tileAt(e.x,e.y)===7||nt.boss?0:zAside(e,mx,my);e.asd=(e.asd||0)+(al-(e.asd||0))*Math.min(1,dt*7);
+   if(Math.abs(e.asd)>.05){const o=e.asd*.85,c=Math.cos(o),s=Math.sin(o),x=mx*c-my*s,y=mx*s+my*c;if(foeClr(e,Math.atan2(y,x),34)){mx=x;my=y}}}
   e.x+=mx*sp*dt;e.y+=my*sp*dt;collide(e)}
 }
 function npcDie(e,by){
@@ -7103,7 +7128,9 @@ function brPath(x,y,gx,gy){const sx=x/T|0,sy=y/T|0,ex=gx/T|0,ey=gy/T|0,m=7,x0=Ma
 // walk to a spot: straight when the way is free for a body, else along the tiles. 1 = there
 function brZGo(e,x,y,sp,dt,stop){const dx=x-e.x,dy=y-e.y,d=Math.hypot(dx,dy);if(d<=stop)return 1;let a=Math.atan2(dy,dx);
  if(d<380&&foeClr(e,a,d))e.path=null;else{e.pT=(e.pT||0)-dt;const g=(y/T|0)*MW+(x/T|0);if(!e.path||e.pT<=0||(e.pG!==g&&e.pT<.6)){e.pT=1.1+(e.zi%5)*.13;e.pG=g;e.path=brPath(e.x,e.y,x,y)||[]}
-  while(e.path.length&&Math.hypot(e.path[0][0]-e.x,e.path[0][1]-e.y)<16)e.path.shift();if(e.path.length)a=Math.atan2(e.path[0][1]-e.y,e.path[0][0]-e.x)}
+  while(e.path.length&&Math.hypot(e.path[0][0]-e.x,e.path[0][1]-e.y)<16)e.path.shift();
+  if((e.puT=(e.puT||0)-dt)<=0){e.puT=.15;for(const k of zPull)if(k<e.path.length){const p=e.path[k],dx=p[0]-e.x,dy=p[1]-e.y;if(foeClr(e,Math.atan2(dy,dx),Math.hypot(dx,dy))){e.path.splice(0,k);break}}}/* straight to the farthest point it can reach, no stairs */
+  if(e.path.length)a=Math.atan2(e.path[0][1]-e.y,e.path[0][0]-e.x)}
  brZStep(e,a,sp,dt);const df=ad(a,e.a);e.a+=Math.sign(df)*Math.min(Math.abs(df),6*dt);return 0}
 function brZAI(e,dt){const L=G.ls,Z=BRZT[e.zk];e.snT=(e.snT||0)-dt;e.lsT=(e.lsT||0)-dt;e.hurtT=(e.hurtT||0)-dt;e.cd2=(e.cd2||0)-dt;
  if(Math.hypot(e.x-L.zx,e.y-L.zy)>L.zr){hurt(e,brDps()*3*dt,0,'zone',true);if(!e.al)return}
