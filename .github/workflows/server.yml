@@ -80,3 +80,10 @@ jobs:
             sleep 12
           done
           echo "::error::$URL/health does not answer as it should. A brand new workers.dev address can take a few minutes: run this again."; exit 1
+
+      - name: Two made-up players on the real service
+        if: steps.have.outputs.ok
+        working-directory: server
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: node tools/livecheck.mjs "$URL"

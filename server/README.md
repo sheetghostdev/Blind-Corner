@@ -11,7 +11,7 @@ No log-in: the phone makes a random secret key and sends it as `Authorization: B
 3. On GitHub, in the game's repository: **Settings > Secrets and variables > Actions > New repository secret**, twice: `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Never send either in a chat.
 4. **Actions > Online service > Run workflow**. When it is green, its summary shows the address of the service.
 
-Later, for notifications: a Firebase project, its service account file (JSON) as a third secret `FCM_SERVICE_ACCOUNT`, then run the workflow again. See DESIGN.md.
+Later, for notifications: a Firebase project, its service account file (JSON) as a third secret `FCM_SERVICE_ACCOUNT`, then run the workflow again. Step by step in PUSH.md, at the top of the repository.
 
 `server.yml` belongs in `.github/workflows/`, the rest in `server/`. It runs when something in `server/` changes on main.
 
@@ -38,6 +38,11 @@ UPDATE scores SET hid=0 WHERE p=PLAYER AND hid=2; INSERT INTO scores(b,p,s,k,t,h
 Hide a bad name (three reports from different players do it by themselves):
 ```sql
 UPDATE players SET nx=1 WHERE id=PLAYER; DELETE FROM snap;
+```
+
+Delete a player who asks for it without having the game any more (the privacy page says within 30 days). Put his friend code where it says CODE, and check first that the name fits: `SELECT n FROM players WHERE code='CODE'`
+```sql
+DELETE FROM scores WHERE p=(SELECT id FROM players WHERE code='CODE'); DELETE FROM rel WHERE a=(SELECT id FROM players WHERE code='CODE') OR b=(SELECT id FROM players WHERE code='CODE'); DELETE FROM invites WHERE t=(SELECT id FROM players WHERE code='CODE') OR f=(SELECT id FROM players WHERE code='CODE'); DELETE FROM tokens WHERE p=(SELECT id FROM players WHERE code='CODE'); DELETE FROM reports WHERE t=(SELECT id FROM players WHERE code='CODE') OR f=(SELECT id FROM players WHERE code='CODE'); DELETE FROM players WHERE code='CODE'; DELETE FROM snap;
 ```
 
 ## What it can and cannot do about cheating

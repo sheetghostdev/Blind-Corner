@@ -215,10 +215,11 @@ test('cost: rows read and written for each call, with 2,000 players on the board
   for (const s of W.DB.log.scans) SCANS.add(s);
 });
 test('the moderation lines in README.md work as they stand', async () => {
-  const md = fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8'), [LIST, OFF, HELD, REL, NAME] = [...md.matchAll(/```sql\n([\s\S]*?)```/g)].map(m => m[1]), W = world(), a = await W.player('A'), b = await W.player('B'), raw = W.DB.raw, put = (q, i) => q.replaceAll('PLAYER', String(i));
+  const md = fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8'), [LIST, OFF, HELD, REL, NAME, GONE] = [...md.matchAll(/```sql\n([\s\S]*?)```/g)].map(m => m[1]), W = world(), a = await W.player('A'), b = await W.player('B'), raw = W.DB.raw, put = (q, i) => q.replaceAll('PLAYER', String(i));
   await a.score(40, 100, { d: '2026-12-25' }); await b.score(30, 100); await a.score(1300, 1300); eq(raw.prepare(LIST).all().length, 2); eq(raw.prepare(HELD).all()[0].id, a.i);
   raw.exec(put(REL, a.i)); W.t += 61; let r = await b.api('/board', { d: DAY }); eq(r.l[0][4], 1300); r = await b.api('/board', { d: DAY, w: 1 }); eq(r.l[0][4], 1340);
   raw.exec(put(OFF, a.i)); W.t += 61; eq((await b.api('/board', { d: DAY })).n, 1); eq((await b.api('/board', { d: DAY, w: 1 })).n, 1); raw.exec(put(NAME, b.i)); W.t += 61; eq((await a.api('/board', { d: DAY })).l.find(l => l[1] === b.i)[2], 'Player');
+  await W.friends(a, b); raw.exec(GONE.replaceAll('CODE', b.c)); eq(W.has(b.i), 0); assert.ok(W.has(a.i) > 0);
 });
 test('no statement reads a whole table, except cleaning up and deleting', async () => {
   const src = ['app', 'board', 'friends'].map(f => fs.readFileSync(new URL(`../src/${f}.js`, import.meta.url), 'utf8')).join(''); assert.ok(!/prepare\(/.test(src), 'prepared in one place only');
