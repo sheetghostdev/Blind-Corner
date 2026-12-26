@@ -233,7 +233,7 @@ body.ny :is(#home,#modes){--card:#0f172a;--card2:#152039;--hi:#1e2c4b;--line:#30
 .shgr .card{grid-template-rows:minmax(0,1fr) auto auto;min-height:0;padding:6px 4px 3px;border-color:color-mix(in srgb,var(--rc) 55%,transparent);box-shadow:inset 0 3px 0 var(--rc)}
 .shgr .card[aria-pressed=true]{border-color:var(--sel);box-shadow:inset 0 3px 0 var(--rc),0 0 0 1px var(--sel) inset,0 0 14px rgba(255,106,77,.25)}
 .shgr .card canvas{height:100%;min-height:0}
-/* rarity at a glance: the colour glows up from under the thing, a bar for each step (rare 1, epic 2, legendary 3), and over a legendary a light passes */
+/* rarity at a glance: the color glows up from under the thing, a bar for each step (rare 1, epic 2, legendary 3), and over a legendary a light passes */
 .shgr .card:not(.r0) canvas,.shgr .card:not(.r0) .nbs{background:radial-gradient(75% 70% at 50% 100%,color-mix(in srgb,var(--rc) 34%,transparent),transparent),#0c1511}
 .shgr .card{position:relative}.shgr .card::after{content:'';position:absolute;right:7px;bottom:8px;height:9px;width:0;background:repeating-linear-gradient(90deg,var(--rc) 0 3px,transparent 3px 5px)}.shgr .card.r1::after{width:3px}.shgr .card.r2::after{width:8px}.shgr .card.r3::after{width:13px}
 .shc.r1 canvas,.shc.r2 canvas,.shc.r3 canvas{background:radial-gradient(80% 60% at 50% 105%,color-mix(in srgb,var(--rc) 34%,transparent),transparent),radial-gradient(80% 80% at 50% 45%,#25392f,#0b130f)}
@@ -545,7 +545,7 @@ body.ny :is(#home,#modes){--card:#0f172a;--card2:#152039;--hi:#1e2c4b;--line:#30
 #fireB{pointer-events:auto;position:absolute;right:calc(114px + var(--sar));bottom:calc(40px + var(--sab));width:72px;height:72px;border-radius:50%;font-weight:700;font-size:15px}
 #fireB[hidden],.inlob #fireB,.pc #fireB{display:none}
 #fireB.on{background:rgba(255,122,92,.5)!important}
-/* the HUD as one family: boxes are dark glass with one thin line and a 10 px corner, round buttons are the same glass with their own colour in the rim, the word and a glow from above (gold = do it, blue = look, white = guns) */
+/* the HUD as one family: boxes are dark glass with one thin line and a 10 px corner, round buttons are the same glass with their own color in the rim, the word and a glow from above (gold = do it, blue = look, white = guns) */
 .hb,#score,#ammo,#noise{background:linear-gradient(180deg,rgba(24,36,31,.84),rgba(10,16,13,.84));border:1px solid rgba(214,235,222,.18);border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 #noise{border-radius:10px}#noise.loud{background:var(--acc);border-color:#ffb29e}
 #swapB,#dashB,#pingB,#fireB{--bc:233,241,234;background:radial-gradient(circle at 50% 18%,rgba(var(--bc),.34),rgba(var(--bc),.1) 62%),rgba(9,15,12,.55);border:2.5px solid rgb(var(--bc));color:rgb(var(--bc));box-shadow:0 2px 8px rgba(0,0,0,.4)}
@@ -651,14 +651,14 @@ body.ny :is(#home,#modes){--card:#0f172a;--card2:#152039;--hi:#1e2c4b;--line:#30
 <div id="thR" class="thg" hidden aria-hidden="true"><i></i><b></b><em><span class="ms"></span></em></div>
 <div id="tipB" hidden role="status"><span></span><svg><use href="#i-check"/></svg></div>
 <button class="btn" id="tutSk" hidden>Skip</button>
-<div id="tutEnd" hidden role="dialog" aria-labelledby="teT"><div class="pan"><h2 id="teT">Intro done</h2><div id="teCr"><svg><use href="#i-coin"/></svg>+50 credits</div><p>Next: Zombies. Hold the house, and use cash from kills to buy guns and open doors.</p><button class="go" id="teGo">Play Zombies</button><button class="btn" id="teMd">All modes</button></div></div>
-<div id="cards" class="ovl" hidden role="dialog" aria-labelledby="cdT">
+<div id="tutEnd" hidden role="dialog" aria-labeledby="teT"><div class="pan"><h2 id="teT">Intro done</h2><div id="teCr"><svg><use href="#i-coin"/></svg>+50 credits</div><p>Next: Zombies. Hold the house, and use cash from kills to buy guns and open doors.</p><button class="go" id="teGo">Play Zombies</button><button class="btn" id="teMd">All modes</button></div></div>
+<div id="cards" class="ovl" hidden role="dialog" aria-labeledby="cdT">
  <div class="hdr"><h2 id="cdT">Choose a perk</h2><span class="hint" id="cdN"></span><span class="sp"></span><button class="btn" id="cdLater">Later</button></div>
  <div id="cdRow"></div>
  <div class="cdF"><button class="btn" id="cdGo" disabled>Tap a card to see it</button></div>
 </div>
 <style>
-/* Delve perk cards: framed like trading cards, a subtle colour per kind (attack gold, defence green, movement cyan, cursed purple) */
+/* Delve perk cards: framed like trading cards, a subtle color per kind (attack gold, defense green, movement cyan, cursed purple) */
 #cards{z-index:18;gap:4px;background:radial-gradient(90% 80% at 50% 45%,rgba(24,40,32,.5),rgba(0,0,0,0)),rgba(6,11,9,.975)}
 #cards .hdr .hint{font-size:12px;line-height:1.2;margin:0;flex:1 1 auto;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #cdT{flex:none}
@@ -715,7 +715,7 @@ body.ny :is(#home,#modes){--card:#0f172a;--card2:#152039;--hi:#1e2c4b;--line:#30
 .dvd .fe{flex:none;border-top:1px solid var(--line2);padding-top:5px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;font-size:12.5px;font-weight:700;color:var(--gold)}
 .dvd .fe .xpw{grid-column:1/-1}
 </style>
-<div id="dvs" class="ovl" hidden role="dialog" aria-labelledby="dvT">
+<div id="dvs" class="ovl" hidden role="dialog" aria-labeledby="dvT">
  <div class="hdr"><button class="bk" id="dvX" aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="dvT">Delve</h2><p class="hint" id="dvH"></p><button class="go" id="dvGo"></button></div>
  <div class="dvb"><div class="dvl"><div class="ctabs" id="dvTabs" role="tablist"></div><div class="dvg" id="dvG"></div></div><div class="dvd" id="dvD"></div></div>
 </div>
@@ -852,15 +852,15 @@ body.ny :is(#home,#modes){--card:#0f172a;--card2:#152039;--hi:#1e2c4b;--line:#30
 /* panFit (s7): what an end screen gives up when it is too high for the phone, least important first */
 #over.ft1 .wkc span,#over.ft1 #overU p{display:none}#over.ft2 #overU div>span:not(.nbs){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#over.ft3 .wkc canvas{aspect-ratio:auto;height:52px}#over.ft3 .wkc.two canvas{height:36px}#over.ft3 .eg b{font-size:20px}#over.ft4 .pin{display:none}#over.ft4 .pan{row-gap:4px;padding-top:7px;padding-bottom:7px}#over.ft5 #board div{min-height:22px;padding-top:0;padding-bottom:0;font-size:13px}#over.ft6 #overS{display:none}
 </style>
-<div id="lk" class="ovl" hidden role="dialog" aria-labelledby="lkT"><div class="hdr"><button class="bk" id="lkX" aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="lkT"></h2><span class="sp"></span><span class="hint">What the looks were given for</span></div><div id="lkB"></div></div>
+<div id="lk" class="ovl" hidden role="dialog" aria-labeledby="lkT"><div class="hdr"><button class="bk" id="lkX" aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="lkT"></h2><span class="sp"></span><span class="hint">What the looks were given for</span></div><div id="lkB"></div></div>
 <div id="ldr" class="ovl" hidden role="dialog" aria-label="Player kills"><div class="hdr"><button class="bk" id="ldX" aria-label="Back"><svg><use href="#i-back"/></svg></button><h2>Player kills</h2></div><div class="cbody"><div class="cpan" id="ldK"></div><div class="cpan" id="ldS"></div><div class="cpan" id="ldG"></div></div></div>
-<div id="mv" class="ovl" hidden role="dialog" aria-labelledby="mvT">
+<div id="mv" class="ovl" hidden role="dialog" aria-labeledby="mvT">
  <div class="hdr"><button class="bk" id="mvX" aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="mvT">Move your save</h2></div>
  <div class="mvb"><div class="cpan"><span class="l">Take it with you</span><span class="hint" id="mvMe"></span><span class="hint" id="mvFr" hidden>Your online friends do not move along. Add them again with their codes.</span><textarea id="mvOut" readonly aria-label="Your save code" placeholder="Your code shows here"></textarea><div class="row"><button class="btn pri" id="mvCopy">Copy my save</button></div></div>
  <div class="cpan"><span class="l">Bring it here</span><span class="hint">Paste the code from your other phone.</span><textarea id="mvIn" aria-label="Paste a save code" placeholder="BCS1:…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button class="btn" id="mvLoad">Load a save</button><button class="btn pri" id="mvAsk" hidden>Replace mine</button><button class="btn" id="mvNo" hidden>Keep mine</button><button class="btn" id="mvUndo" hidden>Undo</button></div></div></div>
  <p id="mvMsg" role="status"></p>
 </div>
-<div id="qm" class="ovl" hidden role="dialog" aria-labelledby="qmT"><div class="pan"><h2 id="qmT"></h2><p id="qmS" role="status"></p><div class="xpw"><div></div></div><p class="hint">Up to 4 players, strangers included. If nobody is there you start alone and others can join you.</p><div class="row"><button class="btn" id="qmX">Cancel</button><button class="btn" id="qmA">Play alone now</button></div></div></div>
+<div id="qm" class="ovl" hidden role="dialog" aria-labeledby="qmT"><div class="pan"><h2 id="qmT"></h2><p id="qmS" role="status"></p><div class="xpw"><div></div></div><p class="hint">Up to 4 players, strangers included. If nobody is there you start alone and others can join you.</p><div class="row"><button class="btn" id="qmX">Cancel</button><button class="btn" id="qmA">Play alone now</button></div></div></div>
 <style>/* online: leaderboard, friends, invites (s9) */
 .dlr{display:grid;gap:8px;min-height:0}.soc .dlr{grid-template-columns:minmax(0,1fr) 88px}.soc .hf{grid-template-columns:repeat(5,minmax(0,1fr))}
 #ldbB{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px}#ldbB span{color:var(--gold);font-weight:700;font-size:12.5px;line-height:1.1}#ldbB svg{width:28px;height:28px}
@@ -882,12 +882,12 @@ body.ny :is(#home,#modes){--card:#0f172a;--card2:#152039;--hi:#1e2c4b;--line:#30
 #rmTabs{flex:none}#rmTabs button{min-height:40px}.soc #rmList,#rmFr{max-height:calc(100dvh - 180px - var(--sat) - var(--sab));overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior-y:contain;scrollbar-width:thin}#room.fr #rmList,#room.fr #rmHint,#room.fr #rmTeam,#room.fr #rmDv{display:none}
 .fdlb{width:100%;min-height:40px;font-size:13px;text-transform:none;letter-spacing:.01em;border-color:#5e4c1c;color:var(--gold)}.fdlb span{overflow:hidden;text-overflow:ellipsis}
 </style>
-<div id="sld" class="ovl" hidden role="dialog" aria-labelledby="sldT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="sldT">Leaderboard</h2><span class="sp"></span><span class="hint" id="sldS" role="status"></span><div class="seg" id="ldSeg"><button data-f="0">Everyone</button><button data-f="1">Friends</button></div></div><div class="sldb"><div id="ldD" class="sscr"></div><div class="sldr"><div id="ldL" class="sscr"></div><div id="ldMe"></div></div></div></div>
-<div id="nmD" class="ovl" hidden role="dialog" aria-labelledby="nmT"><div class="nmp"><h2 id="nmT">What is your name?</h2><p>It shows on your player card, the leaderboard and in rooms. You can change it any time on the home screen or under Friends.</p><input id="nmI" maxlength="12" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Your name" aria-label="Your name"><div class="row"><button class="btn" id="nmX">Later</button><button class="btn pri" id="nmY">Save</button></div></div></div>
+<div id="sld" class="ovl" hidden role="dialog" aria-labeledby="sldT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="sldT">Leaderboard</h2><span class="sp"></span><span class="hint" id="sldS" role="status"></span><div class="seg" id="ldSeg"><button data-f="0">Everyone</button><button data-f="1">Friends</button></div></div><div class="sldb"><div id="ldD" class="sscr"></div><div class="sldr"><div id="ldL" class="sscr"></div><div id="ldMe"></div></div></div></div>
+<div id="nmD" class="ovl" hidden role="dialog" aria-labeledby="nmT"><div class="nmp"><h2 id="nmT">What is your name?</h2><p>It shows on your player card, the leaderboard and in rooms. You can change it any time on the home screen or under Friends.</p><input id="nmI" maxlength="12" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Your name" aria-label="Your name"><div class="row"><button class="btn" id="nmX">Later</button><button class="btn pri" id="nmY">Save</button></div></div></div>
 <style>#nmD{z-index:25;align-items:center;justify-content:flex-start;background:rgba(5,8,7,.82);padding-top:max(14px,var(--sat))}.nmp{width:min(430px,100%);display:grid;gap:10px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:18px;padding:16px 20px}.nmp h2{margin:0;font-size:20px;line-height:1.15}.nmp p{margin:0;font-size:14px;line-height:1.35;color:var(--mut)}.nmp input{min-height:48px;font-size:18px;font-weight:700}.nmp .row{display:flex;gap:8px}.nmp .row .btn{flex:1}#frNm{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border:1px solid var(--line2);border-radius:10px;background:#0f1813;color:var(--ink);font-weight:700;font-size:15px;text-align:left}#frNm b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#frNm svg{width:16px;height:16px;flex:none;color:var(--gold)}</style>
-<div id="sfr" class="ovl" hidden role="dialog" aria-labelledby="sfrT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="sfrT">Friends</h2><span class="sp"></span><span class="hint" id="frS" role="status"></span><button class="btn" id="frAll" hidden>Invite all online</button><button class="btn" id="frMore"></button></div><div class="sfrb"><div class="sfa"><button id="frNm" aria-label="Change your name"><b></b><svg class="ic"><use href="#i-edit"/></svg></button><span class="l">Your code</span><div class="row"><span id="frC"></span><button class="btn" id="frSh">Share</button></div><span class="l">Add a friend</span><div class="row"><input id="frI" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="A friend's code"><button class="btn pri" id="frA">Add</button></div><p id="frM" role="status"></p><div id="frR"></div></div><div id="frL" class="sscr"></div></div></div>
-<div id="spl" class="ovl" hidden role="dialog" aria-labelledby="spT"><div class="span"><div class="sph"><h2 id="spT"></h2><button class="bk" data-x aria-label="Close"><svg><use href="#i-back"/></svg></button></div><canvas class="pcv" id="spC"></canvas><p class="hint" id="spS"></p><div class="row" id="spB"></div></div></div>
-<div id="sye" class="ovl" hidden role="dialog" aria-labelledby="syT"><div class="span"><h2 id="syT">Leaderboard and friends</h2><p>You turned this off. Turn it on again?</p><p>This phone then sends your name, your card, your daily score and whether you are playing to our server.</p><p>Everybody can see your name, card and score. Your friends also see when you play.</p><p class="hint">You can delete it all again under Friends.</p><p id="syM" role="status"></p><div class="row"><button class="btn" id="syN" data-x>Not now</button><button class="btn pri" id="syY">Turn on</button></div></div></div>
+<div id="sfr" class="ovl" hidden role="dialog" aria-labeledby="sfrT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="sfrT">Friends</h2><span class="sp"></span><span class="hint" id="frS" role="status"></span><button class="btn" id="frAll" hidden>Invite all online</button><button class="btn" id="frMore"></button></div><div class="sfrb"><div class="sfa"><button id="frNm" aria-label="Change your name"><b></b><svg class="ic"><use href="#i-edit"/></svg></button><span class="l">Your code</span><div class="row"><span id="frC"></span><button class="btn" id="frSh">Share</button></div><span class="l">Add a friend</span><div class="row"><input id="frI" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="A friend's code"><button class="btn pri" id="frA">Add</button></div><p id="frM" role="status"></p><div id="frR"></div></div><div id="frL" class="sscr"></div></div></div>
+<div id="spl" class="ovl" hidden role="dialog" aria-labeledby="spT"><div class="span"><div class="sph"><h2 id="spT"></h2><button class="bk" data-x aria-label="Close"><svg><use href="#i-back"/></svg></button></div><canvas class="pcv" id="spC"></canvas><p class="hint" id="spS"></p><div class="row" id="spB"></div></div></div>
+<div id="sye" class="ovl" hidden role="dialog" aria-labeledby="syT"><div class="span"><h2 id="syT">Leaderboard and friends</h2><p>You turned this off. Turn it on again?</p><p>This phone then sends your name, your card, your daily score and whether you are playing to our server.</p><p>Everybody can see your name, card and score. Your friends also see when you play.</p><p class="hint">You can delete it all again under Friends.</p><p id="syM" role="status"></p><div class="row"><button class="btn" id="syN" data-x>Not now</button><button class="btn pri" id="syY">Turn on</button></div></div></div>
 <div id="sin" hidden role="status"><b id="sinT"></b><button class="btn" id="sinN">Not now</button><button class="btn pri" id="sinJ">Join</button></div>
 <div id="chatBox" hidden><div id="qChips"></div><div class="row"><input id="chatIn" maxlength="60" autocomplete="off" placeholder="Say something" aria-label="Chat message"><button class="go" id="chatSend">Send</button><button class="sb" id="chatX" aria-label="Close chat">✕</button></div></div>
 <div id="edit" class="ovl" hidden>
@@ -984,9 +984,9 @@ const LPERKS={
  ears:{nm:'Lookout',s:'Stand still: hear all, fire faster',d:'Stand still for half a second: you see the steps of every enemy moving within 8 tiles (4 if they run silently), fire 25% faster, and a gun that has to be aimed aims twice as fast',tell:'A white ring shows at your feet'},
  shock:{nm:'Shock shield',s:'Your shield bursts when it breaks',d:'When a full shield breaks it bursts: enemies within 4 tiles are slowed by 40% and see half as wide for 1.5s',tell:'Blue ring, sparks on your body'},
  regen:{nm:'Quick recovery',s:'Back off briefly, come back whole',d:'Your shield starts growing back after 1.5s out of trouble instead of 3.5s, and twice as fast',tell:'The blue bar over you fills'},
- roll:{nm:'On a roll',s:'A kill readies your ability',d:'Taking someone out makes your ability ready at once',tell:'You glow in the ability colour'},
+ roll:{nm:'On a roll',s:'A kill readies your ability',d:'Taking someone out makes your ability ready at once',tell:'You glow in the ability color'},
  medic:{nm:'Field medic',team:1,s:'Revive fast, heal between fights',d:'Revive in 1.2s with 60% health. After 4s without being hurt, you and teammates within 3 tiles heal 5 a second, up to 60% health',tell:'A green cross, and a green ring while it heals'},
- tough:{nm:'Heavy armour',s:'110 health, but slow and loud',d:'110 health instead of 100. You move 8% slower, and enemies hear your steps even when you walk',tell:'Thick plates on your body'}};
+ tough:{nm:'Heavy armor',s:'110 health, but slow and loud',d:'110 health instead of 100. You move 8% slower, and enemies hear your steps even when you walk',tell:'Thick plates on your body'}};
 // perks that are gone: what a saved one turns into (Deep pockets was about magazines: Big finish is the magazine perk now)
 const PKOLD={pack:'last'};
 const LPK=Object.keys(LPERKS);
@@ -1021,7 +1021,7 @@ const PWK=Object.keys(PW);
 const COLS=['#ffd166','#06d6a0','#4cc9f0','#f4a261','#c77dff','#f1f1ea','#ef476f','#90e0ef','#b5e48c','#ffafcc','#ff9f1c','#8d99ae'];
 const COLLV=[1,1,1,1,1,1,2,3,5,7,9,11];
 // ---------- cosmetics catalog. Row: [name, rarity 0-3 (Common, Rare, Epic, Legendary), way, value, set].
-// way: 'l' level (value = level, 0 = free), 'c' credits (value = price; only plain colours, plain banners and a few simple Rare things since 24 Dec), 'f' feat (value = key in CFEAT, never for sale). One way each.
+// way: 'l' level (value = level, 0 = free), 'c' credits (value = price; only plain colors, plain banners and a few simple Rare things since 24 Dec), 'f' feat (value = key in CFEAT, never for sale). One way each.
 // What a kind says about its owner: shots = players taken out, gun finishes = players taken out with that gun, kill effects = how, back items and skins = Zombies, Delve and the big map, the rest = every mode has some
 // Keys travel to other phones and sit in saves: never rename or reuse one; an older build shows none/plain for a key it does not know ----------
 const TRAILS={none:['None',0,'l',0],spark:['Sparks',0,'l',2],smoke:['Smoke',0,'l',4],neon:['Neon',0,'l',8],steps:['Footprints',0,'l',12],ember:['Embers',1,'f','zk100'],petal:['Petals',1,'c',450],leaf:['Leaves',1,'c',450],snow:['Snow',1,'c',450],bubble:['Bubbles',1,'f','rm10','sea'],star:['Star dust',2,'f','vw15','wizard'],pixel:['Pixels',2,'f','on40','robot'],volt:['Live wire',2,'f','bg5','cyber'],comet:['Stardust',2,'f','dy10'],bulbs:['String lights',2,'f','st14'],fire:['Fire steps',3,'f','z25']};
@@ -1056,8 +1056,8 @@ const CKK={};for(const c of CK){CKK[c.k]=c;Object.setPrototypeOf(c.T,null)}
 // Player kills are real people only (P.pk, below). ladder(prefix, steps, words, where the number is) makes a run of steps
 const CFEAT={
  // hol: can only be earned on the days of that holiday (HOLS, got); in the lists only on those days, or if you have it
- xm26:{t:'Play on Christmas Day 2026',n:1,c:'xm26',hol:'xmas'},xd26:{t:'Play the Christmas daily, 25 December 2026',n:1,c:'xd26',hol:'xmas'},
- ny26:{t:"Play at New Year's, 31 December 2026 to 3 January 2027",n:1,c:'ny26',hol:'ny'},nm26:{t:"Play a New Year's daily, 31 December 2026 to 3 January 2027",n:1,c:'nm26',hol:'ny'},
+ xm26:{t:'Play on Christmas Day 2026',n:1,c:'xm26',hol:'xmas'},xd26:{t:'Play the Christmas daily, December 25, 2026',n:1,c:'xd26',hol:'xmas'},
+ ny26:{t:"Play at New Year's, December 31, 2026 to January 3, 2027",n:1,c:'ny26',hol:'ny'},nm26:{t:"Play a New Year's daily, December 31, 2026 to January 3, 2027",n:1,c:'nm26',hol:'ny'},
  dw1:{t:'Win a Delve run',n:1,g:()=>P.run&&P.run.w},dnd:{t:'Win a Delve run without going down',n:1,c:'nd'},nd3:{t:'Win 3 Delve runs without going down',n:3,c:'nd'},
  z20:{t:'Reach wave 20 in Zombies',n:20,g:()=>P.best.zom},znd:{t:'Reach wave 15 in Zombies without going down',n:15,c:'zn'},
  zk1:{t:'Kill 1,000 zombies',n:1000,c:'zk'},zk2:{t:'Kill 2,000 zombies',n:2000,c:'zk'},zk3:{t:'Kill 3,000 zombies',n:3000,c:'zk'},zk:{t:'Kill 5,000 zombies',n:5000,c:'zk'},
@@ -1308,7 +1308,7 @@ const CDD={pk:[()=>P.pk.n,[10,50,250,1000],'1 player kill','# player kills'],gun
  dy:[()=>P.ct.sb,[3,7,14,30],'Played a Daily','Played the Daily # days in a row'],rv:[()=>P.ct.rv,[5,25,75,200],'Revived a teammate','Revived # teammates'],ch:[()=>P.ct.ch,[10,50,150,400],'Opened a chest','Opened # chests'],
  mt:[()=>P.ct.mt,[10,50,150,500],'Finished 1 match','Finished # matches'],t3:[()=>P.ct.t3,[3,10,30,100],'Top three of 16 once','Top three of 16, # times'],
  nd:[()=>P.ct.nd,[1,3,8,20],'Won a Delve run, never down','Won # Delve runs, never down'],zn:[()=>P.ct.zn,[8,15,20,25],'Wave 1 without going down','Wave # without going down'],sl:[()=>P.dv.c.sl,[30,100,300,800],'Killed a sleeping monster','Killed # sleeping monsters'],on:[()=>P.ct.on,[5,20,60,200],'Finished 1 match with others','Finished # matches with others']};
-// CDE emblems: [name, colour of the field, how: a level (0 = from the start) or a deed]
+// CDE emblems: [name, color of the field, how: a level (0 = from the start) or a deed]
 const CDE={helm:['Helmet','#3f6b54',0],aim:['Crosshair','#35506e',0],shell:['Cartridges','#5a4a3a',0],paw:['Paw','#4a4470',0],fox:['Fox','#2f5d57',5],owl:['Owl','#33406e',10],wolf:['Wolf','#7a3340',15],bull:['Bull','#a8622a',20],
  pk:['Player kills','#8e2433','pk'],gun:['Gun mastery','#34526b','gun'],bh:['From behind','#4b2f66','bh'],run:['Without dying','#3a2436','run'],mat:['Best match','#7a2b1c','mat'],q:['Quick kills','#2c3f86','q'],ls:['Last one standing','#3b6a86','ls'],wv:['Zombies wave','#3c3a5c','wv'],zk:['Zombies killed','#5a2a3a','zk'],ez:['Zombies escapes','#243a55','ez'],
  dw:['Delve wins','#4a3423','dw'],df:['Delve floors','#1f3340','df'],nh:['Rooms without a hit','#3d2f6e','nh'],bw:['Battle royale','#6b1f4a','bw'],gw:['Survival games','#2f5a34','gw'],sw:['Squad Showdown','#3a4048','sw'],fw:['Free for all','#2d4c8a','fw'],fd:['Four Doors','#20262e','fd'],
@@ -1415,7 +1415,7 @@ function dayNum(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+
 // HOLIDAYS (owner, 25 Dec: "Let's also do holiday specials"): the phone's own date decides. The home screen, the daily and the monsters dress up from..to (month and day, every year; it may go over the new year: 12-31 to 01-03).
 // got = the days (first, last, with their year) on which its own looks can be earned: play = the counter for playing 15 seconds, dd = the one for a scored daily begun on such a day. tw = days on which the daily has a twist of its own. soon = from this day on the top bar names the start
 const HOLS=[{k:'xmas',nm:'Christmas',from:'12-24',to:'12-26',got:['2026-12-25','2026-12-25'],play:'xm26',dd:'xd26',tw:{'12-25':'gifts'}},
- {k:'ny',nm:"New Year's",from:'12-31',to:'01-03',got:['2026-12-31','2027-01-03'],play:'ny26',dd:'nm26',tw:{'12-31':'count','01-01':'count'},soon:['12-27',"New Year's special starts 31 December","New Year's: from 31 December"]}];
+ {k:'ny',nm:"New Year's",from:'12-31',to:'01-03',got:['2026-12-31','2027-01-03'],play:'ny26',dd:'nm26',tw:{'12-31':'count','01-01':'count'},soon:['12-27',"New Year's special starts December 31","New Year's: from December 31"]}];
 let HOLT='';/* tests set this to a key */
 const holOf=k=>HOLS.find(q=>q.k===k),holAt=d=>{const m=d.slice(5),h=HOLS.find(q=>q.from<=q.to?m>=q.from&&m<=q.to:m>=q.from||m<=q.to);return h?h.k:''};// the holiday of a day (YYYY-MM-DD), or ''
 function hol(d){return HOLT?HOLT==='-'?'':HOLT:holAt(d||dayStr())}
@@ -1886,7 +1886,7 @@ function killFx(x,y,c,kind){
 
 // ---------- perk rules (numbers: PKN, texts: LPERKS, both in s1) ----------
 function pkReset(e){e.qdT=e.fmT=e.dzT=e.mkT=e.ambW=e.rlT=e.hgT=0;e.mkBy='';e.mkS='';e.qT=9;e.skA=0;e.how='';e.pkK=null}
-// walking speed: Soft steps, Heavy armour, and how much firing slows you (base: people .62, bots .6)
+// walking speed: Soft steps, Heavy armor, and how much firing slows you (base: people .62, bots .6)
 const pkSpd=(e,fi,base)=>(e.perk==='quiet'?PKN.ltS:e.perk==='tough'?PKN.hvS:1)*(fi?(e.perk==='steady'?PKN.rgF:base):1);
 const pkStill=e=>e.perk==='ears'&&e.stillT>=PKN.loS;
 // time between shots. All of these together never go under half
@@ -2643,7 +2643,7 @@ function specTop(){if(!sqWatch())return;const e=spec,w=Math.min(250,SW*.36),x0=S
 const HIGH=()=>S.gfx!==0;
 const hx2=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 const mixC=(h,k)=>{const n=parseInt(h.slice(1),16),f=v=>clamp(Math.round(k<0?v*(1+k):v+(255-v)*k),0,255);return '#'+[n>>16&255,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
-// fl floor, wl wall, fog rgb, amb air, lc lamp colour, l2 second lamp colour, ld lamp density, lk lamp kind
+// fl floor, wl wall, fog rgb, amb air, lc lamp color, l2 second lamp color, ld lamp density, lk lamp kind
 const LOOKS={// the first ten are the versus arenas: floors AFL, wall tops AWT, wc = side, top, lit edge; sk = what lies along the walls, fd = flat things on the floor, wp = things on the walls
  Moss:{fl:'ruin',wl:'ruin',fog:[5,12,9],amb:'fly',lc:'#ffc46b',ld:.55,lk:'lantern',sk:'moss',fd:'leaves',wp:['fern','stump','fern'],wc:['#46544a','#66776a','#a9bba2'],wt:'#23625f',sh:1.12},
  Sky:{fl:'marble',wl:'panel',fog:[8,14,24],amb:'wisp',lc:'#ffe2a8',ld:.6,lk:'tube',sk:'trim',wp:['palm','dish','palm'],wc:['#5f7190','#8fa2bd','#e4edf8'],sh:1.05},
@@ -2736,7 +2736,7 @@ function fairMat(x,y){const a=ZAREA[y*MW+x];if(a<250)return FMAT1[a]||null;
  let hd=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=MW||Y>=MH)continue;const k=ZAREA[Y*MW+X];if(k<250&&FAW[k]){if(FAW[k]==='hedge')hd=1;else return FWM[FAW[k]]}}if(hd)return FWM.hedge;
  if(x>=15&&x<=42&&y>=14&&y<=25)return FWM[(x<29)===(y<20)?'tentT':'tentY'];
  return x<=3||y<=3||x>=MW-4||y>=MH-4?FWM.fence:FWM.hedge}
-// lamps of the Fairground: strings of coloured bulbs along the walks, each attraction in its own colour
+// lamps of the Fairground: strings of colored bulbs along the walks, each attraction in its own color
 function fairLamps(h){const out=[],L=(x,y,c,a)=>out.push({x:x*T,y:y*T,k:'ceil',c,pc:c,a,ph:h(x|0,y|0)*9,dx:0,dy:0}),W=['#ffc46a','#ff8fb0','#7fe0d2','#ffe2a0'];
  [16,22,28].forEach((y,i)=>{L(13.5,y,W[i%4],1);L(44.5,y,W[(i+2)%4],4)});[19,26,32,39].forEach((x,i)=>{L(x,12.5,W[(i+1)%4],2);L(x,27.5,W[(i+3)%4],3)});
  L(25,17,'#ffd98a',5);L(33,23,'#ffd98a',5);L(7.5,20,'#ffcf8a',0);L(8,6,'#ffd9a0',6);L(13,8.5,'#ff9f7a',6);L(22,7,'#c79bff',7);L(29,7,'#7fd8ff',7);L(36,7,'#ff8fd0',7);L(47,7,'#cfe6ff',8);L(50.5,14,'#9fe89a',9);L(50.5,25,'#9fe89a',9);L(21,33,'#ffcf7a',10);L(29,33,'#ffe2a0',10);L(37,33,'#ffcf7a',10);L(48.5,33,'#d8e6f0',11);return out}
@@ -2838,7 +2838,7 @@ function aSlabs(g,x,y,base,o){const bx=x>>1,by=y>>1,h=h4(bx*2,by*2,3),X=x*T,Y=y*
   if(o.miss&&c<o.miss)return;g.fillStyle=mixC(base,(c-.5)*(o.v||.16));rrp(g,a,b,w,v,o.r||3);g.fill();
   g.fillStyle=aWh(o.hi||.09);g.fillRect(a+2,b,w-4,1.8);g.fillRect(a,b+2,1.8,v-4);g.fillStyle=aBk(.2);g.fillRect(a+2,b+v-2,w-4,2);g.fillRect(a+w-2,b+2,2,v-4);
   if(o.crack&&hr(bx*91+by*17+i)<o.crack){const px=a+w*(.2+c*.5);g.strokeStyle=aBk(.34);g.lineWidth=1.6;g.lineJoin='round';g.beginPath();g.moveTo(px,b);g.lineTo(px+7-c*9,b+v*.3);g.lineTo(px-3+c*12,b+v*.62);g.lineTo(px+9*c,b+v);g.stroke()}});g.restore()}
-// floors: (canvas, tile, base colour, tile random)
+// floors: (canvas, tile, base color, tile random)
 const AFL={
  ruin(g,x,y,c,r){aSlabs(g,x,y,c,{gap:'#243323',v:.2,crack:.16,r:4});const X=x*T,Y=y*T;// grass comes up in the joints
   if(h4(x,y,8)<.42)for(let q=0;q<4;q++){const v=r()<.5,px=X+(v?(r()<.5?1:T-1):r()*T),py=Y+(v?r()*T:(r()<.5?1:T-1));aTuft(g,px,py,3+r()*3,['#3c6b34','#4f8440','#2f5a30'][r()*3|0])}},
@@ -2885,7 +2885,7 @@ const ASK={
  soot(g,r){g.fillStyle='rgba(12,5,4,.4)';g.beginPath();g.moveTo(0,0);for(let q=0;q<=4;q++)g.lineTo(q*T/4,6+r()*8);g.lineTo(T,0);g.fill();if(r()<.35)for(let q=0;q<3;q++){g.fillStyle=q?'#2a201d':'#c2410c';g.beginPath();g.arc(8+r()*34,4+r()*5,2+r()*1.6,0,2*PI);g.fill()}},
  skirt(g,r){g.fillStyle='#3a2616';g.fillRect(0,0,T,4.4);g.fillStyle='rgba(255,220,170,.16)';g.fillRect(0,3,T,1.4)},
  trim(g,r){g.fillStyle='#c9a254';g.fillRect(0,7,T,2);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(0,5.2,T,1.4)}};
-// tops of the walls (inside the lit edge): (canvas, tile, cap colour, random, wall north/south/west/east)
+// tops of the walls (inside the lit edge): (canvas, tile, cap color, random, wall north/south/west/east)
 const AWT={
  ruin(g,X,Y,c,r,x,y){const m=16+r()*18,v=r()<.5;g.fillStyle=mixC(c,(r()-.5)*.22);v?g.fillRect(X,Y,m,T):g.fillRect(X,Y,T,m);g.fillStyle=mixC(c,(r()-.5)*.22);v?g.fillRect(X+m,Y,T-m,T*.55):g.fillRect(X,Y+m,T*.55,T-m);
   g.strokeStyle=aBk(.42);g.lineWidth=2;g.beginPath();if(v){g.moveTo(X+m,Y);g.lineTo(X+m+2,Y+T);g.moveTo(X+m,Y+T*.55);g.lineTo(X+T,Y+T*.52)}else{g.moveTo(X,Y+m);g.lineTo(X+T,Y+m+2);g.moveTo(X+T*.55,Y+m);g.lineTo(X+T*.52,Y+T)}g.stroke();
@@ -2960,7 +2960,7 @@ function arWater(g,x,y,lk,A){const X=x*T,Y=y*T,c=lk.wt||'#1f5f70',w=(a,b)=>{cons
  g.lineWidth=2;for(let q=0;q<4;q++){const f=k=>Y+q*14+4+Math.sin((X+k)*.063+q*1.9+y*2.3)*5+Math.sin((X+k)*.021+y)*4;g.strokeStyle=q&1?'rgba(210,250,255,.17)':'rgba(4,20,34,.16)';g.beginPath();g.moveTo(X,f(0));for(let k=10;k<=T;k+=10)g.lineTo(X+k,f(k));g.stroke()}
  g.restore();for(let d=0;d<4;d++){const dx=[0,1,0,-1][d],dy=[-1,0,1,0][d];if(w(dx,dy))continue;g.save();g.translate(X+T/2,Y+T/2);g.rotate(d*PI/2);g.translate(-T/2,-T/2);const k=d===0||d===3;g.fillStyle=k?'rgba(2,10,18,.42)':'rgba(2,10,18,.16)';g.fillRect(0,0,T,k?13:7);g.fillStyle=lk.wb||'#3a4a4a';g.fillRect(0,0,T,5);g.fillStyle='rgba(255,255,255,.16)';g.fillRect(0,k?0:3.4,T,1.6);g.fillStyle='rgba(215,250,255,.42)';g.fillRect(0,k?13:7,T,1.5);g.restore()}
  if(lk.pad&&h4(x,y,15)<.22){const r=mul(x*77+y*991);for(let q=0;q<2;q++){const px=X+13+r()*24,py=Y+13+r()*24,s=5.5+r()*3,a=r()*6;g.fillStyle='rgba(2,14,14,.35)';g.beginPath();g.ellipse(px+2,py+2.5,s,s,0,0,2*PI);g.fill();g.fillStyle=q?'#4f8a44':'#3d7440';g.beginPath();g.moveTo(px,py);g.arc(px,py,s,a,a+5.6);g.fill();if(!q&&r()<.5){aO(g,px,py,2.8,'#ffc6dc');aO(g,px,py,1.2,'#ffd166')}}}}
-// glass blocks: a frame, a tint and long reflections that run across neighbouring tiles
+// glass blocks: a frame, a tint and long reflections that run across neighboring tiles
 function arGlass(g,x,y){const G2=(a,b)=>grid[(y+b)*MW+x+a]===3,X=x*T,Y=y*T,n=G2(0,-1),s=G2(0,1),w=G2(-1,0),e=G2(1,0),p=lookNow().lk==='neon';g.fillStyle=p?'rgba(96,84,190,.5)':'rgba(108,158,178,.42)';g.fillRect(X,Y,T,T);
  g.save();g.beginPath();g.rect(X,Y,T,T);g.clip();for(let k=-1;k<3;k++){const o=k*70-((X+Y)%70+70)%70;g.fillStyle='rgba(230,248,255,.13)';g.beginPath();g.moveTo(X+o+T,Y);g.lineTo(X+o+T+20,Y);g.lineTo(X+o+20,Y+T);g.lineTo(X+o,Y+T);g.fill();g.fillStyle='rgba(230,248,255,.22)';g.beginPath();g.moveTo(X+o+T+26,Y);g.lineTo(X+o+T+30,Y);g.lineTo(X+o+30,Y+T);g.lineTo(X+o+26,Y+T);g.fill()}g.restore();
  const f=(c,a,b)=>{g.fillStyle=c;if(!n)g.fillRect(X+(w?0:a),Y+a,T-(w?0:a)-(e?0:a),b);if(!s)g.fillRect(X+(w?0:a),Y+T-a-b,T-(w?0:a)-(e?0:a),b);if(!w)g.fillRect(X+a,Y+(n?0:a),b,T-(n?0:a)-(s?0:a));if(!e)g.fillRect(X+T-a-b,Y+(n?0:a),b,T-(n?0:a)-(s?0:a))};
@@ -2968,7 +2968,7 @@ function arGlass(g,x,y){const G2=(a,b)=>grid[(y+b)*MW+x+a]===3,X=x*T,Y=y*T,n=G2(
 // the walls: a long soft shadow, sides with a bevel that catches the light from the top left, a lit lip, the top in its own material, things standing on it
 const AINS=8;
 function arWalls(g,X0,Y0,X1,Y1,lk,th){const G2=(x,y)=>x<0||y<0||x>=MW||y>=MH?1:grid[y*MW+x],W1=(x,y)=>G2(x,y)===1,I=AINS;
- for(const [o,a] of [[15,.13],[10,.16],[5,.2]]){g.fillStyle=`rgba(4,5,12,${a})`;g.beginPath();for(let y=Y0-1;y<=Y1;y++)for(let x=X0-1;x<=X1;x++)if(x>=0&&y>=0&&W1(x,y))g.rect(x*T+o,y*T+o,T,T);g.fill()}// one path: shadows of neighbours do not add up
+ for(const [o,a] of [[15,.13],[10,.16],[5,.2]]){g.fillStyle=`rgba(4,5,12,${a})`;g.beginPath();for(let y=Y0-1;y<=Y1;y++)for(let x=X0-1;x<=X1;x++)if(x>=0&&y>=0&&W1(x,y))g.rect(x*T+o,y*T+o,T,T);g.fill()}// one path: shadows of neighbors do not add up
  g.fillStyle='rgba(4,5,12,.34)';g.beginPath();for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const t=G2(x,y);if(t===6||t===10||t===3)g.rect(x*T+5,y*T+6,T,T)}g.fill();
  const c0=lk.wc[0],c1=lk.wc[1],c2=lk.wc[2],BVC=[mixC(c0,.2),mixC(c0,-.42),mixC(c0,-.24),mixC(c0,.07)];// north, south, east, west faces
  for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){if(!W1(x,y))continue;const n=W1(x,y-1),s=W1(x,y+1),w=W1(x-1,y),e=W1(x+1,y),X=x*T,Y=y*T,R1=X+T,B1=Y+T,cx=X+(w?0:I),cy=Y+(n?0:I),cr=R1-(e?0:I),cb=B1-(s?0:I),r=mul(x*7919+y*104729);
@@ -3005,14 +3005,14 @@ function paintMap(g,X0,Y0,X1,Y1){
 }
 
 // ---------- light painted into the map (once per map; costs nothing per frame, so Low graphics has it too) ----------
-// The whole place is shaded a little toward its own night colour, then every lamp throws a pool of its colour on the floor and the walls it can see
+// The whole place is shaded a little toward its own night color, then every lamp throws a pool of its color on the floor and the walls it can see
 // (walls and pillars cast shadows; doors and windows always count as shut, so the picture never depends on what has been opened). Zombies: moonlight falls in at the windows.
 let LMK='',LML=[],LDOOR=[];
 function lampsOf(){if(LMK===mapKey)return LML;LMK=mapKey;const lk=lookNow();LML=mkLamps(lk).map(l=>l.k==='ceil'?(l.pc?{x:l.x,y:l.y,r:230,c:l.pc,a:.2}:{x:l.x,y:l.y,r:l.a===1?260:205,c:l.a===1?'#ffd9a0':'#ffb060',a:l.a===1?.12:.3}):l.k==='lava'?{x:l.x,y:l.y,r:150,c:l.c,a:.16}:l.k==='puck'?{x:l.x,y:l.y,r:175,c:l.c,a:.3,tx:-1}:{tx:l.tx,ty:l.ty,x:l.x+l.dx*7,y:l.y+l.dy*7,r:l.k==='lantern'||l.k==='tube'?245:l.k==='shroom'||l.k==='neon'?170:l.k==='crystal'?190:215,c:l.c,a:l.k==='torch'||l.k==='brazier'||l.k==='lantern'||l.k==='tube'?.3:.25});
  LDOOR=[];for(let i=0;i<grid.length;i++)if(grid[i]===8)LDOOR.push(i);
  if(ZAREA)for(const i of ZBR){const x=i%MW,y=i/MW|0;for(const [dx,dy] of DIRS){const j=(y+dy)*MW+x+dx;if(ZAREA[j]<250&&!ZART[ZMI].out.includes(ZAREA[j])&&grid[j]===0){LML.push({x:(x+.5+dx*.62)*T,y:(y+.5+dy*.62)*T,r:150,c:'#86a8ff',a:.2,w:[dx,dy]});break}}}
  return LML}
-// sh on a look = a lighter shade (Delve floor 3, Ember and Crypt, 15%: monsters were hard to make out there) A look can also carry a ready colour (sh as a string: the big outdoor map)
+// sh on a look = a lighter shade (Delve floor 3, Ember and Crypt, 15%: monsters were hard to make out there) A look can also carry a ready color (sh as a string: the big outdoor map)
 function shadeOf(lk){if(typeof lk.sh==='string')return lk.sh;if(lk===ZLOOK)return '#a2adc9';const f=lk.fog,m=Math.max(f[0],f[1],f[2],1),k=lk.sh||1;return `rgb(${Math.min(255,(170+44*f[0]/m)*k)|0},${Math.min(255,(170+44*f[1]/m)*k)|0},${Math.min(255,(176+44*f[2]/m)*k)|0})`}
 function paintLight(g,X0,Y0,X1,Y1){const lk=lookNow(),L=lampsOf(),x0=X0*T,y0=Y0*T,x1=(X1+1)*T,y1=(Y1+1)*T;
  g.save();g.globalCompositeOperation='multiply';g.fillStyle=shadeOf(lk);g.fillRect(x0,y0,x1-x0,y1-y0);g.globalCompositeOperation='lighter';
@@ -3023,7 +3023,7 @@ function paintLight(g,X0,Y0,X1,Y1){const lk=lookNow(),L=lampsOf(),x0=X0*T,y0=Y0*
  for(let i=0;i<sv.length;i+=2)grid[sv[i]]=sv[i+1];g.restore()}
 // ---------- end of the painted light ----------
 // ---------- light, glow and air (per frame; High only) ----------
-// LT: lights this frame [x,y,r,colour,k]: they lift the fog and tint the floor. GLU/GLO: glows drawn added (bloom) under / over the fog.
+// LT: lights this frame [x,y,r,color,k]: they lift the fog and tint the floor. GLU/GLO: glows drawn added (bloom) under / over the fog.
 const LT=[],GLU=[],GLO=[],AMB=[],SHL=[],SMK=[];let LKN=null,LKK='',LAMPS=[];
 const lite=(x,y,r,c,k)=>{if(LT.length<40)LT.push([x,y,r,c,k])},glu=(x,y,r,c,a)=>{if(GLU.length<90)GLU.push([x,y,r,c,a])},glo=(x,y,r,c,a)=>{if(GLO.length<40)GLO.push([x,y,r,c,a])};
 const SPR=new Map();
@@ -3141,7 +3141,7 @@ function boomFx(f){if(f._s)return;f._s=1;const rr=f.r||1;if(SMK.length<26)for(le
  markAdd('k',f.x,f.y,Math.random()*6.28,rr*1.05,rr*1.05,16);blastGore(f.x,f.y,85*rr);for(let k=0;k<7;k++)bit(f.x,f.y,Math.random()*6.28,(160+Math.random()*260)*rr,'k',3,k%2?'#3a332c':'#6a5a48')}
 
 // ---------- what a death leaves behind (drawing only; every phone for itself, nothing is sent) ----------
-// A kind is made of blood (zombies, people, beasts), goo of its own dark colour (slimes, spitters, bugs), rubble (stone) or scrap and oil (machines).
+// A kind is made of blood (zombies, people, beasts), goo of its own dark color (slimes, spitters, bugs), rubble (stone) or scrap and oil (machines).
 // Marks on the floor are drawn each frame from a few cached pictures, soak in (grow dimmer over 3s) and are gone after 11 to 15s: MKMAX at once (7 on Low), at most 3 in one spot, never painted into the map. Bodies: NCMAX. Bits: 56.
 const GKC={b:['#421412','#230909','#7c211d'],r:['#6f6a64','#35312d','#a59e94'],s:['#14171d','#07080b','#8a929c'],k:['#120e0b','#000000','#4a4038']},GK={p:'#2b3d1f',q:'#2b3d1f',s:'#38204a',f:'#4a2c12',u:'#44183a',Q:'#44183a',v:'#1e1834',a:'r',O:'r',B:'s'};
 const goreOf=k=>GK[k]||'b',goreC=g=>GKC[g]||(GKC[g]=[g,mixC(g,-.5),mixC(g,.28)]),goreCol=k=>goreC(goreOf(k))[2];
@@ -3150,7 +3150,7 @@ for(let i=0;i<56;i++)GB.push({on:0,x:0,y:0,vx:0,vy:0,t:0,m:1,c:'#000',o:'#000',s
 // the pictures: v = one of four shapes. Drawn pointing along +x (the way the body was thrown), the hit is at 0,0
 function markS(g,v){return sprite('mk'+g+v,MKS*MKQ,(g==='k'?MKS:MKH)*MKQ,c=>{const r=mul(v*7919+g.charCodeAt(g.length-1)*131+g.length),col=goreC(g);c.scale(MKQ,MKQ);c.translate(MKS*.3,(g==='k'?MKS:MKH)/2);c.lineJoin='round';
  const blob=(x,y,rad,sx,n)=>{const p=[];for(let j=0;j<n;j++){const a=j/n*2*PI,q=rad*(.72+r()*.5);p.push(x+Math.cos(a)*q*sx,y+Math.sin(a)*q)}c.beginPath();c.moveTo((p[0]+p[2*n-2])/2,(p[1]+p[2*n-1])/2);for(let j=0;j<n;j++){const k=(j+1)%n;c.quadraticCurveTo(p[j*2],p[j*2+1],(p[j*2]+p[k*2])/2,(p[j*2+1]+p[k*2+1])/2)}c.closePath()};
- if(g==='k'){// scorch: a burnt star, darker in the middle, a few flecks of ash
+ if(g==='k'){// scorch: a burned star, darker in the middle, a few flecks of ash
   c.translate(MKS*.2,0);const st=(r0,r1,n)=>{c.beginPath();for(let j=0;j<n*2;j++){const a=j/(n*2)*2*PI,q=(j%2?r0:r1)*(.8+r()*.4);c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}c.closePath()};
   c.fillStyle='rgba(14,10,8,.4)';st(20,33,8);c.fill();c.fillStyle='rgba(8,6,5,.5)';st(13,23,7);c.fill();c.fillStyle='rgba(4,3,3,.55)';blob(0,0,11,1,9);c.fill();c.fillStyle='rgba(120,104,90,.5)';for(let j=0;j<7;j++){const a=r()*6.28,d=8+r()*26;c.beginPath();c.arc(Math.cos(a)*d,Math.sin(a)*d,.8+r()*1.2,0,2*PI);c.fill()}return}
  if(g==='r'){// rubble: dust and broken stone
@@ -3168,7 +3168,7 @@ function markAdd(g,x,y,a,sx,sy,life){if(!wallCv)return;let near=0,old=null;for(c
  if(near>=3&&old){old.life=Math.min(old.life,old.t+1.2);old.fd=1.2}
  MARKS.push({g,v:Math.random()*4|0,x,y,a,sx,sy:sy||sx,t:0,life:life||12,fd:3.5});
  for(let i=0,n=MARKS.length-(HIGH()?MKMAX:7);i<MARKS.length&&n>0;i++){const m=MARKS[i];if(m.fd>1.3){m.life=Math.min(m.life,m.t+1.2);m.fd=1.2}n--}if(MARKS.length>MKMAX+10)MARKS.shift()}
-// a death in a versus match (killFx passes the colour, not used: people bleed)
+// a death in a versus match (killFx passes the color, not used: people bleed)
 function deathMark(x,y){if(!wallCv)return;const rc=LHIT&&performance.now()-LHIT.t<500&&Math.hypot(LHIT.x-x,LHIT.y-y)<60,h=rc?LHIT.a:Math.random()*6.28,gk=rc?GKILL[LHIT.w]|0:0,th=rc?(GFEEL[LHIT.w]||GFEEL0)[5]:0;
  if(gk===2){markAdd('k',x+Math.cos(h)*6,y+Math.sin(h)*6,h,.8,.8,14);for(let k=0;k<5;k++)bit(x,y,h+(Math.random()-.5)*2.4,60+Math.random()*120,'k',3,k%2?'#3a332c':'#ff9a3a');return}
  markAdd('b',x+Math.cos(h)*8,y+Math.sin(h)*8,h,1.05,1,16);if(th>20)markAdd('b',x+Math.cos(h)*(th*.55+8),y+Math.sin(h)*(th*.55+8),h,gk===1?1.5:1.25,gk===1?1.15:.5,14);
@@ -3319,7 +3319,7 @@ function fogOver(vs,alpha){
  // High: the light falls off with distance (inside the cone too), and lamps, shots and blasts lift the dark around them
  if(hi&&running&&vs[0]){const v=vs[0],R2=VIS.rng*4;F.globalCompositeOperation='source-over';F.globalAlpha=(1-.75*lit)*.85;F.drawImage(depthS(fg),v.x-R2,v.y-R2,R2*2,R2*2);F.globalAlpha=1;
   F.globalCompositeOperation='destination-out';const cs=cutS(),bl=BRM&&BRLF===FRN;if(bl)F.drawImage(BRLM.cut,0,0,W,H);for(const l of LT){F.globalAlpha=Math.min(1,l[4]*.62);F.drawImage(cs,l[0]-l[2],l[1]-l[2],l[2]*2,l[2]*2)}
-  // the lights' colour, painted into the same small layer (no extra full-screen pass)
+  // the lights' color, painted into the same small layer (no extra full-screen pass)
   F.globalCompositeOperation='source-over';if(bl){F.globalAlpha=1;F.drawImage(BRLM.col,0,0,W,H)}for(const l of LT){F.globalAlpha=Math.min(1,l[4]*.3);F.drawImage(glowS(l[3]),l[0]-l[2],l[1]-l[2],l[2]*2,l[2]*2)}F.globalAlpha=1}
  // the glow layer goes in behind the fog (see bloom)
  F.setTransform(1,0,0,1,0,0);if(hi&&BLON){BLON=0;F.globalCompositeOperation='destination-over';F.globalAlpha=.92;F.drawImage(BLC,0,0);F.globalAlpha=1}
@@ -3415,7 +3415,7 @@ function anim(e,x,y,tm){let an=own(e,'_an')?e._an:null;if(!an)an=e._an={t:tm,x,y
 const TSTY=c=>c===TEAMC[0]?1:c===TEAMC[1]?2:0;
 function limb(x1,y1,x2,y2,w,col){C.lineCap='round';C.strokeStyle='rgba(8,12,10,.85)';C.lineWidth=w+2.4;C.beginPath();C.moveTo(x1,y1);C.lineTo(x2,y2);C.stroke();C.strokeStyle=col;C.lineWidth=w;C.stroke();C.lineCap='butt'}
 function glove(x,y){C.fillStyle='#1b2023';C.beginPath();C.arc(x,y,3.3,0,2*PI);C.fill();C.fillStyle='rgba(255,255,255,.18)';C.beginPath();C.arc(x-.8,y-.9,1.3,0,2*PI);C.fill()}
-// ---- drawing kit for people and cosmetics: three tones per colour (base, shadow, highlight) and one ink, small cached sprites for the parts that do not change ----
+// ---- drawing kit for people and cosmetics: three tones per color (base, shadow, highlight) and one ink, small cached sprites for the parts that do not change ----
 const TONE=new Map(),INKD='#141a22';
 function tone(c){let t=TONE.get(c);if(t)return t;const n=parseInt(String(c).slice(1),16)||0,r=n>>16&255,g=n>>8&255,b=n&255,x=v=>(v<0?0:v>255?255:Math.round(v)).toString(16).padStart(2,'0'),m=(a,d,f)=>'#'+x(a)+x(d)+x(f);
  t=[c,m(r*.66-4,g*.62,b*.74+14),m(r+(255-r)*.45,g+(255-g)*.38,b+(255-b)*.26),m(r*.2+9,g*.2+12,b*.22+17)];if(TONE.size>400)TONE.clear();TONE.set(c,t);return t}
@@ -3440,7 +3440,7 @@ function packPath(){rrect(-R*.84,-R*.34,R*.46,R*.68,R*.14)}
 function bodySpr(c,ts,sk,bk,res){return cspr('b'+c+ts+sk+'|'+bk+'@'+res,38,res,()=>{const [cb,cs,ch,ol]=tone(c),bd=bk&&BKD[bk];
  inked([[packPath,cs],[()=>vestPath(ts),cb]],ol,2);
  C.save();vestPath(ts);C.clip();C.fillStyle=cs;C.fillRect(VX0-1,-R*1.3,VD*.34,R*2.6);
- // a skin paints the shoulders and the pack; a wash of the wearer's colour keeps him readable. In team play (ts) the wash is stronger and the shoulder ends stay in the team colour
+ // a skin paints the shoulders and the pack; a wash of the wearer's color keeps him readable. In team play (ts) the wash is stronger and the shoulder ends stay in the team color
  if(sk&&sk!=='plain'&&SKD[sk]){SKD[sk](c);C.globalAlpha=ts?.3:.13;C.fillStyle=cb;C.fillRect(-R*1.4,-R*1.4,R*2.8,R*2.8);if(ts){C.globalAlpha=.62;C.fillStyle=ch;for(const s of [-1,1])C.fillRect(VX0-4,s>0?VW-VD*.36:-VW-4,VD+8,VD*.36+4)}C.globalAlpha=1}
  for(const s of [-1,1]){if(!(sk&&sk!=='plain'&&SKD[sk])){C.fillStyle=ch;C.fillRect(VX0-4,s>0?VW-VD*.5:-VW-4,VD+8,VD*.5+4)}C.fillStyle=ol;C.fillRect(VX0-2,s>0?VW-VD*.5-1.2:-VW+VD*.5,VD+4,1.2)}C.restore();
  if(sk&&sk!=='plain'&&SKD[sk]){C.save();packPath();C.clip();SKD[sk](c);C.restore()}
@@ -3514,7 +3514,7 @@ function drawCorpse(q,tm){const th=q.th?q.th*(1-Math.pow(1-clamp(q.t/.42,0,1),3)
  C.save();C.translate(HEADX+o*R*.3,q.sd*o*2);C.rotate(q.sd*o*.5);sprAt(headSpr(q.c,ts,'plain','none',res),0,0);C.restore();
  C.restore();
  if(q.w&&GUNSPEC[q.w]){C.save();C.translate(qx-Math.cos(q.ha||0)*th*.45+Math.cos(q.a+q.sd)*(10+o*18),qy-Math.sin(q.ha||0)*th*.45+Math.sin(q.a+q.sd)*(10+o*18));C.rotate(q.a+q.sd*1.4*o);C.globalAlpha=f;C.translate(-R*.35-GUNSPEC[q.w][0]*.4,0);drawGun(q.w);C.restore()}C.globalAlpha=1}
-// ---------- hats: HTD[key](r,c) draws on the head (centre 0,0, facing +x, r = head radius) into the head sprite; HTL[key] draws the part that moves, every frame.
+// ---------- hats: HTD[key](r,c) draws on the head (center 0,0, facing +x, r = head radius) into the head sprite; HTL[key] draws the part that moves, every frame.
 // A hat may not reach over the gun or hide which way the head looks: keep it inside about 1.8 r and keep a clear front ----------
 const PALK={gold:'#f6c445',goldD:'#b8862b',goldH:'#ffe9a0',steel:'#9aa7b5',steelD:'#5f6b7a',steelH:'#dbe3ea',dark:'#2a313b',darkD:'#181d24',darkH:'#4a5563',white:'#f3f1ea',whiteD:'#bfc4c8',red:'#e04a4a',redD:'#a22b3a',redH:'#ff8f85',bone:'#efe6cf',boneD:'#b9ad90',wood:'#8a5a2b',woodD:'#5e3b1c',woodH:'#b98448',cyan:'#7df9ff',green:'#58b947',greenD:'#2f7a3a',purple:'#6d4bd1',purpleD:'#43308c',purpleH:'#a98bff',pink:'#ff7ac8',yellow:'#ffd23c',yellowD:'#c99a1a',brass:'#d9a441',brassD:'#99682a',brassH:'#ffd98a'};
 const starP=(x,y,ro,ri,n,a0)=>{C.beginPath();for(let i=0;i<n*2;i++){const b=(a0||0)+i*PI/n,q=i%2?ri:ro;C.lineTo(x+Math.cos(b)*q,y+Math.sin(b)*q)}C.closePath()};
@@ -3584,7 +3584,7 @@ const HTL={
  bunny(r,tm,mv,sw){const b=Math.abs(Math.sin(tm*(mv?11:2.2)))*(mv*.22+.04);for(const s of [-1,1]){C.save();C.translate(-r*.3,s*r*.5);C.rotate(s*(.16+b));kE(-r*1.15,0,r*1.2,r*.4);kFO(PALK.white,INKD,1.6);kE(-r*1.2,0,r*.82,r*.19);kF('#ffb3d1');C.restore()}},
  wizard(r,tm){const k=.5+.5*Math.sin(tm*3);starP(-r*.55,-r*.2,2.3+k,1,4,.3);kF('#fff8d8')}};
 Object.setPrototypeOf(HTL,null);
-// ---------- skins: SKD[key](c) paints the armour (already clipped to the shoulders or the pack; body coordinates, facing +x). SKL[key] = the part that moves ----------
+// ---------- skins: SKD[key](c) paints the armor (already clipped to the shoulders or the pack; body coordinates, facing +x). SKL[key] = the part that moves ----------
 const skA=f=>{C.fillStyle=f;C.fillRect(-R*1.3,-R*1.3,R*2.6,R*2.6)},skBand=(f,y0,h)=>{C.fillStyle=f;for(const s of [-1,1])C.fillRect(-R*1.3,s>0?y0:-y0-h,R*2.6,h)},skDiag=(f,w,gap,k)=>{C.fillStyle=f;for(let i=-9;i<9;i++){const x=i*(w+gap);kP([x,-R*1.3,x+w,-R*1.3,x+w+R*2.6*(k||1),R*1.3,x+R*2.6*(k||1),R*1.3]);C.fill()}};
 const SKD={
  stripe(c){const t=tone(c);skBand(t[1],R*.5,R*.13);skBand(t[1],R*.78,R*.13);C.fillStyle=t[2];C.fillRect(-R*.84,-R*.07,R*.5,R*.14)},
@@ -3756,14 +3756,14 @@ function drawCfx(L,dt,hi){for(let i=L.length-1;i>=0;i--){const f=L[i];f.t+=dt;if
  C.globalAlpha=1}
 // ---------- shot looks with a shape (24 Dec, reworked for phones: a pistol bullet is in the air for about nine frames, so a shape has to read from one still picture; 25 Dec: what it leaves in the air) ----------
 // TRK[key] = m how it flies: 'f' nose first, 'u' upright on the screen, 's' turns (w = radians per px flown; every shot starts at its own angle, a little faster or slower, to either side; th = thrown: always the same way round), 'q' upright in quarter turns, one every w px;
-//   z size against the usual; c colour of its glow; n pictures it takes turns with (suits, colours); f frames of movement, one every fp px flown; q sways by this much; h what a hit on a wall shows: nothing = the thing itself for a moment, 'pop' = it bursts, 'boom' = sparks in its colour all round;
+//   z size against the usual; c color of its glow; n pictures it takes turns with (suits, colors); f frames of movement, one every fp px flown; q sways by this much; h what a hit on a wall shows: nothing = the thing itself for a moment, 'pop' = it bursts, 'boom' = sparks in its color all round;
 //   l what it leaves in the air: one every l[0] px flown, then kinds from TKD in turn (closer together the harder the look is to earn); d(v,f) draws it, about 20 units long, nose to +x ('u': top is -y); s(...) = drawn live from several such pictures
 // Pictures are cached (tkPic). On the glass a full shape is never under TKPX css px. Hits, speed and range know nothing of this: the nose of the shape is the bullet
 const TKPX=21,tkI=L=>inked(L,INKD,1.7),tkL=(p,c,w)=>{kL(p);kS(INKD,w+3.2);kS(c,w)};
 const tkG=(r,st)=>{const g=C.createRadialGradient(0,0,0,0,0,r);for(let i=0;i<st.length;i+=2)g.addColorStop(st[i],st[i+1]);return g};
 // a bolt of light, tapered at both ends: its glow is its own shape made wider and wider, no dark outline (an outline made a leaf of it)
 const tkBolt=(L,W,c,li)=>{const B=(l,w)=>{C.beginPath();C.moveTo(l,0);C.bezierCurveTo(l*.72,-w,l*.4,-w,l*.1,-w);C.bezierCurveTo(-l*.4,-w,-l*.7,-w*.5,-l,0);C.bezierCurveTo(-l*.7,w*.5,-l*.4,w,l*.1,w);C.bezierCurveTo(l*.4,w,l*.72,w,l,0);C.closePath()};for(const [l,w,k] of [[1.22,3.1,.07],[1.19,2.75,.08],[1.16,2.4,.1],[1.12,2.05,.13],[1.08,1.7,.2],[1.04,1.4,.34]]){B(L*l,W*w);kF(hx2(c,k))}B(L,W*1.15);kF(c);B(L*.94,W*.86);kF(li);B(L*.88,W*.62);kF('#ffffff')};
-// blocks: the seven ways four squares can touch, as columns and rows; the colour runs on its own (seven shapes, six colours: 42 pairs before one comes back)
+// blocks: the seven ways four squares can touch, as columns and rows; the color runs on its own (seven shapes, six colors: 42 pairs before one comes back)
 // one cached picture of a look at x,y: r = its angle, h = half its size, sx,sy squash it (a wing that beats, a bell that pulses)
 const tkPut=(k,v,f,q,x,y,r,h,sx=1,sy=1)=>{const c=Math.cos(r),s=Math.sin(r);C.save();C.transform(c*sx,s*sx,-s*sy,c*sy,x,y);C.drawImage(tkPic(k,v,f,q),-h,-h,h*2,h*2);C.restore()};
 const TKB=[[0,0,1,0,2,0,3,0],[0,0,1,0,0,1,1,1],[0,1,1,1,2,1,1,0],[0,1,1,1,1,0,2,0],[0,0,1,0,1,1,2,1],[0,0,0,1,1,1,2,1],[2,0,0,1,1,1,2,1]],TKBC=['#ff4f8b','#25c8f5','#ffc21f','#8d5bff','#35d96b','#ff7a2a'];
@@ -3875,7 +3875,7 @@ Object.setPrototypeOf(TRK,null);
 let TKC=[];function tkPic(k,v,f,q){const j=q<=1.05?0:q<=2?1:q<=3.2?2:q<=5?3:4,K=TRK[k],id=(v*8+f)*5+j;let c=(K.im||(K.im=[]))[id];if(c)return c;const r=[1.5,2.6,4,6,10][j];
  if(TKC.length>140){for(const [x,m,i] of TKC){x.width=x.height=0;m[i]=null}TKC=[]}
  const H=19,old=C;c=document.createElement('canvas');c.width=c.height=Math.ceil(H*2*r);const g=c.getContext('2d');C=g;try{g.setTransform(r,0,0,r,H*r,H*r);g.lineJoin=g.lineCap='round';K.d(v,f)}finally{C=old}TKC.push([c,K.im,id]);K.im[id]=c;return c}
-// what is a shot's own: _k its number (shape, colour, suit), _r the angle it starts at, _w how fast and which way it turns, _i a little larger or smaller than the last one. Looks only: every phone throws its own dice
+// what is a shot's own: _k its number (shape, color, suit), _r the angle it starts at, _w how fast and which way it turns, _i a little larger or smaller than the last one. Looks only: every phone throws its own dice
 const tkNew=(b,K,k)=>{b._k=k;b._r=Math.random()*2*PI;b._w=(.75+Math.random()*.5)*(K.th||Math.random()<.5?1:-1);b._i=.95+Math.random()*.11};
 let TKR=null;const tkr=()=>TKR==null?cam.r:TKR;// the camera's angle; a preview sets its own
 // the shape itself at x,y: o = the shot (tkNew), a = flight, tr = px flown, u = world px per unit, q = canvas px per unit
@@ -3889,8 +3889,8 @@ const TKF={phoenix:.42,serp:.42,hole:.54,sakura:.6,dragon:.58,meteor:.56,galaxy:
 const tkU=s=>Math.max(TKPX/s,13)/20;// world px per unit of a full shape: TKPX on the glass, larger where the picture is larger (PC)
 let TKH=[];const TKN={};// what a shot leaves on a wall for a moment; the counter for previews
 // ---------- what a shot leaves in the air (owner, 25 Dec: "more particles and they feel nice and floaty before disappearing") ----------
-// ONE behaviour for all kinds (drawTkp): it swells up with a little of the bullet's speed, slows down at once, then floats up or down ON THE SCREEN (worked out from the camera's angle, so also while you turn) and sways, gets smaller in its second half and fades out softly. Nothing blinks out
-// TKD[kind] = c one picture per colour; z size in units (a full shot is 20); l seconds it lives; g px a second it rises (minus: sinks); w, q how far and how fast it sways; a how solid; o grows by this much (smoke) instead of getting smaller; m: nothing = round, 's' turns by up to p rad a second, 'u' upright and rocking; f flutters (confetti); t twinkles; b bursts at the end; d(c,v) draws it, 20 units across
+// ONE behavior for all kinds (drawTkp): it swells up with a little of the bullet's speed, slows down at once, then floats up or down ON THE SCREEN (worked out from the camera's angle, so also while you turn) and sways, gets smaller in its second half and fades out softly. Nothing blinks out
+// TKD[kind] = c one picture per color; z size in units (a full shot is 20); l seconds it lives; g px a second it rises (minus: sinks); w, q how far and how fast it sways; a how solid; o grows by this much (smoke) instead of getting smaller; m: nothing = round, 's' turns by up to p rad a second, 'u' upright and rocking; f flutters (confetti); t twinkles; b bursts at the end; d(c,v) draws it, 20 units across
 // A pool of its own (TKP, TKPM), so shots never push blood, sparks or shells out of `parts`
 let TKP=[];const TKPM=()=>TKR!=null?110:HIGH()?140:16;
 const tkMote=(c,o)=>Object.assign({c,z:[6.5,10],l:[.75,1.25],g:16,w:16,q:4,a:1,t:1,d(c){C.fillStyle=tkG(10,[0,hx2(c,.75),.4,hx2(c,.3),1,hx2(c,0)]);kC(0,0,10);C.fill();kC(0,0,3.7);kF(c);kC(0,0,2);kF('#ffffff')}},o),
@@ -3934,7 +3934,7 @@ const TKD={
  burst:{c:['#ffffff'],z:[10,13],l:[.18,.24],g:0,w:0,q:0,a:.9,o:.8,d(){for(let i=0;i<7;i++){const a=i*.898;kL([Math.cos(a)*5,Math.sin(a)*5,Math.cos(a)*8.6,Math.sin(a)*8.6]);kS('#eafaff',1.5)}}}};
 Object.setPrototypeOf(TKD,null);
 const tkpS=(k,v)=>sprite('tkp'+k+v,52,52,g=>{const old=C;C=g;try{g.setTransform(2.4,0,0,2.4,26,26);g.lineJoin=g.lineCap='round';TKD[k].d(TKD[k].c[v],v)}finally{C=old}});
-// one more in the air at x,y: vx,vy its first speed, u world px per unit, n picks the colour, dim = somebody else's (thinner, gone sooner)
+// one more in the air at x,y: vx,vy its first speed, u world px per unit, n picks the color, dim = somebody else's (thinner, gone sooner)
 function tkAdd(k,x,y,vx,vy,u,n,dim){if(TKP.length>=TKPM())return;const K=TKD[k],R1=Math.random,l=(K.l[0]+R1()*(K.l[1]-K.l[0]))*(dim?.75:1);
  TKP.push({k,im:tkpS(k,n%K.c.length),x,y,vx,vy,t:0,l,z:(K.z[0]+R1()*(K.z[1]-K.z[0]))*u*.65,r:R1()*2*PI,s:K.p?(R1()<.5?-1:1)*K.p*(.35+R1()*.65):0,p:R1()*2*PI,j:.7+R1()*.6,a:K.a*(dim?.7:1)})}
 function drawTkp(dt,wy){const n=TKP.length;if(!n)return;dt=Math.min(dt,.05);const cr=tkr(),co=Math.cos(cr),si=Math.sin(cr),M=C.getTransform(),f=Math.exp(-dt*7.5),lv=TKR==null;let j=0,flat=1;
@@ -3945,7 +3945,7 @@ function drawTkp(dt,wy){const n=TKP.length;if(!n)return;dt=Math.min(dt,.05);cons
   const r=K.m==='u'?-cr+.38*Math.sin(p.p+p.t*K.q*.9):p.r+p.s*p.t,c1=Math.cos(r),s1=Math.sin(r),w=K.f?Math.cos(p.p+p.t*K.f):1;flat=0;C.setTransform((M.a*c1+M.c*s1),(M.b*c1+M.d*s1),(M.c*c1-M.a*s1)*w,(M.d*c1-M.b*s1)*w,M.a*p.x+M.c*p.y+M.e,M.b*p.x+M.d*p.y+M.f);C.drawImage(c,-h,-h,h*2,h*2)}
  TKP.length=j;if(!flat)C.setTransform(M);C.globalAlpha=1}
 // one bullet: the thing alone, no line behind it (owner, 24 Dec: "the straight lines are ugly"), and it flies the way it points: nose first, or its top first (cards, balloons, ghosts) with the string or the flames trailing. Every bullet is the thing; fast guns throw smaller ones, shotguns smaller still.
-// Somebody else's shot (not your team's) sits in a dark red disc inside a hot orange ring: the ring says danger, the thing keeps its colours
+// Somebody else's shot (not your team's) sits in a dark red disc inside a hot orange ring: the ring says danger, the thing keeps its colors
 function trcDraw(b,tm,hi,s){const K=TRK[b.tc];s=s||cam.s;
  if(b._k==null){const e=ents.get(b.o)||TKN,wp=WP[b.w]||WP.rifle;if(e._tk==null)e._tk=Math.random()*420|0;tkNew(b,K,e._tk=(e._tk+1)%840);b._z=wp.pel>1?.6:wp.rate<.1?.74:1;b._p=24+Math.random()*K.l[0]}
  const ca=Math.cos(b.a),sa=Math.sin(b.a),tr=b.tr||0,foe=b.o!==myId&&!ally(myId,b.o),g=Math.min(1,(tr+14)/36),u0=tkU(s),ft=TKF[b.tc]||1,u=u0*b._z*b._i*g,bk=u*ft*(K.z||1)*(K.m==='f'?8:7),cx=b.x-ca*bk,cy=b.y-sa*bk;
@@ -3995,7 +3995,7 @@ function drawSpinner(e){const d=SPD[e.sp];if(!d)return;const t=performance.now()
  if(SPGL[e.sp]&&HIGH()&&e._pv!==1)glu(ox,oy,12,SPGL[e.sp],.5);
  C.save();C.lineJoin=C.lineCap='round';if(e.ck)C.globalAlpha*=.4;if(e.sp==='orbit'||e.sp==='comet'){C.translate(e.x,e.y);C.rotate(a);kC(R+11,0,e.sp==='orbit'?3.2:3.8);kF(e.sp==='orbit'?'#eafeff':'#fff6d0');d(t)}
  else{C.translate(ox,oy);if(e.sp==='eye'||e.sp==='skull'||e.sp==='moon'||e.sp==='planet'||e.sp==='rune'||e.sp==='gem'||e.sp==='coin')C.rotate(-cam.r);d(t,e)}C.restore()}
-// ---------- pets. Each phone moves its own copy (nothing is sent): petStep is the gait and the behaviour, drawPet the animal.
+// ---------- pets. Each phone moves its own copy (nothing is sent): petStep is the gait and the behavior, drawPet the animal.
 // Gaits: q four legs (trot), w two legs (waddle), c many legs (crab walks sideways), h hops, f flies, d hovers.
 // Ground feet are planted: a foot stays where it is on the floor while the body passes over it, then swings forward. A pet turns its body before it moves, speeds up and brakes,
 // falls behind and catches up, sits when you stand, looks about, scratches, stretches or chases its tail, looks where you shoot, jumps when you get a kill ----------
@@ -4414,7 +4414,7 @@ const NBD={
 const CDBG=new Map();
 function cdBack(k,c,w,h,d){k=NBD[k]?k:'none';const id=[k,k==='none'?c:'',Math.round(w*d),Math.round(h*d)].join();let q=CDBG.get(id);if(q){CDBG.delete(id);CDBG.set(id,q);return q}if(CDBG.size>=60){const [o]=CDBG.keys();CDBG.delete(o)}
  q=document.createElement('canvas');q.width=Math.max(1,Math.round(w*d));q.height=Math.max(1,Math.round(h*d));const old=C;C=q.getContext('2d');try{const s=Math.max(q.width/320,q.height/100);C.translate(q.width-320*s,(q.height-100*s)*.4);C.scale(s,s);C.lineJoin='round';NBD[k](mul(dayHash(k)),c)}catch(e){console.error(e)}finally{C=old}CDBG.set(id,q);return q}
-// THE CARD: K = {card (cdMine or what came over the wire, null = an older phone), n name, c colour, nb background, rk rank, bot}. Drawn once into its own canvas (cdPut); nothing here runs in a match
+// THE CARD: K = {card (cdMine or what came over the wire, null = an older phone), n name, c color, nb background, rk rank, bot}. Drawn once into its own canvas (cdPut); nothing here runs in a match
 const cdRim=[['#7d8a96','#46515c'],['#5fd0f2','#22719a'],['#cf95ff','#6a3aa8'],['#ffd866','#a87414']];
 function cdText(s,x,y,sz,w,col,mx,al,ink){s=String(s);let f=sz;const set=()=>{C.font=`${w} ${f}px 'Chakra Petch','Inter',system-ui,sans-serif`};set();let q=C.measureText(s).width;if(q>mx&&f>12){f=Math.max(12,f*mx/q);set();q=C.measureText(s).width}C.textAlign=al||'left';C.textBaseline='alphabetic';C.lineJoin='round';C.strokeStyle=ink||'rgba(8,12,18,.88)';C.lineWidth=Math.max(2.600,f*.17);const k=q>mx?mx:undefined;C.strokeText(s,x,y,k);C.fillStyle=col;C.fillText(s,x,y,k);return Math.min(q,mx)}
 const cdSt=n=>n>=100000?Math.floor(n/1000)+'k':n.toLocaleString('en-US');
@@ -4819,9 +4819,9 @@ function npcAI(e,dt,t,d,ta,clear,nt){
 // e.s is the move everybody sees: 0 none, 1 slam or cast, 2 wind-up of a lunge, 3 lunge (hits harder), 4 worn out (does not hurt you: your opening), 5 aiming (Gargoyle: stone), 6 blinking away,
 // 7 under the ground, 8 in the air, 9 throwing or screaming, 10 holding somebody, 11 fuse burning, 12 second way of fighting (Raider: blades out, Warden: sweep).
 const stO=f=>((f>>4)&7)|((f>>9)&8),foeSt=e=>e.own?e.s|0:stO(e.fl|0);
-// what stone skin, armour plates or a shaman's ward take off a hit (fa: the way back to whoever fired)
+// what stone skin, armor plates or a shaman's ward take off a hit (fa: the way back to whoever fired)
 function foeArm(e,fa){const s=foeSt(e);let k=1;if(e.npc==='a'&&s===5)k=.4;if(e.npc==='A'&&fa!=null&&!(e.own?e.brk:(e.fl|0)&2048)&&Math.abs(ad(fa,e.a))<1.1)k=.25;if(G&&G.m==='delve'&&(e.own?e.wdT>0:(e.fl|0)&8192))k*=.5;return k}
-const PLH=110;// how much the armoured zombie's plates take before they break
+const PLH=110;// how much the armored zombie's plates take before they break
 const FOFF=[.5,-.5,1,-1,1.5,-1.5,2.1,-2.1];
 const foeSlow=e=>(e.slowT>0?.5:1)*(slowAt(e.x,e.y,e.id)<1?.4:1);
 const foeTurn=(e,a,dt)=>{e.a+=ad(a,e.a)*Math.min(1,dt*(NT[e.npc].tr||7))};
@@ -5365,14 +5365,14 @@ function featNext(){let b=null,br=-1;for(const f of FEATS){if(P.dv.got.includes(
 // for the end screen: what this run unlocked and what is closest. Returns HTML strings ([] outside Delve)
 function delveEndLines(){if(!DELVE())return[];const o=[],nm=dvNew.map(k=>'<b>'+featNm(FEATS.find(f=>f.k===k))[0]+'</b>');if(nm.length)o.push('Unlocked: '+(nm.length>3?nm.slice(0,2).join(', ')+' and '+(nm.length-2)+' more':nm.join(', ')));const q=featNext();if(q)o.push('Next: <b>'+featNm(q[0])[0]+'</b> · '+q[0].t+' · '+q[1]+' of '+q[0].n);return o}
 // ---------- Delve perk cards: when a room is clear each player picks one of 2 or 3 cards (solo: the game waits; online: you are safe while the cards are up) ----------
-// category (atk attack, def defence, mov movement, cur curse) and the full text shown on the enlarged card
+// category (atk attack, def defense, mov movement, cur curse) and the full text shown on the enlarged card
 const PERKD={multi:['atk','One more bullet every shot. Each does a little less, together they do more. Shotguns get two more pellets, all at full strength. Up to 3.'],chain:['atk','A hit jumps on to another enemy close by and does half the damage there. Rockets and grenades pass on a weaker spark. Each stack adds a jump, up to 3.'],pierce:['atk','Bullets go through an enemy and hit the one behind it. Stacks up to 3.'],
  bounce:['atk','Bullets bounce off walls and keep going. Each stack adds a bounce, up to 3.'],burn:['atk','Hits set enemies on fire and they burn for a few seconds. One only.'],vital:['def','Your max health goes up by 30 and you heal 30. Stacks.'],
  quick:['atk','You fire faster with every gun: 15% for the first card, a little less for each one after it. Stacks.'],swift:['mov','You move 10% faster. Up to 3.'],leech:['def','Every kill heals you 4 health, but only so much in one room. Each Leech raises both. Up to 3.'],rush:['mov','Every kill gives you a short burst of speed. One only.'],skin:['def','You take 15% less damage from everything. Up to 4.'],power:['atk','Every shot does more damage: 12% for the first card, a little less for each one after it. Stacks.'],load:['atk','You reload 20% faster. Stacks.'],plate:['def','The first hit a monster lands on you in every room does no damage. A second one blocks two.'],focus:['mov','When a monster hurts you, you move 25% faster for 2 seconds. Each one more adds a second. Stacks.'],ration:['def','You heal 8 more health when a room is clear. Stacks.'],
  glass:['cur','Your shots do 50% more damage, but you lose 35 max health.'],frenzy:['cur','You fire 35% faster, but reloading takes twice as long.'],heavy:['cur','30% more damage and your bullets pierce, but you move 12% slower.'],blood:['cur','Heal 8 for every kill, but only so much in one room, and you lose 30 max health.']};
 for(const k in DVC){PERKS[k]=DVC[k].slice(0,2);PERKD[k]=DVC[k].slice(2)}
-const PCAT={atk:['Attack','#ffd166','rgba(255,209,102,'],def:['Defence','#7ae582','rgba(122,229,130,'],mov:['Movement','#7df9ff','rgba(125,249,255,'],cur:['Cursed','#c77dff','rgba(199,125,255,']};
-// the picture on a card: a simple glyph per perk in the category colour
+const PCAT={atk:['Attack','#ffd166','rgba(255,209,102,'],def:['Defense','#7ae582','rgba(122,229,130,'],mov:['Movement','#7df9ff','rgba(125,249,255,'],cur:['Cursed','#c77dff','rgba(199,125,255,']};
+// the picture on a card: a simple glyph per perk in the category color
 function perkArt(c,k,W,H,col){const g=c.getContext('2d');g.clearRect(0,0,W,H);g.save();const s=Math.min(W,H)/100;g.translate(W/2-50*s,H/2-50*s);g.scale(s,s);perkArtOn(g,k,col);g.restore()}
 // the same picture in a 100x100 box on a canvas that is already set up
 function perkArtOn(g,k,col){g.save();g.translate(50,50);g.lineCap='round';g.lineJoin='round';
@@ -5548,10 +5548,10 @@ function pveDraw(tm,s){
   for(const s of ZSHT)if(grid[s.tiles[0]]===8){glyph(s.x,s.y,'#ffd166',()=>{C.globalAlpha=.8;C.beginPath();C.moveTo(3,-12);C.lineTo(-7,2);C.lineTo(0,2);C.lineTo(-3,12);C.lineTo(7,-2);C.lineTo(0,-2);C.closePath();C.fill();C.globalAlpha=1});nl(s.x,s.y,pv.pw?'OPENS WHEN BOTH ROOMS ARE OPEN':'SHORTCUT · NEEDS POWER','#ffd166',-34,150)}}
  ZST.forEach((st,i)=>{if(st.t==='lamp')return;
   if(st.t==='cache'){const d=DCACHE[st.k],used=(pv.ca&&pv.ca[myId]|0)&(1<<st.j),c=used?'#5d6b62':d[1];
-   // a small strapped box (a bigger one for a stash), its band in the cache's colour; empty and open once taken
+   // a small strapped box (a bigger one for a stash), its band in the cache's color; empty and open once taken
    C.fillStyle='rgba(0,0,0,.4)';C.beginPath();C.ellipse(st.x+3,st.y+5,19,14,0,0,2*PI);C.fill();
    if(!used){C.fillStyle=c;C.globalAlpha=.12+.07*Math.sin(tm*3+i);C.beginPath();C.arc(st.x,st.y,26,0,2*PI);C.fill();C.globalAlpha=1;if(HIGH()){glu(st.x,st.y,30,c,.3+.12*Math.sin(tm*3+i));haze(st.x,st.y,70,c,.2)}}
-   // a chest: rounded wood, iron corners, a lid band and a lock plate in the cache's colour, a glint now and then; lid thrown back and empty once taken
+   // a chest: rounded wood, iron corners, a lid band and a lock plate in the cache's color, a glint now and then; lid thrown back and empty once taken
    upr(st.x,st.y,()=>{const k=st.k===3?1.2:1,ol='rgba(8,12,10,.9)';C.scale(k,k);C.lineWidth=2;C.lineJoin='round';C.strokeStyle=ol;
     if(used){C.fillStyle='#4a3a2a';rrect(-13,-14,26,7,3);C.fill();C.stroke();C.fillStyle='#3d3024';rrect(-13,-8,26,17,3);C.fill();C.stroke();C.fillStyle='#120e0a';rrect(-10,-5,20,10,2);C.fill();return}
     C.fillStyle='#6e4a2a';rrect(-13,-9,26,18,4);C.fill();C.fillStyle='#8a6038';rrect(-13,-9,26,8,4);C.fill();C.fillStyle='#55371e';C.fillRect(-13,-1.6,26,2.6);rrect(-13,-9,26,18,4);C.stroke();
@@ -5625,7 +5625,7 @@ function pveTop(tm){
  pvLR.length=0;pvBB=0;
  if(G.m==='zom'){const lb=pvLb.slice();
   if(me.al)for(const st of ZST)if(st.t==='gun'&&Math.hypot(st.x-me.x,st.y-me.y)<150){const own=me.w===st.w||me.w2===st.w;lb.push({x:(st.wl[0]+.5)*T,y:(st.wl[1]+.5)*T,t:WP[st.w].nm.toUpperCase()+(own?' · REFILL $'+(st.cost>>1):' · $'+st.cost),c:'#ffd166'})}
-  // a white pill with a coloured dot and edge, like the wall guns; pills that would overlap are stacked upward
+  // a white pill with a colored dot and edge, like the wall guns; pills that would overlap are stacked upward
   C.font="700 12px 'Chakra Petch',sans-serif";C.textAlign='center';
   const [hb,hs]=hudBoxes(),bn=banBox();for(const q of lb){const [sx,sy]=toScr(q.x,q.y);q.sx=sx;q.w=C.measureText(q.t).width+30;q.sy=q.ctr?sy-10:sy-cam.s*T*.8;if(hb&&q.sy+8>hb.top&&q.sy-14<hb.bottom&&Math.abs(q.sx-hb.left-hb.width/2)<(hb.width+q.w)/2+4)q.sy=hb.top-10;if(hs&&q.sy-14<hs.bottom&&q.sy+8>hs.top&&Math.abs(q.sx-hs.left-hs.width/2)<(hs.width+q.w)/2+4)q.sy=hs.bottom+16;if(bn&&q.sy-14<bn.bottom+3&&q.sy+8>bn.top-3&&Math.abs(q.sx-bn.left-bn.width/2)<(bn.width+q.w)/2+6){q.sy=bn.bottom+18;q.dn=1}}
   lb.sort((a,b)=>b.sy-a.sy);
@@ -5661,7 +5661,7 @@ const NPCSEEN=new Map(),ZSHIRT=['#4d5a66','#5e5040','#45563f','#6a5d4d','#5a4458
 function drawNpcDead(){}// bodies of monsters are drawn by fallen() in s6 now
 // a dead one at 0,0 facing +x. dd 0 to 1 = how far it has fallen: the zombies have a pose for it, the others shut their eyes and flatten
 const ZKIND={w:1,r:1,b:1,k:1,s:1,x:1,C:1,S:1,A:1,G:1};
-const ZEYE={w:['#ff5a3c',.6],r:['#ffdd55',.95],C:['#ff5a3c',.7],S:['#d81e44',.25],G:['#ffb050',.45],b:['#ff3c2c',.5],k:['#ff3c2c',.5],x:['#ffd166',.7]};// eye colour, how far ahead of the middle the eyes are
+const ZEYE={w:['#ff5a3c',.6],r:['#ffdd55',.95],C:['#ff5a3c',.7],S:['#d81e44',.25],G:['#ffb050',.45],b:['#ff3c2c',.5],k:['#ff3c2c',.5],x:['#ffd166',.7]};// eye color, how far ahead of the middle the eyes are
 function npcBody(q,dd){const nt=NT[q.k],M={e:q.e,k:q.k,nt,r:q.r,tm:q.tm0,mv:0,ph:q.ph,hit:0,out:'rgba(8,12,10,.85)',st:0,p2:0,sleep:1,aw:0,alert:0,dlv:0,an:q.e._an,bob:0,dd,lw:q.e.el?3:2.4,hw:0};if(!ZKIND[q.k])C.scale(1+dd*.14,1+dd*.05);if(q.k==='p'||q.k==='q')C.scale(1+dd*.3,1+dd*.3);(MONS[q.k]||MONS.w)(M)}
 function drawNpc(e){
  const nt=NT[e.npc],k=e.npc,r=R*(nt.big?1.35:1)*(e.el?1.15:1)*(nt.sm?.72:1),tm=performance.now()/1000,fl=e.own?nFl(e):(e.fl|0),st=stO(fl),p2=fl&128,sleep=!!(fl&1024),aw=(fl>>8)&3,an=anim(e,e.x,e.y,tm);
@@ -5756,7 +5756,7 @@ const MONS={
  i(M){const {r,tm,e,nt}=M,fp=Math.sin(tm*22+e.x);for(const s of [-1,1]){C.beginPath();C.moveTo(-r*.1,s*r*.4);C.quadraticCurveTo(-r*.6,s*r*(1.5+fp*.3),-r*1.2,s*r*(1.1+fp*.25));C.lineTo(-r*.7,s*r*.55);C.closePath();C.fillStyle='#6a1a30';C.fill();C.lineWidth=1.4;C.strokeStyle=M.out;C.stroke()}
   C.strokeStyle='#7a2238';C.lineWidth=2;C.beginPath();C.moveTo(-r*.6,0);C.quadraticCurveTo(-r*1.2,Math.sin(tm*6)*r*.4,-r*1.5,0);C.stroke();
   ell(0,0,r*.72,r*.78);bod(M,nt.c,r*.72,r*.78);C.fillStyle='#2a0a10';for(const s of [-1,1]){C.beginPath();C.moveTo(r*.15,s*r*.4);C.lineTo(r*.05,s*r*.95);C.lineTo(r*.42,s*r*.42);C.closePath();C.fill()}eyes2(M,'#ffd166',r*.42,r*.24,1.6)},
- // Warden: armoured boss with spiked shoulders and two gun arms; vents red once enraged
+ // Warden: armored boss with spiked shoulders and two gun arms; vents red once enraged
  B(M){const {r,ph,mv,tm,p2,nt}=M;feet(M,.8,7,r*.55,'#1b1515');if(p2){C.globalCompositeOperation='lighter';C.globalAlpha=.35+.15*Math.sin(tm*6);C.drawImage(glowS('#ff3c28'),-r*2,-r*2,r*4,r*4);C.globalAlpha=1;C.globalCompositeOperation='source-over'}
   for(const s of [-1,1]){C.fillStyle='#23292d';rrect(r*.2,s*r*.62-r*.16,r*1.25,r*.32,3);C.fill();C.lineWidth=1.8;C.strokeStyle=M.out;C.stroke();C.fillStyle='#0c0f11';C.fillRect(r*1.38,s*r*.62-r*.1,4,r*.2);C.fillStyle=nt.c;C.fillRect(r*.45,s*r*.62-r*.16,r*.2,r*.32)}
   ell(-r*.05,0,r*.78,r*1.0);bod(M,'#5a2830',r*.78,r*1.0);C.fillStyle='rgba(0,0,0,.25)';rrect(-r*.5,-r*.55,r*.8,r*1.1,5);C.fill();
@@ -5783,7 +5783,7 @@ const MONS={
 MONS.q=MONS.p;
 // ---- monsters: shapes of the newer kinds, and what every move looks like ----
 Object.assign(MONS,{
- // gargoyle: folded stone wings, square jaw; grey and dead still while you look, eyes and cracks burn when it is awake
+ // gargoyle: folded stone wings, square jaw; gray and dead still while you look, eyes and cracks burn when it is awake
  a(M){const {r,ph,mv,tm,st,nt}=M,sto=st===5||M.sleep||(M.aw===0&&M.dlv),sk=sto?'#8b919b':'#6d7688',o=sto?0:Math.sin(ph*1.2)*.16*mv;if(!sto)feet(M,1.2,8,6,'#3a3f49');
   for(const s of [-1,1]){const w=sto?0:.35+o*s;C.beginPath();C.moveTo(r*.1,s*r*.4);C.lineTo(-r*.25,s*r*(1.25+w*.5));C.lineTo(-r*.6,s*r*(1.0+w*.3));C.lineTo(-r*.85,s*r*(1.3+w*.55));C.lineTo(-r*1.15,s*r*(.85+w*.3));C.lineTo(-r*1.0,s*r*.2);C.closePath();bod(M,mixC(sk,-.25),r,r);C.strokeStyle='rgba(0,0,0,.3)';C.lineWidth=1.4;C.beginPath();C.moveTo(-r*.1,s*r*.5);C.lineTo(-r*.6,s*r*(1.0+w*.3));C.stroke()}
   for(const s of [-1,1])arm2(r*.1,s*r*.55,r*(st===2?.35:.85),s*r*(st===2?1.05:.6),r*.3,mixC(sk,-.1),1);
@@ -5838,12 +5838,12 @@ Object.assign(MONS,{
 const TNM=new Map(),ZSH=['#56647a','#7d5a48','#56684a','#6c546a','#807a68','#476074','#8c8072','#743f3f'],ZSK=['#b7c4a0','#a6b89c','#c4c5a8','#aebbac'],ZHR=['#2a2420','#4a3424','#8a8478','#1d1d22'],ZPT=['#2a2f3a','#33291f','#2b3329'],ZRS=['#9a5644','#467676','#8a7842','#666680'];
 function tn(c){let t=TNM.get(c);if(!t){const n=parseInt(c.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,h=(r,g,b)=>'#'+((1<<24)|(clamp(Math.round(r),0,255)<<16)|(clamp(Math.round(g),0,255)<<8)|clamp(Math.round(b),0,255)).toString(16).slice(1);
  t=[c,h(r*.66,g*.64,b*.72+8),h(r+(255-r)*.17+7,g+(255-g)*.15+4,b+(255-b)*.09),h(r*.2+9,g*.2+12,b*.2+16)];TNM.set(c,t)}return t}
-// the look: bits 0-1 which of the four looks (the number itself, so neighbours differ), then shirt, skin, hair, trousers and left or right handed from 5 more bits (128 looks a kind, few enough to share cached pictures)
+// the look: bits 0-1 which of the four looks (the number itself, so neighbors differ), then shirt, skin, hair, trousers and left or right handed from 5 more bits (128 looks a kind, few enough to share cached pictures)
 const zv=e=>{if(e._zv)return e._zv;const n=+e.id.slice(1)|0,h=(Math.imul(n+7,2654435761)>>>9)&31;return e._zv=(n&3)|(h&7)<<2|((h>>3)&3)<<5|((h*7>>1)&3)<<7|(h%3)<<9|((h>>2)&1)<<11|4096},lp=(a,b,t)=>a+(b-a)*t;
 // an oval part: shadow tone, base tone shifted to the front, a light patch, then the outline; white for a moment when hit
 function zo(M,x,y,rx,ry,col,nl){const t=tn(col);C.fillStyle=t[1];C.beginPath();C.ellipse(x,y,rx,ry,0,0,2*PI);C.fill();C.fillStyle=t[0];C.beginPath();C.ellipse(x+rx*.15,y,rx*.82,ry*.88,0,0,2*PI);C.fill();if(!nl){C.fillStyle=t[2];C.beginPath();C.ellipse(x+rx*.36,y,rx*.4,ry*.5,0,0,2*PI);C.fill()}
  C.beginPath();C.ellipse(x,y,rx,ry,0,0,2*PI);if(M.hw){C.fillStyle=M.hw;C.fill()}C.lineWidth=M.lw;C.strokeStyle=t[3];C.stroke()}
-// any other shape (the path is ready): flat colour, outline
+// any other shape (the path is ready): flat color, outline
 function zp(M,col,lw){const t=tn(col);C.fillStyle=t[0];C.fill();if(M.hw){C.fillStyle=M.hw;C.fill()}C.lineWidth=lw||M.lw;C.strokeStyle=t[3];C.lineJoin='round';C.stroke()}
 function zl(M,x1,y1,x2,y2,w,col){const t=tn(col);C.lineCap='round';C.strokeStyle=t[3];C.lineWidth=w+M.lw;C.beginPath();C.moveTo(x1,y1);C.lineTo(x2,y2);C.stroke();C.strokeStyle=M.hw?'#fff':t[0];C.lineWidth=w;C.stroke();C.lineCap='butt'}
 // shoulder, elbow, hand: sleeve to the elbow, skin after it. hand 1 = a hand, 2 = the arm ends at the elbow (a stump)
@@ -6491,7 +6491,7 @@ const fellTxt=pv=>DL&&DL.boss?'Fell to the '+NT[DL.boss].nm:'Fell on floor '+pv.
 // the looks a floor can have; which one is fixed for a run. Endless floors take the next one
 const FTH=[[6,4],[1,3,5],[2,0]],flTh=(g,fl)=>{const p=FTH[(fl-1)%3];return p[((g.mid||0)+((fl-1)/3|0))%p.length]};
 const mkSeed=(ci,th,r)=>ci+100*((r()*2|0)+2*th+14*(r()*1e6|0));
-// what a door gives: [name, colour, a few words]. Travels in pv.wo as kind + 10 x gun (CHG) + 200 x room. 6 the boss, 7 the stairs
+// what a door gives: [name, color, a few words]. Travels in pv.wo as kind + 10 x gun (CHG) + 200 x room. 6 the boss, 7 the stairs
 const CRW=[['Gun','#ffd166',''],['Healing','#7ae582','60% health'],['Coins','#ffd166','25 coins each'],['Shop','#ff9f1c','no fight, spend your coins'],['Rare card','#c77dff','your next card counts twice'],['Elite fight','#ff5a4e','rare card and 15 coins'],['Boss','#ff4f6d','the last fight of this floor'],['Stairs down','#7df9ff','']];
 const CHG=['smg','rifle','shot','arc','disc','frost','lmg','laser','nade','bolt','venom','seeker','turret','flame','rocket','snipe'];
 const rwK=v=>(v|0)%10,rwG=v=>CHG[((v|0)/10|0)%20]||'smg',rwC=v=>(v|0)/200|0;
@@ -6825,9 +6825,9 @@ MONS.u=M=>MONS.Q(M);// the nest queen wears the Matron's shape
 
 // ---------- battle royale: the big outdoor map (map 102). Everything comes from the seed alone, so every phone builds the same map ----------
 // BRM = {g tiles, ar ground (0 grass, 1 path, 2 wood floor inside, 3 town square, 4 field), tr what a solid tile is (1 tree, 2 rock, 3 house wall, 4 low wall, 5 ruin),
-//  towns [{x,y}], bld [[x0,y0,x1,y1]], lm landmarks [{k,x,y}], ch chests [{x,y,t}] (t 0 in the open, 1 in a building, 2 town centre or landmark), gl loose loot, lamps [{x,y,k}], sp start spots}. All in tiles.
+//  towns [{x,y}], bld [[x0,y0,x1,y1]], lm landmarks [{k,x,y}], ch chests [{x,y,t}] (t 0 in the open, 1 in a building, 2 town center or landmark), gl loose loot, lamps [{x,y,k}], sp start spots}. All in tiles.
 // To add a landmark: one more place(radius,(x,y)=>{...}) in brTry; keep passages two wide, call kp() so no tree grows there, push a chest. Then run node /tmp/br/chk_map.js.
-const BRW=120,BRH=120,SGW=92,BRRW=41.5,SGF=8,SGRF=150,BRN=16,BRTW=['Market','Church','Garage','Farm','Harbour','Snow','Jungle','Desert','Swamp'],BRIN=a=>a===2||(a>4&&a<8),BRWILD=a=>a===0||a===12||(a>13&&a<17);let BRM=null;/* BRWILD: open country, where trees and bushes may grow */// BRIN: this ground is inside a building
+const BRW=120,BRH=120,SGW=92,BRRW=41.5,SGF=8,SGRF=150,BRN=16,BRTW=['Market','Church','Garage','Farm','Harbor','Snow','Jungle','Desert','Swamp'],BRIN=a=>a===2||(a>4&&a<8),BRWILD=a=>a===0||a===12||(a>13&&a<17);let BRM=null;/* BRWILD: open country, where trees and bushes may grow */// BRIN: this ground is inside a building
 function brTry(seed,sg){
  const W=sg?SGW:BRW,H=sg?SGW:BRH,N=W*H,g=new Uint8Array(N),ar=new Uint8Array(N),tr=new Uint8Array(N),keep=new Uint8Array(N),r=mul(seed),I=(x,y)=>y*W+x,ri=(a,b)=>a+Math.floor(r()*(b-a+1));
  const towns=[],bld=[],lm=[],ch=[],gl=[],lamps=[],sites=[],sp=[],pr=[],dpt=[];
@@ -6837,7 +6837,7 @@ function brTry(seed,sg){
  const kp=(x0,y0,x1,y1)=>{for(let y=Math.max(2,y0);y<=Math.min(H-3,y1);y++)for(let x=Math.max(2,x0);x<=Math.min(W-3,x1);x++)keep[I(x,y)]=1};
  const nz=(x,y,s=15,o=0)=>{const fx=x/s,fy=y/s,x0=Math.floor(fx),y0=Math.floor(fy),h=(a,b)=>hr(seed+o+a*7349+b*91813),sm=t=>t*t*(3-2*t),u=sm(fx-x0),v=sm(fy-y0);return(h(x0,y0)*(1-u)+h(x0+1,y0)*u)*(1-v)+(h(x0,y0+1)*(1-u)+h(x0+1,y0+1)*u)*v};
  // BATTLE ROYALE = AN ISLAND. zn says what a spot is: 0 sea, 1 land, 2 beach, 3 river, 4 river bank. The sea is the end of the world (deep water stops you and nothing else), the beach goes all the way round.
- // A river runs from coast to coast through the middle, with five places to cross: bridges and fords by turns. Two towns on one side of it, on the other a third one and the harbour. In a frame of its own: a = across the river (the harbour is at large a), b = along it;
+ // A river runs from coast to coast through the middle, with five places to cross: bridges and fords by turns. Two towns on one side of it, on the other a third one and the harbor. In a frame of its own: a = across the river (the harbor is at large a), b = along it;
  // rv, sa, sb turn and mirror that frame, so the same plan looks different on every seed. To add a landmark: one more place(radius,(x,y)=>{...})
  const zn=new Uint8Array(N),qm=new Uint8Array(N),C0=W/2,ISA=53,ISP=3.5,rv=r()<.5?1:0,sa=r()<.5?1:-1,sb=r()<.5?1:-1,P2=(a,b)=>rv?[C0+sa*a,C0+sb*b]:[C0+sb*b,C0+sa*a];
  const IP=[];for(let k=0;k<W;k++)IP.push(sg?0:(Math.abs(k+.5-C0)/ISA)**ISP);const isl=(x,y)=>{const q=IP[x]+IP[y];if(q>1.6)return 2;if(q<.45)return .8;return Math.pow(q,1/ISP)+(nz(x,y,13,401)-.5)*.13+(nz(x,y,5,402)-.5)*.04},rp=r()*6.3,ro=b=>3.4*Math.sin(b*.085+rp)+(nz(b+200,0,9,403)-.5)*3;
@@ -6871,8 +6871,8 @@ function brTry(seed,sg){
     kinds=fl===6?[25,23,24,23]:[21,22,23,24],nf=Math.min(5,Math.round((x1-x0-1)*(y1-y0-1)/8));
    for(let k=0,n=0;k<nf*6&&n<nf;k++){const hz=r()<.5,w=r()<.65?2:1,fx=ri(x0+1,x1-1-(hz?w-1:0)),fy=ri(y0+1,y1-1-(hz?0:w-1)),kd=kinds[r()*kinds.length|0],ts=[];for(let j=0;j<w;j++)ts.push(I(fx+(hz?j:0),fy+(hz?0:j)));
     if(ts.some(i=>!fr(i)||res.some(c=>Math.abs(c.x-i%W)<2&&Math.abs(c.y-(i/W|0))<2)))continue;for(const i of ts){g[i]=1;tr[i]=kd}if(okAll())n++;else for(const i of ts){g[i]=0;tr[i]=0}}}};
- // towns: tight clusters with a clear edge, one of each kind a map: k 0 market, 1 church, 2 garage, 3 farm. Each is drawn on a plot 30 x 26 with its street running east-west (origin = town centre, x -15..14, y -11..14),
- // then turned and mirrored at random, so streets run both ways. The plot is short grass with no trees, so the town ends where the woods begin. Keep every passage two wide and the centre tile free.
+ // towns: tight clusters with a clear edge, one of each kind a map: k 0 market, 1 church, 2 garage, 3 farm. Each is drawn on a plot 30 x 26 with its street running east-west (origin = town center, x -15..14, y -11..14),
+ // then turned and mirrored at random, so streets run both ways. The plot is short grass with no trees, so the town ends where the woods begin. Keep every passage two wide and the center tile free.
  // Each kind has two plans, picked at random (the second one is the first lines of its function and returns [x,y,1]).
  // To add a kind: one more function in TK (house, prop, ground, lamp, chest) that returns where its street is [x,y]; a name in BRTW; then node /tmp/br/chk_map.js 200
  // SURVIVAL GAMES = A ROUND ARENA built for the show. The end of the world is a ring wall with a force field: a true circle of BRRW tiles round the middle (BRM.rw: collide and ray, s1, know it; the tiles beyond it are 15: no path goes there). In the middle a round deck with the stash: a stone floor with
@@ -6924,11 +6924,11 @@ function brTry(seed,sg){
     Q('fence',8,-11,7,1,1);Q('fence',14,-10,1,11,1);H(-15,-9,7,ri(6,8),2,1);{let x=-14,n=0;while(n<3){const w=n?ri(6,8):ri(10,12),h=ri(5,7);if(x+w-1>14)break;H(x,7,w,h,0,n?tr1():1,n?1:w>=12?3:2);x+=w+2;n++}}
     lp(0,3.6);lp(-11,5);lp(10,5);lp(9.5,-9.5);lp(0,-4);lp(0,-8.4);return[0,4]},
    ()=>{// garage, second plan: the workshop south of the street with the car yard beside it, the pumps and two houses to the north
-    if(r()<.5){A(-15,-2,14,1,1);A(-14,3,-3,11,3);for(const [a,b] of [[-13,4],[-8,4],[-13,8],[-8,8]])if(r()<.94){Q('car',a,b,3,2);if(r()<.5)small(a+1,b+2)}Q('tyres',-3,4,1,1);Q('tyres',-3,9,1,1);gold(-10,7);{const w=ri(12,13);H(0,3,w,ri(7,9),0,1,w>12?3:2,13,6)}
+    if(r()<.5){A(-15,-2,14,1,1);A(-14,3,-3,11,3);for(const [a,b] of [[-13,4],[-8,4],[-13,8],[-8,8]])if(r()<.94){Q('car',a,b,3,2);if(r()<.5)small(a+1,b+2)}Q('tires',-3,4,1,1);Q('tires',-3,9,1,1);gold(-10,7);{const w=ri(12,13);H(0,3,w,ri(7,9),0,1,w>12?3:2,13,6)}
      Q('pump',-1,-5,2,1);H(-13,-10,ri(7,9),6,2,tr1());H(4,-10,ri(6,9),6,2,1,1,13,6);lp(-9,2.4);lp(-9,12);lp(0,-3);lp(-10,-3);lp(11,0);return[0,0,1]}
-    // garage: a big workshop, a yard full of parked cars and tyres, fuel pumps across the street
+    // garage: a big workshop, a yard full of parked cars and tires, fuel pumps across the street
     A(-15,-2,14,1,1);A(1,-11,14,-3,3);A(-3,2,2,8,3);{const w=ri(12,13);H(-1-w,-11,w,ri(7,9),2,1,w>12?3:2,13,6)}
-    for(const [a,b] of [[3,-9],[8,-9],[3,-5],[8,-5]])if(r()<.94){Q('car',a,b,3,2);if(r()<.5)small(a+1,b+2)}Q('tyres',13,-9,1,1);Q('tyres',13,-5,1,1);gold(7,-7);Q('pump',-1,4,2,1);
+    for(const [a,b] of [[3,-9],[8,-9],[3,-5],[8,-5]])if(r()<.94){Q('car',a,b,3,2);if(r()<.5)small(a+1,b+2)}Q('tires',13,-9,1,1);Q('tires',13,-5,1,1);gold(7,-7);Q('pump',-1,4,2,1);
     {const w=ri(7,9);H(-4-w,3,w,ri(5,7),0,1,2,13,6)}{const w=ri(6,9);H(5,3,w,ri(5,7),0,tr1())}H(-3,10,6,5,0,tr1(),1,13,6);lp(7,-3);lp(13,-10);lp(0,3);lp(-10,0);lp(11,0);return[0,0]},
    ()=>{// farm, second plan: the barn and the silo to the north-east, the field with the tractor to the north-west, the farmhouse and sheds south of the street
     if(r()<.5){A(-15,-2,14,1,1);H(4,-11,10,9,2,-1,1,12,7);gl.pop();gold(11,-9);Q('hay',7,-8,2,2);Q('silo',0,-11,2,2);A(-13,-10,-4,-4,8);Q('fence',-14,-11,4,1,1);Q('fence',-7,-11,4,1,1);Q('fence',-14,-10,1,7,1);Q('tractor',-10,-8,3,2);
@@ -6937,12 +6937,12 @@ function brTry(seed,sg){
     A(-15,-2,14,1,1);H(-14,-11,10,9,2,-1,1,12,7);gl.pop();gold(-8,-8);Q('hay',-11,-8,2,2);Q('silo',-2,-11,2,2);{const w=ri(10,12);H(2,-9,w,ri(6,7),2,1,w>11?3:2)}
     A(-13,5,-2,13,8);Q('fence',-14,4,4,1,1);Q('fence',-7,4,5,1,1);Q('fence',-14,5,1,9,1);Q('tractor',-9,8,3,2);Q('hay',-4,10,2,1);H(2,3,6,6,0,tr1());H(10,3,5,5,0,1,1,12,7);Q('hay',4,12,2,2);Q('hay',9,11,2,1);
     lp(-9,-1.5);lp(0,2);lp(9,1.5);lp(-9,3);lp(3,11);return[0,0]},
-   ()=>{// harbour (always kind 4, always at the sea: its north side is water): a quay with containers and a crane, two piers, moored boats, a warehouse and a house behind
+   ()=>{// harbor (always kind 4, always at the sea: its north side is water): a quay with containers and a crane, two piers, moored boats, a warehouse and a house behind
     const wt=(x0,y0,x1,y1,v,a)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=I(cx+x,cy+y);g[i]=v;ar[i]=a;tr[i]=0;zn[i]=v===11?0:1}};wt(-15,-15,14,-4,11,0);wt(-15,-3,14,5,0,3);wt(-15,6,14,14,0,4);wt(-9,-12,-7,-4,0,10);wt(-12,-13,-7,-11,0,10);wt(5,-13,7,-4,0,10);
     Q('boat',-5,-10,2,5,40);Q('boat',9,-11,3,6,40);if(r()<.7)Q('boat',2,-9,2,4,40);for(const [a,b,w,h] of [[-14,-1,4,2],[-4,0,2,4],[2,0,2,4],[10,-1,4,2],[10,3,4,2]])if(r()<.92)Q('cont',a,b,w,h);Q('crane',6,1,2,2);
     H(-13,7,ri(12,13),ri(7,8),0,1,3,13,6);H(3,8,ri(7,9),6,0,tr1());gold(6,-11);small(-11,-12);small(8,5);lp(-8,-4);lp(6,-4);lp(0,-2);lp(-10,-12);lp(6,-12);lp(0,5.5);lp(13,6);return[0,6]}];
   let [sx,sy,pv=0]=TK[kd]();for(const c of [...ch.slice(C0),...gl.slice(G0)])for(const [a,b] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const i=I(c.x+a,c.y+b);if(tr[i]>20&&tr[i]<27){g[i]=0;tr[i]=0}}
-  // turn and mirror the whole plot (30 x 30 tiles round the centre)
+  // turn and mirror the whole plot (30 x 30 tiles round the center)
   const fx=r()<.5,fy=ori?ori[0]:r()<.5,tp=ori?ori[1]:r()<.5,S=30,t0=[g,ar,tr].map(a=>{const o=new Uint8Array(S*S);for(let y=0;y<S;y++)for(let x=0;x<S;x++)o[y*S+x]=a[I(cx-15+x,cy-15+y)];return o});
   const cel=(x,y)=>{let a=x-cx,b=y-cy;if(fx)a=-1-a;if(fy)b=-1-b;return tp?[cx+b,cy+a]:[cx+a,cy+b]},pt=(x,y)=>{let a=x-cx,b=y-cy;if(fx)a=-a;if(fy)b=-b;return tp?[cx+b,cy+a]:[cx+a,cy+b]};
   for(let y=0;y<S;y++)for(let x=0;x<S;x++){const [a,b]=cel(cx-15+x,cy-15+y),j=I(a,b);g[j]=t0[0][y*S+x];ar[j]=t0[1][y*S+x];tr[j]=t0[2][y*S+x]}
@@ -6950,7 +6950,7 @@ function brTry(seed,sg){
   for(const b of bld.slice(B0)){const p=cel(b[0],b[1]),q=cel(b[2],b[3]);b[0]=Math.min(p[0],q[0]);b[1]=Math.min(p[1],q[1]);b[2]=Math.max(p[0],q[0]);b[3]=Math.max(p[1],q[1])}
   for(const o of pr.slice(P0)){const p=cel(o.x,o.y),q=cel(o.x+o.w-1,o.y+o.h-1);o.x=Math.min(p[0],q[0]);o.y=Math.min(p[1],q[1]);o.w=Math.abs(p[0]-q[0])+1;o.h=Math.abs(p[1]-q[1])+1;o.f=(fx?1:0)|(fy?2:0)}
   [sx,sy]=cel(cx+sx,cy+sy);towns.push({x:cx,y:cy,k:kd,v:pv,rx:sx,ry:sy,tp:tp?1:0});sites.push([cx,cy,15,1])};
- // two towns on one side of the river, the third and the harbour on the other
+ // two towns on one side of the river, the third and the harbor on the other
  if(!sg){const at=(a,b,k,o)=>{const [x,y]=P2(a,b);town(Math.round(x),Math.round(y),k,o)};at(-24+ri(-1,1),-25+ri(-1,1),kinds[0]);at(-24+ri(-1,1),25+ri(-1,1),kinds[1]);at(25+ri(-1,1),-26+ri(-1,1),kinds[2]);at(43,14+ri(-1,3),4,[sa>0,rv===1])}
  // a round place of radius rad on dry land, away from everything else
  const land=(x,y,rad)=>{if(zn[I(x,y)]!==1)return 0;for(let k=0;k<8;k++){const a=k*PI/4;if(zn[I(Math.round(x+Math.cos(a)*rad),Math.round(y+Math.sin(a)*rad))]!==1)return 0}return 1};
@@ -7050,7 +7050,7 @@ function brTry(seed,sg){
 function brGen(seed,sg){let m=null;for(let k=0;k<12;k++){m=brTry(((seed|0)+k*7919)|0,sg);m.k=k;if(m.ok)break}return m}
 // how the big map is painted: ground by BRM.ar, solid tiles by BRM.tr. Night: the whole picture is multiplied by BRLOOK.sh, lamps add warm pools (paintLight)
 const BRLOOK=Object.assign({},ZLOOK,{fl:'grass',wl:'brick',fog:[5,9,17],grime:0,sh:'#b9c4ec'}),SGLOOK=Object.assign({},BRLOOK,{fog:[9,8,18],sh:'#c4c6e2'}),
-// ground by BRM.ar: 0 grass, 1 path, 2 house, 3 square, 4 short grass, 5 church, 6 workshop, 7 straw, 8 field, 9 start plate, 10 planks, 11 beach, 12 snow, 13 ice, 14 jungle, 15 red sand, 16 mud, 17 bridge, 18 arena deck. A path takes the colour of its quarter (BRPT, by BRM.qm)
+// ground by BRM.ar: 0 grass, 1 path, 2 house, 3 square, 4 short grass, 5 church, 6 workshop, 7 straw, 8 field, 9 start plate, 10 planks, 11 beach, 12 snow, 13 ice, 14 jungle, 15 red sand, 16 mud, 17 bridge, 18 arena deck. A path takes the color of its quarter (BRPT, by BRM.qm)
 BRMAT=['grass','dirt','wood','concrete','grass','flag','concrete','sand','dirt','concrete','wood','sand','snow','ice','grass','sand','dirt','wood','concrete'],BRFL=['#365a30','#6d5a3a','#3f3024','#4a4d4c','#44633a','#52525a','#3f4247','#7a6338','#54432e','#454a58','#6e5434','#c0a870','#d0dfe9','#92c2dc','#1f5a35','#a35c38','#4a4a32','#7a5a36','#454a58'],
 BRPT=['#6d5a3a','#8ea0b2','#6a5a34','#c07c4e','#6b5f42'],brGc=i=>BRM.ar[i]===1?BRPT[BRM.qm[i]]:BRFL[BRM.ar[i]],
 BRWM=[null,null,['#23262a','#5d6166','#8c9196','rock'],YMAT.brick,YMAT.stone,['#2f2e2a','#74726a','#a3a195','stone'],['#4a1f17','#a5533a','#de9468','rock'],0,0,0,0,['#2c2d33','#7f8290','#b4b8c4','stone'],['#2e1512','#8c3b2e','#bf6a52','wood'],['#1d2429','#56636c','#8a99a3','block'],['#2a1a10','#7a5232','#b08256','wood'],['#4f3420','#b98a5a','#e8c493','block'],['#20291f','#66745c','#a3b292','stone']];BRWM[21]=FMAT[2];BRWM[22]=FMAT[0];BRWM[23]=FMAT[7];BRWM[24]=FMAT[4];BRWM[25]=FMAT[6];BRWM[26]=FMAT[3];
@@ -7283,7 +7283,7 @@ function brDraw(tm,s){if(!BRM||!G.ls)return;const S=brSpots();
 let BRF=0;function brFar(b){for(const e of ents.values())if(!e.bot&&!e.npc&&Math.hypot(e.x-b.x,e.y-b.y)<1500)return false;return true}
 
 // ---------- battle royale: the zone on screen, the map in the corner ----------
-// the zone is a wall of colour in the world: everything outside is washed violet, the edge is a bright band; the next circle is a thin white ring
+// the zone is a wall of color in the world: everything outside is washed violet, the edge is a bright band; the next circle is a thin white ring
 function brZone(s,tm){const L=G.ls,vr=Math.hypot(SW,SH)/2/s+40,dc=Math.hypot(cam.x-L.zx,cam.y-L.zy);if(dc<L.zr-vr){if(L.nr>0&&brZ()[L.sg]&&Math.abs(Math.hypot(cam.x-L.nx,cam.y-L.ny)-L.nr)<vr){C.strokeStyle='rgba(255,255,255,.8)';C.lineWidth=3/s;C.setLineDash([14,12]);C.beginPath();C.arc(L.nx,L.ny,L.nr,0,2*PI);C.stroke();C.setLineDash([])}return}
  C.beginPath();C.rect(-4000,-4000,W+8000,H+8000);C.arc(L.zx,L.zy,L.zr,0,2*PI,true);C.fillStyle='rgba(150,70,235,.26)';C.fill('evenodd');
  C.strokeStyle='rgba(170,100,255,.28)';C.lineWidth=26;C.beginPath();C.arc(L.zx,L.zy,L.zr+11,0,2*PI);C.stroke();C.strokeStyle='rgba(236,208,255,.95)';C.lineWidth=4.5/s;C.beginPath();C.arc(L.zx,L.zy,L.zr,0,2*PI);C.stroke();C.strokeStyle='rgba(120,40,210,.9)';C.lineWidth=4.5/s;C.setLineDash([22,26]);C.lineDashOffset=-tm*40;C.beginPath();C.arc(L.zx,L.zy,L.zr,0,2*PI);C.stroke();C.setLineDash([]);
@@ -7318,7 +7318,7 @@ function brBotIn(q,pid){if(!Array.isArray(q))return null;const i=clamp(num(q[0])
 const BRBB=[.16,.09,.1,.15,.55,1],BRZB=.55;// BRZB: what a bot's bullet does to a zombie, so that bots do not sweep the map clean before a person gets there and pay for the ones they wake// by circle: bots wear each other down slowly at first, so that a few are still there for the last two circles, where they hit each other as hard as they hit people
 // WHAT IS SOLID (owner, 24 Dec: "hard to tell what you can walk through and what you can't"). ONE RULE for everything on the big maps:
 //  - what stops you has a thick dark outline, a lit upper left edge and throws a shadow to the lower right (brSol does all three: use it for every new solid thing);
-//  - what you can walk on or through is flat: no outline, no shadow (paths, sand, planks, ploughed fields, shallow water, bushes, tall grass, start plates).
+//  - what you can walk on or through is flat: no outline, no shadow (paths, sand, planks, plowed fields, shallow water, bushes, tall grass, start plates).
 // Deep water stops you: it is dark, with a dark bank and a line of foam. A chest stops you too (tile 14, a circle).
 // brSol(g, path, [base, dark, light]): path() adds the shape to the current path (no beginPath). BRUP = the thing is drawn turned by 90 degrees: light and shadow still fall the same way on the map
 const BRK2='#090c11';let BRUP=0;
@@ -7327,7 +7327,7 @@ function brSol(g,path,c,o={}){const z=o.z??8,e=o.e??3.2,lw=o.lw??3.2,sh=(a)=>BRU
  g.beginPath();path();g.fillStyle=c[0];g.fill();
  if(e){for(const q of [1,-1]){g.save();g.beginPath();path();g.clip();g.beginPath();g.rect(-9e3,-9e3,18e3,18e3);sh(q*e);path();g.clip('evenodd');sh(-q*e);g.fillStyle=q>0?c[2]:c[1];g.fillRect(-9e3,-9e3,18e3,18e3);g.restore()}}
  if(lw){g.beginPath();path();g.lineWidth=lw;g.strokeStyle=BRK2;g.stroke()}}
-// colours of the paint jobs [base, dark, light]
+// colors of the paint jobs [base, dark, light]
 const BRPC={cloth:[['#c8443c','#8c2c2a','#ee7f70'],['#3f8f5b','#2a6340','#79c48f'],['#3d78b8','#28527f','#7cb0e4'],['#d9a23a','#97701f','#f5cd76']],car:[['#b8453b','#7f2c2b','#e98a78'],['#3f73a8','#284c78','#82b2de'],['#c9c6b8','#8f8d86','#f6f5ec'],['#4f7d55','#33553b','#8cbd8b']],wood:['#7a4f28','#4e3118','#b07c46'],steel:['#8d9299','#5d636b','#c6cbd1'],rock:['#6b7078','#43474e','#a4a9b0'],hay:['#c79a3c','#8c6a22','#f0cd78'],
  box:[['#b5483a','#7c2d26','#e2806c'],['#2f6f8f','#1d485f','#6aa9c6'],['#c18a2c','#80590f','#ecc06a'],['#4d7a4a','#30502f','#86b480']]};
 // what stands about (BRM.pr, solid tiles tr 20): painted into the map pieces after the walls. Each picture is drawn lying (w wide, h high in tiles, k = T) and turned when the thing stands upright on the map
@@ -7346,7 +7346,7 @@ function brShine(vs,hi){if(BRLK2!==mapKey){BRLK2=mapKey;BRLS2=new Map();BRMSK.cl
  F.globalAlpha=1;F.globalCompositeOperation='destination-out'}
 function brProps(g,X0,Y0,X1,Y1){if(BRM.rw)brRing(g,X0,Y0,X1,Y1);const rr=(x,y,w,h,r)=>()=>{if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)},ci=(x,y,r)=>()=>{g.moveTo(x+r,y);g.arc(x,y,r,0,2*PI)},S=(p,c,o)=>brSol(g,p,c,o),
   box=(x,y,w,h,r,c,lw=2)=>{g.beginPath();rr(x,y,w,h,r)();if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=BRK2;g.lineWidth=lw;g.stroke()}},cir=(x,y,r,c,lw=2)=>{g.beginPath();g.arc(x,y,r,0,2*PI);if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=BRK2;g.lineWidth=lw;g.stroke()}},bar=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
- // ploughed field: furrows and small sprouts (flat on the ground, nobody can hide in them)
+ // plowed field: furrows and small sprouts (flat on the ground, nobody can hide in them)
  for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const i=y*MW+x;if(BRM.ar[i]!==8||BRM.g[i]===1)continue;const X=x*T,Y=y*T,r=mul(x*131+y*977);for(let k=0;k<3;k++){bar(X,Y+4+k*17,T,6,'rgba(0,0,0,.2)');bar(X,Y+10+k*17,T,2,'rgba(255,220,160,.07)');for(let q=0;q<2;q++)if(r()<.8){const px=X+6+q*25+r()*8,py=Y+6+k*17;g.strokeStyle='#5f8f45';g.lineWidth=1.8;g.beginPath();g.moveTo(px,py);g.lineTo(px-3,py-4);g.moveTo(px,py);g.lineTo(px+3,py-4);g.stroke()}}}
  for(const o of BRM.pr){if(o.x>X1+1||o.y>Y1+1||o.x+o.w<X0||o.y+o.h<Y0)continue;const up=o.h>o.w||(o.w===o.h&&o.f&1&&o.k==='car'),w=(up?o.h:o.w)*T,h=(up?o.w:o.h)*T,r=mul(o.x*7919+o.y*104729),q=BRM.qm[o.y*MW+o.x];
   g.save();g.lineJoin='round';g.lineCap='round';g.translate(o.x*T,o.y*T);BRUP=up?1:0;if(up){g.translate(h,0);g.rotate(PI/2)}
@@ -7354,7 +7354,7 @@ function brProps(g,X0,Y0,X1,Y1){if(BRM.rw)brRing(g,X0,Y0,X1,Y1);const rr=(x,y,w,
   else if(o.k==='car'){const c=BRPC.car[r()*4|0],flip=o.f&2;if(flip){g.translate(w,h);g.rotate(PI)}
    for(const [a,b] of [[20,1],[w-46,1],[20,h-11],[w-46,h-11]])box(a,b,26,10,3,'#15181c',1.5);S(rr(3,6,w-6,h-12,16),c);box(w*.62,12,w*.13,h-24,6,'#1c2b38',2);box(w*.2,14,w*.09,h-28,5,'#1c2b38',2);box(w*.3,12,w*.31,h-24,7,c[1],2);bar(w*.32,16,w*.27,4,'rgba(255,255,255,.18)');for(const b of [14,h-24]){box(w-12,b,8,10,3,'#ffe9b0',1.5);box(4,b,6,10,2,'#c23a30',1.5)}}
   else if(o.k==='tractor'){S(rr(4,4,w-8,h-8,10),['#2a2f36','#171b20','#4b535d']);for(const y of [5,h-27])for(let k=0;k<5;k++)bar(12+k*10,y+2,3,18,'#454d56');S(rr(20,24,w-30,h-48,8),['#c23f30','#80271e','#ee8a74'],{z:0});box(28,29,40,h-58,6,'#1c2b38',2);cir(w-34,h/2,5,'#15181c',1.5)}
-  else if(o.k==='tyres'){for(const [a,b] of [[16,17],[34,33]]){S(ci(a,b,15),['#2b3036','#171a1e','#566069'],{z:6});cir(a,b,6,'#0d1013',2)}}
+  else if(o.k==='tires'){for(const [a,b] of [[16,17],[34,33]]){S(ci(a,b,15),['#2b3036','#171a1e','#566069'],{z:6});cir(a,b,6,'#0d1013',2)}}
   else if(o.k==='pump'){S(rr(2,5,w-4,h-10,6),BRPC.steel);for(const a of [16,w-44]){S(rr(a,11,28,h-22,4),['#c8443c','#8c2c2a','#f08c7c'],{z:3,lw:2.4});box(a+5,16,18,9,2,'#dfe9ea',1.5)}}
   else if(o.k==='hay'){const n=Math.max(1,Math.round(w/T)),m=Math.max(1,Math.round(h/T));for(let b=0;b<m;b++)for(let a=0;a<n;a++){const x=a*T+3,y=b*T+3;S(rr(x,y,T-6,T-6,8),BRPC.hay);g.strokeStyle='#8f6a22';g.lineWidth=2.2;for(const q of [14,29]){g.beginPath();g.moveTo(x+q,y+4);g.lineTo(x+q,y+T-10);g.stroke()}}}
   else if(o.k==='silo'){S(rr(4,4,2*T-8,2*T-8,14),['#565b61','#3a3e44','#80868d']);S(ci(T,T,T*.84),BRPC.steel,{z:4});g.strokeStyle='#5d636b';g.lineWidth=2.4;for(let k=0;k<8;k++){const a=k*PI/4;g.beginPath();g.moveTo(T+Math.cos(a)*10,T+Math.sin(a)*10);g.lineTo(T+Math.cos(a)*T*.76,T+Math.sin(a)*T*.76);g.stroke()}cir(T,T,10,'#5d636b')}
@@ -7378,7 +7378,7 @@ const BRWC=[{s:'#3f8ea6',d:'#154468',b:'#050d16',f:'rgba(220,244,250,.8)'},{s:'#
 const brWet=t=>t===4||t===11;
 function brGround(g,X0,Y0,X1,Y1){const W1=MW,G2=(x,y)=>x<0||y<0||x>=MW||y>=MH||BRM.g[y*W1+x]===15?-1:y*W1+x,wet=i=>i<0?0:brWet(grid[i])&&BRM.tr[i]!==20?1:0,deep=i=>i>=0&&grid[i]===11&&BRM.tr[i]!==20?1:0,
   cls=i=>i<0?-1:wet(i)?90:BRM.g[i]===1||BRM.g[i]===3?91:BRM.ar[i],col=brGc;
- // in tile (x,y): fill the corner (sx,sy = -1/1) between its two sides with colour c, r wide, the hollow side toward the middle
+ // in tile (x,y): fill the corner (sx,sy = -1/1) between its two sides with color c, r wide, the hollow side toward the middle
  const cor=(x,y,sx,sy,r,c)=>{const X=(x+(sx>0?1:0))*T,Y=(y+(sy>0?1:0))*T;g.fillStyle=c;g.beginPath();g.moveTo(X,Y);g.lineTo(X-sx*r,Y);g.quadraticCurveTo(X,Y,X,Y-sy*r);g.closePath();g.fill()},CN=[[-1,-1],[1,-1],[-1,1],[1,1]];
  // land against land
  for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const i=G2(x,y),c=cls(i);if(c>=90||BRIN(c))continue;for(const [sx,sy] of CN){const a=G2(x+sx,y),b=G2(x,y+sy),d=G2(x+sx,y+sy),ca=cls(a);if(ca!==c&&ca<90&&ca>=0&&!BRIN(ca)&&ca!==9&&c!==9&&cls(b)===ca&&cls(d)===ca)cor(x,y,sx,sy,26,mixC(col(a),0))}}
@@ -7394,7 +7394,7 @@ function brGround(g,X0,Y0,X1,Y1){const W1=MW,G2=(x,y)=>x<0||y<0||x>=MW||y>=MH||B
  for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const i=G2(x,y);if(!wet(i))continue;const dp=deep(i),h=hr(x*7+y*131);if(h<.45){const X=x*T+8+h*20,Y=y*T+10+hr(x*17+y)*28;g.strokeStyle=dp?'rgba(130,180,215,.2)':'rgba(214,240,246,.42)';g.lineWidth=2.2;g.beginPath();g.moveTo(X,Y);g.quadraticCurveTo(X+6,Y-5,X+12,Y);g.quadraticCurveTo(X+18,Y+5,X+24,Y);g.stroke()}}
  // the bank: where the deep water begins you stop
  const o0=o=>o*.8,bank=(ox,lw,c)=>{g.strokeStyle=c[c.length-1];g.lineWidth=lw;g.beginPath();for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const i=G2(x,y);if(!deep(i))continue;const X=x*T,Y=y*T,n=deep(G2(x,y-1)),s=deep(G2(x,y+1)),w=deep(G2(x-1,y)),e=deep(G2(x+1,y)),k=24,o=ox,N=!n&&G2(x,y-1)>=0,S2=!s&&G2(x,y+1)>=0,W2=!w&&G2(x-1,y)>=0,E2=!e&&G2(x+1,y)>=0,dg=(a,b)=>deep(G2(x+a,y+b));
-   // a side runs from corner to corner, shortened where the corner is round (both sides open) or hollow (the neighbour turns)
+   // a side runs from corner to corner, shortened where the corner is round (both sides open) or hollow (the neighbor turns)
    if(N){const a=W2?k:dg(-1,-1)?18:0,b=E2?k:dg(1,-1)?18:0;g.moveTo(X+(W2?a:dg(-1,-1)?a:0),Y-o);g.lineTo(X+T-(E2?b:dg(1,-1)?b:0),Y-o)}
    if(S2){const a=W2?k:dg(-1,1)?18:0,b=E2?k:dg(1,1)?18:0;g.moveTo(X+a,Y+T+o);g.lineTo(X+T-b,Y+T+o)}
    if(W2){const a=N?k:dg(-1,-1)?18:0,b=S2?k:dg(-1,1)?18:0;g.moveTo(X-o,Y+a);g.lineTo(X-o,Y+T-b)}
@@ -7412,7 +7412,7 @@ function brDeck(g,X0,Y0,X1,Y1){const c=W/2,A=(r,lw,col)=>{g.strokeStyle=col;g.li
  for(const v of [0,1])for(const o of [-1,1]){const a=c+o*10.6*T,b=c+o*38.8*T;g.fillStyle='rgba(141,240,255,.22)';for(const e of [-1,1]){const q=c+e*2*T-2;v?g.fillRect(q,Math.min(a,b),4,Math.abs(b-a)):g.fillRect(Math.min(a,b),q,Math.abs(b-a),4)}g.fillStyle='rgba(233,185,73,.5)';for(let k=12;k<38;k+=2.4){const q=c+o*k*T;v?g.fillRect(c-3,q-16,6,32):g.fillRect(q-16,c-3,32,6)}}}
 function brRing(g,X0,Y0,X1,Y1){const c=W/2,R1=BRM.rw,A=(r,lw,col)=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.arc(c,c,r,0,2*PI);g.stroke()};
  let far=0,nr=1e9;for(const [x,y] of [[X0,Y0],[X1+1,Y0],[X0,Y1+1],[X1+1,Y1+1]]){const d=Math.hypot(x*T-c,y*T-c);far=Math.max(far,d)}nr=Math.hypot(Math.max(X0*T-c,0,c-(X1+1)*T),Math.max(Y0*T-c,0,c-(Y1+1)*T));
- if(nr<12*T){// the deck: four wedges in the colours of the quarters they point to, a dark ring round the stash floor
+ if(nr<12*T){// the deck: four wedges in the colors of the quarters they point to, a dark ring round the stash floor
   g.save();for(let q=0;q<4;q++){const sx=q&1?1:-1,sy=q&2?1:-1,k=BRM.qm[(MH/2+sy*12+(sy<0?-1:0))*MW+MW/2+sx*12+(sx<0?-1:0)],a0=Math.atan2(sy,sx)-PI/4;g.fillStyle=['#000','rgba(208,230,246,.4)','rgba(58,170,92,.4)','rgba(222,110,62,.42)','rgba(74,150,134,.4)'][k];g.beginPath();g.arc(c,c,10.5*T,a0+.17,a0+PI/2-.17);g.arc(c,c,9.2*T,a0+PI/2-.19,a0+.19,true);g.closePath();g.fill();
    g.beginPath();for(const w of [0,1,2]){const r1=(6+w*.9)*T,am=a0+PI/4;for(const s of [-1,1]){const p=(r,d)=>[c+Math.cos(am)*r-Math.sin(am)*d*s,c+Math.sin(am)*r+Math.cos(am)*d*s];const a=p(r1,0),b=p(r1-22,26),e=p(r1-36,26),f=p(r1-14,0);g.moveTo(...a);g.lineTo(...b);g.lineTo(...e);g.lineTo(...f)}}g.fill()}
   g.restore()}
@@ -7444,7 +7444,7 @@ function brNameDraw(){if(!BRPN||!me.al)return;const now=performance.now();if(now
 function brLsOut(L){const o={},R=Math.round;for(const k of ['r','st','sg','ph','n0','na','dd','gn','win','co','rf','zd','zw','do'])if(L[k])o[k]=L[k];for(const k of ['zx','zy','zr','nx','ny','nr','ox','oy','or','dq'])if(L[k]!=null)o[k]=R(L[k]);o.t=+L.t.toFixed(1);o.pt=+L.pt.toFixed(1);
  const pm={};for(const k in L.sp)pm[k]=L.sp[k]|(L.pl[k]||0)<<5;o.pm=pm;if(L.gg&&L.gg.length)o.gg=L.gg.map(q=>[q.n,q.x,q.y,q.w,q.a,q.r]);return o}
 function brLsIn(l){if(Array.isArray(l.gg))l.gg=l.gg.slice(0,30).map(q=>Array.isArray(q)?{n:q[0],x:q[1],y:q[2],w:typeof q[3]==='string'?q[3]:'',a:q[4],r:q[5]}:q);if(l.pm&&typeof l.pm==='object'){const sp={},pl={};for(const k of Object.keys(l.pm).slice(0,16)){if(!/^[a-z0-9]{1,8}$/.test(k))continue;const v=clamp(num(l.pm[k])|0,0,1023);sp[k]=v&31;if(v>>5)pl[k]=v>>5}l.sp=sp;l.pl=pl}}
-// the light of all lamps of the big map, worked out once: three pictures an eighth of the size (600 x 600): cut = how much the dark is lifted, col = its colour, haz = the haze and the glow. Drawing them costs the same however many lamps a town has
+// the light of all lamps of the big map, worked out once: three pictures an eighth of the size (600 x 600): cut = how much the dark is lifted, col = its color, haz = the haze and the glow. Drawing them costs the same however many lamps a town has
 let BRLM=null,BRLF=-1;
 function brLight(){if(BRLM&&BRLM.k===mapKey)return;const z=W>5000?10:8,mk=()=>{const c=document.createElement('canvas');c.width=W/z;c.height=H/z;const g=c.getContext('2d');g.scale(1/z,1/z);return[c,g]},[cut,a]=mk(),[col,b]=mk(),[haz,h]=mk(),sq=(g,s,x,y,r,al)=>{g.globalAlpha=al;g.drawImage(s,x-r,y-r,r*2,r*2)};h.globalCompositeOperation='lighter';
  for(const l of BRM.lamps){const x=l.x*T,y=l.y*T;sq(a,cutS(),x,y,225,.53);sq(b,glowS('#ffd9a0'),x,y,225,.26);sq(h,hazeS('#ffe2b0'),x,y,150,.29);sq(h,hazeS('#ffc078'),x+22,y-18,95,.17);sq(h,glowS('#ffd9a0'),x,y,38,.34)}BRLM={k:mapKey,cut,col,haz}}
@@ -7483,7 +7483,7 @@ function brCover(g,X0,Y0,X1,Y1){g.save();g.lineCap='round';g.lineJoin='round';
  const L=[];for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const i=y*MW+x;if(BRM.gr[i])L.push([x,y,i,BRM.gr[i],BRGQ[BRM.qm[i]]])}
  // three passes over the whole patch, so tiles flow into each other: rim, body, leaves
  for(const pass of [0,1])for(const kd of [30,31])for(const qc of new Set(L.map(q=>q[4]))){g.fillStyle=qc[kd][pass];g.beginPath();for(const [x,y,i,k,c0] of L){if(k!==kd||c0!==qc)continue;for(let q=0;q<4;q++){const a=hr(i*4+q),sx=q&1?1:-1,sy=q>>1?1:-1,co=!BRM.gr[i+sx]&&!BRM.gr[i+sy*MW]?7:0,X=x*T+25+sx*(12-co)+(a-.5)*5,Y=y*T+25+sy*(12-co)+(hr(i*5+q)-.5)*5,R1=(pass?13.5:17.5)+a*3-co*.3;g.moveTo(X+R1,Y);g.arc(X,Y,R1,0,2*PI)}g.rect(x*T+13,y*T+13,24,24);for(const [dx,dy] of [[1,0],[0,1]])if(BRM.gr[i+dx+dy*MW]===k)g.rect(x*T+13,y*T+13,24+dx*T,24+dy*T)}g.fill()}
- // leaves and blades, all of one colour in one go
+ // leaves and blades, all of one color in one go
  const lv=new Map(),add=(c,f)=>{const q=lv.get(c);if(q)q.push(f);else lv.set(c,[f])},bl=new Map(),berry=[];
  for(const [x,y,i,k,c0] of L){const r=mul(x*7001+y*90107),X=x*T,Y=y*T,c=c0[k];
   if(k===31)for(let q=0;q<9;q++){const px=X+6+(q%3)*16+r()*8,py=Y+14+(q/3|0)*15+r()*8,l=10+r()*6,cc=c[[0,2,2,3][r()*4|0]],z=bl.get(cc);if(z)z.push(px,py,l);else bl.set(cc,[px,py,l])}
@@ -7686,7 +7686,7 @@ const FDT={gifts:['Presents','A present drops every 20 seconds. A few of them bi
  powder:['Powder room','Shoot a barrel when they are next to it. It cannot hurt you'],big:['Big ones','Many more brutes'],low:['Low ammo','Guns come half empty and there is no ammo'],
  crowd:['Crowd','Twice as many, but they drop fast'],glass:['Glass','Half your health, double your damage'],quick:['Quick lamps','The lamps warn you later'],iron:['Hand cannon only','Slow, heavy, endless']},FDTK=Object.keys(FDT).slice(1);
 FDT.count=['Countdown','At zero, rockets hit all inside the gold line. Then more come'];// New Year's Eve and New Year's Day; not one of the ten that take turns
-// what a lamp says: [colour, word]. 0 many weak ones, 1 fast ones, 2 a big one, 3 something odd (spitter, bomber, screamer, plated, grabber)
+// what a lamp says: [color, word]. 0 many weak ones, 1 fast ones, 2 a big one, 3 something odd (spitter, bomber, screamer, plated, grabber)
 const FDL=[['#ffc23c','Many'],['#45d6ff','Fast'],['#ff4a3c','Big'],['#c77dff','Odd']];
 // balance, all in one place. ck (Countdown): the clock runs out every `every` seconds; `late` seconds before it comes a crowd (`surge` times as many), `rest` seconds after it the next push (`push`), in between it is calmer (`calm`); n = rockets at first and at most, r = how far one reaches, odd, big = the share of its health a stronger or a big monster loses.
 // pt: monster points a second = a + b x minutes + c x minutes squared (FDC: what one costs). hp, dm: health and damage x (1 + ..). sp: speed a minute
@@ -7782,7 +7782,7 @@ function fdHost(dt,pv,hs,alive){const F=FDR,p=FDP;
  F.lo=Math.min(F.lo,me.h/me.mh);if(F.t>=(F.sq.length+1)*30){F.sq+=F.lo>.6?3:F.lo>.3?2:1;F.lo=me.h/me.mh}}
 // ---- Countdown (31 December and 1 January): the clock in the middle of the floor runs out every FDB.ck.every seconds; the battery (the block that is the tree at Christmas) sends up its rockets and they come down on the gold stars.
 // When and where is in the plan. A rocket takes out what is weak and hurts what is strong; it never hurts you. What it gets counts for you ('boom', fdDie)
-const FDFL=.95,FDRKC=['#ffcf5a','#6fc3ff','#ff7a8a','#8fe6a8','#ffffff'],fdCk=F=>FDP&&FDP.ck[F.z];// how long a rocket flies; the colours; the next zero
+const FDFL=.95,FDRKC=['#ffcf5a','#6fc3ff','#ff7a8a','#8fe6a8','#ffffff'],fdCk=F=>FDP&&FDP.ck[F.z];// how long a rocket flies; the colors; the next zero
 function fdClock(F,p,dt){const c=p.ck[F.z];if(c&&F.t>=c.t){F.z++;F.zt=F.t;c.s.forEach((s,i)=>{const [x,y]=fdC(s[0],s[1]);F.rk.push({x,y,i,t:c.t+.12+i*.13,n:0})});nyBell(0);if(F.z===1)moment('Happy New Year','',1.6)}
  for(let i=F.rk.length-1;i>=0;i--){const r=F.rk[i];if(!r.n&&F.t>=r.t){r.n=1;nyPop(r.x,r.y,0)}if(F.t<r.t+FDFL)continue;F.rk.splice(i,1);nyBurst(r.x,r.y,FDRKC[r.i%5]);nyPop(r.x,r.y,1);
   for(const e of npcs.slice()){if(!e.al||Math.hypot(e.x-r.x,e.y-r.y)>FDB.ck.r+(NT[e.npc].big?8:0))continue;e.h-=e.mh*('wrCsx'.includes(e.npc)?1:NT[e.npc].big?FDB.ck.big:FDB.ck.odd);e.hurtT=.7;if(e.h<=0)npcDie(e,'boom')}}}
@@ -7825,8 +7825,8 @@ function fdPine(g,x,y,r,sn,sd){g.fillStyle='rgba(4,8,16,.4)';g.beginPath();g.ell
  for(let k=0;k<4;k++){const q=r*(1-k*.24),n=9,o=sd+k*.4;g.beginPath();for(let j=0;j<n*2;j++){const a=o+j*PI/n,s=j%2?q*.7:q;g.lineTo(x+Math.cos(a)*s,y+Math.sin(a)*s)}g.closePath();g.fillStyle=['#12291f','#1b3b2b','#255039','#30664a'][k];g.fill();if(!k){g.strokeStyle='#0a1712';g.lineWidth=2;g.stroke()}
   if(sn){g.fillStyle=k===3?'#ffffff':'rgba(232,242,252,.82)';for(let j=0;j<n;j++){if(hr(sd*97+k*31+j)<.35&&k<3)continue;const a=o+j*2*PI/n,s=q*.78;g.beginPath();g.ellipse(x+Math.cos(a)*s,y+Math.sin(a)*s,r*.13,r*.085,a,0,2*PI);g.fill()}}}}
 // ---- New Year (31 December to 3 January): the round rug with the clock on it, paper on the floor, the battery, fireworks far outside
-const NYC=['#ffd166','#fff1c4','#7fb4ff','#ff9aa8','#ffb84a'],nyYr=()=>{const d=FDP?FDP.d:dayStr();return +d.slice(0,4)+(d.slice(5,7)==='12'?1:0)};// paper colours; the year that begins
-// g is centred on the room. The hand and the seconds are drawn live (Countdown); on the other days the hands stand at twelve
+const NYC=['#ffd166','#fff1c4','#7fb4ff','#ff9aa8','#ffb84a'],nyYr=()=>{const d=FDP?FDP.d:dayStr();return +d.slice(0,4)+(d.slice(5,7)==='12'?1:0)};// paper colors; the year that begins
+// g is centered on the room. The hand and the seconds are drawn live (Countdown); on the other days the hands stand at twelve
 function nyRug(g){const ci=(r,c)=>{g.fillStyle=c;g.beginPath();g.arc(0,0,r,0,2*PI);g.fill()},st=(r,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.arc(0,0,r,0,2*PI);g.stroke()},go='#cfa451',gl='#e8c678';
  g.lineCap='round';for(let k=0;k<72;k++){const a=k*PI/36;g.strokeStyle=k%2?'#a9853f':'#7d6231';g.lineWidth=2.4;g.beginPath();g.moveTo(Math.cos(a)*100,Math.sin(a)*100);g.lineTo(Math.cos(a+.012)*107,Math.sin(a+.012)*107);g.stroke()}
  ci(102,'#0d1428');ci(99,'#1d2b52');st(94,3,go);ci(90,'#131d3b');st(66,1.6,'rgba(207,164,81,.55)');
@@ -7858,7 +7858,7 @@ function nyBat(){if(NYBT)return NYBT;const c=document.createElement('canvas');c.
 const NYFU=(()=>{const o=[];for(let k=0;k<=8;k++)o.push([100+Math.sin(k*.9)*2.2,112-k*9.6]);for(let k=1;k<=9;k++)o.push([100-k*8.6,31+Math.sin(k*1.1)*1.8]);return o})(),nyFuse=f=>{const q=clamp(f,0,1)*(NYFU.length-1),i=Math.min(NYFU.length-2,q|0),a=NYFU[i],b=NYFU[i+1];return[a[0]+(b[0]-a[0])*(q-i),a[1]+(b[1]-a[1])*(q-i)]};
 // one firework seen from above, k 0..1: g = where to draw, r = how wide it gets
 function nyStar(g,x,y,k,r,c,n,sd,al){const e=1-Math.pow(1-k,2.6),a0=sd*6.3;g.lineCap='round';for(let j=0;j<n;j++){const a=a0+j*2*PI/n,q=r*e*(j%2?1:.66),s=Math.max(0,q-r*.34*(1-k)),cs=Math.cos(a),sn=Math.sin(a);g.globalAlpha=al*(1-k)*(j%2?1:.8);g.strokeStyle=j%2?c:'#fff3cf';g.lineWidth=r*(j%2?.034:.028)+.5;g.beginPath();g.moveTo(x+cs*s,y+sn*s);g.lineTo(x+cs*q,y+sn*q);g.stroke();g.globalAlpha=al*Math.min(1,(1-k)*1.5);g.fillStyle=j%2?c:'#fff3cf';g.beginPath();g.arc(x+cs*q,y+sn*q,r*.036+.5,0,2*PI);g.fill()}g.globalAlpha=1}
-// far outside the walls: two at a time, never over a way to a door, with their colour on the ground (small enough never to touch the house, so nothing has to be cut out). It tells you nothing about the monsters
+// far outside the walls: two at a time, never over a way to a door, with their color on the ground (small enough never to touch the house, so nothing has to be cut out). It tells you nothing about the monsters
 const NYFW=[[92,92],[1108,92],[92,1008],[1108,1008],[372,84],[828,84],[372,1016],[828,1016],[84,322],[84,778],[1116,322],[1116,778]];
 function nySky(tm){const vr=Math.hypot(SW,SH)/2/cam.s+90,hi=HIGH();
  for(let c=0;c<2;c++){const P=2.7+c*.37,q=(tm+c*1.13)/P,n=Math.floor(q),k=q-n,[x,y]=NYFW[(n*5+c*4+(hr(n+c*31)*3|0))%12],col=FDRKC[(n*3+c)%4];if(Math.hypot(x-cam.x,y-cam.y)>vr)continue;
@@ -7968,7 +7968,7 @@ function fdHat(M,ny){const k=M.k,r=M.r,h=hr((+M.e.id.slice(1)|0)*5.3+3);if(k==='
  const sw=Math.sin(M.ph*.5)*.25;C.fillStyle='#d8262c';C.strokeStyle='#2a0a0c';C.lineWidth=2;C.beginPath();C.moveTo(q*.25,-q*.86);C.quadraticCurveTo(-q*1.1,-q*.9,-q*1.75,sw*q);C.quadraticCurveTo(-q*1.1,q*.9,q*.25,q*.86);C.closePath();C.fill();C.stroke();
  C.strokeStyle='#2a1a1a';C.lineWidth=q*.52+2.4;C.beginPath();C.arc(-q*.5,0,q*1.08,-.86,.86);C.stroke();C.strokeStyle='#f7f3ea';C.lineWidth=q*.52;C.stroke();C.fillStyle='#f7f3ea';C.strokeStyle='#2a1a1a';C.lineWidth=1.6;C.beginPath();C.arc(-q*1.8,sw*q,q*.36,0,2*PI);C.fill();C.stroke();C.restore()}
 // ---- after the run: what counts, the streak, the share text, the picture. P.fd[day] = {k kills, t seconds, by what got you, tw twist, sq a digit every 30 s: 3 fine, 2 hurt, 1 nearly dead}, P.fb = the best of them, P.fp = today's best in practice
-const fdT=t=>{t=Math.max(0,t|0);return (t/60|0)+':'+String(t%60).padStart(2,'0')},fdMon=d=>+d.slice(8)+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d.slice(5,7)-1];
+const fdT=t=>{t=Math.max(0,t|0);return (t/60|0)+':'+String(t%60).padStart(2,'0')},fdMon=d=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d.slice(5,7)-1]+' '+(+d.slice(8));
 const FDDAY=/^\d{4}-\d\d-\d\d$/;function fdClean(v){const o={};if(v&&typeof v==='object')for(const d of Object.keys(v).filter(d=>FDDAY.test(d)).sort().slice(-40)){const q=v[d];if(!q||typeof q!=='object')continue;o[d]={k:clampN(q.k,0,99999),t:clampN(q.t,0,36000),by:typeof q.by==='string'?q.by.replace(/[^A-Za-z ]/g,'').slice(0,20):'',tw:FDT[q.tw]?q.tw:'fast',sq:typeof q.sq==='string'?q.sq.replace(/[^123]/g,'').slice(0,80):''}}return o}
 P.fd=fdClean(P.fd);P.fb=P.fb&&typeof P.fb==='object'?{k:clampN(P.fb.k,0,99999),t:clampN(P.fb.t,0,36000)}:null;if(!P.fp||typeof P.fp!=='object'||typeof P.fp.d!=='string')P.fp=null;
 const fdBy=b=>(/Butcher/.test(b)?'the ':'a ')+b,fdWho=id=>FDR&&NT[FDR.nm.get(id)]?NT[FDR.nm.get(id)].nm:'Zombies';
@@ -8024,7 +8024,7 @@ function fdPicSend(){const p=FDO.pic;if(!p)return;if(p.ok){try{navigator.share({
 function fdPic(d,o,pr){const c=document.createElement('canvas');c.width=1200;c.height=630;const g=c.getContext('2d'),oc=C,x=fdHol(d)==='xmas',ny=fdHol(d)==='ny',r=mul(+d.replace(/-/g,'')),ft=(n,w)=>`${w||700} ${n}px 'Chakra Petch',sans-serif`,tx=(s,X,Y,f,col,al)=>{g.font=f;g.fillStyle=col;g.textAlign=al||'left';g.fillText(s,X,Y)},gl=(X,Y,q,col,a)=>{const G2=g.createRadialGradient(X,Y,0,X,Y,q);G2.addColorStop(0,hx2(col,a));G2.addColorStop(.35,hx2(col,a*.4));G2.addColorStop(1,hx2(col,0));g.fillStyle=G2;g.fillRect(X-q,Y-q,2*q,2*q)};
  {const q=g.createLinearGradient(0,0,1200,630);q.addColorStop(0,'#101b2b');q.addColorStop(1,'#070b12');g.fillStyle=q;g.fillRect(0,0,1200,630)}
  for(let k=0;k<16;k++)fdPine(g,680+r()*560,(k%2?-10:640)+(r()-.5)*70,44+r()*30,x,k);
- // the room from above, a lamp of each colour over its door, you in the middle with your light
+ // the room from above, a lamp of each color over its door, you in the middle with your light
  const RX=705,RY=108,RW=430,RH=390,cx=RX+RW/2,cy=RY+RH/2;g.fillStyle='#2a1c12';rrp(g,RX-26,RY-26,RW+52,RH+52,12);g.fill();if(ny){g.fillStyle='#22315c';rrp(g,RX-26,RY-26,RW+52,RH+52,12);g.fill()}g.fillStyle=x?'#e8f0f9':ny?'#d8b25c':'#8a6440';for(const q of [[RX-26,RY-26,RW+52,9],[RX-26,RY-26,9,RH+52]])g.fillRect(...q);g.save();g.beginPath();g.rect(RX,RY,RW,RH);g.clip();for(let j=0;j<16;j++)for(let i=0;i<7;i++){g.fillStyle=mixC('#5a3d26',(hr(j*31+i*7+(+d.slice(8)))-.5)*.22);g.fillRect(RX+i*72-(j%2)*30,RY+j*25,71,24)}if(ny){g.save();g.translate(cx,cy);const ck=FDM;FDM={ck:0};try{nyRug(g)}finally{FDM=ck}g.restore();for(let k=0;k<70;k++){g.save();g.translate(RX+r()*RW,RY+r()*RH);g.rotate(r()*6);g.fillStyle=NYC[k%5];g.fillRect(-4,-2,8,4);g.restore()}}g.fillStyle='rgba(4,6,14,.45)';g.fillRect(RX,RY,RW,RH);
  g.globalCompositeOperation='lighter';{const q=g.createRadialGradient(cx,cy+20,8,cx,cy+20,250);q.addColorStop(0,'rgba(255,220,160,.55)');q.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=q;g.beginPath();g.moveTo(cx,cy+20);g.arc(cx,cy+20,250,-PI/2-.62,-PI/2+.62);g.fill()}
  const DD=[[cx,RY,0],[RX+RW,cy,1],[cx,RY+RH,2],[RX,cy,3]];DD.forEach(([X,Y,k])=>gl(X,Y,190,FDL[k][0],.55));g.restore();g.globalCompositeOperation='source-over';
@@ -8057,7 +8057,7 @@ let SOC=null,SOFF=0,SCM=[];// SOFF 1 = the player deleted his online data: nothi
 const SY={busy:0,due:0,last:0,wake:0,ask:null,ph:'',err:0,net:1,h:{},f:[],q:[],i:[],o:[],b:null,seen:new Set(),key:0,mt:0},SBC=new Map();// SY: what the service said last. net 0 = no connection just now
 const socMe=()=>!!(SOC_ON&&SOC&&SOC.i),sInt=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b?v:null,sCode=c=>typeof c==='string'&&/^[B-DF-HJ-NP-TV-Z2-9]{6}$/.test(c)?c:'',sL=(v,n)=>Array.isArray(v)?v.slice(0,n).filter(x=>x&&typeof x==='object'):[],sId=v=>sInt(v,1,Number.MAX_SAFE_INTEGER);
 const socSave=()=>{if(SOC)lsSet(SOCK,JSON.stringify(SOC));else if(SOFF)lsSet(SOCK,'{"off":1}');else lsDel(SOCK)};
-// the card as it goes to the service: the card text of the rooms (14 fields) and three more: background, rank, colour
+// the card as it goes to the service: the card text of the rooms (14 fields) and three more: background, rank, color
 const socCp=()=>cdStr()+'.'+(NBAN[P.nb]?P.nb:'none')+'.'+rankOf(P.tk).toString(36)+'.'+Math.max(0,COLS.indexOf(S.color)).toString(36);
 function socCard(t,n){const q=typeof t==='string'&&t.length<=90&&/^[0-9a-z.]*$/.test(t)?t.split('.'):[],nb=q[14],rk=parseInt(q[15],36),c=parseInt(q[16],36);return{card:q.length>=14?cdParse(q.slice(0,14).join('.')):null,n,c:COLS[c]||'#9aa7b5',nb:nb&&Object.prototype.hasOwnProperty.call(NBAN,nb)?nb:'none',rk:RANKS[rk]?rk:0}}
 const socOwn=()=>({...cdOwn(),n:S.name||'Player'});
@@ -8525,7 +8525,7 @@ function scene(o){return (w,h,st,dt)=>{dt=Math.min(.1,dt||0);const tm=performanc
  if(sc==='pet'){st.ph=(st.ph||0)+dt;if(st.ph%8<4.5)st.q=(st.q||0)+dt*1.5;e.x=Math.cos(st.q||0)*30;e.y=Math.sin(st.q||0)*16;e.a=0;petFollow(e,dt||.016);const p=e._pt;if(p){if(st.ph%8>6.6&&st.ph%8<6.7)p.joy=.6;C.translate(-p.x,-p.y);drawPet(e)}return}
  if(sc==='petb'){// the big pet preview: you stroll, you run, you stand, so its walk, its run and its habits all show
   st.ph=((st.ph==null?2.5:st.ph)+dt)%16;const f=st.ph,v=f<3?105:f<6?235:0;st.v=(st.v||0)+(v-(st.v||0))*Math.min(1,dt*4);st.q=(st.q||0)+dt*st.v/62;e.x=Math.cos(st.q)*62;e.y=Math.sin(st.q)*40;const go=Math.atan2(Math.cos(st.q)*40,-Math.sin(st.q)*62);if(st.v>12||st.la==null)st.la=go;e.a=st.la;petFollow(e,dt||.016);const p=e._pt,mx=p?(e.x+p.x*2)/3:e.x,my=p?(e.y+p.y*2)/3:e.y;if(st.cx==null){st.cx=mx;st.cy=my}st.cx+=(mx-st.cx)*Math.min(1,dt*7);st.cy+=(my-st.cy)*Math.min(1,dt*7);C.translate(-st.cx,-st.cy);if(p){if(st.v<8)p.nx=Math.min(p.nx,1);if(f>15.2&&f<15.3)p.joy=.6}C.fillStyle='rgba(255,255,255,.04)';for(let i=-5;i<6;i++)for(let j=-4;j<5;j++)if((i+j)&1)C.fillRect(i*34,j*34,34,34);if(p&&!petUp(e))drawPet(e);drawBody(e.x,e.y,e.a,e.w,e.c,1,e);if(p&&petUp(e))drawPet(e);return}
- if(sc==='trc1'){// the store card: large, always on its way up: it moves as it does in flight (slower), changes shape or colour every other second, and what it leaves drifts down past it. Plain colours are a line
+ if(sc==='trc1'){// the store card: large, always on its way up: it moves as it does in flight (slower), changes shape or color every other second, and what it leaves drifts down past it. Plain colors are a line
   const k=o.tcr;if(TRK[k]){const K=TRK[k],u=(k==='bub'?1.2:1.36)/(K.z||1)*(K.m==='f'?1.12:1),q=u*s*Math.min(2,devicePixelRatio||1);st.t=(st.t||0)+dt;const n=1+(st.t/1.8|0);if(!st.q||K.n>1&&st.q._k!==n){const r=st.q;st.q={_z:1};tkNew(st.q,K,n);if(r)st.q._r=r._r}
    tkIn(st,0,s,()=>{st.nx=(st.nx||0)-dt;if(st.nx<=0){st.nx=Math.max(.1,K.l[0]/190);st.i=(st.i||0)+1;tkAdd(K.l[1+st.i%(K.l.length-1)],(Math.random()-.5)*16,4,(Math.random()-.5)*50,-20,.92,st.i*7+(st.i>>2))}drawTkp(dt,46);tkAt(k,0,k==='bub'?-13:-5+Math.sin(tm*2.2)*1.2,-PI/2,st.q,60+st.t*(K.m==='s'?230:150),u,q,tm*.4)});return}
   C.scale(1.9,1.9);C.lineCap='round';for(const [y,x] of [[0,14]]){C.strokeStyle=tcCol(k,x*8,.35);C.lineWidth=3.4;C.beginPath();C.moveTo(x,y);C.lineTo(x-28,y);C.stroke();C.strokeStyle='rgba(255,255,255,.7)';C.lineWidth=1.1;C.beginPath();C.moveTo(x-1,y);C.lineTo(x-14,y);C.stroke()}return}
@@ -8591,7 +8591,7 @@ const PGL={quiet:'M9 4c3 0 4 3 3.500 6l-1 4h-4l-1-5c-.5-3 .5-5 2.500-5zM8 16h4c0
 function badge(t,col,r,pg){const g=C.createLinearGradient(0,-r,0,r);g.addColorStop(0,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(0,0,0,.25)');hexPath(r);C.fillStyle='#16241d';C.fill();C.fillStyle=g;C.fill();C.strokeStyle=col;C.lineWidth=Math.max(1.5,r*.08);C.stroke();if(!pg){glyph(t,col,r);return}C.save();C.scale(r*1.12/24,r*1.12/24);C.translate(-12,-12);C.lineWidth=2.2;C.lineCap=C.lineJoin='round';C.stroke(new Path2D(pg));C.restore()}
 function abIco(k){return (w,h)=>{const hd=HEROES[k]||{};C.translate(w/2,h/2);badge((hd.ab||'')+' '+(hd.nm||k),abCol(k),Math.min(w,h)*.38)}}
 function perkIco(k){return (w,h)=>{const p=(typeof LPERKS!=='undefined'&&LPERKS[k])||{};C.translate(w/2,h/2);badge((p.nm||k),'#7df9ff',Math.min(w,h)*.38,PGL[k])}}
-// big ability preview: operator with the ability's colour pulse and its badge
+// big ability preview: operator with the ability's color pulse and its badge
 function abScene(k){const sc=scene({scene:'idle',w:S.w});return (w,h,st,dt)=>{const hd=HEROES[k]||{},col=abCol(k),tm=performance.now()/1000;
  C.save();sc(w,h,st,dt);C.restore();const s=Math.min(w/92,h/(92*.62));C.save();C.translate(w/2,h*.52);C.scale(s,s);const ph=(tm%1.6)/1.6;C.strokeStyle=col;C.globalAlpha=1-ph;C.lineWidth=4;C.beginPath();C.arc(0,0,R+4+ph*40,0,2*PI);C.stroke();C.globalAlpha=1;C.restore();
  C.save();C.translate(Math.min(42,w*.16),Math.min(42,h*.24));badge((hd.ab||'')+' '+(hd.nm||k),col,Math.min(30,h*.16));C.restore()}}
@@ -8884,13 +8884,13 @@ const ovOpen=id=>{const el=$(id);el.hidden=false;el.classList.remove('in');void 
 $('matchL').onclick=()=>{ovOpen('match');matchUI();requestAnimationFrame(()=>stripTo($('mMapW'),$('mMap').querySelector('[aria-pressed=true]')))};
 $('mClose').onclick=()=>{$('match').hidden=true;lobbyUI()};
 
-// ---------- customize: a store with pages instead of a scrolling list. Kinds come from CK (s1); Colour and the map slot are two extra tabs ----------
+// ---------- customize: a store with pages instead of a scrolling list. Kinds come from CK (s1); Color and the map slot are two extra tabs ----------
 function hueName(hex){const n=parseInt(String(hex).slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
  if(d<.12)return l>.85?'White':'Steel';let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360;
  const nm=h<12?'Red':h<38?'Orange':h<62?'Yellow':h<95?'Lime':h<172?'Mint':h<205?'Sky':h<250?'Blue':h<290?'Violet':h<335?'Pink':'Rose';return (l>.78&&nm!=='Yellow'?'Pale ':'')+nm}
-const SLOTPR=200,SHT=[['col','Colour'],['skin','Skin'],['hat','Hat'],['bk','Back'],['gf','Gun'],['pet','Pet'],['tcr','Shots'],['tr','Trail'],['kf','Kill'],['sp','Spinner'],['nb','Card'],['set','Sets'],['ext','Extras']];
+const SLOTPR=200,SHT=[['col','Color'],['skin','Skin'],['hat','Hat'],['bk','Back'],['gf','Gun'],['pet','Pet'],['tcr','Shots'],['tr','Trail'],['kf','Kill'],['sp','Spinner'],['nb','Card'],['set','Sets'],['ext','Extras']];
 const setPieces=st=>{const o=[];for(const c of CK)for(const key in c.T)if(c.T[key][4]===st)o.push([c.k,key]);return o},setLook=st=>{const b={};for(const [k,key] of setPieces(st))if(!b[CKK[k].p])b[CKK[k].p]=key;return b};
-const SHBL={col:'Your colour. In Squad Showdown teams show blue and red.',skin:'Painted on your shoulders and pack.',hat:'Worn on your helmet.',bk:'Worn on your back.',gf:'Each gun earns its own finishes.',pet:'Follows you. Only for show.',tcr:'How your bullets look in flight. Player kills earn them: real people, not bots.',tr:'Left behind you when you run.',kf:'Plays when you take somebody out.',sp:'Circles round you all match.',nb:'Behind your name on lists, and the picture of your card.',set:'Things that go together. Each piece is got on its own.',ext:'Slots to save maps you build.'};
+const SHBL={col:'Your color. In Squad Showdown teams show blue and red.',skin:'Painted on your shoulders and pack.',hat:'Worn on your helmet.',bk:'Worn on your back.',gf:'Each gun earns its own finishes.',pet:'Follows you. Only for show.',tcr:'How your bullets look in flight. Player kills earn them: real people, not bots.',tr:'Left behind you when you run.',kf:'Plays when you take somebody out.',sp:'Circles round you all match.',nb:'Behind your name on lists, and the picture of your card.',set:'Things that go together. Each piece is got on its own.',ext:'Slots to save maps you build.'};
 let shCat='col',shFil=0;const shSel={},shPage={};
 function shItems(k){if(k==='col')return COLS.map((c,i)=>({k:c,nm:hueName(c),r:0,way:'l',v:COLLV[i]>1?COLLV[i]:0}));if(k==='ext')return[{k:'slot',nm:'Map slot',r:1,way:'x',v:SLOTPR}];if(k==='set')return Object.keys(CSETS).map(st=>({k:st,nm:CSETS[st],r:2,way:'s',v:0}));const T=CKK[k].T;return Object.keys(T).filter(key=>!cosHid(k,key)).map(key=>({k:key,nm:T[key][0],r:T[key][1],way:T[key][2],v:T[key][3],set:T[key][4]}))}
 const shOwn=(k,it)=>k==='col'?lvl()>=it.v:k==='ext'?P.slots>=5:k==='set'?setPieces(it.k).every(q=>cosOwn(q[0],q[1])):cosOwn(k,it.k),shGet=k=>k==='col'?S.color:k==='ext'||k==='set'?'':P[CKK[k].p];
@@ -8970,7 +8970,7 @@ function smPut(cv,fn,n){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,cd
 const emPut=(cv,k,t,c)=>smPut(cv,(w,h)=>{if(t<0){C.filter='grayscale(1) brightness(.78)';t=typeof CDE[k][2]==='number'?0:1}cdEmb(k,t,w/2,h/2,Math.min(w,h),c||S.color)}),bgPut=(cv,k)=>smPut(cv,(w,h,d)=>C.drawImage(cdBack(k,S.color,Math.max(w,h*3.2),Math.max(h,w/3.2),d),-Math.max(0,h*3.2-w)*.8,0,Math.max(w,h*3.2),Math.max(h,w/3.2)));
 // what an emblem in this frame says: the step that was reached
 const emSays=([k,t])=>{const w=CDE[k][2];return typeof w==='number'?(w?'Level '+w:'Free'):CDTN[t]+': '+cdSay(w,CDD[w][1][t-1])};
-// something new, for the end screen and the toast: name, line, colour
+// something new, for the end screen and the toast: name, line, color
 function unlI(u){const [a,b]=u.split(':');if(a==='em'){const t=Math.max(0,cdTier(b));return{n:CDE[b][0]+(t?', '+CDTN[t].toLowerCase():''),t:'Emblem for your card. '+emSays([b,t]),c:CDTC[t]}}const r=cosRow(a,b);return{n:r[0],t:LKW[a]+': '+cosSays(a,b,pkTop()[0]),c:RARC[r[1]]}}
 // TAKEN OUT BY: a person's card beside the title for 8 seconds, then the panel is small again. Not for bots, monsters and yourself, and not while you wait for a revive. It says who, never where
 let DCT=0;function deadCard(off){const p=$('dead'),cv=$('deadC'),e=ents.get(me.lastBy),on=!off&&!me.dn&&e&&!e.npc&&!e.bot&&e!==me;DCT=0;p.classList.toggle('kcd',!!on);p.classList.toggle('kbig',!!on&&BR());cv.hidden=!on;if(!on)return;DCT=performance.now()+8000;cdPut(cv,cdOf(e.id))}
@@ -9267,7 +9267,7 @@ $('introB').onclick=()=>startIntro(1);
 function helpRects(skip){const B=laySafe(),L=layGet(),o=[];if(L)for(const id of LY_IDS){const el=$(LY_EL[id]);if(el===skip||(id==='ping'&&PVE())||(id==='fire'&&!BR()))continue;let r=el.getBoundingClientRect();
   if(!r.width){const c=layPx(id,L,B),[w,h]=layWH(id,L[id][3]);r={left:c.x-w/2,right:c.x+w/2,top:c.y-h/2,bottom:c.y+h/2}}o.push(r)}
  o.push({left:SW/2-34,right:SW/2+34,top:SH*TU.camAnchor-44,bottom:SH*TU.camAnchor+40});return o}
-// first of the wanted centres [x,y] where a w x h box is on screen and clear of every rect; otherwise the least covered one
+// first of the wanted centers [x,y] where a w x h box is on screen and clear of every rect; otherwise the least covered one
 function freeSpot(w,h,cs,rs){const B=laySafe();let best=null,bo=1e9;for(const q of cs){const x=clamp(q[0],B.x0+w/2+4,B.x1-w/2-4),y=clamp(q[1],B.y0+h/2+4,B.y1-h/2-4);let o=0;for(const r of rs)o+=Math.max(0,Math.min(x+w/2+4,r.right)-Math.max(x-w/2-4,r.left))*Math.max(0,Math.min(y+h/2+4,r.bottom)-Math.max(y-h/2-4,r.top));if(o<bo){bo=o;best=[x,y]}if(o<=0)break}return best}
 const boxOf=(p,w,h)=>({left:p[0]-w/2,right:p[0]+w/2,top:p[1]-h/2,bottom:p[1]+h/2});
 const putAt=(el,p)=>{el.style.left=Math.round(p[0])+'px';el.style.top=Math.round(p[1])+'px'};
@@ -9334,7 +9334,7 @@ function helpBehind(tm){const [px,py]=toScr(me.x,me.y),[ex,ey]=toScr(TUT.z.x,TUT
 
 // ---- level rewards: [level, name], in order ----
 const LVSX={skin:' skin',tr:' run trail',kf:' kill effect',tcr:' bullets',sp:' spinner',nb:' card background'};// what kind of thing, when its name alone does not say
-function lvRewards(){const o=[],sx=LVSX;for(const c of CK)for(const key in c.T){const r=c.T[key];if(r[2]==='l'&&r[3]>1)o.push([r[3],r[0]+(sx[c.k]||'')])}COLLV.forEach((lv,i)=>{if(lv>1)o.push([lv,hueName(COLS[i])+' colour'])});return o.sort((a,b)=>a[0]-b[0])}
+function lvRewards(){const o=[],sx=LVSX;for(const c of CK)for(const key in c.T){const r=c.T[key];if(r[2]==='l'&&r[3]>1)o.push([r[3],r[0]+(sx[c.k]||'')])}COLLV.forEach((lv,i)=>{if(lv>1)o.push([lv,hueName(COLS[i])+' color'])});return o.sort((a,b)=>a[0]-b[0])}
 
 // ---- end screen: what this match earned, the next unlock, one true "so close" line ----
 let END=null;
@@ -9730,7 +9730,7 @@ function againUI(){const el=$('again');if(!el||scrNow!=='home')return;const L=[]
 $('again').onclick=e=>{const g=e.target.closest('[data-go]'),x=e.target.closest('[data-x]');if(g){if(AGX===g.dataset.go){AGX='';againUI();return}AGX='';if(g.dataset.go==='rj')rjGo();else runGo(g.dataset.go)}
  else if(x){const a=x.dataset.x;if(AGX!==a){AGX=a;againUI();setTimeout(()=>{if(AGX===a){AGX='';againUI()}},4000);return}AGX='';lsDel(a==='rj'?RJK:RKEY[a]);againUI()}};
 setInterval(()=>{if(!running&&!$('home').hidden&&!document.hidden)againUI()},1000);
-// ---- take your save to another phone: a code with the profile (level, credits, everything owned, records) and the name, colour and loadouts. Settings, blocked players and saved runs stay on their phone.
+// ---- take your save to another phone: a code with the profile (level, credits, everything owned, records) and the name, color and loadouts. Settings, blocked players and saved runs stay on their phone.
 // The number at the end of a code only catches a damaged copy. saveClean is what keeps it honest: it builds a new profile field by field, every number in a range, only things that exist. A new field in P that is a
 // list or a table must be added there or it does not travel (plain numbers do) ----
 const SVK='bc-undo',SDAY=/^\d{4}-\d\d-\d\d$/;let UNDO=null;
@@ -9781,7 +9781,7 @@ const GPO=['nmD','chatBox','sye','spl','sld','sfr','qm','mv','tutEnd','tune','dv
 const gpBtns=r=>[...r.querySelectorAll('button,input,[data-i],.card')].filter(e=>{if(e.disabled||e.type==='range')return false;const q=e.getBoundingClientRect();return q.width>4&&q.height>4&&q.right>0&&q.left<innerWidth&&q.bottom>0&&q.top<innerHeight&&!e.closest('[hidden]')});
 function gpSet(e){if(GP.el!==e){if(GP.el)GP.el.classList.remove('gpf');GP.el=e;if(e){e.classList.add('gpf');try{e.scrollIntoView({block:'nearest',inline:'nearest'})}catch(x){}}}}
 function gpGo(r,dx,dy){const L=gpBtns(r),c=e=>{const q=e.getBoundingClientRect();return[(q.left+q.right)/2,(q.top+q.bottom)/2]};if(!GP.el||!L.includes(GP.el)){gpSet(L.find(e=>e.matches('.pcd,.big.pri,.go,.pri,[aria-pressed=true]'))||L[0]||null);return}
- // the nearest one that way: how far its near edge is, much more for not being in the same row or column, a little for being off centre
+ // the nearest one that way: how far its near edge is, much more for not being in the same row or column, a little for being off center
  const Q=GP.el.getBoundingClientRect(),[x,y]=c(GP.el);let b=null,bd=1e9;for(const e of L){if(e===GP.el)continue;const q=e.getBoundingClientRect(),[u,v]=c(e);if((u-x)*dx+(v-y)*dy<6)continue;
   const go=Math.max(0,dx?(dx>0?q.left-Q.right:Q.left-q.right):dy>0?q.top-Q.bottom:Q.top-q.bottom),gap=Math.max(0,dx?Math.max(q.top-Q.bottom,Q.top-q.bottom):Math.max(q.left-Q.right,Q.left-q.right)),d=go+(gap+(dx&&!(q.top<Q.bottom-4&&q.bottom>Q.top+4)||dy&&!(q.left<Q.right-4&&q.right>Q.left+4)?60:0))*4+Math.abs(dx?v-y:u-x)*.2;if(d<bd){bd=d;b=e}}if(b)gpSet(b)}
 function gpPress(e){if(!e)return;if(e.tagName==='INPUT'){e.focus();return}if(e.closest('#deadP')){const q=e.getBoundingClientRect(),o={bubbles:true,cancelable:true,clientX:q.left+q.width/2,clientY:q.top+q.height/2,pointerId:77};e.dispatchEvent(new PointerEvent('pointerdown',o));return}e.click()}
