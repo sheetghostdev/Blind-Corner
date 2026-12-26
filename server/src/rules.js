@@ -33,6 +33,7 @@ export function scoreOk(o) {
   if (typeof o.by !== 'string' || !/^[A-Za-z ]{0,20}$/.test(o.by)) return null;
   const q = Math.min(80, Math.floor(o.t / 30)); if (o.sq.length > q || o.sq.length < q - 1) return null;   // the game writes one digit every 30 s
   if (o.k > maxKills(o.t)) return null;
+  if (typeof o.d === 'string' && /-(12-31|01-01)$/.test(o.d) !== (o.tw === 'count')) return null;   // 31 December and 1 January have their own daily (Countdown, game 1.0.72). An older game plays another one that day: not comparable, so not on the board
   return { k: o.k, t: o.t, s: o.k * 1000000 + o.t, held: o.t > RULES.heldFrom };
 }
 

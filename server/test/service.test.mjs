@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { verify } from 'node:crypto'; import fs from 'node:fs';
 import { world, run, DAY, T0, publicKey } from './world.mjs';
-import { dayNum, dayScorable, maxKills, weekOf, weekDays, okKey, codeIn, ABC, originOk } from '../src/rules.js'; import { newCode, forgetAll } from '../src/app.js'; import { goodFor, forgetBoards } from '../src/board.js'; import { dead } from '../src/push.js';
+import { scoreOk, dayNum, dayScorable, maxKills, weekOf, weekDays, okKey, codeIn, ABC, originOk } from '../src/rules.js'; import { newCode, forgetAll } from '../src/app.js'; import { goodFor, forgetBoards } from '../src/board.js'; import { dead } from '../src/push.js';
 const eq = assert.equal, same = assert.deepEqual;
 const SCANS = new Set();   // statements that read a whole table anywhere in the suite
 
@@ -224,4 +224,10 @@ test('the moderation lines in README.md work as they stand', async () => {
 test('no statement reads a whole table, except cleaning up and deleting', async () => {
   const src = ['app', 'board', 'friends'].map(f => fs.readFileSync(new URL(`../src/${f}.js`, import.meta.url), 'utf8')).join(''); assert.ok(!/prepare\(/.test(src), 'prepared in one place only');
   assert.ok(SCANS.size, 'the plans were looked at'); const ok = [/^DELETE FROM snap/, /^DELETE FROM (invites|rl) WHERE (at|e)</, /^DELETE FROM meta WHERE k LIKE/, /^DELETE FROM reports WHERE t=\? OR f=/]; for (const s of SCANS) assert.ok(ok.some(r => r.test(s)), 'reads everything: ' + s);
+});
+
+test('New Year daily: only Countdown counts on 31 December and 1 January, and only then', () => {
+  const r = (d, tw) => scoreOk({ d, k: 40, t: 90, by: 'Zombie', sq: '333', tw });
+  for (const d of ['2026-12-31', '2027-01-01', '2027-12-31']) { assert.ok(r(d, 'count')); assert.equal(r(d, 'half'), null); assert.equal(r(d, 'big'), null); }
+  for (const d of ['2026-12-30', '2027-01-02', '2026-12-26']) { assert.ok(r(d, 'half')); assert.equal(r(d, 'count'), null); }
 });
