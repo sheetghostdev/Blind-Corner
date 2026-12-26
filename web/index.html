@@ -1414,8 +1414,8 @@ function rival(name,k){if(!name||name==='?')return;if(!Object.prototype.hasOwnPr
 function dayNum(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
 // HOLIDAYS (owner, 25 Dec: "Let's also do holiday specials"): the phone's own date decides. The home screen, the daily and the monsters dress up from..to (month and day, every year; it may go over the new year: 12-31 to 01-03).
 // got = the days (first, last, with their year) on which its own looks can be earned: play = the counter for playing 15 seconds, dd = the one for a scored daily begun on such a day. tw = days on which the daily has a twist of its own. soon = from this day on the top bar names the start
-const HOLS=[{k:'xmas',nm:'Christmas',from:'12-24',to:'12-26',got:['2026-12-25','2026-12-25'],play:'xm26',dd:'xd26',tw:{'12-25':'gifts'}},
- {k:'ny',nm:"New Year's",from:'12-31',to:'01-03',got:['2026-12-31','2027-01-03'],play:'ny26',dd:'nm26',tw:{'12-31':'count','01-01':'count'},soon:['12-27',"New Year's special starts December 31","New Year's: from December 31"]}];
+const HOLS=[{k:'xmas',nm:'Christmas',from:'12-24',to:'12-25',got:['2026-12-25','2026-12-25'],play:'xm26',dd:'xd26',tw:{'12-25':'gifts'}},
+ {k:'ny',nm:"New Year's",from:'12-31',to:'01-03',got:['2026-12-31','2027-01-03'],play:'ny26',dd:'nm26',tw:{'12-31':'count','01-01':'count'},soon:['12-26',"New Year's special starts December 31","New Year's: from December 31"]}];
 let HOLT='';/* tests set this to a key */
 const holOf=k=>HOLS.find(q=>q.k===k),holAt=d=>{const m=d.slice(5),h=HOLS.find(q=>q.from<=q.to?m>=q.from&&m<=q.to:m>=q.from||m<=q.to);return h?h.k:''};// the holiday of a day (YYYY-MM-DD), or ''
 function hol(d){return HOLT?HOLT==='-'?'':HOLT:holAt(d||dayStr())}
