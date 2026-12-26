@@ -4,6 +4,7 @@ export const RULES = {
   inviteLife: 600, inviteWait: 45, inviteWaitNo: 300, pushAfter: 40, pushMax: 30,
   days: 7,            // earlier days that can be looked at
   heldFrom: 1200,     // a run longer than this is held back until somebody has looked at it (best bot with a tenth of the damage: 623 s)
+  heldHard: 480,      // the same since the harder daily (best bot about 230 s)
   body: 3000,         // bytes in a request
   nameReports: 3, unused: 365,
 };
@@ -24,7 +25,9 @@ export const WK = 1000000, weekOf = n => WK + Math.floor((n + 3) / 7), weekDays 
 // ---- scores of Four Doors
 // How many monsters the daily can have let in at most by 0:00, 0:30, 1:00 ... 25:00: the highest of 1,100 days of the game's own plan (fdPlan), "Crowd" days included.
 const SPAWN = [0,29,59,91,122,152,189,215,243,273,318,359,401,437,479,515,563,610,658,703,756,822,870,936,994,1073,1133,1210,1289,1359,1432,1545,1620,1709,1804,1903,2038,2124,2217,2327,2442,2548,2679,2800,2929,3011,3129,3246,3356,3490,3625];
-export function maxKills(t) { const z = SPAWN.length - 1, i = Math.min(z, Math.floor(t / 30)), j = Math.min(z, i + 1), part = Math.min(1, t / 30 - i); return Math.ceil((SPAWN[i] + (SPAWN[j] - SPAWN[i]) * part) * 1.15 + 8); }
+// From 27 December 2026 the daily is harder and shorter (game 1.0.79, FDHV in the game): its own limits, and a score of these days has v: 2. An older game plays the easy one, so it is not on the board
+const HARD = '2026-12-27', SPAWN2 = [0,33,61,91,134,170,226,279,345,411,524,619,722,837,950,1076,1192,1322,1418,1548,1663,1760,1860,2015,2138,2219,2366,2433,2620,2723,2826,2916,3023,3136,3262,3393,3520,3659,3733,3860,3989,4164,4236,4344,4465,4600,4728,4837,4968,5065,5199];
+export function maxKills(t, hard) { const SP = hard ? SPAWN2 : SPAWN, z = SP.length - 1, i = Math.min(z, Math.floor(t / 30)), j = Math.min(z, i + 1), part = Math.min(1, t / 30 - i); return Math.ceil((SP[i] + (SP[j] - SP[i]) * part) * 1.15 + 8); }
 const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
 // null = not a possible run
 export function scoreOk(o) {
@@ -32,9 +35,10 @@ export function scoreOk(o) {
   if (typeof o.sq !== 'string' || !/^[123]{0,80}$/.test(o.sq) || typeof o.tw !== 'string' || !/^[a-z]{2,10}$/.test(o.tw)) return null;
   if (typeof o.by !== 'string' || !/^[A-Za-z ]{0,20}$/.test(o.by)) return null;
   const q = Math.min(80, Math.floor(o.t / 30)); if (o.sq.length > q || o.sq.length < q - 1) return null;   // the game writes one digit every 30 s
-  if (o.k > maxKills(o.t)) return null;
+  const hard = typeof o.d === 'string' && o.d >= HARD; if (hard && o.v !== 2) return null;
+  if (o.k > maxKills(o.t, hard)) return null;
   if (typeof o.d === 'string' && /-(12-31|01-01)$/.test(o.d) !== (o.tw === 'count')) return null;   // 31 December and 1 January have their own daily (Countdown, game 1.0.72). An older game plays another one that day: not comparable, so not on the board
-  return { k: o.k, t: o.t, s: o.k * 1000000 + o.t, held: o.t > RULES.heldFrom };
+  return { k: o.k, t: o.t, s: o.k * 1000000 + o.t, held: o.t > (hard ? RULES.heldHard : RULES.heldFrom) };
 }
 
 // ---- texts

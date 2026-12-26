@@ -1061,7 +1061,7 @@ const CFEAT={
  z20:{t:'Reach wave 20 in Zombies',n:20,g:()=>P.best.zom},znd:{t:'Reach wave 15 in Zombies without going down',n:15,c:'zn'},
  zk1:{t:'Kill 1,000 zombies',n:1000,c:'zk'},zk2:{t:'Kill 2,000 zombies',n:2000,c:'zk'},zk3:{t:'Kill 3,000 zombies',n:3000,c:'zk'},zk:{t:'Kill 5,000 zombies',n:5000,c:'zk'},
  ho1:{t:'Escape the House in Zombies',n:1,g:()=>zEsc(0)},fe1:{t:'Escape the Fairground in Zombies',n:1,g:()=>zEsc(1)},zem2:{t:'Escape both Zombies maps',n:2,g:()=>(zEsc(0)>0)+(zEsc(1)>0)},ze3:{t:'Escape in Zombies 3 times',n:3,g:()=>zEsc(0)+zEsc(1)},
- dy1:{t:'Play a Daily',n:1,c:'dy'},dyw3:{t:'Last 7 minutes in 3 Dailies',n:3,c:'dyw'},dyw5:{t:'Last 7 minutes in 5 Dailies',n:5,c:'dyw'},ls20:{t:'Win 20 Squad Showdown rounds as the last one standing',n:20,c:'ls'},
+ dy1:{t:'Play a Daily',n:1,c:'dy'},dyw3:{t:'Last 2:30 in 3 Dailies',n:3,c:'dyw'},dyw5:{t:'Last 2:30 in 5 Dailies',n:5,c:'dyw'},ls20:{t:'Win 20 Squad Showdown rounds as the last one standing',n:20,c:'ls'},
  ws1:{t:'Win a Squad Showdown match',n:1,c:'ws'},wf1:{t:'Win a Free for all match',n:1,c:'wf'},br1:{t:'Win a Battle royale match',n:1,c:'bw'},br3:{t:'Win 3 Battle royale matches',n:3,c:'bw'},sg1:{t:'Win a Survival game',n:1,c:'gw'},sg3:{t:'Win 3 Survival games',n:3,c:'gw'},
  bf3:{t:'Finish 3 Battle royale matches',n:3,c:'bf'},gf3:{t:'Finish 3 Survival games',n:3,c:'gf'},t1:{t:'Top three in Battle royale or Survival games',n:1,c:'t3'},
  q2:{t:'2 player kills within 10 seconds',n:2,g:()=>P.pk.q},q3:{t:'3 player kills within 10 seconds',n:3,g:()=>P.pk.q},m8:{t:'8 player kills in one match',n:8,g:()=>P.pk.m},gg5:{t:'Gold on 5 guns',n:5,g:()=>Object.keys(P.pk.g).filter(w=>P.pk.g[w]>=50).length}};
@@ -1303,7 +1303,7 @@ const CDD={pk:[()=>P.pk.n,[10,50,250,1000],'1 player kill','# player kills'],gun
  ls:[()=>P.ct.ls,[1,5,20,60],'Last one standing in a round','Last one standing in # rounds'],wv:[()=>P.best.zom,[5,12,20,30],'Reached wave 1','Reached wave #'],zk:[()=>P.ct.zk,[250,1000,5000,20000],'Killed a zombie','Killed # zombies'],
  ez:[()=>zEsc(0)+zEsc(1),[1,3,8,20],'Escaped in Zombies','Escaped in Zombies # times'],dw:[()=>P.run&&P.run.w,[1,3,10,25],'Won a Delve run','Won # Delve runs'],df:[()=>P.run&&P.run.f,[2,3,5,8],'Reached floor 1 in Delve','Reached floor # in Delve'],
  nh:[()=>P.dv.c.nh,[5,20,60,150],'1 Delve room without a hit','# Delve rooms without a hit'],bw:[()=>P.ct.bw,[1,3,10,25],'Won a Battle royale','Won # Battle royales'],gw:[()=>P.ct.gw,[1,3,10,25],'Won a match of Survival games','Won # Survival games'],
- sw:[()=>P.ct.ws,[1,5,15,50],'Won a Squad Showdown','Won # Squad Showdowns'],fw:[()=>P.ct.wf,[1,5,15,50],'Won a Free for all','Won # Free for all matches'],fd:[()=>P.fb&&P.fb.k,[50,120,220,350],'1 kill in one Four Doors','# kills in one Four Doors'],
+ sw:[()=>P.ct.ws,[1,5,15,50],'Won a Squad Showdown','Won # Squad Showdowns'],fw:[()=>P.ct.wf,[1,5,15,50],'Won a Free for all','Won # Free for all matches'],fd:[()=>Math.max(P.fb&&P.fb.k||0,P.fbo&&P.fbo.k||0),[40,80,120,160],'1 kill in one Four Doors','# kills in one Four Doors'],
  dy:[()=>P.ct.sb,[3,7,14,30],'Played a Daily','Played the Daily # days in a row'],rv:[()=>P.ct.rv,[5,25,75,200],'Revived a teammate','Revived # teammates'],ch:[()=>P.ct.ch,[10,50,150,400],'Opened a chest','Opened # chests'],
  mt:[()=>P.ct.mt,[10,50,150,500],'Finished 1 match','Finished # matches'],t3:[()=>P.ct.t3,[3,10,30,100],'Top three of 16 once','Top three of 16, # times'],
  nd:[()=>P.ct.nd,[1,3,8,20],'Won a Delve run, never down','Won # Delve runs, never down'],zn:[()=>P.ct.zn,[8,15,20,25],'Wave 1 without going down','Wave # without going down'],sl:[()=>P.dv.c.sl,[30,100,300,800],'Killed a sleeping monster','Killed # sleeping monsters'],on:[()=>P.ct.on,[5,20,60,200],'Finished 1 match with others','Finished # matches with others']};
@@ -1316,7 +1316,7 @@ const CDE={helm:['Helmet','#3f6b54',0],aim:['Crosshair','#35506e',0],shell:['Car
 const CDS={pk:['Player kills',()=>P.pk.n,'','','v',60],pm:['Best match',()=>P.pk.m,'kill','kills','v',8,'Most player kills in one match'],pr:['Best streak',()=>P.pk.r,'kill','kills','v',6,'Player kills without dying'],gun:['Top gun',()=>pkTop()[1],'kill','kills','v',40,'Best gun'],
  wv:['Best wave',()=>P.best.zom,'','','z',14,'Best wave in Zombies'],zk:['Zombies killed',()=>P.ct.zk,'','','z',2500],ez:['Escapes',()=>zEsc(0)+zEsc(1),'','','z',2,'Escapes in Zombies'],df:['Delve floor',()=>P.run&&P.run.f,'','','d',4,'Deepest Delve floor'],dw:['Delve',()=>P.run&&P.run.w,'win','wins','d',2,'Delve wins'],
  bw:['Battle royale',()=>P.ct.bw,'win','wins','b',2,'Battle royale wins'],gw:['Survival',()=>P.ct.gw,'win','wins','b',2,'Survival games wins'],sw:['Showdown',()=>P.ct.ws,'win','wins','a',5,'Squad Showdown wins'],fw:['Free for all',()=>P.ct.wf,'win','wins','a',5,'Free for all wins'],
- fd:['Four Doors',()=>P.fb&&P.fb.k,'kill','kills','f',160,'Best Four Doors'],dy:['Days in a row',()=>P.ct.sb,'','','f',8,'Daily, days in a row'],mt:['Matches',()=>P.ct.mt,'','','m',90,'Matches finished'],rv:['Revives',()=>P.ct.rv,'','','m',30,'Teammates revived'],ch:['Chests',()=>P.ct.ch,'','','m',70,'Chests opened']};
+ fd:['Four Doors',()=>(P.fb||P.fbo||{}).k||0,'kill','kills','f',160,'Best Four Doors'],dy:['Days in a row',()=>P.ct.sb,'','','f',8,'Daily, days in a row'],mt:['Matches',()=>P.ct.mt,'','','m',90,'Matches finished'],rv:['Revives',()=>P.ct.rv,'','','m',30,'Teammates revived'],ch:['Chests',()=>P.ct.ch,'','','m',70,'Chests opened']};
 for(const T of [CDD,CDE,CDS])Object.setPrototypeOf(T,null);
 // the order of the lists: the harder the goal, the further on, and the better it looks (owner, 25 Dec)
 const CDNB=['none','steel','moss','coal','sand','ember','frost','sky','rose','toxic','night','watch','crypt','sunset','shade','duel','horde','fair','daily','royal','redz','arena','island','hoard','doors','champion','skulls'],CDEO=['helm','aim','shell','paw','fox','owl','wolf','bull','mt','ch','zk','rv','df','wv','fd','dy','nh','t3','fw','sw','mat','gun','pk','run','bh','q','ls','ez','dw','gw','bw'];
@@ -8002,6 +8002,8 @@ FDT.count=['Countdown','At zero, rockets hit all inside the gold line. Then more
 const FDL=[['#ffc23c','Many'],['#45d6ff','Fast'],['#ff4a3c','Big'],['#c77dff','Odd']];
 // balance, all in one place. ck (Countdown): the clock runs out every `every` seconds; `late` seconds before it comes a crowd (`surge` times as many), `rest` seconds after it the next push (`push`), in between it is calmer (`calm`); n = rockets at first and at most, r = how far one reaches, odd, big = the share of its health a stronger or a big monster loses.
 // pt: monster points a second = a + b x minutes + c x minutes squared (FDC: what one costs). hp, dm: health and damage x (1 + ..). sp: speed a minute
+// HARDER FROM 27 December 2026 (owner, 26 Dec: "make the daily harder after today, I want 2 minutes to be a challenge, the purpose of this is to not waste anyone's time"). The clock of the difficulty runs fdV(day) times as fast: doors, crowds, health, damage, crates. Days before keep their plan to the letter. A score carries v:2, and the service takes no other from that day on
+const FDHV={from:'2026-12-27',v:3.4,cr:22,crt:10,long:150,ck:30},fdV=d=>d>=FDHV.from?FDHV.v:1,fdLong=d=>d>=FDHV.from?FDHV.long:FDB.long;
 const FDB={pt:[.58,.03,.006],hp:[.02,.009],dm:[.03,.009],sp:.03,tw:{shot:1.28,glass:1.25,iron:1.12,crowd:1.8,count:1},cap:26,med:50,long:420,ck:{every:50,late:5.5,surge:1.7,rest:4.5,push:1.1,calm:.64,r:112,n:[8,11],odd:.5,big:.15}},FDC={w:1,r:1.1,C:.9,b:4,k:11,s:1.4,x:1.2,S:2,A:2.2,G:2.6};
 const FDRM=[// rooms: # wall, c crate, T the 2 x 2 block that is the tree at Christmas. Nothing in front of a door, no dead ends, the middle free. Mirrored by the day
  ['','','...TT....##...','...TT....##...','','','','','...##....##...','...##....##...','',''],
@@ -8024,18 +8026,18 @@ function fdPlan(d){
  const sp=[];for(let y=1;y<FNH-1;y++)for(let c=1;c<FNW-1;c++){if(ro[y][c]!=='.'||(Math.abs(c-6.5)<2&&(y<3||y>8||Math.abs(y-5.5)<1.6))||(Math.abs(y-5.5)<2&&(c<3||c>10)))continue;sp.push([c,y])}// free tiles away from the doors and the middle
  const ba=tw==='powder'?fdShuf(sp.slice(),v).filter((p,i,a)=>a.findIndex(o=>Math.hypot(o[0]-p[0],o[1]-p[1])<2.2)===i).slice(0,7):[];
  // the doors
- const wn=t=>Math.max(1.2,3-1.8*Math.min(1,t/300))*(tw==='quick'?.6:1),bg=tw==='big',CK=tw==='count'?FDB.ck:null;let push=0,t=4.6,/* push: 1 the crowd before zero, 2 the push after it */last=-1,beat=0,ph0=0,all=0,big=bg?30:92,bn=0,odd=0;
+ const wn=t=>Math.max(1.2,3-1.8*Math.min(1,t*V/300))*(tw==='quick'?.6:1),bg=tw==='big',V=fdV(d),CK=tw==='count'?V>1?{...FDB.ck,every:FDHV.ck}:FDB.ck:null;let push=0,t=4.6,/* push: 1 the crowd before zero, 2 the push after it */last=-1,beat=0,ph0=0,all=0,big=(bg?30:92)/V,bn=0,odd=0;
  const grp=(k,pts,m,but)=>{const o=[],add=c=>{o.push(c);pts-=FDC[c]};
   if(k===1)do add(m>1.2&&r()<.22?'C':'r');while(pts>.6&&o.length<9);
   else if(k===2){add(but?'k':'b');while(pts>4.4&&o.length<6)add('b');while(pts>.7&&o.length<8)add('w')}
   else if(k===3){const L=['s','x','S','A','G'].filter((c,i)=>m>=[0,1.4,2.4,2.8,3.4][i]);add(L[odd++%L.length]);while(pts>1.1&&o.length<8)add(r()<.5?L[r()*L.length|0]:'w')}
   else do add(m>1.4&&r()<.14?'C':m>4&&r()<.07?'A':'w');while(pts>.6&&o.length<12);return o};
- while(t<1500){const m=t/60,ph=t<34?1:t<92?2:t<150?3:4,first=ph!==ph0,u=r();ph0=ph;beat++;let ds,gap=[0,5.6,7.4,7.6,Math.max(4.6,8-.34*(m-2.5))][ph];
+ while(t<1500){const tv=t*V,m=tv/60,ph=tv<34?1:tv<92?2:tv<150?3:4,first=ph!==ph0,u=r();ph0=ph;beat++;let ds,gap=[0,5.6,7.4,7.6,Math.max(4.6,8-.34*(m-2.5))][ph];
   const one=()=>{let d;do d=r()*4|0;while(d===last);return d},a=one(),b=(a+1+(r()*3|0))%4;
   if(ph===1)ds=[a];else if(ph===2)ds=first||u<.62?[a,b]:[a];else if(ph===3)ds=first||u<.45?[a,(a+2)%4]:u<.75?[a,b]:[a];
   else if(first||++all>=5){ds=[0,1,2,3];all=0}else ds=u<.22?[0,1,2,3].filter(k=>k!==a):u<.55?[a,(a+2)%4]:u<.92?[a,b]:[a];
   if(push)ds=ph===1?[a,b]:ph===2?[a,(a+2)%4]:[0,1,2,3];const but=t>=big&&!push?bn%2:0;if(but){ds=[a];gap+=2.5}last=ds[ds.length-1];const B=FDB.pt,pts=(B[0]+B[1]*m+B[2]*m*m)*gap*(FDB.tw[tw]||1)*(ds.length>3?1.35:1)*(CK?push===1?CK.surge:push?CK.push:CK.calm:1)/ds.length;
-  ds.forEach((dd,i)=>{const z=r();let k=beat<3?0:beat===3?1:t>66&&z<.22?3:z<.5?1:0;if(m>2&&z>.94-(m>6?.06:0))k=2;if(bg&&m>.7&&z>.6)k=2;if(push===1)k=z<.3?1:0;if(t>=big&&!i&&!push){k=2;bn++;big+=bg?42:112}
+  ds.forEach((dd,i)=>{const z=r();let k=beat<3?0:beat===3?1:tv>66&&z<.22?3:z<.5?1:0;if(m>2&&z>.94-(m>6?.06:0))k=2;if(bg&&m>.7&&z>.6)k=2;if(push===1)k=z<.3?1:0;if(t>=big&&!i&&!push){k=2;bn++;big+=(bg?42:112)/V}
    ev.push({t:+t.toFixed(2),w:+wn(t).toFixed(2),d:dd,k,n:grp(k,pts,m,but)})});
   const t0=t;t+=(gap+(ds.length>3?4.5:beat%6===0?3:0))*(.92+.16*r());
   // Countdown: the crowd always comes `late` seconds before zero, then nothing until the rockets are down, then the push: the same rhythm every time
@@ -8044,12 +8046,12 @@ function fdPlan(d){
  const ck=[];if(CK){const c=mul(dseed(n,53)),al=sp.filter(p=>Math.hypot(p[0]-6.5,p[1]-5.5)>3);for(let j=1;j*CK.every<1500;j++){const s=[];for(const p of fdShuf(al.slice(),c))if(s.length<Math.min(CK.n[1],CK.n[0]+(j-1>>1))&&s.every(o=>Math.hypot(o[0]-p[0],o[1]-p[1])>2.4))s.push(p);ck.push({t:j*CK.every,s})}}
  // what comes down: a crate in the middle every 45 s (a gun, then health and ammo, and so on); at Christmas a present somewhere every 20 s; in the Powder room new barrels
  const T1=['mpis','smg','sawn','hcan'],T2=['smg','rifle','shot','frost','disc'],T3=['lmg','arc','flame','laser','nade','bolt','rocket','seeker','venom'];let gs=[...fdShuf(T1,q).slice(0,1),...fdShuf(T2,q).slice(0,1),...fdShuf(T3,q)];gs=gs.filter((w,i)=>gs.indexOf(w)===i);let gn=0;
- const gun=t=>{const k=gn++;if(tw==='shot')return{w:'shot',u:Math.min(3,k)};if(tw==='iron')return{w:'hcan',u:Math.min(3,k+1)};return{w:gs[k%gs.length],u:Math.min(3,k>gs.length-1?2:t>330?1:0)}},ctr=[6.5,5.5],spot=()=>sp[q()*sp.length|0];
- if(tw==='gifts'){let lt=0;for(let j=0;j<74;j++){const t=13+j*20,z=q();let k=j===0?'gun':j===1?'med':z<.2&&!lt&&j>2?'trap':z<.44?'med':z<.64?'ammo':z<.86?'gun':z<.94?'ik':'nuke';if(j>1&&j%5===0)k='gun';lt=k==='trap';const s=j?spot():ctr;cr.push({t,x:s[0],y:s[1],p:1,it:[k==='gun'?gun(t):k]})}}
- else for(let j=0;j<33;j++){const t=16+j*45;cr.push({t,x:ctr[0],y:ctr[1],it:j%2===0?[gun(t),...(j>1?['med']:[])]:tw==='low'?['med']:['med','ammo']})}
- if(tw==='powder')for(let j=0;j<70;j++){const s=spot();cr.push({t:18+j*14,x:s[0],y:s[1],b:1,it:[]})}
+ const gun=t=>{const k=gn++;if(tw==='shot')return{w:'shot',u:Math.min(3,k)};if(tw==='iron')return{w:'hcan',u:Math.min(3,k+1)};return{w:gs[k%gs.length],u:Math.min(3,k>gs.length-1?2:t*V>330?1:0)}},ctr=[6.5,5.5],spot=()=>sp[q()*sp.length|0];
+ if(tw==='gifts'){let lt=0;for(let j=0;j<74;j++){const t=V>1?8+j*10:13+j*20,z=q();let k=j===0?'gun':j===1?'med':z<.2&&!lt&&j>2?'trap':z<.44?'med':z<.64?'ammo':z<.86?'gun':z<.94?'ik':'nuke';if(j>1&&j%5===0)k='gun';lt=k==='trap';const s=j?spot():ctr;cr.push({t,x:s[0],y:s[1],p:1,it:[k==='gun'?gun(t):k]})}}
+ else for(let j=0;j<33;j++){const t=V>1?FDHV.crt+j*FDHV.cr:16+j*45;cr.push({t,x:ctr[0],y:ctr[1],it:j%2===0?[gun(t),...(j>1?['med']:[])]:tw==='low'?['med']:['med','ammo']})}
+ if(tw==='powder')for(let j=0;j<70;j++){const s=spot();cr.push({t:V>1?10+j*8:18+j*14,x:s[0],y:s[1],b:1,it:[]})}
  cr.sort((a,b)=>a.t-b.t);
- return FDP={key,d,n,tw,x,ro,ba,ev,cr,ck,look:x==='ny'?3:x?0:dn%3}}
+ return FDP={key,d,n,tw,x,ro,ba,ev,cr,ck,ckE:CK?CK.every:0,look:x==='ny'?3:x?0:dn%3}}
 // ---- the map: FDM = the room built now (doors, lamps, where the string lights hang; x = dressed for Christmas, ny = for New Year)
 const fdC=(x,y)=>[(FOX+x+.5)*T,(FOY+y+.5)*T],fdLk=()=>[{th:3,lk:{...LOOKS.Office,wl:'timber',wc:['#4a3524','#7a583a','#c0935e'],lk:'lantern',lc:'#ffbf70',ld:.6,wp:null,fd:null,amb:'dust',fog:[7,8,13],sh:1.04}},{th:4,lk:{...LOOKS.Yard,wp:null}},{th:0,lk:{...LOOKS.Moss,wp:null,wt:undefined}},
  {th:3,lk:{...LOOKS.Office,wl:'timber',wc:['#1b2542','#31436f','#d8b25c'],lk:'lantern',lc:'#ffcf7a',ld:.6,wp:null,fd:null,amb:'dust',fog:[6,7,15],sh:1.04}}];
@@ -8065,7 +8067,7 @@ const fdOut=(e,m=6)=>e.x<FOX*T+m||e.y<FOY*T+m||e.x>(FOX+FNW)*T-m||e.y>(FOY+FNH)*
 function fdSet(j,o){const D=FDR.dr[j];if(D.o===o)return;D.o=o;D.tO=0;for(const i of FDM.D[j].ti)grid[i]=o?0:8;fdSnd(j,o?'open':'shut')}
 // ---- the run
 const fdBase=()=>FDW('shot')?'sawn':FDW('iron')?'hcan':'pistol';
-function fdInit(g,pv){const d=dayStr(),p=fdPlan(d);g.map=104;g.cm='';g.seed=p.n;g.fd=d;g.tw=p.tw;g.fp=P.fd[d]||FDPR?1:0;FDPR=0;pv.st='fight';pv.q=1;pv.b=[];
+function fdInit(g,pv){fdNew();const d=dayStr(),p=fdPlan(d);g.map=104;g.cm='';g.seed=p.n;g.fd=d;g.tw=p.tw;g.fp=P.fd[d]||FDPR?1:0;FDPR=0;pv.st='fight';pv.q=1;pv.b=[];
  FDR={t:0,i:0,c:0,z:0,rk:[],bl:[],zt:-1,cb:-1,on:[],dr:[0,1,2,3].map(()=>({o:0,a:0,q:[],qT:0,tO:0,w:null})),cr:[],tr:[],sp:1,dm:1,hp:1,sq:'',lo:1,by:'',nm:new Map(),lg:[],ms:0,sT:0,eT:0,k:0,at:0};
  if(!g.fp)fdSave(g,FDR,0)}
 // the scored try counts from the moment it starts: what it has reached is on the phone all the time, and the next start of the app settles it (fdBoot)
@@ -8077,9 +8079,9 @@ function fdHello(){moment('Four Doors',FDT[G.tw][0]+': '+FDT[G.tw][1],3);if(FDM&
 const fdMs=(k,t,s,h)=>{if(FDR.ms&k)return;FDR.ms|=k;moment(t,s||'',1.6,h)};
 function fdHost(dt,pv,hs,alive){const F=FDR,p=FDP;
  if(pv.go&&!alive.length){G.over={t:'Four Doors',w:''};G.ot=99;return}if(!pv.go)return;
- F.t+=dt;const m=F.t/60;F.sp=(1+Math.min(.5,FDB.sp*m))*(G.tw==='fast'?1.2:1);F.dm=(1+FDB.dm[0]*m+FDB.dm[1]*m*m)*Math.min(1,.65+.25*m);F.hp=(1+FDB.hp[0]*m+FDB.hp[1]*m*m)*(G.tw==='crowd'?.5:1);pv.ik=Math.max(0,pv.ik-dt);
+ F.t+=dt;const V=fdV(p.d),m=F.t/60*V;F.sp=(1+Math.min(.5,FDB.sp*m))*(G.tw==='fast'?1.2:1);F.dm=(1+FDB.dm[0]*m+FDB.dm[1]*m*m)*Math.min(1,.65+.25*m);F.hp=(1+FDB.hp[0]*m+FDB.hp[1]*m*m)*(G.tw==='crowd'?.5:1);pv.ik=Math.max(0,pv.ik-dt);
  // lamps, then doors
- while(F.i<p.ev.length&&p.ev[F.i].t-p.ev[F.i].w<=F.t){const e=p.ev[F.i++];F.on.push({e,ph:0,bt:-1});F.dr[e.d].w=e;fdSnd(e.d,'warn',e.k);const n=p.ev.filter(o=>o.t===e.t).length;if(n===2)fdMs(1,'2 doors');if(n===2&&p.ev.some(o=>o.t===e.t&&o.d===(e.d+2)%4)&&e.t>95)fdMs(2,'Both sides');if(n>3)fdMs(4,'All four');if(e.n[0]==='k')fdMs(8,'The Butcher','','bad')}
+ while(F.i<p.ev.length&&p.ev[F.i].t-p.ev[F.i].w<=F.t){const e=p.ev[F.i++];F.on.push({e,ph:0,bt:-1});F.dr[e.d].w=e;fdSnd(e.d,'warn',e.k);const n=p.ev.filter(o=>o.t===e.t).length;if(n===2)fdMs(1,'2 doors');if(n===2&&p.ev.some(o=>o.t===e.t&&o.d===(e.d+2)%4)&&e.t*V>95)fdMs(2,'Both sides');if(n>3)fdMs(4,'All four');if(e.n[0]==='k')fdMs(8,'The Butcher','','bad')}
  for(let i=F.on.length-1;i>=0;i--){const o=F.on[i],e=o.e;if(F.t<e.t)continue;F.on.splice(i,1);const D=F.dr[e.d];if(D.w===e)D.w=null;D.q.push(...e.n);D.k=e.k;D.fl=1;fdSet(e.d,1);D.tO=0;F.lg.push(e.t+':'+e.d+e.n.join(''))}
  F.dr.forEach((D,j)=>{D.a+=((D.o?1:0)-D.a)*Math.min(1,dt*9);if(D.fl>0)D.fl-=dt;if(!D.o)return;D.tO+=dt;D.qT-=dt;const Q=FDM.D[j];
   if(D.q.length&&D.qT<=0&&npcs.length<FDB.cap){const k=D.q.shift(),s=D.s=-(D.s||1),o=T*(2.6+Math.random()*.5),e=addNpc(k,Q.x+Q.dx*o+(Q.dy?s*22:0),Q.y+Q.dy*o+(Q.dx?s*22:0),0);e.mh=e.h=Math.max(1,Math.round((k==='k'?480:NT[k].hp)*F.hp));e.a=Math.atan2(-Q.dy,-Q.dx);F.nm.set(e.id,k);if(F.nm.size>90)F.nm.delete(F.nm.keys().next().value);D.qT=NT[k].big?.7:.3}
@@ -8179,7 +8181,7 @@ function nySky(tm){const vr=Math.hypot(SW,SH)/2/cam.s+90,hi=HIGH();
  C.globalAlpha=1}
 // on the floor: the hand and the seconds of the clock, the battery with its fuse
 function nyDraw(tm){const F=FDR,hi=HIGH(),c=fdCk(F),q=FDM.tr;
- if(FDM.ck&&c){const E=FDB.ck.every,m=clamp(c.t-F.t,0,E),k=1-m/E,a=-PI/2+k*2*PI,s=Math.ceil(m),ls=m<10,z=F.zt>=0?F.t-F.zt:9;C.save();C.translate(W/2,H/2);C.lineCap='round';
+ if(FDM.ck&&c){const E=FDP.ckE,m=clamp(c.t-F.t,0,E),k=1-m/E,a=-PI/2+k*2*PI,s=Math.ceil(m),ls=m<10,z=F.zt>=0?F.t-F.zt:9;C.save();C.translate(W/2,H/2);C.lineCap='round';
   C.strokeStyle='#e8bf62';C.globalAlpha=ls?.95:.7;C.lineWidth=4.4;C.beginPath();C.arc(0,0,94,a,-PI/2+2*PI);C.stroke();
   const tk=ls&&m>0?1-Math.min(1,(1-(m%1||1))*4):0;C.rotate(a+tk*.02);for(const [w,cc] of [[7.4,'#070b18'],[3.8,'#ffd98a']]){C.globalAlpha=.95;C.strokeStyle=cc;C.lineWidth=w;C.beginPath();C.moveTo(38,0);C.lineTo(74,0);C.stroke()}C.restore();
   if(m>.02)upr(W/2,H/2,()=>{const p=ls?1+.16*Math.max(0,1-(1-(m%1||1))*5):1,h=(m<=3?62:ls?54:44)*p;C.globalAlpha=ls?1:.72;C.textAlign='center';C.textBaseline='middle';C.font=`700 ${h|0}px 'Chakra Petch',sans-serif`;C.lineWidth=6;C.lineJoin='round';C.strokeStyle='#070b18';C.strokeText(s,0,2);C.fillStyle=ls?'#ffe3a0':'#e8bf62';C.fillText(s,0,2);C.textBaseline='alphabetic'});
@@ -8282,13 +8284,15 @@ function fdHat(M,ny){const k=M.k,r=M.r,h=hr((+M.e.id.slice(1)|0)*5.3+3);if(k==='
 // ---- after the run: what counts, the streak, the share text, the picture. P.fd[day] = {k kills, t seconds, by what got you, tw twist, sq a digit every 30 s: 3 fine, 2 hurt, 1 nearly dead}, P.fb = the best of them, P.fp = today's best in practice
 const fdT=t=>{t=Math.max(0,t|0);return (t/60|0)+':'+String(t%60).padStart(2,'0')},fdMon=d=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d.slice(5,7)-1]+' '+(+d.slice(8));
 const FDDAY=/^\d{4}-\d\d-\d\d$/;function fdClean(v){const o={};if(v&&typeof v==='object')for(const d of Object.keys(v).filter(d=>FDDAY.test(d)).sort().slice(-40)){const q=v[d];if(!q||typeof q!=='object')continue;o[d]={k:clampN(q.k,0,99999),t:clampN(q.t,0,36000),by:typeof q.by==='string'?q.by.replace(/[^A-Za-z ]/g,'').slice(0,20):'',tw:FDT[q.tw]?q.tw:'fast',sq:typeof q.sq==='string'?q.sq.replace(/[^123]/g,'').slice(0,80):''}}return o}
-P.fd=fdClean(P.fd);P.fb=P.fb&&typeof P.fb==='object'?{k:clampN(P.fb.k,0,99999),t:clampN(P.fb.t,0,36000)}:null;if(!P.fp||typeof P.fp!=='object'||typeof P.fp.d!=='string')P.fp=null;
+P.fd=fdClean(P.fd);P.fb=P.fb&&typeof P.fb==='object'?{k:clampN(P.fb.k,0,99999),t:clampN(P.fb.t,0,36000)}:null;if(!P.fp||typeof P.fp!=='object'||typeof P.fp.d!=='string')P.fp=null;P.fbo=P.fbo&&typeof P.fbo==='object'?{k:clampN(P.fbo.k,0,99999),t:clampN(P.fbo.t,0,36000)}:null;
+// the record starts again with the harder daily; the old one is kept in P.fbo (badges count the better of the two)
+function fdNew(){if(!P.fhv&&dayStr()>=FDHV.from){P.fhv=1;P.fbo=P.fb;P.fb=null;saveP()}}
 const fdBy=b=>(/Butcher/.test(b)?'the ':'a ')+b,fdWho=id=>FDR&&NT[FDR.nm.get(id)]?NT[FDR.nm.get(id)].nm:'Zombies';
 const fdBeat=(a,b)=>!b||a.k>b.k||(a.k===b.k&&a.t>b.t);// kills first, then time
 const fdStreak=()=>P.ct.dl&&fdDn(dayStr())-fdDn(P.ct.dl)<=1?P.ct.ds|0:0;
 // a scored run is over (or was cut off): it is written down once, for the day it was started on
-function fdSettle(o){lsDel(FDKEY);if(!o||!FDDAY.test(o.d)||P.fd[o.d])return;const q=fdClean({[o.d]:o})[o.d];P.fd[o.d]=q;P.fd=fdClean(P.fd);if(fdBeat(q,P.fb))P.fb={k:q.k,t:q.t};
- const c=P.ct;if(c.dl!==o.d){c.ds=c.dl&&fdDn(o.d)-fdDn(c.dl)===1?(c.ds|0)+1:1;c.dl=o.d;ctAdd('dy',1);ctAdd('sb',c.ds,1)}if(q.t>=FDB.long)ctAdd('dyw',1);if(o.d===dayStr())chAdd('dd',1);CT.dirty=1;ctFlush(1);saveP();
+function fdSettle(o){lsDel(FDKEY);if(!o||!FDDAY.test(o.d)||P.fd[o.d])return;const q=fdClean({[o.d]:o})[o.d];P.fd[o.d]=q;P.fd=fdClean(P.fd);fdNew();const rk=P.fhv&&o.d<FDHV.from?'fbo':'fb';if(fdBeat(q,P[rk]))P[rk]={k:q.k,t:q.t};
+ const c=P.ct;if(c.dl!==o.d){c.ds=c.dl&&fdDn(o.d)-fdDn(c.dl)===1?(c.ds|0)+1:1;c.dl=o.d;ctAdd('dy',1);ctAdd('sb',c.ds,1)}if(q.t>=fdLong(o.d))ctAdd('dyw',1);if(o.d===dayStr())chAdd('dd',1);CT.dirty=1;ctFlush(1);saveP();
  try{if(typeof holDaily==='function')holDaily(o.d)}catch(e){console.error(e)}socScore()}
 function fdBoot(){const o=lsObj(FDKEY);if(!o){lsDel(FDKEY);return}fdSettle({...o,by:''});lobbyUI()}
 // the run on screen is over: called once (step, s5), and by leave() when you walk out
@@ -8311,7 +8315,7 @@ function fdIcoH(k){return `<canvas class="fdi" width="52" height="52" data-k="${
 function fdIcos(el){el.querySelectorAll('canvas.fdi').forEach(c=>{const oc=C,k=+c.dataset.k;C=c.getContext('2d');C.setTransform(1,0,0,1,0,0);C.clearRect(0,0,52,52);C.setTransform(2,0,0,2,26,26);C.fillStyle='rgba(6,10,14,.9)';C.beginPath();C.arc(0,0,12.6,0,2*PI);C.fill();C.strokeStyle=FDL[k][0];C.lineWidth=2.4;C.beginPath();C.arc(0,0,11.4,0,2*PI);C.stroke();C.fillStyle=hx2(FDL[k][0],.35);C.beginPath();C.arc(0,0,10,0,2*PI);C.fill();C.fillStyle=C.strokeStyle='#fff';fdIco(k,.72);C=oc})}
 function fdOpen(v){const el=$('fdO'),day=dayStr(),F=FDR,run=running&&FD()&&F&&F.end,d=run?G.fd:day,tw=run?G.tw:fdTwist(day),x=fdHol(d)==='xmas',ny=fdHol(d)==='ny';let h='';FDO={v,d,o:null,pic:null,pr:!!(run&&G.fp)};
  if(v==='ask'){h=`<div class="fdh"><h2>Four Doors</h2><span class="tag">${fdMon(day)}</span></div><div class="fda"><div class="fdl"><p class="tw"><i>Today</i><b>${esc(FDT[tw][0])}</b>${esc(FDT[tw][1])}</p><p>One room, four doors. The lamp over a door warns you, and its color tells you what comes:</p><div class="fdk">${FDL.map((q,i)=>`<span style="--c:${q[0]}">${fdIcoH(i)}${q[1]}</span>`).join('')}</div></div>
-<div class="fdr"><p class="one"><b>This one counts</b>One scored try a day, the same for everybody. After it you can practice as often as you like.</p><p>Your health does not grow back. When you die it is over.</p><div class="fdb"><button class="btn" data-a="x">Back</button><button class="go" data-a="go"><svg class="ic"><use href="#i-play"/></svg>&nbsp;Start</button></div></div></div>`}
+<div class="fdr"><p class="one"><b>This one counts</b>One scored try a day, the same for everybody. After it you can practice as often as you like.</p><p>Your health does not grow back. When you die it is over.${fdV(day)>1?' Lasting two minutes is hard.':''}</p><div class="fdb"><button class="btn" data-a="x">Back</button><button class="go" data-a="go"><svg class="ic"><use href="#i-play"/></svg>&nbsp;Start</button></div></div></div>`}
  else{const o=run?F.end:P.fd[day];if(!o)return;FDO.o=o;const sc=P.fd[d],pr=FDO.pr,st=P.ct.dl&&fdDn(d)>=fdDn(P.ct.dl)&&fdDn(d)-fdDn(P.ct.dl)<=1?P.ct.ds|0:0,tot=P.ct.dy|0,n0=fdDn(d),W7=[6,5,4,3,2,1,0].map(i=>fdDs(n0-i)),mx=Math.max(1,...W7.map(q=>P.fd[q]?P.fd[q].k:0)),wd=q=>'SMTWTFS'[(fdDn(q)+4)%7];
   const sub=pr?(sc?`Practice. Your scored result today: <b>${sc.k} in ${fdT(sc.t)}</b>${F.pb&&!fdBeat(o,F.pb)?` · best practice ${F.pb.k}`:' · <b class="ok">best practice so far</b>'}`:'Practice'):F&&run&&F.rec?'<b class="ok">New record</b>':P.fb&&!(P.fb.k===o.k&&P.fb.t===Math.floor(o.t))?`Your record: <b>${P.fb.k} in ${fdT(P.fb.t)}</b>`:'Your best so far';
   h=`<div class="fdh"><h2>Four Doors</h2><span class="tag${pr?' pr':''}">${pr?'Practice':fdMon(d)}</span><span class="tag tw">${esc(FDT[o.tw][0])}</span></div><div class="fdg"><div class="fdl"><div class="fdn"><b>${o.k}</b><span>${o.k===1?'kill':'kills'}</span><b class="s">${fdT(o.t)}</b></div><p>${o.by?'Got by '+fdBy('<b>'+esc(o.by)+'</b>'):run&&!me.al?'Got by a <b>Zombie</b>':'You left before the end'}</p><p>${sub}</p>${fdLbH()}</div>
@@ -8353,7 +8357,7 @@ function fdPic(d,o,pr){const c=document.createElement('canvas');c.width=1200;c.h
  return c}
 const fdBasePic=tw=>tw==='shot'?'sawn':tw==='iron'?'hcan':'pistol';
 // Home: the card. Career: the last days
-function fdCard(){const d=dayStr(),t=P.fd[d],n=fdStreak();$('dayS').textContent=FDT[fdTwist(d)][0]+' · '+(t?pl(t.k,'kill')+' in '+fdT(t.t):'Not played yet')+(n>1?' · '+n+(innerWidth<720?'':' days')+' in a row':'')}
+function fdCard(){fdNew();const d=dayStr(),t=P.fd[d],n=fdStreak();$('dayS').textContent=FDT[fdTwist(d)][0]+' · '+(t?pl(t.k,'kill')+' in '+fdT(t.t):'Not played yet')+(n>1?' · '+n+(innerWidth<720?'':' days')+' in a row':'')}
 function fdCareer(){const ds=Object.entries(P.fd).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,4),od=Object.entries(P.dd).filter(q=>FDDAY.test(q[0])).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,Math.max(0,3-ds.length));// od: the Delve dailies from before
  return ds.map(([d,o])=>`<div class="kv"><span>${fdMon(d)}</span><b>${pl(o.k,'kill')}, ${fdT(o.t)}</b></div>`).join('')+(P.fb&&P.fb.k?`<div class="kv"><span>Best</span><b>${pl(P.fb.k,'kill')}, ${fdT(P.fb.t)}</b></div>`:'')+od.map(([d,v])=>`<div class="kv"><span>${fdMon(d)}, Delve</span><b>${esc(runTxt(v))}</b></div>`).join('')}
 // ---------- ONLINE: leaderboard of the daily, friends, invites (PROJECT.md "Online: leaderboard, friends, invites") ----------
@@ -8392,7 +8396,7 @@ const sErr=e=>SERR[e]||'That did not work. Try again later.';
 let SSC=0;
 async function socScore(){if(!socMe()||SSC)return;SSC=1;
  try{const n=fdDn(dayStr()),sd=SOC.sd&&typeof SOC.sd==='object'?SOC.sd:SOC.sd={};for(const d of Object.keys(sd))if(!(fdDn(d)>n-9))delete sd[d];
-  for(const d of [fdDs(n),fdDs(n-1),fdDs(n-2)]){const o=P.fd[d];if(!o||sd[d]||!SOC)continue;const r=await soc('/score',{d,k:o.k,t:Math.floor(o.t),by:o.by||'',tw:o.tw,sq:o.sq||''});
+  for(const d of [fdDs(n),fdDs(n-1),fdDs(n-2)]){const o=P.fd[d];if(!o||sd[d]||!SOC)continue;const r=await soc('/score',{d,k:o.k,t:Math.floor(o.t),by:o.by||'',tw:o.tw,sq:o.sq||'',...(fdV(d)>1?{v:2}:{})});
    if(r.ok||r.e==='day'||r.e==='score'){if(!SOC)break;SOC.sd[d]=1;socSave();SBC.clear();if(d===SRES.d)socRes()}else break}}
  finally{SSC=0}}
 

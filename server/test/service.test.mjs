@@ -70,7 +70,7 @@ test('board: order, ties, around you, all, friends, week', async () => {
   const r = await P[129].api('/board', { d: DAY }); eq(r.n, 132); eq(r.l.length, 100); same(r.l.slice(0, 4).map(l => l[0]), [1, 1, 3, 4]); eq(r.l[2][2], 'Y'); same(r.me, { p: 132, k: 71, t: 400 }); same(r.a.map(l => l[0]), [130, 131, 132]); eq(r.a[2][1], P[129].i);
   const m = await P[110].api('/board', { d: DAY }); eq(m.me.p, 113); same(m.a.map(l => l[0]), [111, 112, 113, 114, 115]);
   await W.friends(x, P[50]); const f = await x.api('/board', { d: DAY, f: 1 }); same(f.l.map(l => [l[0], l[2], l[4]]), [[1, 'X', 200], [2, 'P50', 150]]);
-  W.t += 86400; await x.score(10, 40, { d: '2026-12-27' }); await P[3].score(50, 90, { d: '2026-12-27' }); W.t += 100;
+  W.t += 86400; await x.score(10, 40, { d: '2026-12-27', v: 2 }); await P[3].score(50, 90, { d: '2026-12-27', v: 2 }); W.t += 100;
   const w = await x.api('/board', { d: '2026-12-27', w: 1 }); eq(w.l[0][2], 'P3'); eq(w.l[0][4], 247); eq(w.l[0][5], 490); eq(w.me.k, 210); eq(w.n, 132);
   eq((await x.api('/board', { d: '2026-12-27' })).n, 2); eq((await x.api('/board', { d: '2026-12-10' })).e, 'day'); eq((await x.api('/board', { d: 'x' })).e, 'day');
 });
@@ -81,7 +81,7 @@ test('board: my score shows at once although the finished board is old, and the 
 });
 test('board: a score taken off is gone for others', async () => {
   const W = world(), a = await W.player('A'), b = await W.player('B'); await a.score(90, 200); W.DB.raw.exec(`UPDATE players SET hid=1 WHERE id=${a.i}; UPDATE scores SET hid=1 WHERE p=${a.i}; DELETE FROM snap`); forgetBoards();
-  eq((await b.api('/board', { d: DAY })).n, 0); eq((await b.api('/board', { d: DAY, w: 1 })).n, 0); W.t += 86400; await a.score(90, 200, { d: '2026-12-27' }); eq((await b.api('/board', { d: '2026-12-27' })).n, 0); eq((await b.api('/board', { d: '2026-12-27', w: 1 })).n, 0);
+  eq((await b.api('/board', { d: DAY })).n, 0); eq((await b.api('/board', { d: DAY, w: 1 })).n, 0); W.t += 86400; await a.score(90, 200, { d: '2026-12-27', v: 2 }); eq((await b.api('/board', { d: '2026-12-27' })).n, 0); eq((await b.api('/board', { d: '2026-12-27', w: 1 })).n, 0);
 });
 
 test('friends: ask, accept, see each other, remove', async () => {
@@ -227,7 +227,13 @@ test('no statement reads a whole table, except cleaning up and deleting', async 
 });
 
 test('New Year daily: only Countdown counts on 31 December and 1 January, and only then', () => {
-  const r = (d, tw) => scoreOk({ d, k: 40, t: 90, by: 'Zombie', sq: '333', tw });
+  const r = (d, tw) => scoreOk({ d, k: 40, t: 90, by: 'Zombie', sq: '333', tw, v: 2 });
   for (const d of ['2026-12-31', '2027-01-01', '2027-12-31']) { assert.ok(r(d, 'count')); assert.equal(r(d, 'half'), null); assert.equal(r(d, 'big'), null); }
   for (const d of ['2026-12-30', '2027-01-02', '2026-12-26']) { assert.ok(r(d, 'half')); assert.equal(r(d, 'count'), null); }
+});
+
+test('harder daily from 27 December 2026: only scores marked v 2', () => {
+  const r = (d, v, k = 60, t = 118) => scoreOk({ d, k, t, by: 'Zombie', sq: '333', tw: 'fast', v });
+  assert.ok(r('2026-12-26')); assert.equal(r('2026-12-27'), null); assert.ok(r('2026-12-27', 2)); assert.equal(r('2026-12-28', 1), null);
+  assert.ok(r('2026-12-27', 2, 155, 119)); assert.equal(r('2026-12-26', undefined, 155, 119), null); assert.equal(r('2026-12-27', 2, 9000), null);
 });
