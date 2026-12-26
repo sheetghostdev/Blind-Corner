@@ -5678,7 +5678,7 @@ function drawNpc(e){
  if(fl&2){C.fillStyle='rgba(170,225,255,.28)';C.beginPath();C.arc(0,0,r*1.35,0,2*PI);C.fill();C.strokeStyle='rgba(220,245,255,.7)';C.lineWidth=1.5;C.stroke()}
  C.rotate(e.a);if(hit>.04){const q=hit*.11;C.scale(1-q,1+q)}if(nt.lg&&st===2)C.translate(-r*.3+Math.sin(tm*45)*.8,0);else if(nt.lg&&st===3)C.scale(1.14,.9);
  if((k==='Q'||k==='m')&&st===6)C.globalAlpha=.35+.3*Math.sin(tm*40);
- const M={e,k,nt,r,tm,mv,ph:an.ph*(nt.sm?1.3:nt.big?.8:1),hit,out,st,p2,sleep,aw,alert,dlv,an,bob:sleep?Math.sin(tm*2)*.03:0,dd:0,lw:e.el?3:2.4,hw:hit>.76?'rgba(255,255,255,.92)':hit>.04?`rgba(255,244,238,${(hit*.42).toFixed(2)})`:0};
+ const M={e,k,nt,r,tm,mv,ph:k==='C'?an.ph/.075*PI/(CRP*r):an.ph*(nt.sm?1.3:nt.big?.8:1),hit,out,st,p2,sleep,aw,alert,dlv,an,bob:sleep?Math.sin(tm*2)*.03:0,dd:0,lw:e.el?3:2.4,hw:hit>.76?'rgba(255,255,255,.92)':hit>.04?`rgba(255,244,238,${(hit*.42).toFixed(2)})`:0};
  if(sleep)C.scale(1+M.bob,1+M.bob);
  if(ZC[k]&&!st&&!sleep)zSprite(M);else(MONS[k]||MONS.w)(M);
  if(FDM&&(FDM.x||FDM.ny))fdHat(M,FDM.ny);
@@ -5835,6 +5835,7 @@ Object.assign(MONS,{
 // ---------- zombies: how they look (drawing only) ----------
 // Flat tones (base, shadow, light) and one dark outline; the shading is symmetrical about the way a body faces, so it turns well.
 // A look is picked from the monster's number (zv), so every phone draws the same one. To add a look: one more case on L in the kind's function.
+const CRP=2.3;// how far a crawler pulls itself along on one hand, in its own radius
 const TNM=new Map(),ZSH=['#56647a','#7d5a48','#56684a','#6c546a','#807a68','#476074','#8c8072','#743f3f'],ZSK=['#b7c4a0','#a6b89c','#c4c5a8','#aebbac'],ZHR=['#2a2420','#4a3424','#8a8478','#1d1d22'],ZPT=['#2a2f3a','#33291f','#2b3329'],ZRS=['#9a5644','#467676','#8a7842','#666680'];
 function tn(c){let t=TNM.get(c);if(!t){const n=parseInt(c.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,h=(r,g,b)=>'#'+((1<<24)|(clamp(Math.round(r),0,255)<<16)|(clamp(Math.round(g),0,255)<<8)|clamp(Math.round(b),0,255)).toString(16).slice(1);
  t=[c,h(r*.66,g*.64,b*.72+8),h(r+(255-r)*.17+7,g+(255-g)*.15+4,b+(255-b)*.09),h(r*.2+9,g*.2+12,b*.2+16)];TNM.set(c,t)}return t}
@@ -5909,13 +5910,21 @@ Object.assign(MONS,{
   C.strokeStyle='#8a6a48';C.lineWidth=2.4;C.lineCap='round';C.beginPath();C.moveTo(-r*1.0,0);C.quadraticCurveTo(-r*1.3,-r*.3,-r*1.35,-r*.6);C.stroke();C.lineCap='butt';
   if(!dd){C.fillStyle=`rgba(255,${180+60*p|0},60,1)`;C.beginPath();C.arc(-r*1.35,-r*.6,2+p*2.5,0,2*PI);C.fill();if(HIGH()){const c=Math.cos(e.a),s=Math.sin(e.a);glu(e.x+(-r*1.35)*c+r*.6*s,e.y+(-r*1.35)*s-r*.6*c,9+p*7,'#ffb040',.5+.4*p)}}
   zo(M,r*.24,0,r*.46,r*.52,'#6b4f34');zo(M,r*.56,0,r*.32,r*.31,sk);zeyes(M,r*.7,r*.16,1.5,'#ffd166',1);if(!dd){C.fillStyle=`rgba(255,${150+80*p|0},40,${.6+.3*p})`;ell(r*.2,0,r*.14,r*.14);C.fill()}},
- // crawler: flat on the floor, long and low: pulls itself along with its arms, one leg trailing limp and the other gone at the knee
- C(M){const {r,ph,mv,dd,e}=M,V=zv(e),L=V&3,sk=ZSK[(V>>5)&3],sh=ZSH[(V>>2)&7],pt=ZPT[(V>>9)&3],lv=1-dd,wg=Math.sin(ph)*r*.2*lv;if(V&2048)C.scale(1,-1);
-  C.lineCap='round';C.strokeStyle='rgba(74,21,18,.6)';C.lineWidth=r*.5;C.beginPath();C.moveTo(-r*1.0,r*.36);C.lineTo(-r*2.3,r*.5+wg*.5);C.stroke();C.lineCap='butt';
-  zl(M,-r*.9,-r*.24,-r*2.0,-r*.62-wg,r*.4,pt);C.fillStyle='#5c4c40';C.beginPath();C.ellipse(-r*2.14,-r*.66-wg,r*.36,r*.26,.3,0,2*PI);C.fill();C.lineWidth=1.6;C.strokeStyle='#15100e';C.stroke();zl(M,-r*.9,r*.26,-r*1.5,r*.46+wg*.4,r*.4,pt);C.fillStyle='#7a2a24';C.beginPath();C.arc(-r*1.56,r*.47+wg*.4,r*.2,0,2*PI);C.fill();
-  for(const s of [-1,1]){const q=Math.sin(ph*2+(s>0?0:PI))*Math.min(1,mv)*lv;zarm(M,r*.2,s*r*.6,r*(.8+.3*q),s*r*(1.04+.12*dd),r*(1.62+.6*q-.6*dd),s*r*(.74-.1*q+.6*dd),r*.36,L&1?sk:sh,sk,1)}
-  zo(M,-r*.5,0,r*.72,r*.5,sh);C.strokeStyle=tn(sh)[1];C.lineWidth=r*.12;C.lineCap='round';C.beginPath();C.moveTo(-r*1.0,0);C.lineTo(-r*.2,0);C.stroke();C.lineCap='butt';zo(M,r*.14,0,r*.36,r*.74,sh);
-  zhead(M,r*.68,dd*r*.1,r*.54,sk,ZHR[(V>>7)&3],[1,0,2,0][L],'#ff5a3c',1.25,[.25,-.2,.15,-.3][L])},
+ // crawler: flat on the floor: reaches out, plants the hand, and drags itself past it, one arm after the other (owner, 26 Dec: "the crawlers don't use their arms to crawl"). One leg trails limp, the other is gone at the knee.
+ // One step of the crawl is the walk from ph 0 to 2 PI; a hand on the floor goes back exactly as fast as the body goes forward (CRP), so it does not slide. The chest turns toward the arm that reaches and the legs swing after it
+ C(M){const {r,ph,mv,dd,e}=M,V=zv(e),L=V&3,sk=ZSK[(V>>5)&3],sh=ZSH[(V>>2)&7],pt=ZPT[(V>>9)&3],lv=1-dd,go=Math.min(1,mv)*lv,u0=(ph/(2*PI)%1+1)%1;if(V&2048)C.scale(1,-1);
+  const yaw=Math.sin(ph-.5)*.2*go,lag=Math.sin(ph-1.9)*r*.42*go,push=(.5-.5*Math.cos(ph*2-.6))*r*.16*go;
+  C.lineCap='round';C.strokeStyle='rgba(74,21,18,.6)';C.lineWidth=r*.5;C.beginPath();C.moveTo(-r*1.0,r*.36);C.quadraticCurveTo(-r*1.7,r*.42+lag*.3,-r*2.3,r*.5+lag*.7);C.stroke();C.lineCap='butt';
+  zl(M,-r*.9,-r*.24,-r*2.0,-r*.62-lag,r*.4,pt);C.fillStyle='#5c4c40';C.beginPath();C.ellipse(-r*2.14,-r*.66-lag*1.1,r*.36,r*.26,.3+lag*.03,0,2*PI);C.fill();C.lineWidth=1.6;C.strokeStyle='#15100e';C.stroke();zl(M,-r*.9,r*.26,-r*1.5,r*.46-lag*.6,r*.4,pt);C.fillStyle='#7a2a24';C.beginPath();C.arc(-r*1.56,r*.47-lag*.65,r*.2,0,2*PI);C.fill();
+  C.save();C.translate(push,0);C.rotate(yaw);
+  zo(M,-r*.5,0,r*.72,r*.5,sh);C.strokeStyle=tn(sh)[1];C.lineWidth=r*.12;C.lineCap='round';C.beginPath();C.moveTo(-r*1.0,0);C.lineTo(-r*.2,0);C.stroke();C.lineCap='butt';C.restore();
+  for(const s of [-1,1]){const u=(u0+(s>0?0:.5))%1,sx=push+r*.2-Math.sin(yaw)*s*r*.58,sy=s*r*.58;let hx,hy,up=0;
+   if(u<.5){const q=u*2;hx=r*(2.25-CRP*q);hy=s*r*(.62+.3*q)}else{const q=u*2-1,w=q*q*(3-2*q);up=Math.sin(q*PI);hx=r*(2.25-CRP+CRP*w);hy=s*r*(.92-.3*w+.5*up)}
+   hx=lp(r*(1.62-.6*dd),hx,go);hy=lp(s*r*(.74+.6*dd),hy,go);
+   // the elbow points out and back; the arm folds as the body comes up to the hand
+   const l=r*1.12,dx=hx-sx,dy=hy-sy,d=Math.max(.01,Math.hypot(dx,dy)),h=Math.sqrt(Math.max(0,l*l-d*d/4)),nx=-dy/d*s,ny=dx/d*s,ex=sx+dx/2+nx*h,ey=sy+dy/2+ny*h;zarm(M,sx,sy,ex,ey,hx,hy,r*(.36+.05*up),L&1?sk:sh,sk,1)}
+  C.translate(push,0);C.rotate(yaw);zo(M,r*.14,0,r*.36,r*.74,sh);
+  zhead(M,r*.68,dd*r*.1,r*.54,sk,ZHR[(V>>7)&3],[1,0,2,0][L],'#ff5a3c',1.25,[.25,-.2,.15,-.3][L]*(1-.5*go)-yaw*.8)},
  // screamer: a thin pale woman with wild hair; head back, mouth wide and arms flung out while she screams
  S(M){const {r,ph,mv,tm,st,dd,e}=M,V=zv(e),sc=st===9&&!dd,hc=[['#ece2f2','#b9a9cc'],['#d9d9d2','#9c9c98'],['#e6d6a8','#b09a68'],['#d8a898','#a06a5c']][V&3],dr=['#6a4f84','#4f4a6e','#7a4a5e','#4a5a66'][(V>>2)&3],sk='#ece2f2';
   zlegs(M,r*.3,1,r*.25,'#2a2630');if(sc)C.translate(Math.sin(tm*60)*1.2,0);
@@ -5947,11 +5956,11 @@ function zbrute(M,sk,cl,V){const {r,ph,mv,dd,st}=M,lv=1-dd,roll=Math.sin(ph)*.1*
  if(st===9&&!dd){C.beginPath();for(let j=0;j<8;j++){const a=j/8*2*PI,q=r*(.55+(j%2)*.1);C.lineTo(r*.25+Math.cos(a)*q,Math.sin(a)*q)}C.closePath();zp(M,'#a89a86')}}
 // The walking kinds are drawn from small cached pictures: one per kind, look and step of the walk (8 steps and one standing), made the first time it is needed.
 // Moves (wind-ups, screams, holds), the spitter, the bomber, the Butcher and dead bodies are still drawn live. A hit adds the picture to itself, which reads as a white flash.
-const ZC={w:[-27,41,27,0],r:[-30,33,25,1],C:[-41,41,27,2],A:[-29,37,31,3],G:[-27,40,34,4],S:[-27,27,25,5],b:[-27,34,30,6]},ZSPR=new Map();let ZSQ=0;// back, front and half width of the picture round the body (world units at normal size), then the kind's number
+const ZC={w:[-27,41,27,0],r:[-30,33,25,1],C:[-43,47,33,2],A:[-29,37,31,3],G:[-27,40,34,4],S:[-27,27,25,5],b:[-27,34,30,6]},ZSPR=new Map();let ZSQ=0;// back, front and half width of the picture round the body (world units at normal size), then the kind's number
 function zSprite(M){const {e,k}=M,Z=ZC[k],want=cam.s*DPR*(HIGH()?1.1:.9);if(!ZSQ||want>ZSQ*1.12||want<ZSQ*.68){ZSQ=Math.max(1,Math.ceil(want*4)/4);ZSPR.clear()}const q=ZSQ;// the pictures' sharpness follows the zoom, but only in big steps
- const f=M.mv<.08?8:((M.ph%(2*PI)+2*PI)%(2*PI)/(2*PI)*8|0),key=((Z[3]*8192+zv(e))*16+f)*8+(e.el?1:0)+(M.alert?2:0)+((e.own?e.brk:(e.fl|0)&2048)?4:0),z=(e.el?1.15:1)*(M.nt.sm?.72:1),x0=Z[0]*z,w=(Z[1]-Z[0])*z,h=Z[2]*2*z;let c=ZSPR.get(key);
+ const N=k==='C'?12:8,f=M.mv<.08?N:((M.ph%(2*PI)+2*PI)%(2*PI)/(2*PI)*N|0),key=((Z[3]*8192+zv(e))*16+f)*8+(e.el?1:0)+(M.alert?2:0)+((e.own?e.brk:(e.fl|0)&2048)?4:0),z=(e.el?1.15:1)*(M.nt.sm?.72:1),x0=Z[0]*z,w=(Z[1]-Z[0])*z,h=Z[2]*2*z;let c=ZSPR.get(key);
  if(!c){const W2=Math.ceil(w*q),H2=Math.ceil(h*q);if(ZSPR.size>=160){const k0=ZSPR.keys().next().value;c=ZSPR.get(k0);ZSPR.delete(k0)}if(!c||c.width!==W2||c.height!==H2){c=document.createElement('canvas');c.width=W2;c.height=H2}
-  const g=c.getContext('2d'),oc=C,hw=M.hw,ph=M.ph,mv=M.mv;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W2,H2);g.setTransform(q,0,0,q,-x0*q,H2/2);C=g;M.hw=0;M.ph=f===8?0:(f+.5)/8*2*PI;M.mv=f===8?0:1;try{MONS[k](M)}finally{C=oc;M.hw=hw;M.ph=ph;M.mv=mv}ZSPR.set(key,c)}
+  const g=c.getContext('2d'),oc=C,hw=M.hw,ph=M.ph,mv=M.mv;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W2,H2);g.setTransform(q,0,0,q,-x0*q,H2/2);C=g;M.hw=0;M.ph=f===N?0:(f+.5)/N*2*PI;M.mv=f===N?0:1;try{MONS[k](M)}finally{C=oc;M.hw=hw;M.ph=ph;M.mv=mv}ZSPR.set(key,c)}
  C.drawImage(c,x0,-h/2,w,h);if(M.hw){C.globalCompositeOperation='lighter';C.globalAlpha=Math.min(1,M.hit*1.3);C.drawImage(c,x0,-h/2,w,h);C.globalAlpha=1;C.globalCompositeOperation='source-over'}}
 // ---------- end of zombie looks ----------
 // what every phone notices when a monster starts a move: when it began (for the drawing), a sound (louder when you cannot see it), and the first special zombie of each kind
