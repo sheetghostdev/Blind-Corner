@@ -881,7 +881,9 @@ body.xmas .big.day{border-color:#3f8f5c!important;background:linear-gradient(180
 .fdlb{width:100%;min-height:40px;font-size:13px;text-transform:none;letter-spacing:.01em;border-color:#5e4c1c;color:var(--gold)}.fdlb span{overflow:hidden;text-overflow:ellipsis}
 </style>
 <div id="sld" class="ovl" hidden role="dialog" aria-labelledby="sldT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="sldT">Leaderboard</h2><span class="sp"></span><span class="hint" id="sldS" role="status"></span><div class="seg" id="ldSeg"><button data-f="0">Everyone</button><button data-f="1">Friends</button></div></div><div class="sldb"><div id="ldD" class="sscr"></div><div class="sldr"><div id="ldL" class="sscr"></div><div id="ldMe"></div></div></div></div>
-<div id="sfr" class="ovl" hidden role="dialog" aria-labelledby="sfrT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="sfrT">Friends</h2><span class="sp"></span><span class="hint" id="frS" role="status"></span><button class="btn" id="frAll" hidden>Invite all online</button><button class="btn" id="frMore"></button></div><div class="sfrb"><div class="sfa"><span class="l">Your code</span><div class="row"><span id="frC"></span><button class="btn" id="frSh">Share</button></div><span class="l">Add a friend</span><div class="row"><input id="frI" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="A friend's code"><button class="btn pri" id="frA">Add</button></div><p id="frM" role="status"></p><div id="frR"></div></div><div id="frL" class="sscr"></div></div></div>
+<div id="nmD" class="ovl" hidden role="dialog" aria-labelledby="nmT"><div class="nmp"><h2 id="nmT">What is your name?</h2><p>It shows on your player card, the leaderboard and in rooms. You can change it any time on the home screen or under Friends.</p><input id="nmI" maxlength="12" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Your name" aria-label="Your name"><div class="row"><button class="btn" id="nmX">Later</button><button class="btn pri" id="nmY">Save</button></div></div></div>
+<style>#nmD{z-index:25;align-items:center;justify-content:flex-start;background:rgba(5,8,7,.82);padding-top:max(14px,var(--sat))}.nmp{width:min(430px,100%);display:grid;gap:10px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:18px;padding:16px 20px}.nmp h2{margin:0;font-size:20px;line-height:1.15}.nmp p{margin:0;font-size:14px;line-height:1.35;color:var(--mut)}.nmp input{min-height:48px;font-size:18px;font-weight:700}.nmp .row{display:flex;gap:8px}.nmp .row .btn{flex:1}#frNm{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border:1px solid var(--line2);border-radius:10px;background:#0f1813;color:var(--ink);font-weight:700;font-size:15px;text-align:left}#frNm b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#frNm svg{width:16px;height:16px;flex:none;color:var(--gold)}</style>
+<div id="sfr" class="ovl" hidden role="dialog" aria-labelledby="sfrT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="sfrT">Friends</h2><span class="sp"></span><span class="hint" id="frS" role="status"></span><button class="btn" id="frAll" hidden>Invite all online</button><button class="btn" id="frMore"></button></div><div class="sfrb"><div class="sfa"><button id="frNm" aria-label="Change your name"><b></b><svg class="ic"><use href="#i-edit"/></svg></button><span class="l">Your code</span><div class="row"><span id="frC"></span><button class="btn" id="frSh">Share</button></div><span class="l">Add a friend</span><div class="row"><input id="frI" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="A friend's code"><button class="btn pri" id="frA">Add</button></div><p id="frM" role="status"></p><div id="frR"></div></div><div id="frL" class="sscr"></div></div></div>
 <div id="spl" class="ovl" hidden role="dialog" aria-labelledby="spT"><div class="span"><div class="sph"><h2 id="spT"></h2><button class="bk" data-x aria-label="Close"><svg><use href="#i-back"/></svg></button></div><canvas class="pcv" id="spC"></canvas><p class="hint" id="spS"></p><div class="row" id="spB"></div></div></div>
 <div id="sye" class="ovl" hidden role="dialog" aria-labelledby="syT"><div class="span"><h2 id="syT">Leaderboard and friends</h2><p>You turned this off. Turn it on again?</p><p>This phone then sends your name, your card, your daily score and whether you are playing to our server.</p><p>Everybody can see your name, card and score. Your friends also see when you play.</p><p class="hint">You can delete it all again under Friends.</p><p id="syM" role="status"></p><div class="row"><button class="btn" id="syN" data-x>Not now</button><button class="btn pri" id="syY">Turn on</button></div></div></div>
 <div id="sin" hidden role="status"><b id="sinT"></b><button class="btn" id="sinN">Not now</button><button class="btn pri" id="sinJ">Join</button></div>
@@ -8012,7 +8014,8 @@ const sBtn=(t,a,c)=>{const b=sEl('button',c||'btn',t);b.dataset.a=a;return b};
 // ---- LEADERBOARD
 const SBD={d:'',w:0,fr:0,k:'',no:0};
 const socDay=d=>{const n=fdDn(dayStr())-fdDn(d);return n===0?'Today':n===1?'Yesterday':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][(fdDn(d)+4)%7]+' '+fdMon(d)};
-function socBoard(d){socAsk(()=>{const n=fdDn(dayStr());SBD.d=d&&FDDAY.test(d)&&n-fdDn(d)<7&&n>=fdDn(d)?d:'';SBD.w=0;SBD.k='';ovOpen('sld');ldbUI()})}
+let SNM=0;const sName=f=>{if(noName()&&!SNM){SNM=1;nameAsk(f)}else f()};// no name yet: asked once, before others can see it
+function socBoard(d){sName(()=>socAsk(()=>{const n=fdDn(dayStr());SBD.d=d&&FDDAY.test(d)&&n-fdDn(d)<7&&n>=fdDn(d)?d:'';SBD.w=0;SBD.k='';ovOpen('sld');ldbUI()}))}
 async function ldbGet(d,w,f){const k=[d,w,f].join(),o=SBC.get(k);if(o&&Date.now()-o.at<25000)return o;const r=await soc('/board',{d,...(w?{w:1}:{}),...(f?{f:1}:{})});if(!r.ok)return o||{e:r.e};
  const ln=l=>Array.isArray(l)?l.slice(0,110).filter(x=>Array.isArray(x)&&x.length>=6).map(x=>({p:sInt(x[0],1,1e7)||0,i:sId(x[1])||0,n:cleanName(x[2]),cp:typeof x[3]==='string'?x[3]:'',k:sInt(x[4],0,1e7)||0,t:sInt(x[5],0,1e7)||0})):[],m=r.me&&typeof r.me==='object'?r.me:null;
  const v={at:Date.now(),n:sInt(r.n,0,1e7)||0,l:ln(r.l),a:ln(r.a),me:m?{p:sInt(m.p,1,1e7)||0,k:sInt(m.k,0,1e7)||0,t:sInt(m.t,0,1e7)||0,held:m.held===1?1:0}:null};if(SBC.size>30)SBC.clear();SBC.set(k,v);return v}
@@ -8054,7 +8057,7 @@ async function splDo(a){const x=SPL;if(!x)return;if(a==='inv'){$('spl').hidden=t
 const FRV={v:'list',k:'',bl:null,m:'',md:0};
 const sState=f=>f.s===1?'In the menu':f.s===2?'In a match':f.s===3?'In a room':f.l==null||f.l<1?'Was here just now':f.l<24?'Was here '+f.l+' h ago':'Was here '+pl(Math.floor(f.l/24),'day')+' ago';
 const sHere=i=>socIn()&&[...SFC.entries()].some(([id,x])=>x.i===i&&peerData.some(p=>p.id===id));// in the same room now
-function frOpen(){socAsk(()=>{FRV.v='list';FRV.k='';FRV.m='';FRV.bl=null;ovOpen('sfr');frUI();if(Date.now()-SY.last>3000)socSoon()})}
+function frOpen(){sName(()=>socAsk(()=>{FRV.v='list';FRV.k='';FRV.m='';FRV.bl=null;ovOpen('sfr');frUI();if(Date.now()-SY.last>3000)socSoon()}))}
 const frSay=(t,ok)=>{FRV.m=t;FRV.md=ok?1:0;const e=$('frM');e.textContent=t;e.classList.toggle('ok',!!ok)};
 const frSort=()=>[...SY.f].sort((a,b)=>(a.w-b.w)||(!!b.s-!!a.s)||(b.s===3)-(a.s===3)||(a.l||0)-(b.l||0)||a.n.localeCompare(b.n));
 // one friend in a list, with the one thing to do: join his room, or ask him into yours
@@ -8064,6 +8067,7 @@ function frRow(f){const d=sEl('div','sfl'),v=sInvs().find(x=>x.i===f.i),o=socIn(
 function frUI(){
  if(!SOC)return;$('frC').textContent=SOC.c?SOC.c.slice(0,3)+' '+SOC.c.slice(3):'';$('frS').textContent=SY.net?'':'No connection';$('frAll').hidden=!SY.f.some(f=>f.s&&!f.w&&!sHere(f.i));
  const R=sRecent(),rk=JSON.stringify(R),rw=$('frR');if(rw._k!==rk){rw._k=rk;rw.textContent='';if(R.length){rw.append(sEl('span','l','Played with lately'));const g=sEl('div','sch');for(const x of R.slice(0,3)){const b=sEl('button','chip','+ '+x.n);b.dataset.c=x.c;g.append(b)}rw.append(g)}}
+ {const b=$('frNm').firstElementChild,n=S.name||'Player';if(b.textContent!==n)b.textContent=n}
  $('frMore').textContent=FRV.v==='list'?'My data':'Friends list';
  const V=$('frL'),k=JSON.stringify([FRV.v,FRV.v==='list'?[SY.f,SY.q,sInvs(),SY.o,socIn(),SY.last>0,SY.f.map(f=>sHere(f.i))]:[FRV.bl,FRV.ask],SOC.pn,PN.st]);if(FRV.k===k)return;FRV.k=k;const top=V.scrollTop;V.textContent='';
  if(FRV.v!=='list'){V.append(sEl('p','sfp','The service has your name, your card, your daily scores, your friends and blocked players, your invites, and when you were last here.'),sEl('p','sfp','Clearing the app or losing the phone loses your friends list. Move save does not take it along. Deleting your online data also takes you off the leaderboard.'));
@@ -8096,7 +8100,7 @@ async function socInvite(i){
  if(!socMe())return;if(!socIn()){if(running)return;for(const k of ['sfr','spl','sld'])$(k).hidden=true;if(!$('fdO').hidden)fdShut();show('home');JOINC=0;await play(false,RW[Math.random()*RW.length|0]+(10+Math.random()*90|0));if(!running||!online)return}
  const mode=G&&!G.lob&&G.m||S.mode,r=await soc('/invite',{do:'send',i,room:S.room,mode:MODES[mode]?mode:'zom'});if(!r.ok){toast(r.e==='who'?'That player is not on your list any more':sErr(r.e),1);return}
  const R=r.r&&typeof r.r==='object'?r.r:{},L=Object.keys(R).map(k=>[sId(+k),R[k]]).filter(x=>x[0]);for(const [k,v] of L)if(v!=='wait'){SY.o=SY.o.filter(x=>x.i!==k);SY.o.push({i:k,s:v==='push'?'push':'sent'})}delete SY.h.o;
- const n=k=>(SY.f.find(f=>f.i===k)||{n:'Your friend'}).n,one=L.length===1?L[0]:null;toast(!L.length?'None of your friends is online right now':one?(one[1]==='wait'?'Just asked. Try again in a minute':one[1]==='later'?n(one[0])+' is not in the menu. The invite waits 10 minutes':n(one[0])+' is invited'):'Invited '+pl(L.filter(x=>x[1]!=='wait').length,'friend'),one&&one[1]==='wait');
+ const n=k=>(SY.f.find(f=>f.i===k)||{n:'Your friend'}).n,one=L.length===1?L[0]:null;toast(!L.length?'None of your friends is online right now':one?(one[1]==='wait'?'Just asked. Try again in a minute':one[1]==='later'?n(one[0])+' is not in the menu. The invite waits 10 minutes':n(one[0])+' is invited. Keep the game open until '+n(one[0])+' is in'):'Invited '+pl(L.filter(x=>x[1]!=='wait').length,'friend')+'. Keep the game open until they are in',one&&one[1]==='wait');
  socSoon(3000);socPaint();roomFr(1)}
 // ---- invites: receiving. In the menus a strip on top; on an end screen a button in its title line; in a match a small sign at the edge for five seconds, and nothing to tap
 let SIN=null;
@@ -8128,9 +8132,13 @@ async function socJoin(v){
  for(const k of ['sfr','spl','sld','sye','lk','ldr','mv','dvs','tune','match','edit','chatBox'])$(k).hidden=true;if(!$('fdO').hidden)fdShut();if(CD.open)cardsClose();if(LY.on)layClose();if(running)leave();show('home');initAudio();
  const q=QM={mode:'',R:null,stop:0,alone(){},cancel(){q.stop=1;if(q.R)q.R.leave();end();SY.seen.delete(v.i+v.room+'x')}},end=()=>{if(QM===q)QM=null;$('qm').hidden=true;$('qm').classList.remove('rj')};
  $('qm').classList.add('rj');$('qmT').textContent=v.n+"'s room";$('qmS').textContent='Joining…';ovOpen('qm');let why='';
- try{await peerLib();if(q.stop)return;myId=rid();joinedAt=Date.now();q.R=peerRoom('');const R=await q.R.back(v.room,'',0,17000);if(q.stop||!R)return;end();S.room=S.lj=v.room;saveS();JOINC=0;await play(false,'',R);socSoon(500);return}
- catch(e){why=e&&e.message;if(q.R)q.R.leave();if(q.stop)return;end();if(why==='empty'||why==='full'||why==='out')SY.i=SY.i.filter(x=>!(x.i===v.i&&x.room===v.room));else SY.seen.delete(v.i+v.room+'x');socPaint();
-  const t=why==='out'?'The host removed you from that room.':why==='full'?'That room is full.':why==='empty'?v.n+"'s room is closed.":'Could not reach the room. Check your internet and try again.';$('lstat').textContent=t;setTimeout(()=>{if($('lstat').textContent===t)$('lstat').textContent=''},7000)}}
+ // after every try that got no answer the service is asked: is the invite still good (the room is open) and is the friend in the game or in another app? In another app: wait for him, up to three minutes. In the game and still no answer: a bad connection, given up after 45 s
+ const t0=Date.now();let bk=t0,aw=0;const miss=async()=>{const t=Date.now();SY.due=0;while(SY.last<t&&Date.now()-t<3500&&!q.stop)await nap(200);if(q.stop)return'stop';const ok=SY.last>=t,f=SY.f.find(x=>x.i===v.i);if(ok&&!SY.i.some(x=>x.i===v.i&&x.room===v.room))return aw?'gone':'empty';
+  if(ok&&f&&!f.s){aw=1;$('qmS').textContent=v.n+' has another app open. You go in as soon as '+v.n+' is back in the game.';bk=Date.now();return Date.now()-t0>185e3?'gone':''}
+  $('qmS').textContent='Still trying to reach '+v.n+'…';return Date.now()-bk>45e3?'quiet':''};
+ try{await peerLib();if(q.stop)return;myId=rid();joinedAt=Date.now();q.R=peerRoom('');const R=await q.R.back(v.room,'',0,17000,miss);if(q.stop||!R)return;end();S.room=S.lj=v.room;saveS();JOINC=0;await play(false,'',R);socSoon(500);return}
+ catch(e){why=e&&e.message;if(q.R)q.R.leave();if(q.stop)return;end();if(why==='empty'||why==='gone'||why==='full'||why==='out')SY.i=SY.i.filter(x=>!(x.i===v.i&&x.room===v.room));else SY.seen.delete(v.i+v.room+'x');socPaint();
+  const t=why==='out'?'The host removed you from that room.':why==='full'?'That room is full.':why==='empty'?v.n+"'s room is closed.":why==='gone'?v.n+' is not in the game any more. Ask for a new invite.':why==='quiet'?v.n+"'s phone does not answer. Check the internet on both phones, then tap Join again.":'Could not reach the room. Check your internet and try again.';$('lstat').textContent=t;setTimeout(()=>{if($('lstat').textContent===t)$('lstat').textContent=''},7000)}}
 
 // ---- the room screen: Players and Friends share the left side
 let RTB='',RTK='',RTN=null;
@@ -8148,7 +8156,7 @@ function socInit(){
  if(!SOC_ON)return;document.body.classList.add('soc');for(const k of ['ldbB','frB'])$(k).hidden=false;$('mvFr').hidden=false;
  const o=lsObj(SOCK);if(o&&o.off===1)SOFF=1;if(o&&typeof o.k==='string'&&/^[0-9a-f]{40}$/.test(o.k)){SOC={k:o.k,i:sId(o.i)||0,c:sCode(o.c),u:SOC_URL,n:typeof o.n==='string'?o.n:'',cp:typeof o.cp==='string'?o.cp:'',ct:sInt(o.ct,0,1e14)||0,pn:sInt(o.pn,0,2)||0,pf:typeof o.pf==='string'?o.pf:'',pt:sInt(o.pt,0,1e14)||0,hi:o.hi===1?1:undefined,sd:o.sd&&typeof o.sd==='object'&&!Array.isArray(o.sd)?o.sd:{}};if(!SOC.c)SOC.i=0;if(o.u!==SOC_URL){SOC.sd={};socSave()}}
  const rs=(()=>{try{return JSON.parse(lsGet(SOCR)||'[]')}catch(e){return[]}})();SCM=sL(rs,8).map(x=>({c:sCode(x.c),i:sId(x.i),n:cleanName(x.n)})).filter(x=>x.c&&x.i);SY.day=dayStr();SY.due=Date.now()+1200;
- $('ldbB').onclick=()=>socBoard();$('frB').onclick=frOpen;for(const k of ['sld','sfr','spl','sye'])$(k).querySelector('[data-x]').onclick=socBack;
+ $('ldbB').onclick=()=>socBoard();$('frB').onclick=frOpen;$('frNm').onclick=()=>nameAsk(()=>{frUI();SY.due=0});for(const k of ['sld','sfr','spl','sye'])$(k).querySelector('[data-x]').onclick=socBack;
  $('ldSeg').onclick=e=>{const b=e.target.closest('[data-f]');if(b){SBD.fr=+b.dataset.f;ldbUI()}};$('ldD').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;SBD.w=b.dataset.v==='w'?1:0;SBD.d=SBD.w?dayStr():b.dataset.v;ldbUI()};
  $('sld').addEventListener('click',e=>{if(e.target.closest('[data-a=play]')){$('sld').hidden=true;initAudio();fdOpen('ask');return}const r=e.target.closest('.srow');if(r&&r._x)splOpen(r._x)});
  $('spB').onclick=e=>{const b=e.target.closest('[data-a]');if(b)splDo(b.dataset.a)};$('syY').onclick=socYes;$('syN').onclick=socBack;
@@ -8525,7 +8533,8 @@ function lobbyUI(){
 }
 $('hSolo').onclick=()=>{if(needIntro())startIntro();else show('modes')};
 let JOINC=0;// when the player last typed a room code and pressed Join (0 = he is hosting)
-$('hHost').onclick=()=>{JOINC=0;play(false,RW[Math.random()*RW.length|0]+(10+Math.random()*90|0))};
+let NMH=0;// asked at Host a room already since the game was opened
+$('hHost').onclick=()=>{if(noName()&&!NMH){NMH=1;nameAsk(()=>$('hHost').onclick());return}JOINC=0;play(false,RW[Math.random()*RW.length|0]+(10+Math.random()*90|0))};
 $('hJoin').onclick=()=>{show('join');$('rc').value=S.lj||'';$('jnm').value=S.name;$('jerr').textContent=''};
 $('jnm').oninput=()=>{S.name=$('jnm').value.slice(0,12);$('nm').value=S.name;saveS()};
 $('joinGo').onclick=()=>{const c=$('rc').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c){JOINC=performance.now();S.lj=c;$('nm').value=($('jnm').value||'').trim().slice(0,12);$('jerr').textContent='';$('joinGo').disabled=true;Promise.resolve(play(false,c)).finally(()=>{$('joinGo').disabled=false})}};
@@ -9209,7 +9218,7 @@ ${END&&END.close?`<p class="cl">${esc(END.close)}</p>`:''}${(Array.isArray(ex)?e
 const IS_APP=/BlindCornerApp/.test(navigator.userAgent);
 const roomP=(window.claude&&window.claude.use)?window.claude.use('room').catch(()=>null):Promise.resolve(null);
 $('lkX').onclick=()=>{$('lk').hidden=true};$('lk').onclick=e=>{if(e.target===$('lk'))$('lk').hidden=true};
-window.bcBack=()=>{if(SOC_ON&&socBack())return true;if(!$('fdO').hidden){fdShut();if(running)leave();return true}if(!$('lk').hidden){$('lk').hidden=true;return true}if(!$('ldr').hidden){$('ldr').hidden=true;return true}if(LY.on){layClose();return true}if(QM){QM.cancel();return true}if(!$('mv').hidden){$('mvX').click();return true}if(!$('dvs').hidden){dvClose();return true}if(!$('tutEnd').hidden){$('teMd').onclick();return true}for(const id of ['chatBox','tune','edit','match'])if(!$(id).hidden){if(id==='match'||id==='edit')$(id==='match'?'mClose':'edClose').onclick();else $(id).hidden=true;return true}if(!$('pause').hidden){closePause();return true}if(boardOpen){boardOpen=false;return true}if(running){openPause();return true}if(scrNow!=='home'){goBack();return true}return false};
+window.bcBack=()=>{if(!$('nmD').hidden){nameEnd(0);return true}if(SOC_ON&&socBack())return true;if(!$('fdO').hidden){fdShut();if(running)leave();return true}if(!$('lk').hidden){$('lk').hidden=true;return true}if(!$('ldr').hidden){$('ldr').hidden=true;return true}if(LY.on){layClose();return true}if(QM){QM.cancel();return true}if(!$('mv').hidden){$('mvX').click();return true}if(!$('dvs').hidden){dvClose();return true}if(!$('tutEnd').hidden){$('teMd').onclick();return true}for(const id of ['chatBox','tune','edit','match'])if(!$(id).hidden){if(id==='match'||id==='edit')$(id==='match'?'mClose':'edClose').onclick();else $(id).hidden=true;return true}if(!$('pause').hidden){closePause();return true}if(boardOpen){boardOpen=false;return true}if(running){openPause();return true}if(scrNow!=='home'){goBack();return true}return false};
 // ---------- online rooms over PeerJS (web page and apps). The free public PeerJS broker only introduces phones; play runs phone to phone ----------
 // One phone is the hub: the others connect to it, it relays what they say and it is always the host. Private rooms: the hub's id is the room code.
 // Quick match: a hub sits on one of QSLOTS public ids per mode while its game can be joined, and gives the id back when the game is full or too far along.
@@ -9318,16 +9327,19 @@ function peerRoom(q){
   drop(id,ban){const m=[...mem.values()].find(x=>x.id===id);if(!m||!hub)return;if(ban)api.ban.add(m.d);cut(m,{t:'no',r:'out'});key=rkey(14);gen++;if(back){park(back);back=null}tell()},
   leave(){if(dead)return Promise.resolve();dead=true;clearInterval(tick);const all=[door,back,cli,...old];if(hub)for(const m of ins())send(m.c,{t:'bye'});setTimeout(()=>{for(const p of all)shut(p)},hub&&mem.size?250:0);return Promise.resolve()},
   // private room: be the hub of the code, or join whoever is
-  async host(c){code=c;const id=HUBP+c,t0=performance.now();let why='';hubId='';for(let a=0;performance.now()-t0<13000;a++){
+  async host(c,say){code=c;const id=HUBP+c,t0=performance.now();let why='',qt=0;hubId='';for(let a=0;performance.now()-t0<(qt?60000:13000);a++){if(dead)throw new Error('stop');
     try{const p=await openPeer(id,8000,onConn);hubId=myId;lead(p,'');return api}catch(k){if(k!==TAKEN)throw new Error(k)}
-    if(!cli)cli=await openPeer(null,8000).catch(k=>{throw new Error(k)});const r=await knock(cli,id,8000);if(r.c){order=[r.h,myId];adopt(r);return api}why=r.no;if(why==='full'||why==='out')break;await nap(400+Math.random()*800)}throw new Error(why||'timeout')},
+    if(!cli)cli=await openPeer(null,8000).catch(k=>{throw new Error(k)});const r=await knock(cli,id,8000);if(r.c){order=[r.h,myId];adopt(r);return api}why=r.no;if(dead)throw new Error('stop');if(why==='full'||why==='out')break;if(why==='quiet'&&say){qt=1;say()}if(cli.disconnected||cli.destroyed){old.push(cli);cli=null}await nap(400+Math.random()*800)}throw new Error(why||'timeout')},
+  // the app is in front again: take the room code back at the broker right away instead of waiting for the next slow try
+  wake(){next=0;fails=0},
   // back into a private room this phone fell out of (rejoin): the room code, then the ids the members meet on when the host went (made from the room key). It never opens a room: with nobody there it gives up
   key:()=>key,gen:()=>gen,
-  async back(c,k,g,ms){const inv=!k;/* no key = asked in by a friend: only the code's own id, and the broker's "no such phone" ends it */code=c;key=k;gen=g;const t0=performance.now();let gone=0;cli=await openPeer(null,8000).catch(e=>{throw new Error(e)});
-   while(!dead&&performance.now()-t0<ms){for(const id of inv?[HUBP+c]:[HUBP+c,KHUB+k+'-'+(g+1),KHUB+k+'-'+g,KHUB+k+'-'+(g+2)]){if(dead)return null;const r=await knock(cli,id,inv?7000:2500,{back:1});if(dead){if(r.c)shut(r.c);return null}
-     if(r.c){order=[r.h,myId];adopt(r);return api}if(r.no==='full'||r.no==='out')throw new Error(r.no);if(inv&&r.no==='none')throw new Error('empty');
+  /* no key = asked in by a friend: only the code's own id. h (socJoin) decides after every miss whether to go on: a host who is looking at another app (Discord, to say 'I invited you') cannot answer, his phone has put the game to sleep. OWNER, 25 Dec: his brother's phone then said the room was closed */
+  async back(c,k,g,ms,h){const inv=!k;code=c;key=k;gen=g;const t0=performance.now();let gone=0;cli=await openPeer(null,8000).catch(e=>{throw new Error(e)});
+   while(!dead&&(h||performance.now()-t0<ms)){for(const id of inv?[HUBP+c]:[HUBP+c,KHUB+k+'-'+(g+1),KHUB+k+'-'+g,KHUB+k+'-'+(g+2)]){if(dead)return null;const r=await knock(cli,id,inv?7000:2500,{back:1});if(dead){if(r.c)shut(r.c);return null}
+     if(r.c){order=[r.h,myId];adopt(r);return api}if(r.no==='full'||r.no==='out')throw new Error(r.no);if(inv&&h){const e=await h(r.no);if(dead)return null;if(e)throw new Error(e)}else if(inv&&r.no==='none')throw new Error('empty');
      if(r.no==='gone'&&++gone===1){myId=rid();RJR=null}}// somebody holds the old id and it is not known to be ours: come in as a new player
-    if(cli.disconnected||cli.destroyed){old.push(cli);cli=await openPeer(null,6000).catch(e=>{throw new Error(e)})}await nap(600)}
+    if(cli.disconnected||cli.destroyed){old.push(cli);cli=await openPeer(null,6000).catch(e=>{if(h)return null;throw new Error(e)});if(!cli){await nap(1500);cli=await openPeer(null,8000).catch(e=>{throw new Error(e)})}}await nap(inv?1200:600)}
    if(dead)return null;throw new Error('empty')},
   // quick match: join an open game or open one. Never longer than 16s (enough() cuts it short: play alone, others can still drop in).
   // api = playing (alone or not), null = stopped, throws = no way to the broker
@@ -9353,7 +9365,7 @@ function peerRoom(q){
    if(dead||over)return null;hubId=myId;lead(null,'');api.busy=1;return api}});
  return api;
 }
-async function peerJoin(code){await peerLib();const R=peerRoom('');try{return await R.host(code)}catch(e){R.leave();throw e}}
+async function peerJoin(code,o){await peerLib();const R=peerRoom('');if(o)o.R=R;try{return await R.host(code,o&&o.say)}catch(e){R.leave();throw e}}
 
 // ---- quick match (Zombies and Delve): the searching screen, and what happens when there is nobody or no connection ----
 const canQuick=()=>!(window.claude&&window.claude.use)&&typeof RTCPeerConnection!=='undefined';
@@ -9377,6 +9389,13 @@ $('qmB').onclick=()=>quickMatch(S.mode);
 // your own name: cleaned and checked the moment you leave the box or start a game
 function ownName(v){v=tidy(v,12).trim();if(!v)return'Player';if(badName(v)){toast('Please pick another name',1);return'Player'}return v}
 for(const id of ['nm','jnm'])$(id).addEventListener('change',()=>{const v=$(id).value.trim();if(!v)return;const n=ownName(v);if(n!==v){S.name=n;$('nm').value=$('jnm').value=n;saveS();hotSnap()}});
+// YOUR NAME (owner, 25 Dec: his brother went about as "Player" and did not know where to set one): asked for once on the home screen while there is none, and again when somebody without a name hosts a room or opens Friends or the Leaderboard. Changed any time: tap it on the home screen, or the first line of Friends
+let NMT=null;const noName=()=>!S.name||S.name==='Player';
+function nameAsk(then){NMT=then||null;const i=$('nmI');i.value=noName()?'':S.name;$('nmT').textContent=noName()?'What is your name?':'Change your name';ovOpen('nmD');if(!TOUCHY)i.focus()}
+function nameEnd(save){if(save){const v=$('nmI').value.trim();if(!v){$('nmI').focus();return}const n=ownName(v);if(n==='Player'){$('nmI').value='';return}S.name=n;$('nm').value=$('jnm').value=n;saveS();hotSnap();if(!running)lobbyUI()}
+ $('nmI').blur();$('nmD').hidden=true;const f=NMT;NMT=null;if(f)f()}
+$('nmY').onclick=()=>nameEnd(1);$('nmX').onclick=()=>nameEnd(0);$('nmI').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nameEnd(1)}};
+setInterval(()=>{if(noName()&&!P.nmq&&!running&&!document.hidden&&scrNow==='home'&&!needIntro()&&document.activeElement!==$('nm')&&(gpTop()||{id:'lob'}).id==='lob'&&$('fdO').hidden&&$('lk').hidden&&$('ldr').hidden){P.nmq=1;saveP();nameAsk()}},1000);
 async function play(daily,room,R){
  initAudio();
  if(!IS_APP&&matchMedia('(pointer:coarse)').matches){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.then)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
@@ -9388,9 +9407,10 @@ async function play(daily,room,R){
   if(window.claude&&window.claude.use){
    const room=await Promise.race([roomP,new Promise(r=>setTimeout(()=>r(null),9000))]);
    if(room){try{nr=await room.join('bc25-'+S.room);online=true}catch(e){nr=null}}
-  }else{try{nr=await peerJoin(S.room);online=true}catch(e){nr=null;why=e&&e.message}}
+  }else{const q={mode:'',R:null,stop:0,alone(){},cancel(){q.stop=1;if(q.R)q.R.leave();end()},say(){if(q.stop||QM)return;QM=q;$('qm').classList.add('rj');$('qmT').textContent='Room '+S.room;$('qmS').textContent='The host\'s phone is not answering yet. The host has to have the game open. You go in by yourself then.';ovOpen('qm')}},end=()=>{if(QM===q){QM=null;$('qm').hidden=true;$('qm').classList.remove('rj')}};
+   try{nr=await peerJoin(S.room,q);if(q.stop){nr.leave();nr=null;why='stop'}else online=true}catch(e){nr=null;why=q.stop?'stop':e&&e.message}end()}
   $('play').disabled=false;
-  if(!online&&!(window.claude&&window.claude.use)){const m=why==='full'?'That room is full.':"Could not reach the room. Check your internet and try again, or tap Back to return to the menu.";$('lstat').textContent=m;$('jerr').textContent=m;$('joinGo').disabled=false;return}
+  if(!online&&!(window.claude&&window.claude.use)){const m=why==='stop'?'':why==='full'?'That room is full.':why==='quiet'?'The host\'s phone does not answer. The host has to have the game open, then try again.':"Could not reach the room. Check your internet and try again, or tap Back to return to the menu.";$('lstat').textContent=m;$('jerr').textContent=m;$('joinGo').disabled=false;return}
   $('jerr').textContent='';
   $('lstat').textContent=online?'':'Could not reach the room (check your internet), so this is a solo match with bots.';
  }else $('lstat').textContent='';
@@ -9412,7 +9432,7 @@ const MG={self:false,ask:0,fail:false,want:false};
 // nothing on screen that needs a click
 function mouseWant(){
  if(!running||TOUCHY||!me||PAUSED||LY.on||CD.open||boardOpen||(G&&(G.over||G.lob)))return false;
- for(const id of ['lob','over','dead','room','chatBox','pause','tune','cards','dvs','match','edit','qm','tutEnd','lk','sld','sfr','spl','sye']){const el=$(id);if(el&&!el.hidden&&el.offsetWidth)return false}
+ for(const id of ['lob','over','dead','room','chatBox','pause','tune','cards','dvs','match','edit','qm','tutEnd','nmD','lk','sld','sfr','spl','sye']){const el=$(id);if(el&&!el.hidden&&el.offsetWidth)return false}
  return true}
 function mouseGrab(click){
  if(!cv.requestPointerLock||document.pointerLockElement===cv||!mouseWant())return;
@@ -9469,7 +9489,7 @@ function qolAway(){if(AWAY||!running)return;AWAY=performance.now();try{ctFlush(1
 const AWP=1.5;// seconds of protection after coming back
 function qolBack(){if(!AWAY)return;const t=performance.now()-AWAY;AWAY=0;WKL.next=0;if(!running||!online||t<400)return;bul=[];
  if(G&&!G.lob&&!G.over&&t>4000)banner('You were away. The match went on without you',2.6)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)qolAway();else qolBack()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)qolAway();else{qolBack();if(nr&&nr.wake)nr.wake()}});
 addEventListener('pagehide',qolAway);addEventListener('pageshow',()=>{if(!document.hidden)qolBack()});
 // ---- storage that may throw (private windows, the page inside Claude): reading gives null, writing says whether it worked ----
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}},lsObj=k=>{try{const o=JSON.parse(lsGet(k)||'null');return o&&typeof o==='object'?o:null}catch(e){return null}};
@@ -9599,7 +9619,7 @@ function swInit(){try{if(!/\.github\.io$/.test(location.hostname)||IS_APP||windo
 // ---- a gamepad (standard layout: Xbox, PlayStation, most Bluetooth ones). Left stick moves, right stick turns, the gun fires by itself. A use, X reload, Y swap (or watch the next teammate), B or RB ability,
 // LB ping, View scores, Menu pause. In menus the cross or the left stick goes to the next button that way, A presses it, B goes back. Nothing plugged in, or a page that may not look: nothing happens ----
 const GP={x:0,y:0,rx:0,off:0,b:[],nav:0,el:null,t:0,top:'',ix:0};
-const GPO=['chatBox','sye','spl','sld','sfr','qm','mv','tutEnd','tune','dvs','match','edit','cards','pause','over','dead','room','lob'],gpTop=()=>{for(const id of GPO){const e=$(id);if(e&&!e.hidden&&e.offsetWidth&&!(id==='dead'&&!kitOpen()))return e}return null};
+const GPO=['nmD','chatBox','sye','spl','sld','sfr','qm','mv','tutEnd','tune','dvs','match','edit','cards','pause','over','dead','room','lob'],gpTop=()=>{for(const id of GPO){const e=$(id);if(e&&!e.hidden&&e.offsetWidth&&!(id==='dead'&&!kitOpen()))return e}return null};
 const gpBtns=r=>[...r.querySelectorAll('button,input,[data-i],.card')].filter(e=>{if(e.disabled||e.type==='range')return false;const q=e.getBoundingClientRect();return q.width>4&&q.height>4&&q.right>0&&q.left<innerWidth&&q.bottom>0&&q.top<innerHeight&&!e.closest('[hidden]')});
 function gpSet(e){if(GP.el!==e){if(GP.el)GP.el.classList.remove('gpf');GP.el=e;if(e){e.classList.add('gpf');try{e.scrollIntoView({block:'nearest',inline:'nearest'})}catch(x){}}}}
 function gpGo(r,dx,dy){const L=gpBtns(r),c=e=>{const q=e.getBoundingClientRect();return[(q.left+q.right)/2,(q.top+q.bottom)/2]};if(!GP.el||!L.includes(GP.el)){gpSet(L.find(e=>e.matches('.pcd,.big.pri,.go,.pri,[aria-pressed=true]'))||L[0]||null);return}
