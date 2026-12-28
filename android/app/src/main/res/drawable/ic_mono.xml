@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- one-color icon for phones that tint icons (Android 13+): a player and what he sees -->
+<!-- one-color icon for phones that tint icons (Android 13+): the player with his cape from above, and his light -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M52,48 L62,26 A34,34 0 0,1 82,46 L60,56 Z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M44,64 m-12,0 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0" />
+    <group android:pivotX="54" android:pivotY="54" android:rotation="-45" android:scaleX="0.84" android:scaleY="0.84">
+        <!-- the light, on both sides of the gun -->
+        <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.5" android:pathData="M66,50.4 L86,39.2 A36,36 0 0,1 89.9,50.4 Z M66,57.6 L86,68.8 A36,36 0 0,0 89.9,57.6 Z" />
+        <!-- the gun -->
+        <path android:fillColor="#FFFFFFFF" android:pathData="M59.6,50.8 h14 v1.2 h6 v-1.2 h4.6 v6.4 h-4.6 v-1.2 h-6 v1.2 h-14 Z" />
+        <!-- the cape, its hem in waves -->
+        <path android:fillColor="#FFFFFFFF" android:pathData="M37.6,46.6 Q29,42.6 19.6,40.4 Q22.6,44 19,47.2 Q22,50.6 18.6,54 Q22,57.4 19,60.8 Q22.6,64 19.6,67.6 Q29,65.4 37.6,61.4 Q35.6,54 37.6,46.6 Z" />
+        <!-- shoulders -->
+        <path android:fillColor="#FFFFFFFF" android:pathData="M40,43.4 Q40,37.6 46,37.6 Q53.4,37.6 53.4,43 Q48.6,41.6 43.2,45 Q40,46.6 40,43.4 Z M40,64.6 Q40,70.4 46,70.4 Q53.4,70.4 53.4,65 Q48.6,66.4 43.2,63 Q40,61.4 40,64.6 Z" />
+        <!-- the helmet with the slit of the visor -->
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M39.2,54 a9.4,9.4 0 1,0 18.8,0 a9.4,9.4 0 1,0 -18.8,0 Z M52.2,47.6 A8.2,8.2 0 0,1 52.2,60.4 L49.6,58.2 A5,5 0 0,0 49.6,49.8 Z" />
+    </group>
 </vector>

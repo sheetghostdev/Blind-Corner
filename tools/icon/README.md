@@ -1,3 +1,5 @@
-App icon, 24 Dec 2026. `scene.js` is run inside the game page (it uses the game's own drawBody and zombie art):
-`icon(1024,'full')` = iPhone, web and store; `'bg'` and `'fg'` = the two Android layers (scene at .72 for the round crop).
-Copies: ios AppIcon-1024.png, docs/apple-touch-icon.png (180), docs/icon-512.png, android/store/icon-512.png, android mipmap-*/ic_launcher_bg|fg.png.
+App icon and store banner, 28 Dec 2026. `scene.js` is plain canvas code, drawn for the size; it takes nothing from the game, so run it in any page of Chrome (it uses the blur filter of the canvas).
+`icon(1024,'full')` = iPhone, web and store; `'bg'` and `'fg'` = the two Android layers (scene at .72, the round crop shows the middle two thirds); `storeBanner()` = 1024x500 for Google Play. All return a PNG as data URL; save the full icon, `bg` and the banner as RGB without alpha.
+Scenes in `SC`: A = the icon (`BEST`), C = the runner-up (straight up into the light), B (round the wall) and D (in the woods) = first drafts, N = the banner. `icon(1024,'full','C')` draws another one.
+The name on the banner is drawn as lines (`word`), in the shape of the capitals of the title (Chakra Petch 700); the small line is Inter.
+Copies of the icon: ios AppIcon-1024.png, docs/apple-touch-icon.png (180), docs/icon-512.png, android/store/icon-512.png, android mipmap-*/ic_launcher_bg|fg.png; one color: android res/drawable/ic_mono.xml.
