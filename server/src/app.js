@@ -111,7 +111,7 @@ async function sync(q, me, o, now, env, d) {
     const late = O.filter(i => !i.got && !i.ps && !i.no && i.e > now && now - i.at >= R.pushAfter).map(i => i.t);
     if (late.length && account(env)) { await q.batch(late.map(t => q('UPDATE invites SET ps=1 WHERE t=? AND f=?', t, me.id))); await pushTo(q, env, d, me, late, room, mode, O[0].e); }
   }
-  r.nx = Math.round((st === 3 || L.length || F.some(f => f.s) ? 15 : F.length ? 30 : 90) * pc);   // seconds until the next question
+  r.nx = Math.round((st !== 3 && !L.length && F.some(f => f.s) ? 8 : st === 3 || L.length ? 15 : F.length ? 20 : 90) * pc);   // seconds until the next question; 8 while a friend is about, so that his invite is there at once (28 Dec)
   return r;
 }
 

@@ -154,9 +154,9 @@ test('push: a broken or missing secret changes nothing else', async () => {
 });
 
 test('sync: nothing new = a tiny answer, and the pace', async () => {
-  const W = world(), a = await W.player('A'), b = await W.player('B'); eq((await a.sync()).nx, 90, 'no friends: seldom'); await W.friends(a, b); await b.sync(); eq((await a.sync()).nx, 15); const r = await a.sync(), h = { f: r.f.h, q: r.q.h, i: r.i.h }; const s = await a.sync('menu', { h }); same(s, { ok: 1, nx: 15, status: 200 });
-  W.t += 200; const x = await a.sync('menu', { h }); eq(x.nx, 30); eq(x.f.l[0].s, 0); for (const bad of [{ st: 'x' }, { st: 'toString' }, { d: '2020-01-01' }, { h: 'x', d: 5 }, { st: 'room', room: 'ABC', mode: 'zom' }, { st: 'room', room: 'abc' }]) assert.ok((await a.sync('menu', bad)).e, JSON.stringify(bad)); eq((await a.sync('menu', { h: [1, 2] })).ok, 1);
-  W.env.SYNC_PACE = '200'; eq((await a.sync()).nx, 60);
+  const W = world(), a = await W.player('A'), b = await W.player('B'); eq((await a.sync()).nx, 90, 'no friends: seldom'); await W.friends(a, b); await b.sync(); eq((await a.sync()).nx, 8); const r = await a.sync(), h = { f: r.f.h, q: r.q.h, i: r.i.h }; const s = await a.sync('menu', { h }); same(s, { ok: 1, nx: 8, status: 200 });
+  W.t += 200; const x = await a.sync('menu', { h }); eq(x.nx, 20); eq(x.f.l[0].s, 0); for (const bad of [{ st: 'x' }, { st: 'toString' }, { d: '2020-01-01' }, { h: 'x', d: 5 }, { st: 'room', room: 'ABC', mode: 'zom' }, { st: 'room', room: 'abc' }]) assert.ok((await a.sync('menu', bad)).e, JSON.stringify(bad)); eq((await a.sync('menu', { h: [1, 2] })).ok, 1);
+  W.env.SYNC_PACE = '200'; eq((await a.sync()).nx, 40);
 });
 test('one key against the data of another', async () => {
   const W = world(), a = await W.player('A'), b = await W.player('B'), c = await W.player('C'); await W.friends(a, b); await a.score(60, 120); const before = W.has(a.i);
