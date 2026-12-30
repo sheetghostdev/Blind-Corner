@@ -17,6 +17,9 @@ All `POST`, JSON, `Authorization: Bearer <key>`; `GET /health` needs no key. An 
 | /delete | sure: true | ok |
 | /err, no key | l: 1 to 5 of {v version, k err rej loop end slow, m message, st up to 6 "function line:column", md mode, w where, pl players, gx graphics, up minutes, x how often, fps, sp last steps, ph phone, os, wv web view, sc screen, mem, pf where it was installed from} | ok |
 | /msg, no key | v, kind 0 to 3, tx up to 500 characters, and md w pl gx ph os wv sc mem pf as above | ok |
+| /game, no key | do: on or off; id (mode-number, the game's public address), k (a secret of this game), n people, f free places, v protocol | nx: seconds until the next sign of life |
+| GET /games?v=30, no key | v protocol; ok, rl, no, al: calls that went direct, through the relay, failed, searches that ended alone (since the last question) | l: [id, people, free places, minutes old], most people first, c: people in each mode |
+| GET /turn, no key | | l: iceServers for RTCPeerConnection, [] = no relay; s: seconds the answer may be kept |
 | /own, owner only | do: errs, msgs, err (i), errdone (i), msgdone (i) | n, l or r |
 
 A friend in f: i, n, cp, s (0 away, 1 menu, 2 match, 3 room), l (hours since seen, roughly), k and t (today's daily), w:1 = has not answered yet. Errors worth words of their own: code (not a code), none (no such code), self, full, many, theirs, slow, blocked, day, score, key (unknown key: register again).
@@ -31,6 +34,16 @@ Names may hold `<` and `&`: the phone escapes them (`esc`), as it does for names
 - **Limits**: a phone five reports and five messages a day; an address 15 requests and 8 messages; everybody together 1,000 requests, 300 new kinds of errors and 200 messages a day. When the day is full the service says so without asking the database. The worst day is about 32,000 rows written of 100,000, an ordinary error 4.
 - **Owner**: `/own` looks up the key like every call and compares the friend code with `OWNER_CODES`. Everybody else, and anybody without a key, gets `{e:"path"}`, the answer for an unknown address. `/sync` gives the owner `w`: the newest number of each list, for the dot.
 - Both lists are cleared after 90 days, by the clean-up every six hours.
+
+## Games strangers can join (src/lobby.js)
+
+- **The list is a help, not the matchmaker.** The host's phone holds one of the public addresses at the PeerJS broker (`q30-ffa-3`) and says so here; whoever looks for a game asks here first and calls the fullest ones. When the service does not answer, the phone calls the addresses 1 to 12 itself.
+- An entry belongs to the secret `k` made for that game. It lives 2.5 times `nx` after the last sign of life. An address that has run out can be taken over by the next phone that holds it.
+- `v` keeps protocols apart. The mode comes from the address. Nothing about a person: no name, no number, no internet address.
+- Requests are "simple" ones (GET, or POST as text/plain): the browser does not ask first, so one request instead of two.
+- What an open game costs: one request and one row written every 45 s (90 s when nobody can come in), two rows to open, one to close.
+- **Relay**: `/turn` asks Cloudflare for a password good for four hours. TURN_KEY_ID and TURN_KEY_API_TOKEN are Worker secrets, put there by server.yml. Without them `l` is empty.
+- 1,000 players online a day for 25 minutes each: about 32,000 requests, 32,000 rows written, 530,000 read (test/lobby.test.mjs works it out). 100 players: 4,200, 4,200, 55,000.
 
 ## Load on the free plan (100,000 requests, 5 million rows read, 100,000 written a day)
 

@@ -9,6 +9,10 @@ export const RULES = {
   nameReports: 3, unused: 365,
   // error reports and messages: sizes in bytes; a day from one address and from everybody (requests, with up to 5 errors each); new kinds of errors a day; samples kept; days kept; rows the owner sees at once
   errBody: 9000, msgBody: 4000, errIp: 15, errDay: 1000, errNew: 300, errCx: 5, msgIp: 8, msgDay: 200, keep: 90, ownList: 100,
+  // games strangers can join: seconds between two signs of life of an open game and of one nobody can join now, entries at most, in one answer, seconds an answer is kept; new entries a day from one address (a mobile network hides many phones behind one)
+  gameBeat: 45, gameBeatFull: 90, gameMax: 400, gameList: 40, gameKeep: 2, gameIp: 400,
+  // the relay: seconds a password lives, a day from one address and from everybody, seconds a phone waits before it asks again while there is none
+  turnLife: 4 * 3600, turnIp: 60, turnDay: 8000, turnNo: 6 * 3600,
 };
 
 // ---- days. The game sends its own day (local date). A day is whole days since 1970, as fdDn in the game

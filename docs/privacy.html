@@ -48,17 +48,19 @@
 <p>If you choose to play online, the game connects players directly to each other (peer to peer) using the free public PeerJS service to introduce the phones to each other. When you host or join a room:</p>
 <ul>
 <li>The name you typed (up to 12 characters), your in-game choices and position, and any chat messages you send (quick chat or typed text) are sent to the other players in that room. They are not stored by the developer and are not saved after the match.</li>
-<li>Unless you turned the leaderboard and friends off, the players in a room you joined with a code also get your friend code, so that they can add you. In Quick match nobody gets it.</li>
+<li>Unless you turned the leaderboard and friends off, the players in a room you joined with a code also get your friend code, so that they can add you. In Play online, with players you do not know, nobody gets it.</li>
 <li>Like any internet connection, the PeerJS service and the connection helper servers it uses (for example a public STUN server) can see your IP address while you connect. Their handling of data is described by their own policies. The developer does not control them.</li>
 <li>Do not type personal information in your name or in chat. Other players in a room can read what you send.</li>
 </ul>
 <p>You can play solo and against bots without any network connection to other players.</p>
 
-<h2>Quick match: playing with people you do not know</h2>
-<p>Quick match puts you in a game with strangers. Your phone connects directly to theirs, so their devices can learn your IP address. They receive your player name, your in-game actions, the preset phrases you send and a random number made for this installation, which is used only so that players can block each other. You cannot type messages in Quick match.</p>
+<h2>Play online: playing with people you do not know</h2>
+<p>Play online puts you in a game with strangers. Your phone connects directly to theirs, so their devices can learn your IP address. They receive your player name, your in-game actions, the preset phrases you send and a random number made for this installation, which is used only so that players can block each other. You cannot type messages there.</p>
+<p><b>The list of open games.</b> So that players find each other, the phone that holds a game tells the developer's service at Cloudflare that it is open: its public address at PeerJS, the mode, how many people are in it and how many places are free. There is no name in it, no player number and no friend code, and it is gone about two minutes after the last sign of life. The screen where you choose a mode asks the service how many people are playing. When you look for a game your phone also says how many phones it could and could not reach; the service only adds these numbers up by day.</p>
+<p><b>Relay.</b> Some phones cannot reach each other directly, mostly on mobile networks. Then the traffic of the game, in private rooms too, may go through a relay (Cloudflare Realtime TURN, or one that belongs to PeerJS). It is encrypted between the phones; the relay sees the internet addresses of the phones and how much is sent, not what.</p>
 <p>The list of players you block is stored on your device. Scrambled codes made from it are sent to the host of your game so that blocked players can be kept out. If you do not want to connect to strangers, play solo or in a private room with a code.</p>
 <h2>Fonts and other network requests</h2>
-<p>The web version loads a font from Google Fonts, which means your browser contacts Google. The Android and iPhone apps load PeerJS and the game from files inside the app; they connect to the internet only for online play, for the leaderboard and friends, and for error reports and messages to the developer. In the version from Google Play and in the iPhone app, the rating window that may show now and then belongs to Google or Apple; the game does not learn what you do there.</p>
+<p>The web version loads a font from Google Fonts, which means your browser contacts Google. The Android and iPhone apps load PeerJS and the game from files inside the app; they connect to the internet only for online play and the list of open games, for the leaderboard and friends, and for error reports and messages to the developer. In the version from Google Play and in the iPhone app, the rating window that may show now and then belongs to Google or Apple; the game does not learn what you do there.</p>
 
 <h2>Children</h2>
 <p>Blind Corner is intended for ages 13 and up. If you are younger, please do not play the daily or in rooms, or turn the leaderboard and friends off, and the error reports too (above).</p>

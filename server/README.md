@@ -64,6 +64,25 @@ All of it away: `DELETE FROM errs; DELETE FROM msgs;`
 
 Phones report their own score. The server refuses what cannot happen: more kills than the daily has let in by that second, digits that do not fit the time, a second score for the same day, days that are nowhere on Earth. Somebody who knows how can still send a made-up but possible score. That is what the lines above are for.
 
+## Playing with strangers: the list of open games, and the relay
+
+While somebody plays online his phone tells the service every 45 seconds that his game is open: its public address, how many people are in it, how many places are free. No names, nothing about a person, gone two minutes after the last sign of life. The game also works without the list (it then tries the addresses itself, a few seconds slower).
+
+**Do the phones reach each other?** Phones talk directly to each other. Between two mobile networks that often fails. The game counts how the calls went, by day (D1 Console):
+```sql
+SELECT date(d*86400,'unixepoch') AS day, SUM(CASE k WHEN 'direct' THEN n ELSE 0 END) AS direct, SUM(CASE k WHEN 'relay' THEN n ELSE 0 END) AS relay, SUM(CASE k WHEN 'failed' THEN n ELSE 0 END) AS failed, SUM(CASE k WHEN 'alone' THEN n ELSE 0 END) AS alone FROM net GROUP BY d ORDER BY d DESC LIMIT 30;
+```
+`alone` = searches that ended in a game of his own. If `failed` is more than about a tenth of `direct`, set up the relay.
+
+**The relay (Cloudflare Realtime TURN).** It passes the traffic on for phones that cannot reach each other, in private rooms too. The first 1,000 GB a month are free, then 5 cents a GB; Cloudflare may want a payment method first. Once, about five minutes:
+
+1. dash.cloudflare.com, the same account as before: **Realtime > TURN Server > Create**, name `blind-corner`. It shows a **Turn Token ID** and an **API Token**. The API token is shown only once: leave the page open.
+2. On GitHub, in the game's repository: **Settings > Secrets and variables > Actions > New repository secret**, twice: `TURN_KEY_ID` (the ID) and `TURN_KEY_API_TOKEN` (the API token). Never send either in a chat.
+3. **Actions > Online service > Run workflow**. Its summary then says `"turn":1`.
+4. Recommended: a notification under **Notifications > Billing**, so that a surprise shows early.
+
+To turn it off: delete the TURN key at Cloudflare. The game notices nothing except that some phones do not find each other. Limits against abuse: 60 passwords a day for one address, 8,000 for everybody, each good for four hours (`RULES` in src/rules.js).
+
 ## Tests
 
 `npm test` (Node 22, nothing to install). `node tools/names.mjs --check ../web/index.html` says whether the name filter is still the game's own; without `--check` it copies it over.

@@ -5,6 +5,7 @@ import { board, friendBoard, score, shown, forgetBoards } from './board.js';
 import { friend, invite, endInvites, pushTo, pace, live } from './friends.js';
 import { account } from './push.js';
 import { sql, take } from './db.js';
+import { gameIn, gamesOut, turnOut, hasTurn, oldGames, forgetGames } from './lobby.js';
 import { errIn, msgIn, own, ownNew, isOwner, oldReports, forgetFull } from './reports.js';
 
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -27,7 +28,7 @@ async function who(q, req, now) {
   if (salt.d !== d) { await q('INSERT INTO meta(k,v,at) VALUES(?,?,?) ON CONFLICT DO NOTHING', 'salt' + d, hex(rnd(16)), now).run(); salt = { d, v: (await q('SELECT v FROM meta WHERE k=?', 'salt' + d).first()).v }; }
   return (await sha(salt.v + ip)).slice(0, 24);
 }
-export const forgetAll = () => { salt = { d: 0, v: '' }; cnt.clear(); forgetBoards(); forgetFull(); };
+export const forgetAll = () => { salt = { d: 0, v: '' }; cnt.clear(); forgetBoards(); forgetFull(); forgetGames(); };
 
 async function body(req, max = R.body) {
   if (+(req.headers.get('Content-Length') || 0) > max || !req.body) return null;
@@ -51,9 +52,13 @@ export async function handle(req, env, d) {
 async function route(req, env, d) {
   const q = sql(env.DB), now = d.now(), path = new URL(req.url).pathname;
   const ip = await who(q, req, now); if (!await quick(env.RL_IP, ip, 240, now)) return { e: 'slow', nx: 120 };
-  if (path === '/health' && req.method === 'GET') { const r = await q("SELECT v FROM meta WHERE k='schema'").first(); return { ok: 1, db: r ? +r.v : 0, push: account(env) ? 1 : 0 }; }
+  if (path === '/health' && req.method === 'GET') { const r = await q("SELECT v FROM meta WHERE k='schema'").first(); return { ok: 1, db: r ? +r.v : 0, push: account(env) ? 1 : 0, turn: hasTurn(env) ? 1 : 0 }; }
   // these two come without a key, so that they also work for somebody without an account, and so that nothing ties them to one
   if (req.method === 'POST' && (path === '/err' || path === '/msg')) { const o = await body(req, path === '/err' ? R.errBody : R.msgBody); return !o ? { e: 'body' } : path === '/err' ? errIn(q, o, now, ip, sha) : msgIn(q, o, now, ip); }
+  // games strangers can join, and the relay: no key either (src/lobby.js). GET without extra headers, so that the browser does not ask first
+  if (req.method === 'GET' && path === '/games') return gamesOut(q, new URL(req.url).searchParams, now);
+  if (req.method === 'GET' && path === '/turn') return req.headers.get('Origin') ? turnOut(q, env, d, now, ip) : { e: 'origin' };
+  if (req.method === 'POST' && path === '/game') { const o = await body(req, 400); return o ? gameIn(q, o, now, ip, env) : { e: 'body' }; }
   if (path === '/own') return owner(q, req, env, now);
   const f = Object.hasOwn(PATHS, path) && PATHS[path]; if (!f || req.method !== 'POST') return { e: 'path' };
   const m = /^Bearer (\S{1,100})$/.exec(req.headers.get('Authorization') || ''), key = m ? m[1] : ''; if (!okKey(key)) return { e: 'key' };
@@ -176,7 +181,7 @@ export async function tidyUp(env, d) {
     q('DELETE FROM snap WHERE b<? OR (b>=? AND b<?)', old, WK, weekOf(old)),
     q('DELETE FROM scores WHERE (b,p) IN (SELECT b,p FROM scores WHERE b<? LIMIT 2000)', old),
     q('DELETE FROM scores WHERE (b,p) IN (SELECT b,p FROM scores WHERE b>=? AND b<? LIMIT 2000)', WK, weekOf(old)),
-    ...oldReports(q, now)]);
+    ...oldReports(q, now), ...oldGames(q, now)]);
   const c = await q("SELECT v FROM meta WHERE k='sweep'").first(), from = c ? +c.v : 0;
   const L = (await q('SELECT id,used FROM players WHERE id>? ORDER BY id LIMIT 5000', from).all()).results, dead = L.filter(p => p.used < t - R.unused).slice(0, 20);
   for (const p of dead) await erase(q, p.id, now);

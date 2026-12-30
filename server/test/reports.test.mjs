@@ -81,5 +81,5 @@ test('the lines in README.md work as they stand', async () => {
   const W = world(), md = fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8'), L = [...md.matchAll(/```sql\n([\s\S]*?)```/g)].map(m => m[1]).filter(s => /FROM (errs|msgs)/.test(s)); eq(L.length, 2); await post(W, '/err', { l: [err()] }); await post(W, '/msg', msg()); const [e, m] = L.map(s => W.DB.raw.prepare(s).all()); eq(e[0].times, 1); eq(m[0].kind, 'broke'); assert.match(e[0].last, /^2026-12-26 12/);
 });
 test('health and the owner setting in wrangler.toml', async () => {
-  const W = world(); same(await (await W.raw('/health')).json(), { ok: 1, db: 1, push: 0 }); const w = fs.readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8'); eq((w.match(/^OWNER_CODES = "[A-Za-z0-9 ,-]*"$/gm) || []).length, 1, 'deploy.sh looks for this line');
+  const W = world(); same(await (await W.raw('/health')).json(), { ok: 1, db: 1, push: 0, turn: 0 }); const w = fs.readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8'); eq((w.match(/^OWNER_CODES = "[A-Za-z0-9 ,-]*"$/gm) || []).length, 1, 'deploy.sh looks for this line');
 });

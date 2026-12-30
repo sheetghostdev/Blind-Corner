@@ -3,6 +3,7 @@ name: Online service
 # This file belongs in .github/workflows/server.yml of the game's repository; the service itself in server/.
 # It runs only when something in server/ changes on main, or by hand (Actions > Online service > Run workflow).
 # Needs two repository secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. A third, FCM_SERVICE_ACCOUNT, turns notifications on.
+# TURN_KEY_ID and TURN_KEY_API_TOKEN, both together, turn on the relay for phones that cannot reach each other.
 # Without the first two it does nothing and says so. See server/README.md.
 # The repository VARIABLE OWNER_CODES (Settings > Secrets and variables > Actions > Variables): friend codes of whoever may read the reports in the game, with commas. Not set = the line in server/wrangler.toml counts.
 on:
@@ -70,6 +71,19 @@ jobs:
         run: |
           if [ -z "$FCM" ]; then echo "::notice title=Notifications are off::FCM_SERVICE_ACCOUNT is not set. Everything else works."; exit 0; fi
           printf '%s' "$FCM" | npx --yes "$WRANGLER" secret put FCM_SERVICE_ACCOUNT
+
+      - name: The relay for phones that cannot reach each other
+        if: steps.have.outputs.ok
+        working-directory: server
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TID: ${{ secrets.TURN_KEY_ID }}
+          TKEY: ${{ secrets.TURN_KEY_API_TOKEN }}
+        run: |
+          if [ -z "$TID" ] || [ -z "$TKEY" ]; then echo "::notice title=No relay::TURN_KEY_ID and TURN_KEY_API_TOKEN are not both set. Everything else works; some phones on mobile networks cannot play together. See server/README.md."; exit 0; fi
+          printf '%s' "$TID" | npx --yes "$WRANGLER" secret put TURN_KEY_ID
+          printf '%s' "$TKEY" | npx --yes "$WRANGLER" secret put TURN_KEY_API_TOKEN
 
       - name: Is it alive?
         if: steps.have.outputs.ok

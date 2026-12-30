@@ -179,7 +179,7 @@ test('origins', async () => {
   const W = world({ env: { EXTRA_ORIGINS: 'https://other.example, https://two.example' } }), go = (o, m = 'OPTIONS') => W.raw('/health', { method: m, headers: { Origin: o } });
   for (const o of ['https://sheetghostdev.github.io', 'https://appassets.androidplatform.net', 'blindcorner://localhost', 'https://html-classic.itch.zone', 'http://localhost:8921', 'http://127.0.0.1:8000', 'https://two.example']) { const r = await go(o); eq(r.status, 204, o); eq(r.headers.get('Access-Control-Allow-Origin'), o); eq(r.headers.get('Vary'), 'Origin'); }
   for (const o of ['https://evil.example', 'https://sheetghostdev.github.io.evil.example', 'http://sheetghostdev.github.io', 'null', 'https://localhost.evil.example', 'http://localhost:80@evil.example', 'https://claude.ai']) { const r = await go(o); eq(r.status, 403, o); eq(r.headers.get('Access-Control-Allow-Origin'), null); } eq(originOk('', undefined), false);
-  same(await (await W.raw('/health')).json(), { ok: 1, db: 1, push: 0 });
+  same(await (await W.raw('/health')).json(), { ok: 1, db: 1, push: 0, turn: 0 });
 });
 test('quick limits: per address and per key, with Cloudflare counter or without', async () => {
   const W = world(), a = await W.player('A'); let n = 0; for (let i = 0; i < 80; i++) if ((await a.sync()).e === 'slow') n++; eq(n, 20); W.t += 60; eq((await a.sync()).ok, 1);
@@ -222,8 +222,8 @@ test('the moderation lines in README.md work as they stand', async () => {
   await W.friends(a, b); raw.exec(GONE.replaceAll('CODE', b.c)); eq(W.has(b.i), 0); assert.ok(W.has(a.i) > 0);
 });
 test('no statement reads a whole table, except cleaning up and deleting', async () => {
-  const src = ['app', 'board', 'friends', 'reports'].map(f => fs.readFileSync(new URL(`../src/${f}.js`, import.meta.url), 'utf8')).join(''); assert.ok(!/prepare\(/.test(src), 'prepared in one place only');
-  assert.ok(SCANS.size, 'the plans were looked at'); const ok = [/^DELETE FROM snap/, /^DELETE FROM (invites|rl|errs|msgs) WHERE (at|e|la)</, /^DELETE FROM meta WHERE k LIKE/, /^DELETE FROM reports WHERE t=\? OR f=/]; for (const s of SCANS) assert.ok(ok.some(r => r.test(s)), 'reads everything: ' + s);
+  const src = ['app', 'board', 'friends', 'reports', 'lobby'].map(f => fs.readFileSync(new URL(`../src/${f}.js`, import.meta.url), 'utf8')).join(''); assert.ok(!/prepare\(/.test(src), 'prepared in one place only');
+  assert.ok(SCANS.size, 'the plans were looked at'); const ok = [/^DELETE FROM snap/, /^DELETE FROM (invites|rl|errs|msgs|games) WHERE (at|e|la)</, /^DELETE FROM meta WHERE k LIKE/, /^DELETE FROM reports WHERE t=\? OR f=/]; for (const s of SCANS) assert.ok(ok.some(r => r.test(s)), 'reads everything: ' + s);
 });
 
 test('New Year daily: only Countdown counts on 31 December and 1 January, and only then', () => {
