@@ -18,6 +18,8 @@ try {
   ok((await call(key(), '/sync', { st: 'menu', d: day, h: {} })).e === 'key', 'a strange key gets nothing');
   // games strangers can join: a made-up protocol number, so that no real phone ever sees this entry
   const T = Date.now(), G = async (p, o) => { const r = await fetch(U + p, { ...(o ? { method: 'POST', body: JSON.stringify(o) } : {}), headers: { Origin: O, 'User-Agent': 'blind-corner-check' } }); return r.json(); }, g = { a: 'ffa-chk' + T.toString(36).slice(-4), k: key(), v: 999, n: 2, f: 6 };
+  // right after a deploy some of Cloudflare's machines still answer with the version before: wait until ten answers in a row are the new one
+  for (let good = 0, t0 = Date.now(); good < 10 && Date.now() - t0 < 90000;) { if ((await G('/turn')).e === 'path') { good = 0; await new Promise(r => setTimeout(r, 2000)); } else good++; }
   const g1 = await G('/game', { ...g, do: 'on' }); ok(g1.ok && g1.nx > 0, 'a game is announced', g1);
   const g2 = await G('/games?v=999'); ok(g2.ok && g2.l.some(x => x[0] === g.a && x[1] === 2) && g2.c.ffa >= 2, 'and in the list', g2);
   ok(!JSON.stringify(g2).includes(g.k), 'its secret is not in the list'); ok((await G('/game', { do: 'off', k: g.k })).ok, 'and gone');
