@@ -17,10 +17,10 @@ try {
   ok((await call(A, '/own', { do: 'errs' })).e === 'path', 'reports: nobody but the owner can read them');
   ok((await call(key(), '/sync', { st: 'menu', d: day, h: {} })).e === 'key', 'a strange key gets nothing');
   // games strangers can join: a made-up protocol number, so that no real phone ever sees this entry
-  const T = Date.now(), G = async (p, o) => { const r = await fetch(U + p, { ...(o ? { method: 'POST', body: JSON.stringify(o) } : {}), headers: { Origin: O, 'User-Agent': 'blind-corner-check' } }); return r.json(); }, g = { id: 'ffa-chk' + T.toString(36).slice(-4), k: key(), v: 999, n: 2, f: 6 };
+  const T = Date.now(), G = async (p, o) => { const r = await fetch(U + p, { ...(o ? { method: 'POST', body: JSON.stringify(o) } : {}), headers: { Origin: O, 'User-Agent': 'blind-corner-check' } }); return r.json(); }, g = { a: 'ffa-chk' + T.toString(36).slice(-4), k: key(), v: 999, n: 2, f: 6 };
   const g1 = await G('/game', { ...g, do: 'on' }); ok(g1.ok && g1.nx > 0, 'a game is announced', g1);
-  const g2 = await G('/games?v=999'); ok(g2.ok && g2.l.some(x => x[0] === g.id && x[1] === 2) && g2.c.ffa >= 2, 'and in the list', g2);
-  ok((await G('/game', { ...g, k: key(), do: 'on' })).e === 'taken', 'nobody else can change it'); ok((await G('/game', { ...g, do: 'off' })).ok, 'and gone');
+  const g2 = await G('/games?v=999'); ok(g2.ok && g2.l.some(x => x[0] === g.a && x[1] === 2) && g2.c.ffa >= 2, 'and in the list', g2);
+  ok(!JSON.stringify(g2).includes(g.k), 'its secret is not in the list'); ok((await G('/game', { do: 'off', k: g.k })).ok, 'and gone');
   const h = await G('/health'), t = await G('/turn'); ok(t.ok && Array.isArray(t.l) && (h.turn ? t.l.some(s => s.username) : !t.l.length), h.turn ? 'the relay gives a password' : 'no relay set up, and the game is told so', h.turn ? { n: t.l && t.l.length } : t);
   console.log('ms per call:', [a, b, s0, v, s, w].map(x => x.ms).join(' '));
 } finally {

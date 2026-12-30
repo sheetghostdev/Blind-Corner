@@ -17,8 +17,8 @@ All `POST`, JSON, `Authorization: Bearer <key>`; `GET /health` needs no key. An 
 | /delete | sure: true | ok |
 | /err, no key | l: 1 to 5 of {v version, k err rej loop end slow, m message, st up to 6 "function line:column", md mode, w where, pl players, gx graphics, up minutes, x how often, fps, sp last steps, ph phone, os, wv web view, sc screen, mem, pf where it was installed from} | ok |
 | /msg, no key | v, kind 0 to 3, tx up to 500 characters, and md w pl gx ph os wv sc mem pf as above | ok |
-| /game, no key | do: on or off; id (mode-number, the game's public address), k (a secret of this game), n people, f free places, v protocol | nx: seconds until the next sign of life |
-| GET /games?v=30, no key | v protocol; ok, rl, no, al: calls that went direct, through the relay, failed, searches that ended alone (since the last question) | l: [id, people, free places, minutes old], most people first, c: people in each mode |
+| /game, no key | do: on or off; k (a secret made for this game, the key of its entry), a (mode-number, its public address; mode-0 = locked), n people, f free places, v protocol | nx: seconds until the next sign of life |
+| GET /games?v=30, no key | v protocol; ok, rl, no, al: calls that went direct, through the relay, failed, searches that ended alone (since the last question) | l: [address, people, free places, minutes old], most people first, c: people in each mode |
 | GET /turn, no key | | l: iceServers for RTCPeerConnection, [] = no relay; s: seconds the answer may be kept |
 | /own, owner only | do: errs, msgs, err (i), errdone (i), msgdone (i) | n, l or r |
 
@@ -38,7 +38,7 @@ Names may hold `<` and `&`: the phone escapes them (`esc`), as it does for names
 ## Games strangers can join (src/lobby.js)
 
 - **The list is a help, not the matchmaker.** The host's phone holds one of the public addresses at the PeerJS broker (`q30-ffa-3`) and says so here; whoever looks for a game asks here first and calls the fullest ones. When the service does not answer, the phone calls the addresses 1 to 12 itself.
-- An entry belongs to the secret `k` made for that game. It lives 2.5 times `nx` after the last sign of life. An address that has run out can be taken over by the next phone that holds it.
+- An entry belongs to the secret `k` made for that game. It lives 2.5 times `nx` after the last sign of life. Two entries may name the same address for a moment (a phone died, the next one took its address): the caller then simply reaches the living one.
 - `v` keeps protocols apart. The mode comes from the address. Nothing about a person: no name, no number, no internet address.
 - Requests are "simple" ones (GET, or POST as text/plain): the browser does not ask first, so one request instead of two.
 - What an open game costs: one request and one row written every 45 s (90 s when nobody can come in), two rows to open, one to close.

@@ -1,7 +1,7 @@
 -- games strangers can join (src/lobby.js). An entry lives as long as the host's phone keeps saying so, a minute or two
 CREATE TABLE games (
-  id TEXT PRIMARY KEY,                -- public address at the PeerJS broker: mode-number
-  k  TEXT NOT NULL,                   -- secret of this game, made for it on the host's phone: only he can change the entry
+  k  TEXT PRIMARY KEY,                -- secret of this game, made for it on the host's phone and never given out: only he can change the entry
+  a  TEXT NOT NULL,                   -- public address at the PeerJS broker: mode-number (mode-0 = nobody can join now)
   n  INTEGER NOT NULL,                -- people in it
   f  INTEGER NOT NULL,                -- free places, 0 = nobody new now
   v  INTEGER NOT NULL,                -- protocol of the game

@@ -9,19 +9,16 @@ const MODES = ['ffa', 'sq', 'br', 'sg', 'zom', 'delve', 'rd'];
 const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
 const okGame = i => typeof i === 'string' && i.length <= 14 && /^[a-z]{2,5}-[a-z0-9]{1,8}$/.test(i) && MODES.includes(i.split('-')[0]);
 
-// the host's phone: "my game is open, so many are in it" (do: 'on', again every nx seconds and when the number changes) or "it is over" (do: 'off'). k = a secret of that game, so that nobody else can change the entry
+// the host's phone: "my game is open, so many are in it" (do: 'on', again every nx seconds and when something changes) or "it is over" (do: 'off'). k = a secret made for that game, the key of its entry; it is never given out
 export async function gameIn(q, o, now, ip, env) {
-  if (!okGame(o.id) || typeof o.k !== 'string' || !okKey(o.k)) return { e: 'game' };
-  if (o.do === 'off') { await q('DELETE FROM games WHERE id=? AND k=?', o.id, o.k).run(); return { ok: 1 }; }
-  if (o.do !== 'on' || !int(o.v, 1, 999) || !int(o.n, 1, 16) || !int(o.f, 0, 15)) return { e: 'game' };
+  if (typeof o.k !== 'string' || !okKey(o.k)) return { e: 'game' };
+  if (o.do === 'off') { await q('DELETE FROM games WHERE k=?', o.k).run(); return { ok: 1 }; }
+  if (o.do !== 'on' || !okGame(o.a) || !int(o.v, 1, 999) || !int(o.n, 1, 16) || !int(o.f, 0, 15)) return { e: 'game' };
   const nx = Math.round((o.f ? R.gameBeat : R.gameBeatFull) * pace(env)), e = now + Math.round(nx * 2.5);
-  const r = await q('UPDATE games SET n=?,f=?,v=?,e=? WHERE id=? AND k=? RETURNING n', o.n, o.f, o.v, e, o.id, o.k).first();
-  if (r) return { ok: 1, nx };
+  if (await q('UPDATE games SET a=?,n=?,f=?,v=?,e=? WHERE k=? RETURNING n', o.a, o.n, o.f, o.v, e, o.k).first()) return { ok: 1, nx };
   if (!await take(q, 'game:' + ip, R.gameIp, 86400, now)) return { e: 'slow', nx: 600 };
-  // the number belongs to whoever holds it at the broker: an entry that has run out makes room, a live one of another phone does not
-  const w = await q(`INSERT INTO games(id,k,n,f,v,at,e) SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM games)<?
-    ON CONFLICT(id) DO UPDATE SET k=excluded.k,n=excluded.n,f=excluded.f,v=excluded.v,at=excluded.at,e=excluded.e WHERE games.e<=? RETURNING n`, o.id, o.k, o.n, o.f, o.v, now, e, R.gameMax, now).first();
-  return w ? { ok: 1, nx } : { e: 'taken', nx: 20 };
+  const w = await q('INSERT INTO games(k,a,n,f,v,at,e) SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM games)<? ON CONFLICT DO NOTHING RETURNING n', o.k, o.a, o.n, o.f, o.v, now, e, R.gameMax).first();
+  return w ? { ok: 1, nx } : { e: 'full', nx: 120 };
 }
 
 // what is open: l = [address, people, free places, minutes old], c = people in each mode now, full games too. Kept for a moment in this copy of the service, so a rush costs one look at the table
@@ -31,8 +28,8 @@ export async function gamesOut(q, u, now) {
   const v = +u.get('v'); if (!int(v, 1, 999)) return { e: 'game' };
   await netIn(q, u, now);
   if (KEEP.a && KEEP.v === v && now - KEEP.t < R.gameKeep && now >= KEEP.t) return KEEP.a;
-  const L = (await q('SELECT id,n,f,v,at FROM games WHERE e>? LIMIT ' + R.gameMax, now).all()).results, c = {}, l = [];
-  for (const g of L) { if (g.v !== v) continue; const m = g.id.split('-')[0]; c[m] = (c[m] || 0) + g.n; if (g.f > 0) l.push([g.id, g.n, g.f, Math.floor((now - g.at) / 60)]); }
+  const L = (await q('SELECT a,n,f,v,at FROM games WHERE e>? LIMIT ' + R.gameMax, now).all()).results, c = {}, l = [];
+  for (const g of L) { if (g.v !== v) continue; const m = g.a.split('-')[0]; c[m] = (c[m] || 0) + g.n; if (g.f > 0 && !g.a.endsWith('-0')) l.push([g.a, g.n, g.f, Math.floor((now - g.at) / 60)]); }
   l.sort((a, b) => b[1] - a[1]);
   const a = { ok: 1, l: l.slice(0, R.gameList), c }; KEEP = { t: now, v, a }; return a;
 }
