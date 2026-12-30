@@ -920,7 +920,7 @@ body.ny :is(#home,#modes){--card:#0f172a;--card2:#152039;--hi:#1e2c4b;--line:#30
 // Sent: version, message, first lines of the stack (function, line), mode, screen, players in the room, phone model, system, web view, screen size, memory, graphics setting, minutes since start, the last few screens and modes.
 // NEVER: names, chat, codes, keys, save data, anything typed. clean() takes them out of messages, frames() keeps only function names and numbers. The key of the online part is not sent along either: nobody can tell whose report it is.
 window.BCE=(()=>{'use strict';
-const VER='1.0.90';// THE VERSION OF THIS BUILD: raise it with every release (the number of the APK). It is shown under Controls, Help, and reports are sorted by it
+const VER='1.0.91';// THE VERSION OF THIS BUILD: raise it with every release (the number of the APK). It is shown under Controls, Help, and reports are sorted by it
 const K='bc-er',KL='bc-el',DAY=864e5,MAXD=5,SLOW=42,no=()=>{};// K = what waits to be sent, KL = the note that a match is running, MAXD = reports a day, SLOW = ms per frame on average over a match (24 pictures a second) that count as bad
 const B={ver:VER,url:null,bad:0,slow:0,ctx:null,priv:null};// bad = errors in this session, slow = matches in this session with a bad frame rate. ctx() and priv() come from the game (s9): where the player is, and words that must not leave
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
@@ -10614,7 +10614,7 @@ function rdDiff(a,b){const A=rdNums(a),B=rdNums(b),o=[];A.forEach((q,i)=>{const 
 // one line for a mod on this gun, with what is fitted now: "Reload 1.0 to 0.7 s"
 function rdModTx(k,g){g=typeof g==='string'?rdGet(g):g;if(!RDM[k]||!RDM[k].for(g.w))return'';const at=RDM[k].at,b={...g.m};delete b[at];const o=rdDiff(rdGunStat({...g,m:b}),rdGunStat({...g,m:{...b,[at]:k}})).map(q=>q[0]+' '+q[1]+' to '+q[2]),s=rdMd(k,g.w).s;return(s?[s,...o]:o).slice(0,3).join('. ')}
 // guns by class: 1 plain, 2 good, 3 best. A gun that is not here (a new one) is 3 when it is a special in WP, 2 otherwise. Worth in money by class
-const RDGT={hcan:1,mpis:1,sawn:1,flare:1,harp:1,smg:2,rifle:2,shot:2,snipe:3},RDGV=[0,25,60,140],rdB=w=>{const i=w.indexOf('#');return i<0?w:w.slice(0,i)},rdTier=w=>{const b=rdB(w);return b==='pistol'?0:RDGT[b]||(WP[b]&&WP[b].sp?3:2)};
+const RDGT={hcan:1,mpis:1,sawn:1,flare:1,harp:1,smg:2,rifle:2,shot:2,snipe:3},RDGV=[0,25,60,140],rdB=w=>{w=w||'';const i=w.indexOf('#');return i<0?w:w.slice(0,i)}/* no gun at all: a blast hits too */,rdTier=w=>{const b=rdB(w);return b==='pistol'?0:RDGT[b]||(WP[b]&&WP[b].sp?3:2)};
 const rdGuns=()=>Object.keys(WP).filter(w=>WP[w]&&WP[w].st&&!WP[w].melee&&w!=='pistol'&&w.indexOf('#')<0),rdMods=g=>g&&g.m?RDPL.map(k=>g.m[k]).filter(k=>RDM[k]):[],rdGV=g=>g?(typeof g==='string'?RDGN[g]?rdGV(RDGN[g]):RDGV[rdTier(g)]||0:(RDGV[rdTier(g.w)]||0)+rdMods(g).reduce((a,k)=>a+RDM[k].v,0)+(g.nm?50:0)):0;
 // one gun of its own: a gun with mods, a name or a number gets its own row in WP under gun#n, so that every rule that asks WP (reach, cone, magazine, reload) knows its mods without knowing about them. RDGN[key] = {w,m,u,nm}
 const RDGN={},RDTBL=[GUNSPEC,GFEEL,GKILL,MZC,MZN,BULD,RLK,CASEL,GHIT,SHELLESS,GS];let RDGC=0;// RDTBL: tables by gun that such a key needs a row in too
