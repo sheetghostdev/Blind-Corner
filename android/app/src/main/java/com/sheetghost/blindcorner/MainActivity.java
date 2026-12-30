@@ -29,6 +29,10 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        // The game draws 60 pictures a second at most, so a faster screen would only cost battery.
+        WindowManager.LayoutParams rate = getWindow().getAttributes();
+        rate.preferredRefreshRate = 60f;
+        getWindow().setAttributes(rate);
         if (Build.VERSION.SDK_INT >= 28) {
             WindowManager.LayoutParams lp = getWindow().getAttributes();
             // Android 15+ treats SHORT_EDGES like ALWAYS anyway; ALWAYS (API 30+) also covers
@@ -75,7 +79,16 @@ public class MainActivity extends Activity {
                     Intent i = new Intent(Intent.ACTION_SEND);
                     i.setType("text/plain");
                     i.putExtra(Intent.EXTRA_TEXT, text);
-                    startActivity(Intent.createChooser(i, "Send tuning to Claude"));
+                    startActivity(Intent.createChooser(i, "Share"));
+                });
+            }
+
+            // The page says when the screen has to stay on (a match, waiting for friends). In the menus the phone may sleep.
+            @JavascriptInterface
+            public void awake(boolean on) {
+                runOnUiThread(() -> {
+                    if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                    else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 });
             }
         }, "BCNative");

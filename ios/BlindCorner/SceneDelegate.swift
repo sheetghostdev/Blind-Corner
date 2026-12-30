@@ -19,10 +19,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         #endif
     }
 
-    // Keep the screen awake while the game is on screen (the Android app does
+    // Keep the screen awake while the page asks for it (the Android app does
     // the same with FLAG_KEEP_SCREEN_ON).
     func sceneDidBecomeActive(_ scene: UIScene) {
-        UIApplication.shared.isIdleTimerDisabled = true
+        UIApplication.shared.isIdleTimerDisabled = GameViewController.keepAwake
     }
 
     func sceneWillResignActive(_ scene: UIScene) {

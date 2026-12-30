@@ -19,6 +19,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     private var webView: WKWebView!
     private var schemeHandler: BundleSchemeHandler?
 
+    /// The page says when the screen has to stay on (a match, waiting for friends). In the menus the phone may sleep.
+    static var keepAwake = true
+
     // Injected before the page's own scripts run. Gives the page the same
     // BCNative.share(text) call the Android app provides, and a
     // navigator.vibrate stand-in (iOS WebKit has none) that plays haptics.
@@ -26,7 +29,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     (function () {
       if (window.BCNative) return;
       function post(m) { try { window.webkit.messageHandlers.\(bridgeName).postMessage(m); } catch (e) {} }
-      window.BCNative = { share: function (t) { post({ type: 'share', text: String(t) }); } };
+      window.BCNative = { share: function (t) { post({ type: 'share', text: String(t) }); }, awake: function (on) { post({ type: 'awake', on: !!on }); } };
       window.BCApp = { review: function () { post({ type: 'review' }); } };
       if (!('vibrate' in navigator)) {
         try {
@@ -131,6 +134,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
             let ms = (body["ms"] as? NSNumber)?.doubleValue ?? 0
             let pattern = (body["pattern"] as? NSNumber)?.boolValue ?? false
             haptic(ms: ms, pattern: pattern)
+        case "awake":
+            Self.keepAwake = (body["on"] as? NSNumber)?.boolValue ?? true
+            UIApplication.shared.isIdleTimerDisabled = Self.keepAwake
         case "review":
             askForReview()
         #if BC_PUSH
