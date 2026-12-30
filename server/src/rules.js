@@ -7,6 +7,8 @@ export const RULES = {
   heldHard: 480,      // the same since the harder daily (best bot about 230 s)
   body: 3000,         // bytes in a request
   nameReports: 3, unused: 365,
+  // error reports and messages: sizes in bytes; a day from one address and from everybody (requests, with up to 5 errors each); new kinds of errors a day; samples kept; days kept; rows the owner sees at once
+  errBody: 9000, msgBody: 4000, errIp: 15, errDay: 1000, errNew: 300, errCx: 5, msgIp: 8, msgDay: 200, keep: 90, ownList: 100,
 };
 
 // ---- days. The game sends its own day (local date). A day is whole days since 1970, as fdDn in the game

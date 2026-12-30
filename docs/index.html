@@ -46,6 +46,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-pod" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M9 20V6h6v14M9 11H3.500v9h17v-6H15"/></symbol>
 <symbol id="i-frs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 19.500c.5-4 3-6 6.500-6s6 2 6.500 6"/><path d="M15.500 5.300a3.400 3.400 0 010 6.400M18 14.200c2 .8 3.200 2.600 3.500 5.300"/></symbol>
+<symbol id="i-rep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H12l-5 4v-4H4z"/><path d="M12 8v3.500M12 13.500v.1"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6-4.5-4.1 6.1-.7z" fill="currentColor"/></symbol>
 </defs></svg>
 <style>
@@ -320,7 +321,7 @@ body.ny :is(#home,#modes){--card:#0f172a;--card2:#152039;--hi:#1e2c4b;--line:#30
    </div>
   </div>
   <div id="again" hidden></div>
-  <div class="hf"><button class="btn" id="loadL"><svg class="ic"><use href="#i-load"/></svg>Loadout</button><button class="btn" id="profL"><svg class="ic"><use href="#i-shop"/></svg>Customize</button><button class="btn" id="opCar"><svg class="ic"><use href="#i-car"/></svg>Career</button><button class="btn" id="frB" hidden><svg class="ic"><use href="#i-frs"/></svg>Friends<b class="sdot" id="frN" hidden></b></button><button class="btn" id="tuneL"><svg class="ic"><use href="#i-ctl"/></svg>Controls</button></div>
+  <div class="hf"><button class="btn" id="loadL"><svg class="ic"><use href="#i-load"/></svg>Loadout</button><button class="btn" id="profL"><svg class="ic"><use href="#i-shop"/></svg>Customize</button><button class="btn" id="opCar"><svg class="ic"><use href="#i-car"/></svg>Career</button><button class="btn" id="frB" hidden><svg class="ic"><use href="#i-frs"/></svg>Friends<b class="sdot" id="frN" hidden></b></button><button class="btn" id="tuneL"><svg class="ic"><use href="#i-ctl"/></svg>Controls<i class="bdot" hidden></i></button></div>
   <p id="lstat"></p>
  </div>
  <div id="modes" class="scr" hidden>
@@ -715,7 +716,7 @@ body.ny :is(#home,#modes){--card:#0f172a;--card2:#152039;--hi:#1e2c4b;--line:#30
 <div id="pause" class="ovl" hidden>
  <div class="hdr"><button class="bk" id="psX" aria-label="Resume"><svg><use href="#i-back"/></svg></button><h2 id="psT">Paused</h2><span class="sp"></span><span class="hint" id="psN"></span><span class="crd"><svg><use href="#i-coin"/></svg><span class="crn">0</span></span></div>
  <div class="pbody">
-  <div class="pcol"><button class="btn pri" id="psRes"><svg class="ic"><use href="#i-play"/></svg>Resume</button><button class="btn" id="psSc"><svg class="ic"><use href="#i-car"/></svg>Scores</button><button class="btn" id="psCtl"><svg class="ic"><use href="#i-ctl"/></svg>Controls</button><button class="btn" id="psRoom" hidden></button><button class="btn" id="psLeave"></button></div>
+  <div class="pcol"><button class="btn pri" id="psRes"><svg class="ic"><use href="#i-play"/></svg>Resume</button><button class="btn" id="psSc"><svg class="ic"><use href="#i-car"/></svg>Scores</button><button class="btn" id="psCtl"><svg class="ic"><use href="#i-ctl"/></svg>Controls</button><button class="btn" id="psRep" hidden><svg class="ic"><use href="#i-rep"/></svg>Report a problem</button><button class="btn" id="psRoom" hidden></button><button class="btn" id="psLeave"></button></div>
   <div class="ppan"><div class="ptabs" id="psTabs" role="tablist"></div><div class="pv" id="psV"></div></div>
  </div>
 </div>
@@ -762,7 +763,7 @@ body.ny :is(#home,#modes){--card:#0f172a;--card2:#152039;--hi:#1e2c4b;--line:#30
 #a2h button{min-height:30px;padding:2px 10px;font-size:12px}
 </style>
 <div id="tune" class="ovl" hidden>
- <div class="hdr"><button class="bk" id="tClose" aria-label="Done"><svg><use href="#i-back"/></svg></button><h2 id="tHead">Controls</h2><span class="sp"></span><button class="btn" id="tSnd">Sound</button><button class="btn" id="tLay">Button layout</button><button class="btn" id="tReset">Reset</button><button class="btn" id="tCopy">Send to Claude</button><span class="crd"><svg><use href="#i-coin"/></svg><span class="crn">0</span></span></div>
+ <div class="hdr"><button class="bk" id="tClose" aria-label="Done"><svg><use href="#i-back"/></svg></button><h2 id="tHead">Controls</h2><span class="sp"></span><button class="btn" id="tHlp"><span id="tHlpT">Help</span><i class="bdot" hidden></i></button><button class="btn" id="tSnd">Sound</button><button class="btn" id="tLay">Button layout</button><button class="btn" id="tReset">Reset</button><button class="btn" id="tCopy">Send to Claude</button><span class="crd"><svg><use href="#i-coin"/></svg><span class="crn">0</span></span></div>
  <div class="tg" id="tList"></div>
  <p class="hint" id="tOut">Left thumb moves (a light push sneaks quietly). Right thumb turns you. Your gun fires by itself. Ping shows nearby enemies but gives away your spot.</p>
 </div>
@@ -880,6 +881,21 @@ body.ny :is(#home,#modes){--card:#0f172a;--card2:#152039;--hi:#1e2c4b;--line:#30
 <div id="sfr" class="ovl" hidden role="dialog" aria-labeledby="sfrT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="sfrT">Friends</h2><span class="sp"></span><span class="hint" id="frS" role="status"></span><button class="btn" id="frAll" hidden>Invite all online</button><button class="btn" id="frMore"></button></div><div class="sfrb"><div class="sfa"><button id="frNm" aria-label="Change your name"><b></b><svg class="ic"><use href="#i-edit"/></svg></button><span class="l">Your code</span><div class="row"><span id="frC"></span><button class="btn" id="frSh">Share</button></div><span class="l">Add a friend</span><div class="row"><input id="frI" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="A friend's code"><button class="btn pri" id="frA">Add</button></div><p id="frM" role="status"></p><div id="frR"></div></div><div id="frL" class="sscr"></div></div></div>
 <div id="spl" class="ovl" hidden role="dialog" aria-labeledby="spT"><div class="span"><div class="sph"><h2 id="spT"></h2><button class="bk" data-x aria-label="Close"><svg><use href="#i-back"/></svg></button></div><canvas class="pcv" id="spC"></canvas><p class="hint" id="spS"></p><div class="row" id="spB"></div></div></div>
 <div id="sye" class="ovl" hidden role="dialog" aria-labeledby="syT"><div class="span"><h2 id="syT">Leaderboard and friends</h2><p>You turned this off. Turn it on again?</p><p>This phone then sends your name, your card, your daily score and whether you are playing to our server.</p><p>Everybody can see your name, card and score. Your friends also see when you play.</p><p class="hint">You can delete it all again under Friends.</p><p id="syM" role="status"></p><div class="row"><button class="btn" id="syN" data-x>Not now</button><button class="btn pri" id="syY">Turn on</button></div></div></div>
+<style>/* reports: the player's panel (#rpt), the owner's page (#rpo). Everything that is needed while typing is in the first 130 px */
+#rpt,#rpo{z-index:26}#tHlp,#tuneL,#tOwn{position:relative}.bdot{position:absolute;top:-4px;right:-3px;width:13px;height:13px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px #0b120e}#psRep{letter-spacing:.01em}.hpb{width:100%}.pcol:has(#psRoom:not([hidden])){gap:6px}
+#rptX{flex:none;height:78px;resize:none;font:500 16px/1.3 'Chakra Petch',system-ui,sans-serif;width:100%;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#0c1410;color:var(--ink);-webkit-user-select:text;user-select:text;touch-action:pan-y;overscroll-behavior:contain}
+#rptG{min-width:110px;font-size:14px!important}#rptK{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#rptK .btn{min-height:64px;padding:0 8px;white-space:normal;line-height:1.15;font-size:14px;text-transform:none;letter-spacing:.01em}#rptK .btn[aria-pressed=true]{border-color:var(--sel);background:#2b1c17;box-shadow:0 0 0 1px var(--sel) inset}
+#rptZ{display:none}#rpt.ok :is(#rptX,#rptK,#rptN,#rptG){display:none}#rpt.ok #rptZ{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px}#rptZ h3{margin:0;font-size:24px}#rptZ p{margin:0;max-width:420px}#rptZ .btn{min-width:160px;margin-top:6px}
+#rpoB{flex:0 0 250px}#rpoB button{position:relative}#rpoB .bdot{top:6px;right:8px;box-shadow:none;width:10px;height:10px}#rpoB [aria-pressed=true] .bdot{background:#1d0e09}#rpoS{white-space:nowrap}.rpob{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:10px}#rpo.m .rpob{grid-template-columns:minmax(0,1fr)}#rpo.m #rpoD{display:none}
+#rpoL{display:flex;flex-direction:column;gap:5px;padding-right:3px}#rpoL>.hint{margin:auto;text-align:center}#rpoD{background:linear-gradient(180deg,rgba(23,36,30,.92),rgba(11,18,15,.92));border:1px solid var(--line2);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}#rpoD p{margin:0;font-size:13px;line-height:1.3;color:var(--mut)}#rpoD pre{margin:0;flex:none;font:12px/1.35 monospace;background:rgba(0,0,0,.3);border-radius:8px;padding:6px 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rpt1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}.rpt1 b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}.rpt1 .btn{padding:0 14px}.rpc{flex:none;display:grid;gap:1px;font-size:12.5px;line-height:1.3;border-top:1px solid var(--line2);padding-top:6px}.rpc span{color:var(--mut)}.rpc .sp{color:#c9b26a}
+.rpr{flex:none;display:grid;gap:3px;text-align:left;min-height:50px;padding:6px 10px;border:1px solid var(--line2);border-radius:10px;background:#0f1813;color:var(--ink)}.rpr.on{border-color:var(--sel);box-shadow:0 0 0 1px var(--sel) inset}.rpr b{font-size:13.5px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.rph{display:flex;align-items:center;gap:6px;min-width:0}.rph em{flex:none;font-style:normal;font-size:12px;font-weight:700;padding:0 6px;border-radius:6px;background:#22332a;color:var(--ink)}.rph em.bk,.rph em.k1{background:#5a2a20;color:#ffc1b0}.rph em.k2{background:#4b3d18;color:#ffe09a}.rph em.k3{background:#1d4330;color:#a6efbf}.rph i{font-style:normal;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rpm{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 10px;border:1px solid var(--line2);border-radius:10px;background:#0f1813}.rpm>*{grid-column:1}.rpm p{margin:0;font-size:14.5px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}.rpm small{font-size:12px;color:var(--mut)}.rpm .btn{grid-column:2;grid-row:1/4;align-self:start;padding:0 12px;font-size:12px}
+@media(max-width:720px){#rpoB{flex-basis:210px}}
+</style>
+<div id="rpt" class="ovl" hidden role="dialog" aria-labeledby="rptT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="rptT">Report a problem</h2><span class="sp"></span><button class="btn pri" id="rptG">Send</button></div><textarea id="rptX" maxlength="500" placeholder="What happened? Where were you, and what did you do?" aria-label="What happened"></textarea><div id="rptK" role="group" aria-label="What is it about"></div><p class="hint" id="rptN">Your version, phone model and mode are sent along. No name.</p><div id="rptZ" role="status"><h3>Thank you</h3><p id="rptS"></p><button class="btn pri" data-x>Close</button></div></div>
+<div id="rpo" class="ovl" hidden role="dialog" aria-labeledby="rpoT"><div class="hdr"><button class="bk" data-x aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="rpoT">Reports</h2><span class="sp"></span><span class="hint" id="rpoS" role="status"></span><div class="seg" id="rpoB"><button data-v="e"><span>Errors</span><i class="bdot" hidden></i></button><button data-v="m"><span>Messages</span><i class="bdot" hidden></i></button></div></div><div class="rpob"><div id="rpoL" class="sscr"></div><div id="rpoD" class="sscr"></div></div></div>
 <div id="sin" hidden role="status"><b id="sinT"></b><button class="btn" id="sinN">Not now</button><button class="btn pri" id="sinJ">Join</button></div>
 <div id="chatBox" hidden><div id="qChips"></div><div class="row"><input id="chatIn" maxlength="60" autocomplete="off" placeholder="Say something" aria-label="Chat message"><button class="go" id="chatSend">Send</button><button class="sb" id="chatX" aria-label="Close chat">✕</button></div></div>
 <div id="edit" class="ovl" hidden>
@@ -898,8 +914,109 @@ body.ny :is(#home,#modes){--card:#0f172a;--card2:#152039;--hi:#1e2c4b;--line:#30
 </div>
 <div id="a2h" hidden><span>For full screen: tap Share, then Add to Home Screen</span><button class="sb" id="a2hX" aria-label="Dismiss hint">Got it</button></div>
 <div id="rot"><div><svg viewBox="0 0 90 90" aria-hidden="true"><rect x="28" y="10" width="34" height="58" rx="6" fill="none" stroke="#9db3a4" stroke-width="4"/><rect x="16" y="44" width="58" height="34" rx="6" fill="#ff6a4d"/><path d="M70 22a22 22 0 0 1 6 18" fill="none" stroke="#e9f1ea" stroke-width="3"/><path d="M80 36l-4 6-5-5z" fill="#e9f1ea"/></svg><b>Turn your phone sideways</b><span class="hint">Blind Corner plays in landscape.</span></div></div>
+<script id="rep">
+// ---------- ERROR REPORTS (PROJECT.md "Reports"). A script of its own that runs before the game, so that it is there even when the game itself does not start. It must never harm the game: every way in is wrapped, and
+// what goes wrong in here is swallowed. Without a network of its own (inside claude.ai), on a developer's machine, or with "Send error reports" off, nothing is kept and nothing is sent.
+// Sent: version, message, first lines of the stack (function, line), mode, screen, players in the room, phone model, system, web view, screen size, memory, graphics setting, minutes since start, the last few screens and modes.
+// NEVER: names, chat, codes, keys, save data, anything typed. clean() takes them out of messages, frames() keeps only function names and numbers. The key of the online part is not sent along either: nobody can tell whose report it is.
+window.BCE=(()=>{'use strict';
+const VER='1.0.90';// THE VERSION OF THIS BUILD: raise it with every release (the number of the APK). It is shown under Controls, Help, and reports are sorted by it
+const K='bc-er',KL='bc-el',DAY=864e5,MAXD=5,SLOW=42,no=()=>{};// K = what waits to be sent, KL = the note that a match is running, MAXD = reports a day, SLOW = ms per frame on average over a match (24 pictures a second) that count as bad
+const B={ver:VER,url:null,bad:0,slow:0,ctx:null,priv:null};// bad = errors in this session, slow = matches in this session with a bad frame rate. ctx() and priv() come from the game (s9): where the player is, and words that must not leave
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const obj=k=>{try{const o=JSON.parse(get(k)||'null');return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}},arr=v=>Array.isArray(v)?v:[];
+const day=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
+const now=()=>performance.now(),t0=now(),local=u=>/^https?:\/\/(localhost|127\.0\.0\.1)([:/]|$)/.test(u);
+// the address of the service: SOC_URL in s9.js is the only place. If the game did not get that far, it is read out of the page
+function url(){if(B.url!==null)return B.url;let u='';try{for(const s of document.scripts){const m=/SOC_URL *= *'(https?:[^']+)'/.exec(s.id==='rep'?'':s.textContent);if(m){u=m[1];break}}}catch(e){}return B.url=u}
+B.can=()=>{try{return !window.claude&&typeof fetch==='function'&&typeof AbortController==='function'&&!!url()&&(!local(location.href)||local(url()))}catch(e){return false}};
+const set=()=>obj('bc-set')||{};
+B.on=()=>B.can()&&set().er!==0;
+// {d day, n sent or waiting today, s what was reported today, q errors that wait, m messages that wait, md messages today, w not before}
+function load(){const o=obj(K)||{},r={d:day(),n:0,s:{},q:arr(o.q).filter(e=>e&&typeof e==='object'&&typeof e.m==='string'&&typeof e.v==='string'&&Array.isArray(e.st)&&Array.isArray(e.sp)&&Date.now()-e.at<14*DAY).slice(-10),m:arr(o.m).filter(e=>e&&typeof e==='object'&&typeof e.tx==='string').slice(0,5),md:0,w:o.w>0&&o.w<Date.now()+DAY?o.w:0};
+ if(o.d===r.d){r.n=o.n|0;r.md=o.md|0;if(o.s&&typeof o.s==='object')r.s=o.s}return r}
+const save=o=>{put(K,JSON.stringify(o));pend=o.q.length+o.m.length};
+let pend=0,busy=0,AC=null,tm=0,nw=0;// nw = no connection: not before then. o.w = the service asked for quiet until then
+
+// ---- cleaning
+const rxs=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function clean(t){t=String(t).slice(0,600);let P=[];try{P=B.priv?B.priv():[]}catch(e){}P.push(set().name);
+ for(const p of P)if(typeof p==='string'&&p.length)try{t=t.replace(new RegExp(p.length>2?rxs(p):'(["\'`])'+rxs(p)+'\\1','gi'),'*')}catch(e){}
+ if(/JSON/.test(t))t=t.replace(/[,\s.]*".*$/s,' *');// "Unexpected token 'J', "Jon..." is not valid JSON": browsers quote what they could not read
+ return t.replace(/\b[a-z][a-z0-9+.-]*:\/\/\S*/gi,'*').replace(/\bdata:\S*/gi,'*').replace(/blindcorner-\S*/gi,'*').replace(/\S+@\S+/g,'*').replace(/"[^"]*"/g,'"*"').replace(/\b(?=\w*\d)[0-9a-z]{16,}\b/gi,'*').replace(/\d{7,}/g,'*').replace(/[^\x20-\x7e]+/g,'?').replace(/\s+/g,' ').trim().slice(0,200)||'?'}
+const EXT=/^(chrome|moz|ms-browser|safari|safari-web|webkit-masked)[a-z-]*:/i;
+// the first lines of a stack as "function line:column". Addresses are only looked at: a script that is not ours (an extension, something the browser put into the page) makes it null
+function frames(st){const o=[],here=location.href.split(/[?#]/)[0];
+ for(const l of String(st||'').split('\n').slice(0,40)){const m=/^\s*at (?:(.*?) \()?(.*?):(\d+):(\d+)\)?$/.exec(l)||/^(.*?)@(.*?):(\d+):(\d+)$/.exec(l);if(!m)continue;const u=m[2].replace(/^.*\((?=\w+:\/\/)/,'');if(EXT.test(u)){if(!o.length)return null;continue}
+  const f=u.split(/[?#]/)[0],own=f===here||/^(<anonymous>|eval|native|$)/.test(f)||/\/(index\.html)?$/.test(f),nm=own?'':/peerjs/i.test(f)?'peerjs ':'other ';
+  o.push(((m[1]||'?').replace(/[^\w$.<> ]/g,'').trim().slice(0,40)||'?')+' '+nm+m[3]+':'+m[4]);if(o.length>5)break}return o}
+// what is not the game's fault or cannot be helped: no internet, sound or full screen not allowed yet, a request that was called off, scripts of others
+const NOISE=/^Script error\.?$|ResizeObserver loop|failed to fetch|load failed|networkerror|network (error|connection|request)|internet connection|connection was lost|dynamically imported|play\(\) (request|failed)|user gesture|user agent or the platform|pointer lock (cannot|could|request|was)|fullscreen (error|request)|permissions check failed|service ?worker|the operation was aborted|signal is aborted/i;
+const NNAME=/^(AbortError|NotAllowedError|NetworkError|TimeoutError|QuotaExceededError)$/,NTYPE=/^(network|disconnected|peer-unavailable|unavailable-id|server-error|socket-error|socket-closed|ssl-unavailable|webrtc|browser-incompatible|timeout|stop|slow|load|nopeer|empty|full|out|error)$/;
+
+// ---- something broke. k: err, rej, loop, end, slow. The same error again only counts up; that costs two look-ups
+const KNOW=new Map();
+function hit(k,e,file,pos){try{
+ const er=e&&typeof e==='object'?e:null,txt=er?String(er.message||er.name||er.type||'object'):String(e),st=er&&typeof er.stack==='string'?er.stack:'',id=k+txt+st.slice(0,400),q=KNOW.get(id);if(q){q.x++;return}
+ if(KNOW.size>40)return;const n={x:1};KNOW.set(id,n);
+ if(NOISE.test(txt)||er&&(NNAME.test(er.name)&&k!=='loop'||typeof er.type==='string'&&NTYPE.test(er.type))||!er&&k==='rej'&&NTYPE.test(txt))return;if(file&&EXT.test(file))return;const S=frames(st);if(!S)return;if(!S.length&&pos)S.push('? '+pos);
+ B.bad++;rec(k,(er&&er.name&&er.name!=='Error'&&!txt.startsWith(er.name)?er.name+': ':'')+txt,S,n)}catch(x){}}
+B.hit=hit;
+// one report: kept at once (the next moment may be the last), sent a few seconds later together with how often it came
+function rec(k,m,st,n,over){if(!B.on())return;const o=load(),r={at:Date.now(),v:VER,k,m:clean(m),st,...place(),up:Math.min(99999,Math.round((now()-t0)/6e4)),x:1,fps:0,sp:STEP.slice(),...over},id=r.v+k+r.m.replace(/\d+/g,'#')+(st[0]||'');
+ if(o.n>=MAXD||o.s[id])return;o.n++;o.s[id]=1;o.q.push(r);o.q=o.q.slice(-10);save(o);if(n)n.at=r.at,n.m=r.m;plan(4000)}
+function place(){let c=null;try{c=B.ctx&&B.ctx()}catch(e){}c=c||{};const i=(v,a)=>Number.isInteger(v)&&v>=0&&v<=a?v:0;return{md:/^[a-z0-9]{2,8}$/.test(c.md)?c.md:'',w:['menu','room','match','over','home'].includes(c.w)?c.w:'start',pl:i(c.pl,16),gx:c.gx===0?0:1}}
+// ---- the phone, in coarse words
+let MOD='';function dev(){const u=navigator.userAgent||'',a=/Android ([\d.]+)/.exec(u),i=/(iPhone|iPad|iPod).*? OS (\d+)_(\d+)/.exec(u),pad=!i&&/Macintosh/.test(u)&&navigator.maxTouchPoints>1,t=s=>String(s).replace(/[^\w .,+()\/-]/g,'').slice(0,40);
+ let ph='Computer',os=/Windows/.test(u)?'Windows':/CrOS/.test(u)?'ChromeOS':/Mac/.test(u)?'Mac':'Linux';if(a){const m=/Android [^;)]+; ([^;)]+?)(?: Build\/[^;)]*)?[;)]/.exec(u);ph=MOD||(m&&m[1]!=='K'?m[1]:'Android phone');os='Android '+a[1]}else if(i){ph=i[1];os='iOS '+i[2]+'.'+i[3]}else if(pad){ph='iPad';os='iPadOS'}
+ const c=/Chrome\/(\d+)/.exec(u),s=/Version\/([\d.]+).*Safari/.exec(u),f=/Firefox\/(\d+)/.exec(u),w=/AppleWebKit\/([\d.]+)/.exec(u),A=screen.width|0,D=screen.height|0,app=/BlindCornerApp/.test(u);
+ return{ph:t(ph),os:os.replace(/[^\w. ]/g,'').slice(0,24),wv:(c?'Chrome '+c[1]:s?'Safari '+s[1]:f?'Firefox '+f[1]:w?'WebKit '+w[1]:'').slice(0,24),sc:Math.min(99999,Math.max(10,A,D))+'x'+Math.min(99999,Math.max(10,Math.min(A,D)))+'@'+Math.min(9,Math.round((window.devicePixelRatio||1)*100)/100),mem:Math.min(64,Math.max(0,Math.round(navigator.deviceMemory||0))),pf:app?(location.protocol==='blindcorner:'?'ios':window.BCApp?'play':'apk'):/\bitch\.(io|zone)$/.test(location.hostname)?'itch':'web'}}
+// newer Chrome says "K" for every phone; the model has to be asked for
+let asked=0;function model(){if(asked)return Promise.resolve();asked=1;try{const d=navigator.userAgentData;if(!d||!d.getHighEntropyValues)return Promise.resolve();return Promise.race([d.getHighEntropyValues(['model']).then(v=>{if(v&&typeof v.model==='string')MOD=v.model.trim()}),new Promise(r=>setTimeout(r,1500))]).catch(no)}catch(e){return Promise.resolve()}}
+
+// ---- sending. No key, no cookies; text/plain spares the question a browser would ask the service first
+async function post(path,o){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000);if(path==='/err')AC=ac;
+ try{const r=await fetch(url()+path,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o),signal:ac.signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'}),j=await r.json();return j&&(j.ok===1||typeof j.e==='string')?j:{e:'net'}}catch(e){return{e:'net'}}finally{clearTimeout(t);if(AC===ac)AC=null}}
+function plan(ms){clearTimeout(tm);tm=setTimeout(()=>{flush().catch(no)},ms)}
+// one message or up to five errors at a time. Refused ones are dropped, everything else waits: ten minutes, or as long as the service asks for
+async function flush(){if(busy||!pend||!B.can()||navigator.onLine===false)return;let o=load();if(o.w>Date.now()||nw>Date.now())return;busy=1;
+ try{await model();o=load();const M=o.m[0],L=M||!B.on()?[]:o.q.slice(0,5);if(!M&&!L.length)return;const D=dev();
+  for(const e of L)for(const n of KNOW.values())if(n.at===e.at&&n.m===e.m)e.x=Math.min(1e6,n.x);
+  const r=M?await post('/msg',{v:M.v,kind:M.kind,tx:M.tx,md:M.md,w:M.w,pl:M.pl,gx:M.gx,...D}):await post('/err',{l:L.map(({at,...e})=>({...e,...D}))});
+  o=load();const drop=r.ok||['err','msg','body'].includes(r.e);if(drop){if(M)o.m=o.m.filter(m=>m.at!==M.at);else o.q=o.q.filter(e=>!L.some(l=>l.at===e.at&&l.m===e.m));o.w=0}else if(r.e==='net')nw=Date.now()+6e5;else o.w=Date.now()+1000*Math.min(86400,Math.max(600,r.nx|0,r.e==='path'?21600:0));save(o);
+  if(M&&B.told)B.told(M.at,r.ok?1:drop?-1:0);if(drop&&pend)plan(3000)}
+ catch(e){}finally{busy=0}}
+// the switch was turned off: what waits is thrown away, what is under way is called off
+B.off=()=>{try{if(AC)AC.abort();const o=load();o.q=[];o.s={};save(o);clr()}catch(e){}};
+// a message of the player's own. Gives its number, or 0 = too many. Five a day, five waiting; told(number,1 sent | 0 waits | -1 refused)
+B.told=null;B.msg=(kind,tx)=>{try{const o=load();if(o.md>=5||o.m.length>=5)return 0;const at=Date.now();o.md++;const c=place();if(!c.md&&LP)c.md=LP.md;/* from the menu: the mode he played last */o.m.push({at,v:VER,kind,tx:String(tx).slice(0,500),...c});o.w=nw=0;save(o);if(navigator.onLine===false)setTimeout(()=>{if(B.told)B.told(at,0)},60);else if(busy)plan(2500);else plan(30);return at}catch(e){return 0}};
+
+// ---- the last few steps: names of screens and modes, nothing else
+const STEP=[],NM={tune:'controls',sfr:'friends',sld:'leaderboard',spl:'player',sye:'online ask',nmD:'name',qm:'quick match',mv:'move save',ldr:'kills',lk:'look',match:'match setup',edit:'editor',rpt:'report',rpo:'reports',pick:'loadout',load:'loadouts'};
+B.s=n=>{n=String(NM[n]||n).toLowerCase().replace(/[^a-z0-9 -]/g,'').slice(0,20);if(!n||STEP[STEP.length-1]===n)return;STEP.push(n);if(STEP.length>8)STEP.shift()};
+// ---- ended suddenly: while a match runs in front a note lies in storage. Whoever leaves the game (another app, page closed, screen off) takes it away; found at the next start, the game had no time to: out of memory, frozen, killed
+let away=0,lv=0,lt=0,nl=0,fs=0,fn=0;let LP=null;const ME=Math.random().toString(36).slice(2,10);
+const clr=()=>{if(lv){lv=0;del(KL)}nl=0},gone=()=>{away=1;clr()},back=()=>{if(!document.hidden)away=0};
+function live(){LP=place();if(!B.on())return;lv=1;put(KL,JSON.stringify({i:ME,t:Date.now(),v:VER,...LP,up:Math.min(99999,Math.round((now()-t0)/6e4)),fps:fn>60?Math.min(240,Math.round(1000*fn/fs)):0,sp:STEP}))}
+// called with every picture: t its time, on = 1 a match is running, 2 the raid's home, 0 neither. Two additions; the note is written every 15 seconds
+let cur=0;B.f=(t,on)=>{const d=t-lt;lt=t;if(on!==cur){if(cur)done();cur=on}if(!on||away)return;if(d>0&&d<1000){fs+=d;fn++}if(t>nl){nl=t+15000;live()}};
+function done(){clr();const a=fn?fs/fn:0,s=fs;fs=fn=0;if(s<3e4)return;if(a<=SLOW)return;B.slow++;rec('slow','Slow play, '+(LP&&!LP.gx?'low':'high')+' graphics',[],null,{...LP,fps:Math.min(240,Math.round(1000/a))})}
+try{
+ addEventListener('error',e=>{if(e instanceof ErrorEvent)hit('err',e.error||e.message,e.filename,e.lineno?e.lineno+':'+(e.colno||0):'')});addEventListener('unhandledrejection',e=>hit('rej',e.reason));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)gone();else back()});for(const n of ['pagehide','blur','freeze'])addEventListener(n,gone);for(const n of ['pageshow','focus'])addEventListener(n,back);addEventListener('pointerdown',back,{capture:true,passive:true});
+ const o=load();pend=o.q.length+o.m.length;if(pend)plan(6000);addEventListener('online',()=>{nw=0;if(pend)plan(2500)});setInterval(()=>{if(pend&&!document.hidden)flush().catch(no)},6e4);
+ // is that note from a window that is still open beside this one? It answers
+ let ch=null;try{ch=new BroadcastChannel(KL);ch.onmessage=e=>{const d=e.data||{};if(d.q===ME)ch.postMessage({a:ME});else if(d.a&&d.a===was)was=''}}catch(e){}
+ const L=obj(KL);let was='';if(L){del(KL);if(typeof L.i==='string'&&L.v&&Date.now()-L.t<7*DAY){was=L.i;try{ch&&ch.postMessage({q:was})}catch(e){}
+  setTimeout(()=>{if(!was)return;B.bad++;const {i,t,...r}=L;rec('end','Ended suddenly'+(r.md?', '+r.md:'')+(r.w==='home'?' home':''),[],null,r)},1500)}}
+}catch(e){}
+return B})();
+window.oops=(e,k)=>{console.error(e);BCE.hit(k||'err',e)};// for every place that catches an error and goes on
+</script>
 <script>
 {
+// error reports (s18.js, a script of its own before this one). Built without it, the game plays the same and reports nothing
+if(!window.BCE){const no=()=>{};window.BCE={ver:'0.0.0',url:'',bad:0,slow:0,can:()=>false,on:()=>false,hit:no,off:no,msg:()=>0,s:no,f:no}}if(!window.oops)window.oops=e=>console.error(e);
 const $=i=>document.getElementById(i);
 const cv=$('cv');let C=cv.getContext('2d');// let: menu previews (s7 stage) point C at small canvases to reuse the game's own drawing code
 const fog=document.createElement('canvas'),F=fog.getContext('2d');
@@ -1209,7 +1326,7 @@ function kitUse(i){if(!S.kits[i])return;kitFix();S.kit=i;const c=S.kits[i];S.w=c
 let S={name:'',color:COLS[0],w:'rifle',side:'pistol',perk:'hands',hero:'scout',mode:'zom',bots:3,room:'',map:'auto',time:4,tg:15,ws:1,mu:'rand',df:1,tp:-1,dd:0,cx:1};
 try{const s=JSON.parse(localStorage.getItem('bc-set')||'null');if(s)Object.assign(S,s)}catch(e){}
 kitFix();if(!COLS.includes(S.color))S.color=COLS[0];S.mode=modeOk(S.mode);S.dd=0;delete S.daily;
-if(![0,1].includes(S.gfx))S.gfx=1;if(![0,1].includes(S.shk))S.shk=1;if(![0,1].includes(S.hap))S.hap=1;for(const k of ['vfx','vui','vam'])S[k]=Number.isFinite(S[k])?Math.min(100,Math.max(0,S[k])):100;S.lh=S.lh===1?1:0;S.bots=Number.isFinite(+S.bots)?Math.min(15,Math.max(0,Math.round(+S.bots))):3;if(![0,1,2].includes(S.br))S.br=0;S.duo=S.duo?1:0;delete S.cx;if(![0,1].includes(S.flt))S.flt=1;if(![2,4,6].includes(S.time))S.time=4;if(![10,15,25].includes(S.tg))S.tg=15;S.ws=S.ws?1:0;if(S.mu!=='off')S.mu='rand';if(![0,1,2].includes(S.df))S.df=1;if(![0,1].includes(S.tp))S.tp=-1;
+if(![0,1].includes(S.gfx))S.gfx=1;if(![0,1].includes(S.shk))S.shk=1;if(![0,1].includes(S.hap))S.hap=1;if(![0,1].includes(S.er))S.er=1;for(const k of ['vfx','vui','vam'])S[k]=Number.isFinite(S[k])?Math.min(100,Math.max(0,S[k])):100;S.lh=S.lh===1?1:0;S.bots=Number.isFinite(+S.bots)?Math.min(15,Math.max(0,Math.round(+S.bots))):3;if(![0,1,2].includes(S.br))S.br=0;S.duo=S.duo?1:0;delete S.cx;if(![0,1].includes(S.flt))S.flt=1;if(![2,4,6].includes(S.time))S.time=4;if(![10,15,25].includes(S.tg))S.tg=15;S.ws=S.ws?1:0;if(S.mu!=='off')S.mu='rand';if(![0,1,2].includes(S.df))S.df=1;if(![0,1].includes(S.tp))S.tp=-1;
 function saveS(){try{localStorage.setItem('bc-set',JSON.stringify({...S,dd:0}))}catch(e){}}
 // Control tuning. TUNE_DEF holds the permanent defaults; flagged sliders are locked for fairness.
 const TUNE_DEF={aimMode:0,swipeSens:.5,mouseSens:.2,holdRate:200,turnSmooth:0,aimDead:.2,moveSpeed:1,moveDead:.1,stickSize:55,accel:.06,zoomFit:1,camAnchor:.72,camSpeed:14};
@@ -2615,6 +2732,7 @@ function assignTeams(){
 const gKey=g=>g.seed+'/'+g.map+'/'+(g.map===99?g.cm:'')+'/'+(g.ws?1:0)+(g.sz&&g.map<97?'/'+g.sz:'');
 const mapName=g=>g.map===104?'Four Doors':g.map===102?'The Island':g.map===103?'The Arena':g.map===99?'Custom map':g.map===98?zmNm(g):g.map===101?'The Depths':g.map===100?'Intro':MAPN[g.map]||'?';
 function onNewMatch(){
+ BCE.s(FD()?'daily':G.tut?'intro':G.m);
  if(online)rdNetNew();
  curMid=G.mid;curRound=-1;pvWave=-1;pvTook=-1;pvOpts=null;pvK=0;pvRe=0;pvEv=0;pvCash=-1;combo=0;shopWv=-1;zKey='';lastHn='';lastDrop='';lastWin='';crateHp.clear();
  decals.length=0;if(mapKey!==gKey(G)||G.map===104)genMap(G.seed,G.map,G.cm,G.ws,G.sz);else buildWalls();/* 104: the daily's room again, with its doors shut and its crates whole */
@@ -5322,7 +5440,7 @@ const NBD={
 // one drawing for every size, kept (the newest 60: the list in the editor has 27 small ones)
 const CDBG=new Map();
 function cdBack(k,c,w,h,d){k=NBD[k]?k:'none';const id=[k,k==='none'?c:'',Math.round(w*d),Math.round(h*d)].join();let q=CDBG.get(id);if(q){CDBG.delete(id);CDBG.set(id,q);return q}if(CDBG.size>=60){const [o]=CDBG.keys();CDBG.delete(o)}
- q=document.createElement('canvas');q.width=Math.max(1,Math.round(w*d));q.height=Math.max(1,Math.round(h*d));const old=C;C=q.getContext('2d');try{const s=Math.max(q.width/320,q.height/100);C.translate(q.width-320*s,(q.height-100*s)*.4);C.scale(s,s);C.lineJoin='round';NBD[k](mul(dayHash(k)),c)}catch(e){console.error(e)}finally{C=old}CDBG.set(id,q);return q}
+ q=document.createElement('canvas');q.width=Math.max(1,Math.round(w*d));q.height=Math.max(1,Math.round(h*d));const old=C;C=q.getContext('2d');try{const s=Math.max(q.width/320,q.height/100);C.translate(q.width-320*s,(q.height-100*s)*.4);C.scale(s,s);C.lineJoin='round';NBD[k](mul(dayHash(k)),c)}catch(e){oops(e)}finally{C=old}CDBG.set(id,q);return q}
 // THE CARD: K = {card (cdMine or what came over the wire, null = an older phone), n name, c color, nb background, rk rank, bot}. Drawn once into its own canvas (cdPut); nothing here runs in a match
 const cdRim=[['#7d8a96','#46515c'],['#5fd0f2','#22719a'],['#cf95ff','#6a3aa8'],['#ffd866','#a87414']];
 function cdText(s,x,y,sz,w,col,mx,al,ink){s=String(s);let f=sz;const set=()=>{C.font=`${w} ${f}px 'Chakra Petch','Inter',system-ui,sans-serif`};set();let q=C.measureText(s).width;if(q>mx&&f>12){f=Math.max(12,f*mx/q);set();q=C.measureText(s).width}C.textAlign=al||'left';C.textBaseline='alphabetic';C.lineJoin='round';C.strokeStyle=ink||'rgba(8,12,18,.88)';C.lineWidth=Math.max(2.600,f*.17);const k=q>mx?mx:undefined;C.strokeText(s,x,y,k);C.fillStyle=col;C.fillText(s,x,y,k);return Math.min(q,mx)}
@@ -5345,7 +5463,7 @@ function cdDraw(w,h,d,K){const c=K.card,full=w>=296&&h>=w/4,s=h/100,u=v=>v*s,rar
 // puts a card into a canvas on the page, at the size it has there; the same card again costs nothing. Redrawn once when the font has come
 const cdPix=()=>Math.min(3,Math.max(2,devicePixelRatio||1));
 function cdPut(cv,K){const w=cv.clientWidth,h=cv.clientHeight;cv._K=K;if(w<20||h<20){if(!cv._w){cv._w=1;requestAnimationFrame(()=>{cv._w=0;if(cv._K&&cv.isConnected&&cv.clientWidth>=20)cdPut(cv,cv._K)})}return}
- const key=JSON.stringify([K,w,h]);if(cv._k===key)return;cv._k=key;const d=cdPix(),old=C;cv.width=Math.round(w*d);cv.height=Math.round(h*d);C=cv.getContext('2d');try{C.scale(d,d);cdDraw(w,h,d,K)}catch(e){console.error(e)}finally{C=old}}
+ const key=JSON.stringify([K,w,h]);if(cv._k===key)return;cv._k=key;const d=cdPix(),old=C;cv.width=Math.round(w*d);cv.height=Math.round(h*d);C=cv.getContext('2d');try{C.scale(d,d);cdDraw(w,h,d,K)}catch(e){oops(e)}finally{C=old}}
 try{if(document.fonts&&document.fonts.load)Promise.all([600,700].map(q=>document.fonts.load(q+" 16px 'Chakra Petch'"))).then(()=>{for(const cv of document.querySelectorAll('canvas.pcv'))if(cv._K){cv._k='';cdPut(cv,cv._K)}}).catch(()=>{})}catch(e){}
 // ---------- GUNS FROM THE SIDE and CAMOS (26 Dec 2026) ----------
 // gunSide(g2d,key,x,y,w,camo,mods): the gun drawn in code, muzzle to the right, centered on x,y, w wide (long guns; short ones are smaller, as they are). mods = {mz,mg,st,gr}: mods of the raid at the muzzle, the magazine, the sight, the grip (GSF, GMP).
@@ -9567,7 +9685,7 @@ const fdStreak=()=>P.ct.dl&&fdDn(dayStr())-fdDn(P.ct.dl)<=1?P.ct.ds|0:0;
 // a scored run is over (or was cut off): it is written down once, for the day it was started on
 function fdSettle(o){lsDel(FDKEY);if(!o||!FDDAY.test(o.d)||P.fd[o.d])return;const q=fdClean({[o.d]:o})[o.d];P.fd[o.d]=q;P.fd=fdClean(P.fd);fdNew();const rk=P.fhv&&o.d<FDHV.from?'fbo':'fb';if(fdBeat(q,P[rk]))P[rk]={k:q.k,t:q.t};
  const c=P.ct;if(c.dl!==o.d){c.ds=c.dl&&fdDn(o.d)-fdDn(c.dl)===1?(c.ds|0)+1:1;c.dl=o.d;ctAdd('dy',1);ctAdd('sb',c.ds,1)}if(q.t>=fdLong(o.d))ctAdd('dyw',1);if(o.d===dayStr())chAdd('dd',1);CT.dirty=1;ctFlush(1);saveP();
- try{if(typeof holDaily==='function')holDaily(o.d)}catch(e){console.error(e)}socScore()}
+ try{if(typeof holDaily==='function')holDaily(o.d)}catch(e){oops(e)}socScore()}
 function fdBoot(){const o=lsObj(FDKEY);if(!o){lsDel(FDKEY);return}fdSettle({...o,by:''});lobbyUI()}
 // the run on screen is over: called once (step, s5), and by leave() when you walk out
 function fdDone(){const F=FDR;if(!F||F.end||!G)return;const id=me.lastBy;F.by=me.al?'':id&&id[0]==='#'?(NT[F.nm.get(id)]||{}).nm||'Zombie':'';const o={d:G.fd,tw:G.tw,k:G.pv&&G.pv.k[myId]|0,t:F.t,by:F.by,sq:F.sq};F.end=o;
@@ -9697,7 +9815,7 @@ async function socSync(ph){
  take('f',l=>sL(l,140).map(x=>({...who(x),w:x.w===1?1:0,s:sInt(x.s,0,3)||0,l:sInt(x.l,0,9999),k:sInt(x.k,0,99999),t:sInt(x.t,0,36000)})).filter(x=>x.i));
  take('q',l=>sL(l,60).map(who).filter(x=>x.i));take('o',l=>sL(l,140).map(x=>({i:sId(x.i),s:['sent','seen','push','no'].includes(x.s)?x.s:'sent'})).filter(x=>x.i));
  take('i',l=>sL(l,60).map(x=>({i:sId(x.i),n:cleanName(x.n),room:typeof x.room==='string'&&/^[a-z0-9]{1,10}$/.test(x.room)?x.room:'',mode:MODES[x.mode]?x.mode:'',e:sInt(x.e,1,9e9)||0,at:Date.now()})).filter(x=>x.i&&x.room));
- take('b',l=>l.length===2&&l.every(x=>sInt(x,0,9e9)!==null)?l:null);
+ take('b',l=>l.length===2&&l.every(x=>sInt(x,0,9e9)!==null)?l:null);take('w',l=>l.length===2&&l.every(x=>sInt(x,0,9e15)!==null)?l:null);
  socScore();socPaint();socTap(1,t0)}
 const socSoon=ms=>{if(SY.ph!=='match')SY.due=Date.now()+(ms||0)};
 // what may be shown of the invites: not older than ten minutes, not to the room you are in
@@ -9781,7 +9899,7 @@ function frUI(){
  {const b=$('frNm').firstElementChild,n=S.name||'Player';if(b.textContent!==n)b.textContent=n}
  $('frMore').textContent=FRV.v==='list'?'My data':'Friends list';
  const V=$('frL'),k=JSON.stringify([FRV.v,FRV.v==='list'?[SY.f,SY.q,sInvs(),SY.o,socIn(),SY.last>0,SY.f.map(f=>sHere(f.i))]:[FRV.bl,FRV.ask],SOC.pn,PN.st]);if(FRV.k===k)return;FRV.k=k;const top=V.scrollTop;V.textContent='';
- if(FRV.v!=='list'){V.append(sEl('p','sfp','The service has your name, your card, your daily scores, your friends and blocked players, your invites, and when you were last here.'),sEl('p','sfp','Clearing the app or losing the phone loses your friends list. Move save does not take it along. Deleting your online data also takes you off the leaderboard.'));
+ if(FRV.v!=='list'){V.append(sEl('p','sfp','The service has your name, your card, your daily scores, your friends and blocked players, your invites, and when you were last here.'),sEl('p','sfp','Clearing the app or losing the phone loses your friends list. Move save does not take it along. Deleting your online data also takes you off the leaderboard. Error reports have no name in them and their own switch: Controls, Help.'));
   if(bcp()){const on=SOC.pn===1,no=on&&PN.st==='no',d=sEl('div','sfl two');d.append(sEl('b','',no?'Notifications are off in the phone\'s settings':on&&PN.st==='err'?'Notifications: no answer from Google yet':'Notification when a friend invites you'),no?sBtn('Settings','pns'):sBtn(on?'On':'Off',on?'pnn':'pny',on?'btn pri':'btn'));V.append(d)}
   const b=sBtn(FRV.ask?'Tap again to delete':'Delete my online data','wipe');if(FRV.ask)b.classList.add('pri');V.append(b,sEl('span','l','Blocked players'));if(!FRV.bl)V.append(sEl('p','hint','Loading…'));else if(!FRV.bl.length)V.append(sEl('p','hint','Nobody.'));else for(const x of FRV.bl){const d=sEl('div','sfl two');d.dataset.i=x.i;d.append(sEl('b','',x.n),sBtn('Unblock','unb'));V.append(d)}return}
  if(bcp()&&!SOC.pn&&SY.f.some(f=>!f.w)){const d=sEl('div','sfl rq pnq');d.append(sEl('b','','Get a notification when a friend invites you?'),sBtn('No','pnn'),sBtn('Yes','pny','btn pri'));V.append(d)}
@@ -9798,7 +9916,7 @@ async function frDo(a,i,row){
  const r=await soc('/friend',{do:a==='unb'?'unblock':a,i});if(!r.ok&&r.e!=='who'){frSay(sErr(r.e));return}
  if(a==='unb')FRV.bl=(FRV.bl||[]).filter(x=>x.i!==i);else{if(a==='yes'&&r.ok){const q=SY.q.find(x=>x.i===i);SY.f.push({...(q||{i,n:cleanName(r.n),cp:''}),w:0,s:0,l:null,k:null,t:null});frSay(cleanName(r.n)+' is your friend now.',1)}else SY.f=SY.f.filter(x=>x.i!==i);SY.q=SY.q.filter(x=>x.i!==i);delete SY.h.f;delete SY.h.q;socSoon()}frUI();socHome()}
 async function frMore(){FRV.v=FRV.v==='list'?'data':'list';FRV.ask=0;frUI();$('frL').scrollTop=0;if(FRV.v==='data'){const r=await soc('/friend',{do:'blocked'});FRV.bl=r.ok?sL(r.l,300).map(x=>({i:sId(x.i),n:cleanName(x.n)})).filter(x=>x.i):[];if(!r.ok)frSay(sErr(r.e));frUI()}}
-async function socWipe(){const r=await soc('/delete',{sure:true});if(!r.ok&&r.e!=='key'){frSay(sErr(r.e));return}if(SOC.pn===1)pnDo('off');SOC=null;SOFF=1;STAP=null;PN.st='';socSave();SCM=[];sKeep();SBC.clear();Object.assign(SY,{h:{},f:[],q:[],i:[],o:[],b:null,last:0,due:0});SFC.clear();$('sfr').hidden=true;socInv();socHome();toast('Your online data is deleted and nothing more is sent')}
+async function socWipe(){const r=await soc('/delete',{sure:true});if(!r.ok&&r.e!=='key'){frSay(sErr(r.e));return}if(SOC.pn===1)pnDo('off');SOC=null;SOFF=1;STAP=null;PN.st='';socSave();SCM=[];sKeep();SBC.clear();Object.assign(SY,{h:{},f:[],q:[],i:[],o:[],b:null,w:null,last:0,due:0});SFC.clear();$('sfr').hidden=true;socInv();socHome();toast('Your online data is deleted. No name, score or friend is sent any more')}
 
 // ---- people from the same room. The code travels in a player's own row (`fc` = code.number), only on the room screen of a room with a code, never in Quick match, and only when this is turned on
 const SFC=new Map(),socFc=()=>socMe()&&online&&!QR&&G&&G.lob?SOC.c+'.'+SOC.i.toString(36):'';
@@ -9826,8 +9944,8 @@ let SSG=0;
 function socSign(){const el=$('sig');if(!el)return;const v=socPh()==='match'&&!SY.ask?sInvs()[0]:null;if(!v){el.hidden=true;return}const k=v.i+v.room;if(el._k===k)return;el._k=k;el.lastElementChild.textContent=v.n;el.hidden=false;clearTimeout(SSG);SSG=setTimeout(()=>{el.hidden=true},12000)}
 // ---- notifications: only in the apps, and only in a build that has them (window.BCPush: get, ask, off, set; the native side is Push.java and Push.swift). It answers through bcPush: {st:'on',fid,os} = this phone can be
 // reached under that id, 'no' = the phone's settings forbid it, 'err' = Google could not be reached. SOC.pn: 0 not asked yet, 1 on, 2 off. The game asks first, in the friends list once there is a friend; only a yes there makes the system ask
-const PN={st:'',busy:0},bcp=()=>{const b=window.BCPush;return b&&typeof b.get==='function'?b:null},pnDo=(f,x)=>{const b=bcp();if(b)try{if(x===undefined)b[f]();else b[f](x)}catch(e){console.error(e)}};
-window.bcPush=o=>{try{if(!SOC_ON||!o||typeof o!=='object'||!['on','no','err'].includes(o.st))return;PN.st=o.st;const f=typeof o.fid==='string'&&/^[A-Za-z0-9_-]{16,64}$/.test(o.fid)?o.fid:'';if(o.st==='on'&&f)pnSend(f,o.os==='i'?'i':'a');if(!$('sfr').hidden)frUI()}catch(e){console.error(e)}};
+const PN={st:'',busy:0},bcp=()=>{const b=window.BCPush;return b&&typeof b.get==='function'?b:null},pnDo=(f,x)=>{const b=bcp();if(b)try{if(x===undefined)b[f]();else b[f](x)}catch(e){oops(e)}};
+window.bcPush=o=>{try{if(!SOC_ON||!o||typeof o!=='object'||!['on','no','err'].includes(o.st))return;PN.st=o.st;const f=typeof o.fid==='string'&&/^[A-Za-z0-9_-]{16,64}$/.test(o.fid)?o.fid:'';if(o.st==='on'&&f)pnSend(f,o.os==='i'?'i':'a');if(!$('sfr').hidden)frUI()}catch(e){oops(e)}};
 // the id goes to the service when it is new, and once a week, in case the service has dropped it
 async function pnSend(f,os){if(!socMe()||SOC.pn!==1||PN.busy||SOC.pf===f&&Date.now()-(SOC.pt||0)<6*864e5)return;PN.busy=1;const r=await soc('/push',{do:'on',fid:f,os});PN.busy=0;if(r.ok&&SOC&&SOC.pn===1){SOC.pf=f;SOC.pt=Date.now();socSave()}}
 function pnSet(on){if(!SOC)return;SOC.pn=on?1:2;if(on){PN.st='';pnDo('ask')}else{if(SOC.pf)soc('/push',{do:'off',fid:SOC.pf});SOC.pf='';pnDo('off')}socSave();frUI()}
@@ -9840,7 +9958,7 @@ function socTap(ok,t0){if(SY.wake>=t0)SY.due=0;const t=STAP;if(!t||t.t>=t0)retur
 // into the friend's room, from wherever the player is. It never opens a room itself: when nobody is there any more it says so
 async function socJoin(v){
  if(QM)return;if(running&&socPh()==='match'&&!(SY.ask&&SY.ask.room===v.room))return;SY.ask=null;SY.seen.add(v.i+v.room+'x');socInv();
- for(const k of ['sfr','spl','sld','sye','lk','ldr','mv','tune','match','edit','chatBox'])$(k).hidden=true;if(!$('fdO').hidden)fdShut();if(CD.open)cardsClose();if(LY.on)layClose();if(running)leave();show('home');initAudio();
+ for(const k of ['rpt','rpo','sfr','spl','sld','sye','lk','ldr','mv','tune','match','edit','chatBox'])$(k).hidden=true;if(!$('fdO').hidden)fdShut();if(CD.open)cardsClose();if(LY.on)layClose();if(running)leave();show('home');initAudio();
  const q=QM={mode:'',R:null,stop:0,alone(){},cancel(){q.stop=1;if(q.R)q.R.leave();end();SY.seen.delete(v.i+v.room+'x')}},end=()=>{if(QM===q)QM=null;$('qm').hidden=true;$('qm').classList.remove('rj')};
  $('qm').classList.add('rj');$('qmT').textContent=v.n+"'s room";$('qmS').textContent='Joining…';ovOpen('qm');let why='';
  // after every try that got no answer the service is asked: is the invite still good (the room is open) and is the friend in the game or in another app? In another app: wait for him, up to three minutes. In the game and still no answer: a bad connection, given up after 45 s
@@ -9865,7 +9983,7 @@ function roomFr(force){if(!SOC_ON)return;const on=running&&online&&!QR&&G&&G.lob
 function socBack(){for(const k of ['spl','sye','sfr','sld'])if(!$(k).hidden){$(k).hidden=true;if(k==='sye'){SYES=null;if(SOC&&!SOC.i&&!SOC.u){SOC=null;SOFF=1;socSave()}}return true}return false}
 function socInit(){
  if(!SOC_ON)return;document.body.classList.add('soc');for(const k of ['ldbB','frB'])$(k).hidden=false;$('mvFr').hidden=false;
- const o=lsObj(SOCK);if(o&&o.off===1)SOFF=1;if(o&&typeof o.k==='string'&&/^[0-9a-f]{40}$/.test(o.k)){SOC={k:o.k,i:sId(o.i)||0,c:sCode(o.c),u:SOC_URL,n:typeof o.n==='string'?o.n:'',cp:typeof o.cp==='string'?o.cp:'',ct:sInt(o.ct,0,1e14)||0,pn:sInt(o.pn,0,2)||0,pf:typeof o.pf==='string'?o.pf:'',pt:sInt(o.pt,0,1e14)||0,hi:o.hi===1?1:undefined,sd:o.sd&&typeof o.sd==='object'&&!Array.isArray(o.sd)?o.sd:{}};if(!SOC.c)SOC.i=0;if(o.u!==SOC_URL){SOC.sd={};socSave()}}
+ const o=lsObj(SOCK);if(o&&o.off===1)SOFF=1;if(o&&typeof o.k==='string'&&/^[0-9a-f]{40}$/.test(o.k)){SOC={k:o.k,i:sId(o.i)||0,c:sCode(o.c),u:SOC_URL,n:typeof o.n==='string'?o.n:'',cp:typeof o.cp==='string'?o.cp:'',ct:sInt(o.ct,0,1e14)||0,pn:sInt(o.pn,0,2)||0,pf:typeof o.pf==='string'?o.pf:'',pt:sInt(o.pt,0,1e14)||0,hi:o.hi===1?1:undefined,sd:o.sd&&typeof o.sd==='object'&&!Array.isArray(o.sd)?o.sd:{},ws:Array.isArray(o.ws)&&o.ws.length===2?o.ws.map(x=>sInt(x,0,9e15)||0):[0,0]};if(!SOC.c)SOC.i=0;if(o.u!==SOC_URL){SOC.sd={};socSave()}}
  const rs=(()=>{try{return JSON.parse(lsGet(SOCR)||'[]')}catch(e){return[]}})();SCM=sL(rs,8).map(x=>({c:sCode(x.c),i:sId(x.i),n:cleanName(x.n)})).filter(x=>x.c&&x.i);SY.day=dayStr();SY.due=Date.now()+1200;
  $('ldbB').onclick=()=>socBoard();$('frB').onclick=frOpen;$('frNm').onclick=()=>nameAsk(()=>{frUI();SY.due=0});for(const k of ['sld','sfr','spl','sye'])$(k).querySelector('[data-x]').onclick=socBack;
  $('ldSeg').onclick=e=>{const b=e.target.closest('[data-f]');if(b){SBD.fr=+b.dataset.f;ldbUI()}};$('ldD').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;SBD.w=b.dataset.v==='w'?1:0;SBD.d=SBD.w?dayStr():b.dataset.v;ldbUI()};
@@ -9879,7 +9997,74 @@ function socInit(){
  $('rmTabs').onclick=e=>{const b=e.target.closest('button');if(b){RTB=b===$('rmTabs').firstElementChild?'p':'f';roomFr(1)}};
  // left the app: friends see it at once. In a match only when the page is really closed
  const away=()=>{if(socMe()&&SY.ph)soc('/sync',{st:'away',d:dayStr()},1)};document.addEventListener('visibilitychange',()=>{if(document.hidden){if(SY.ph!=='match')away()}else{SY.err=0;socSoon(600)}});addEventListener('pagehide',away);
- setInterval(()=>{try{socTick();if(SIN)socInv()}catch(e){console.error(e)}},500);socHome();socScore();if(bcp())pnDo('get',!!(socMe()&&SOC.pn===1))}
+ setInterval(()=>{try{socTick();if(SIN)socInv()}catch(e){oops(e)}},500);socHome();socScore();if(bcp())pnDo('get',!!(socMe()&&SOC.pn===1))}
+
+// ---------- REPORTS: "Report a problem", the owner's page, the systems' own rating window (PROJECT.md "Reports"). The catching and sending of errors is s18.js (BCE) ----------
+// a message of a player goes to the service without his key: nobody can tell from whom it is, and so nobody can answer. The panel keeps the field and Send at the very top, because a keyboard on a phone held sideways covers the lower two thirds
+const RPK=[[1,'Something broke'],[2,'Too hard or unfair'],[3,'Idea'],[0,'Other']],RP={k:-1,at:0},REPT=()=>'Error reports go out by themselves when the game breaks: what broke, version, phone model and mode. No name, no chat. Off: nothing is sent, and what was waiting is deleted. This is version '+BCE.ver+'.';
+const repHelp=()=>`<div><span class="l" style="margin:0">A problem or an idea?</span><button class="btn hpb" id="tRep">Report a problem</button></div><div><span class="l" style="margin:0">Send error reports</span><div class="seg" id="tErr"><button data-v="1" aria-pressed="${S.er!==0}">On</button><button data-v="0" aria-pressed="${S.er===0}">Off</button></div></div>`+(SY.w?`<div><span class="l" style="margin:0">Only you see this</span><button class="btn hpb" id="tOwn">Reports<i class="bdot" hidden></i></button></div>`:'');
+function rptOpen(){RP.k=-1;RP.at=0;$('rpt').classList.remove('ok');$('rptX').value='';rptUI();ovOpen('rpt');if(!TOUCHY)$('rptX').focus()}
+function rptUI(){for(const b of $('rptK').children)b.setAttribute('aria-pressed',+b.dataset.k===RP.k)}
+function rptSend(){const x=$('rptX'),t=x.value.trim();if(t.length<3){toast('Write a few words first',1);x.focus();return}const at=BCE.msg(RP.k<0?0:RP.k,t);if(!at){x.blur();toast('That is enough for one day. Try again tomorrow',1);return}
+ x.blur();RP.at=at;$('rpt').classList.add('ok');$('rptS').textContent=navigator.onLine===false?RPW:'It is on its way to the developer.';setTimeout(()=>{if(RP.at===at&&$('rptS').textContent!==RPD)$('rptS').textContent=RPW},9000)}
+const RPW='It goes out by itself as soon as there is a connection.',RPD='Your message has arrived. You will not get an answer here.';
+BCE.told=(at,k)=>{if(at===RP.at)$('rptS').textContent=k>0?RPD:k<0?'It could not be sent.':RPW};
+// who asks for a way back: Back button, Escape
+function repBack(){for(const k of ['rpt','rpo'])if(!$(k).hidden){$(k).hidden=true;if(k==='rpt')$('rptX').blur();return true}return false}
+
+// ---- the owner's page. SY.w = the newest numbers [error, message]; the service says them only to the owner (OWNER_CODES), and only its answer decides what he may read. SOC.ws = the newest he has looked at
+const RO={v:'e',L:null,n:0,i:0,r:null,no:0,say:''},KW={err:'Error',rej:'Error in the background',loop:'Error while drawing',end:'Ended suddenly',slow:'Slow play'},FW={play:'Google Play',apk:'direct APK',ios:'App Store',web:'web page',itch:'itch.io'},RKW=['Other','Something broke','Too hard or unfair','Idea'];
+const repNew=k=>!!(SY.w&&SOC&&SY.w[k]>(SOC.ws||[0,0])[k]);
+function repDot(){const on=repNew(0)||repNew(1);for(const b of document.querySelectorAll('#tuneL .bdot,#tHlp .bdot,#tOwn .bdot'))b.hidden=!on||tSndOn===2&&b.parentNode.id==='tHlp'}
+const rMd=c=>{const m=c.md==='daily'?'Four Doors':c.md==='intro'?'Intro':c.md?(MODES[c.md]||{nm:c.md}).nm:'';return m?m+(c.w==='match'?'':c.w==='menu'?', menu':c.w==='home'?', home':c.w==='over'?', end screen':c.w==='room'?', room':''):{start:'Start',menu:'Menu',room:'Room',home:'Raid home'}[c.w]||'Menu'};
+const rAt=t=>new Date(t*1000).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),rS=(v,n)=>typeof v==='string'?v.slice(0,n):'',rN=v=>sInt(v,0,1e12)||0;
+const rCx=c=>{c=c&&typeof c==='object'?c:{};return{at:rN(c.at),md:rS(c.md,8),w:rS(c.w,8),pf:rS(c.pf,8),pl:rN(c.pl),ph:rS(c.ph,40),os:rS(c.os,24),wv:rS(c.wv,24),sc:rS(c.sc,20),mem:rN(c.mem),gx:rN(c.gx),up:rN(c.up),x:rN(c.x),fps:rN(c.fps),sp:Array.isArray(c.sp)?c.sp.slice(0,10).map(s=>rS(s,20)):[]}};
+const rPh=c=>[c.ph,c.os,c.wv,FW[c.pf]||'',c.sc,c.mem?c.mem+' GB':''].filter(Boolean).join(' · ');
+function rpoOpen(){RO.i=0;RO.r=null;RO.v=!repNew(0)&&repNew(1)?'m':'e';RO.L=null;ovOpen('rpo');rpoGet()}
+async function rpoGet(){const v=RO.v,no=++RO.no;RO.L=null;RO.say='Loading…';RO.i=0;RO.r=null;rpoUI();const r=await soc('/own',{do:v==='e'?'errs':'msgs'});if(no!==RO.no)return;
+ if(!r.ok){RO.say=r.e==='path'?'The service does not know this phone as the owner\'s. See OWNER_CODES in server/README.md.':sErr(r.e);rpoUI();return}
+ RO.n=rN(r.n);RO.L=sL(r.l,200).map(x=>v==='e'?{i:sId(x.i),v:rS(x.v,13),k:KW[x.k]||'Error',m:rS(x.m,200),c:rN(x.c),p:rN(x.p),la:rN(x.la),bk:x.bk===1,md:rS(x.md,8),w:rS(x.w,8)}:{i:sId(x.i),at:rN(x.at),k:RKW[x.k]||'Other',tx:rS(x.tx,500),v:rS(x.v,13),cx:rCx(x.cx)}).filter(x=>x.i);RO.say=v==='e'?'No errors. All quiet.':'No messages.';
+ if(SOC&&SY.w){const j=v==='e'?0:1,ws=SOC.ws||[0,0];ws[j]=Math.max(ws[j],SY.w[j],...RO.L.map(x=>x.i));SOC.ws=ws;socSave();repDot()}rpoUI();if(v==='e'&&RO.L[0]&&innerWidth>600)rpoSee(RO.L[0].i)}
+async function rpoSee(i){RO.i=i;RO.r=null;rpoUI();const r=await soc('/own',{do:'err',i});if(RO.i!==i)return;const e=r.ok&&r.r&&typeof r.r==='object'?r.r:null;RO.r=e?{i,v:rS(e.v,13),k:KW[e.k]||'Error',m:rS(e.m,200),st:Array.isArray(e.st)?e.st.slice(0,6).map(s=>rS(s,90)):[],c:rN(e.c),p:rN(e.p),fi:rN(e.fi),la:rN(e.la),bk:e.bk===1,cx:sL(e.cx,8).map(rCx)}:{e:sErr(r.e)};rpoUI()}
+async function rpoDone(i){const r=await soc('/own',{do:RO.v==='e'?'errdone':'msgdone',i});if(!r.ok){toast(sErr(r.e),1);return}if(RO.v==='e'){rpoGet();return}const n0=RO.L?RO.L.length:0;if(RO.L)RO.L=RO.L.filter(x=>x.i!==i);if(RO.L&&RO.L.length<n0)RO.n=Math.max(0,RO.n-1);if(RO.L&&!RO.L.length&&RO.n)rpoGet();else rpoUI()}
+// everything is put on the page as text (textContent), never as HTML: what stands there was written by strangers
+function rpoUI(){const E=RO.v==='e',L=$('rpoL'),D=$('rpoD'),B=$('rpoB').children,tab=(b,on,t,k)=>{b.setAttribute('aria-pressed',on);b.firstElementChild.textContent=t;b.lastElementChild.hidden=!repNew(k)};tab(B[0],E,'Errors',0);tab(B[1],!E,'Messages',1);
+ $('rpo').classList.toggle('m',!E);$('rpoS').textContent=RO.L&&RO.n?RO.n+' open'+(RO.n>RO.L.length?', the newest '+RO.L.length+' shown':''):'';const top=L.scrollTop;L.textContent='';
+ if(!RO.L||!RO.L.length)L.append(sEl('p','hint',RO.say));
+ else if(E)for(const x of RO.L){const b=sEl('button','rpr'+(x.i===RO.i?' on':''));b.dataset.i=x.i;const h=sEl('span','rph');h.append(sEl('em','',x.v));if(x.bk)h.append(sEl('em','bk','Back'));h.append(sEl('i','',x.c+' × · '+pl(x.p,'phone')+' · '+rMd(x)));b.append(sEl('b','',x.m),h);L.append(b)}
+ else for(const x of RO.L){const d=sEl('div','rpm');d.dataset.i=x.i;const h=sEl('span','rph');h.append(sEl('em','k'+RKW.indexOf(x.k),x.k),sEl('i','',[x.v,rAt(x.at),rMd(x.cx)].join(' · ')));d.append(h,sEl('p','',x.tx),sEl('small','',rPh(x.cx)),sBtn('Done','done'));L.append(d)}
+ L.scrollTop=top;D.textContent='';if(!E||!RO.i)return;const r=RO.r;if(!r||r.e){D.append(sEl('p','hint',r?r.e:'Loading…'));return}
+ const h=sEl('div','rpt1');h.append(sEl('b','',r.m),sBtn('Done','done','btn pri'));D.append(h,sEl('p','',r.k+' · version '+r.v+(r.bk?' · was done, came back':'')),sEl('p','',pl(r.c,'report')+' · '+pl(r.p,'phone')+(r.fi===r.la?' · '+rAt(r.fi):' at most on one day · '+rAt(r.fi)+' to '+rAt(r.la))));
+ if(r.st.length)D.append(sEl('pre','',r.st.join('\n')));for(const c of r.cx){const s=sEl('div','rpc');s.append(sEl('b','',rMd(c)+(c.pl>1?' · '+c.pl+' players':'')+' · '+rAt(c.at)),sEl('span','',rPh(c)),sEl('span','',[(c.gx?'High':'Low')+' graphics',c.fps?c.fps+' pictures a second':'',c.up+' min after start',c.x>1?c.x+' times':''].filter(Boolean).join(' · ')));if(c.sp.length)s.append(sEl('span','sp',c.sp.join(' › ')));D.append(s)}}
+
+// ---- the rating window of Google Play and the App Store. The system draws it and decides whether it shows; the game only says "now would be a good moment", and never learns what came of it.
+// RULES of both stores: no question before it, no reward, no word about stars, no button for it, nothing of our own that looks like it. So there is nothing to see of this in the game.
+// WHEN: 1.5 s after an end screen with something good on it (rqGood), and only if rqWhy() has nothing against it. P.rq = {d first day, n sessions, m minutes played, pv version of the last finished match, t day and v version of the last time it was asked}
+const RQB=()=>!!(window.BCApp&&typeof window.BCApp.review==='function'),RQ={k:'',at:0,e:'',first:0,s:0,log:[]},rqVer=v=>typeof v==='string'&&/^\d{1,3}\.\d{1,3}\.\d{1,5}$/.test(v)?v:'';
+function rqClean(r){return r&&typeof r==='object'&&!Array.isArray(r)?{d:clampN(r.d,0,99999),n:clampN(r.n,0,99999),m:clampN(r.m,0,999999),pv:rqVer(r.pv),t:clampN(r.t,0,99999),v:rqVer(r.v)}:null}
+const rqDay=()=>fdDn(dayStr());
+// what is on the screen: [key, good]. An end screen of any kind, and whether something good happened
+function rqEnd(){if(HM.on)return $('hmR').hidden||!HMR?null:['r'+RS.n,!!(HMR.out&&HMR.val>0)];if(!running||!G||!G.over)return null;if(FD())return $('fdO').hidden||FDO.v!=='res'||!FDR||!FDR.end?null:['d'+G.mid,!G.fp&&!!FDR.rec];return $('over').hidden||!END||END.mid!==ovK()?null:['o'+END.mid,!!END.won]}
+// '' = now, or the first thing that speaks against it
+function rqWhy(){const r=P.rq||{},d=rqDay();return RQ.first?'first match of this version':BCE.bad?'an error in this session':BCE.slow?'bad frame rate':online&&(peerData.length||crowd().length)?'others are in the room':SOC_ON&&(sInvs().length||!$('sin').hidden)?'an invite waits':['pause','tune','chatBox','sfr','sld','spl','sye','nmD','lk','ldr','rpt','rpo'].some(k=>!$(k).hidden)?'something else is open':
+ d-r.d<2&&r.n<4?'too new: day '+(d-r.d+1)+', session '+r.n:r.m<45?'only '+r.m+' minutes played':r.v===BCE.ver?'asked in this version':r.t&&d-r.t<120?'asked '+(d-r.t)+' days ago':''}
+BCE.why=()=>({now:rqWhy(),bridge:RQB(),end:rqEnd(),state:P.rq,log:RQ.log});// for tests: what it thinks at this moment, and what it decided so far
+function rqTick(){if(!RQB())return;if(!P.rq)P.rq={d:rqDay(),n:1,m:0,pv:'',t:0,v:''};if(running&&G&&!G.lob&&!G.over&&!document.hidden&&(RQ.s+=.5)>=60){RQ.s=0;P.rq.m++;saveP()}
+ const E=rqEnd(),t=Date.now();if(!E){RQ.k='';return}if(RQ.e!==E[0]){RQ.e=E[0];RQ.first=P.rq.pv!==BCE.ver;if(RQ.first){P.rq.pv=BCE.ver;saveP()}}
+ if(RQ.k!==E[0]){RQ.k=E[0];RQ.at=t;return}if(!RQ.at||t-RQ.at<1500)return;RQ.at=0;const w=E[1]?rqWhy():'nothing good happened';RQ.log=[...RQ.log.slice(-9),E[0]+': '+(w||'ASKED')];if(w)return;P.rq.t=rqDay();P.rq.v=BCE.ver;saveP();try{window.BCApp.review()}catch(e){oops(e)}}
+
+// ---- wiring, called from start(). Twice a second: steps for the reports, the dot, the rating window
+let RPH='';function repTick(){const ph=socPh();if(ph!==RPH){RPH=ph;if(ph==='room'||ph==='over')BCE.s(ph)}repDot();rqTick()}
+function repInit(){if(SOC_URL!==undefined)BCE.url=SOC_URL;
+ BCE.ctx=()=>({md:HM.on?'rd':running&&G?FD()?'daily':G.tut?'intro':G.m:'',w:HM.on?'home':socPh()||'menu',pl:running&&online?peerData.length+1:running?1:0,gx:S.gfx});
+ BCE.priv=()=>[S.name,online?S.room:'',DEVID,SOC&&SOC.k,SOC&&SOC.c,...[...ents.values()].filter(e=>!e.npc&&!e.bot).map(e=>e.n),...BLK.map(b=>b.n)].filter(x=>typeof x==='string'&&x&&x!=='Player');
+ $('psRep').hidden=!BCE.can();$('rptK').innerHTML=RPK.map(([k,t])=>`<button class="btn" data-k="${k}" aria-pressed="false">${t}</button>`).join('');$('rptK').onclick=e=>{const b=e.target.closest('[data-k]');if(b){RP.k=+b.dataset.k;rptUI()}};
+ $('rptG').onclick=rptSend;for(const k of ['rpt','rpo'])for(const b of $(k).querySelectorAll('[data-x]'))b.onclick=()=>repBack();
+ $('rpoB').onclick=e=>{const b=e.target.closest('[data-v]');if(b){RO.v=b.dataset.v;rpoGet()}};$('rpo').addEventListener('click',e=>{const d=e.target.closest('[data-a=done]');if(d){d.disabled=true;const r=d.closest('.rpm');rpoDone(r?+r.dataset.i:RO.i);return}const b=e.target.closest('.rpr');if(b)rpoSee(+b.dataset.i)});
+ // a real keyboard: the game must not hear what is typed here
+ addEventListener('keydown',e=>{if($('rpt').hidden&&$('rpo').hidden)return;if(e.code==='Escape'){repBack();e.preventDefault()}e.stopImmediatePropagation()},true);
+ if(RQB()){if(P.rq=rqClean(P.rq)||{d:rqDay(),n:0,m:0,pv:'',t:0,v:''}){P.rq.n++;saveP()}let h=0;document.addEventListener('visibilitychange',()=>{const t=Date.now();if(document.hidden)h=t;else if(h&&t-h>18e5&&P.rq){P.rq.n++;saveP()}})}
+ setInterval(()=>{try{repTick()}catch(e){oops(e)}},500)}
 // ==================== THE VALLEY: the map of the raid (map 105, 240 x 240 tiles). One place, always the same; what lies in it changes every raid (rdInit, s10) ====================
 // North: the reservoir, the dam and its power station. The river runs from the dam past the sawmill, through the town and the marsh into the lake in the southwest. Crossings, north to south: the dam's crest, the ford at the sawmill, the road bridge in town, the rail bridge, the footbridge by the lake.
 // East: the rail yard, on the line that runs from the tunnel to the quarry in the west. Northeast: the army's radio hill. South: farms, greenhouses, the highway with a gas station and a motel. Northwest: the deep woods. The rim is a deep wood behind a fence (s16); eight ways lead out (RVEX).
@@ -10880,7 +11065,7 @@ function rdEnd(why,by){if(!running||!me)return;const L=G.ls,E0=online?RDX.end:L.
  RS.n++;RS.in=0;RS.le=RDX.ek||'';RS.sd=(RS.sd%1e6)+1;dyNext();const P=L.pp,pp=out&&P&&(online?RDX.pp:P.out)?P.who:'';if(P){RS.lp=0;if(!pp)RS.pt[P.who]=(RS.pt[P.who]|0)+1}else RS.lp++;if(out){RS.out++;RS.row++;RS.best=Math.max(RS.best,up)}else RS.row=0;
  const it={},md={};let cash=0;for(const q of bag){const d=RDI[q.i];if(d.k)cash+=d.v*q.c;if(d.md)md[d.md]=(md[d.md]||0)+q.c;else it[q.i]=(it[q.i]||0)+q.c}
  const how=why==='dead'?(by==='#br'?'A bear got you':by&&by[0]==='#'?'A zombie got you':by==='train'?'The train hit you':by===myId||by==='boom'?'An explosion got you':'Taken out by '+(by&&by.startsWith('gd')?'a guard':nameOf(by))+(me.how?' · '+me.how:'')):why==='time'?'Night fell and you were still in the valley':why==='left'?'You left the raid from the menu':rdWay(String(by).toLowerCase());
- RDR={out,min:L.t/60,k:RDX.k0,zk:RDX.zk,by:how,g:gs,it,md,co:0,pp,kg:RDX.kit||[],mp:online?1:0,lost:P&&(online?P.st===3:P.st>0)&&!pp?RDPP[P.who].n:'',dk:why==='dead'?RDX.dk:null,cv:out?RDX.cv||[]:[],be:out&&RDX.ur?RDX.ur:null,why,ch:RDX.ch,up,cash,cr:RDX.cr};RDNEW=1;/* a little XP, never credits, kills, feats or challenges */if(online)for(const g of gs)if(g.o!==myId)g.u=0;RDR.xp=Math.min(200,RDX.zk*2+RDX.k0*10+(out?30:0));try{hmRaidDone(RDR)}catch(e){console.error(e)}RS.on=null;rdSave();if(RDR.xp)addXp(RDR.xp,0);if(online)rdHomeIn(why,val);else leave()}
+ RDR={out,min:L.t/60,k:RDX.k0,zk:RDX.zk,by:how,g:gs,it,md,co:0,pp,kg:RDX.kit||[],mp:online?1:0,lost:P&&(online?P.st===3:P.st>0)&&!pp?RDPP[P.who].n:'',dk:why==='dead'?RDX.dk:null,cv:out?RDX.cv||[]:[],be:out&&RDX.ur?RDX.ur:null,why,ch:RDX.ch,up,cash,cr:RDX.cr};RDNEW=1;/* a little XP, never credits, kills, feats or challenges */if(online)for(const g of gs)if(g.o!==myId)g.u=0;RDR.xp=Math.min(200,RDX.zk*2+RDX.k0*10+(out?30:0));try{hmRaidDone(RDR)}catch(e){oops(e)}RS.on=null;rdSave();if(RDR.xp)addXp(RDR.xp,0);if(online)rdHomeIn(why,val);else leave()}
 // ---------- screens: a raid starts from the home (s11) and ends there. The help below is in the pause menu ----------
 const rdHelpH=()=>`<p class="hint">Search chests and houses. Your bag is small: choose what to carry. Rounds take no room in it; every gun takes one kind: ${AMT.map(k=>amSign(k,14)).join('')} Open the bag to fit mods, three on a gun at most.</p><p class="hint">Every way out is shut at first. One opens after about four minutes, one or two more later: green on the map (tap the corner map). Stand in the ring for six seconds. Dead, or still inside at 0:00: all you carry is lost, both guns too. What is at home is safe.</p><p class="hint">The best things are on the radio hill (army), at the police station and the dam. A key opens one locked place. A radar shows for a short time where the others are. If you hear knocking, somebody is stuck behind a door. At dusk lamps are lit at three places: the best finds.</p>${online?'<p class="hint">With friends: you cannot hurt each other. Down is not dead: stand close to a friend to get him up. Open your bag and tap a thing to give it to whoever stands near you.</p>':''}`;
 // called by leave(): the result comes up in the same moment, no empty picture between
@@ -10952,7 +11137,7 @@ function rdWireIn(w){if(!Array.isArray(w)||typeof w[0]!=='string'||!Array.isArra
  if(f>RDWA||to<RDWA)return;const late=RDWO!==null;for(const r of w[4].slice(0,400)){if(!Array.isArray(r)||typeof r[0]!=='string'||!/^[a-z]{1,3}\.[a-z0-9]{1,8}$/.test(r[0]))continue;const key=r[0],i=key.indexOf('.'),o=RDE.get(key),q={key,k:key.slice(0,i),id:key.slice(i+1),s:r.length<2?-1:clamp(num(r[1])|0,0,99),x:clamp(num(r[2]),0,WX),y:clamp(num(r[3]),0,HX),t:clamp(num(r[4]),0,9999),d:r[5]};if(RDWO)RDWO.delete(key);
    if(o&&o.s===q.s&&o.x===q.x&&o.y===q.y&&JSON.stringify(o.d)===JSON.stringify(q.d))continue;if(!o&&q.s<0){RDE.set(key,q);continue}RDE.set(key,q);RDPQ.push([q,o&&o.s>=0?o:null,late?1:0])}
  RDWA=to;if(RDWO&&RDWA>=RDWN){for(const k of RDWO){const o=RDE.get(k);if(o&&o.s>=0){const q={...o,s:-1};RDE.set(k,q);RDPQ.push([q,o,1])}}RDWO=null}}
-function rdGProc(){if(!RDPQ.length)return;const L=RDPQ;RDPQ=[];for(const [q,o,late] of L)try{const h=RDGH[q.k],f=RDEH[q.k];if(h)h(q,o,late);if(f)f(q,o,late)}catch(e){console.error(e)}}
+function rdGProc(){if(!RDPQ.length)return;const L=RDPQ;RDPQ=[];for(const [q,o,late] of L)try{const h=RDGH[q.k],f=RDEH[q.k];if(h)h(q,o,late);if(f)f(q,o,late)}catch(e){oops(e)}}
 // ---------- the valley in the ev list: the host's L is copied into it ten times a second (rdMir), a guest makes his L from it (RDGH) ----------
 const rdBits=(n,f)=>{let s='';for(let i=0;i<n;i+=4){let v=0;for(let j=0;j<4;j++)if(i+j<n&&f(i+j))v|=1<<j;s+=v.toString(16)}return s},rdBit=(s,i)=>(parseInt(String(s||'')[i>>2],16)||0)>>(i&3)&1;
 let RDMT0=0,RDMN=0;
@@ -11031,10 +11216,10 @@ const rdBz=(k,set)=>{const t=performance.now();if(set){RDBZ.set(k,t+3000);return
 let RDTC=0;function rdAskOut(){const hv=HH&&HH.id===hostId?HH.v:'';if(G.lob)return{rd:RDRD,wt:RDWG,hv,...rdMine2()};return{hv,m:RDX.m===G.mid?G.mid:-1,l:RDL&&RDL.rd&&RDX.m===G.mid?1:0,w:[RDWE,RDWA],q:RDAQ.slice(0,8),d:RDAD,n:RDAN,h:rdPart()&&brOp?brOp.k:'',jm:rdPart()&&rdHas(me,'jam')?1:0,lt:RDTK2.slice(-8),c:++RDTC,...rdMine2()}}
 const rdMine2=()=>{let ms=0;RDPK.forEach((k,i)=>{if(!RS.pp.includes(k))ms|=1<<i});const o=rdOpt();return{ms,sc:o.scout?1:0,mk:o.mark?1:0}};
 function rdRxOk(x){if(!x||typeof x!=='object'||JSON.stringify(x).length>2600)return undefined;return x}
-function rdAnsIn(r){const a=r&&r[myId];if(!Array.isArray(a)||!Array.isArray(a[1]))return;for(const q of a[1]){if(!Array.isArray(q))continue;const n=num(q[0])|0;if(n<=RDAD)continue;const k=RDAQ.findIndex(z=>z[0]===n),as=k>=0?RDAQ[k]:null;RDAD=n;RDAQ=RDAQ.filter(z=>z[0]>n);const f=RDCB.get(n);RDCB.delete(n);try{if(f)f(q[1]);else if(as)rdOld(as,q[1])}catch(e){console.error(e)}rdCu()}}
+function rdAnsIn(r){const a=r&&r[myId];if(!Array.isArray(a)||!Array.isArray(a[1]))return;for(const q of a[1]){if(!Array.isArray(q))continue;const n=num(q[0])|0;if(n<=RDAD)continue;const k=RDAQ.findIndex(z=>z[0]===n),as=k>=0?RDAQ[k]:null;RDAD=n;RDAQ=RDAQ.filter(z=>z[0]>n);const f=RDCB.get(n);RDCB.delete(n);try{if(f)f(q[1]);else if(as)rdOld(as,q[1])}catch(e){oops(e)}rdCu()}}
 // an answer to something asked before the page was loaded anew
 function rdOld(a,r){if(a[1]==='t'&&Array.isArray(r))rdGot(r[0],r[1]);else if(a[1]==='g'&&Array.isArray(r))rdGotG(r);else if(a[1]==='u'&&r===1){const d=BRM.dr[a[2][0]];if(d&&d.k&&d.k!=='J')rdSpend(me,'ky_'+d.k)}}
-function rdDo(id,op,a){const e=ents.get(id),f=RDOP[op];if(!f||!G.ls||!G.ls.rd)return 0;try{return f(e||{id,x:-1e6,y:-1e6,tx:-1e6,ty:-1e6},rdAr2(a),id)||0}catch(x){console.error(x);return 0}}
+function rdDo(id,op,a){const e=ents.get(id),f=RDOP[op];if(!f||!G.ls||!G.ls.rd)return 0;try{return f(e||{id,x:-1e6,y:-1e6,tx:-1e6,ty:-1e6},rdAr2(a),id)||0}catch(x){oops(x);return 0}}
 const rdNr=(e,x,y,r)=>Math.hypot((e.own?e.x:e.tx)-x,(e.own?e.y:e.ty)-y)<r;
 const RDOP={
  v(e,[i]){const c=(G.ls.cv||[])[i];if(!c||c.tk||!rdNr(e,c.x,c.y,170))return 0;c.tk=1;return 1},
@@ -12173,11 +12358,11 @@ function rimWire(g,x0,y0,x1,y1){const S=rimSegs(x0,y0,x1,y1);g.lineCap='round';
 function rimSign(g,x,y,a,k){g.save();g.translate(x,y);g.rotate(a+(k?.07:-.05));g.fillStyle='rgba(4,8,8,.4)';g.fillRect(-23,-13,50,30);const R3=(X,Y,w,h,c)=>{g.fillStyle=c;g.beginPath();if(g.roundRect)g.roundRect(X,Y,w,h,3);else g.rect(X,Y,w,h);g.fill()};R3(-26.500,-15.500,53,31,INKD);R3(-24.500,-13.500,49,27,k?'#d9cfae':'#e0b23c');g.strokeStyle=k?'#a8382c':'#1d2226';g.lineWidth=2;g.strokeRect(-22,-11,44,22);g.fillStyle=k?'#a8382c':'#1d2226';g.font="800 9.500px 'Chakra Petch',sans-serif";g.textAlign='center';g.fillText(k?'KEEP':'NO',0,-1.500);g.fillText(k?'OUT':'ENTRY',0,8);for(const X of [-21,21])gnDot(g,X,-10.500,1.4,'#5a4a2c');g.fillStyle='rgba(120,70,30,.3)';g.beginPath();g.ellipse(14,8,9,4,.4,0,2*PI);g.fill();g.restore()}
 // ---------- beyond the last tile: the wood, the water and the roads go on ----------
 const RMO=new Map();function rimBeyond(vx,vy,rr){if(!BRM||!BRM.rv)return;const P=BCS*T,n=Math.ceil(MW/BCS);let made=0;for(let cy=Math.floor((vy-rr)/P);cy<=Math.floor((vy+rr)/P);cy++)for(let cx=Math.floor((vx-rr)/P);cx<=Math.floor((vx+rr)/P);cx++){if(cx>=0&&cy>=0&&cx<n&&cy<n)continue;if(offS((cx+.5)*P,(cy+.5)*P,P*.72))continue;const k=cy*64+cx;let c=RMO.get(k);if(!c||c.b!==BRM||c.dy!==BRM.dy){if(RMO.size>7){let o=null,u=1e18;for(const [q,z] of RMO)if(z.u<u){u=z.u;o=q}c=RMO.get(o);RMO.delete(o)}else c={cv:document.createElement('canvas')};c.b=BRM;c.dy=BRM.dy;rimOut(c.cv,cx,cy);RMO.set(k,c)}c.u=FRN;C.drawImage(c.cv,cx*P-.5,cy*P-.5,P+1,P+1)}}
-let GNOUT=0;function rimOut(cv,cx,cy){const P=BCS*T,x0=cx*P,y0=cy*P;cv.width=cv.height=P;const g=cv.getContext('2d');g.setTransform(1,0,0,1,-x0,-y0);g.save();g.beginPath();g.rect(x0,y0,P,P);g.clip();g.fillStyle='#1b2a1e';g.fillRect(x0,y0,P,P);BCL=[x0,y0,x0+P,y0+P];GNOUT=1;try{wayGnd(()=>gnPaint(g,cx*BCS-2,cy*BCS-2,cx*BCS+BCS+1,cy*BCS+BCS+1))}catch(e){console.error(e)}GNOUT=0;BCL=null;rimPaint(g,x0,y0,x0+P,y0+P);g.restore()}
+let GNOUT=0;function rimOut(cv,cx,cy){const P=BCS*T,x0=cx*P,y0=cy*P;cv.width=cv.height=P;const g=cv.getContext('2d');g.setTransform(1,0,0,1,-x0,-y0);g.save();g.beginPath();g.rect(x0,y0,P,P);g.clip();g.fillStyle='#1b2a1e';g.fillRect(x0,y0,P,P);BCL=[x0,y0,x0+P,y0+P];GNOUT=1;try{wayGnd(()=>gnPaint(g,cx*BCS-2,cy*BCS-2,cx*BCS+BCS+1,cy*BCS+BCS+1))}catch(e){oops(e)}GNOUT=0;BCL=null;rimPaint(g,x0,y0,x0+P,y0+P);g.restore()}
 // ---------- SHADOWS IN THE SHAPE OF THE THING: a boulder, a car, a tent cuts the light, the view and bullets with its own outline, never with its tiles (bodies still keep to the tiles) ----------
 // The outline comes from the thing's own picture (brProps, half size), once per thing, when a ray first meets it: the outermost points of what is solid in it, seen from its middle, then only as many corners as it needs (4 to 16). It never leaves the thing's tiles, and where a wall or another thing stands right next to it, it closes up to the edge (no light through a slit). Fences and hedges stay as their tiles
 const OLN=new WeakMap(),OLNO={fence:1,barr:1,chain:1,brail:1,tunnel:1,swing:1};let OLC=null;
-function olOf(o){let q=OLN.get(o);if(q===undefined){q=null;if(!OLNO[o.k])try{q=olMake(o)}catch(e){console.error(e)}OLN.set(o,q)}return q}
+function olOf(o){let q=OLN.get(o);if(q===undefined){q=null;if(!OLNO[o.k])try{q=olMake(o)}catch(e){oops(e)}OLN.set(o,q)}return q}
 let SFOL=0;const SFON={pew:1,bench:1,grave:1,sandb:1,turb:1,fount:1,plant:1};// SFOL: only the outline of a thing is wanted. The kinds in SFON got a new picture on 28 Dec; their outline is still taken from the old one, so that phones with 1.0.86 and 1.0.87 in the same match stop light and shots at the very same line
 function olMake(o){const S1=.5,w=o.w*T,h=o.h*T,cw=Math.ceil(w*S1),ch=Math.ceil(h*S1);if(!OLC){OLC=document.createElement('canvas');OLC.g=OLC.getContext('2d',{willReadFrequently:true})}const g=OLC.g;OLC.width=cw;OLC.height=ch;g.setTransform(S1,0,0,S1,-o.x*T*S1,-o.y*T*S1);const pr=BRM.pr,rw=BRM.rw,up=BRUP;BRM.pr=[o];BRM.rw=0;SFOL=1;try{brProps(g,o.x,o.y,o.x+o.w-1,o.y+o.h-1)}finally{BRM.pr=pr;BRM.rw=rw;BRUP=up;SFOL=0}
  const D=g.getImageData(0,0,cw,ch).data,on=(x,y)=>x>=0&&y>=0&&x<cw&&y<ch&&D[(y*cw+x)*4+3]>190;let n=0,mx=0,my=0;for(let y=0;y<ch;y+=2)for(let x=0;x<cw;x+=2)if(on(x,y)){n++;mx+=x;my+=y}if(n<12)return null;mx/=n;my/=n;
@@ -12376,7 +12561,7 @@ function wdTop(g,x0,y0,x1,y1){const c2=76,Q=[];for(let j=Math.floor((y0-170)/c2)
  Q.sort((a,b)=>b.z-a.z);for(const o of Q)brStamp(g,o);
  // the light goes out of it with depth
  const q2=16,a2=Math.floor(x0/q2)-1,b2=Math.floor(y0/q2)-1,w2=Math.ceil(x1/q2)+2-a2,h2=Math.ceil(y1/q2)+2-b2,c3=document.createElement('canvas');c3.width=w2;c3.height=h2;const g3=c3.getContext('2d'),I=g3.createImageData(w2,h2);let any=0;for(let y=0;y<h2;y++)for(let x=0;x<w2;x++){const X=(a2+x+.5)*q2,Y=(b2+y+.5)*q2,s=gnNz().a[((b2+y)*5&255)*256+((a2+x)*5&255)],k=gnSm(170,900,wdD(X,Y)+(s-.5)*220)*.56,o=(y*w2+x)*4;if(k<=0)continue;any=1;I.data[o]=5;I.data[o+1]=15;I.data[o+2]=16;I.data[o+3]=k*255}if(any){g3.putImageData(I,0,0);g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(c3,a2*q2,b2*q2,w2*q2,h2*q2);g.restore()}}
-const WDZ=512;function wdBeyond(){const c=hmWorld(SW/2,SH/2),rr=Math.hypot(SW,SH)/2/cam.s;let made=0;const P=(cx,cy,pre)=>{const x=cx*WDZ,y=cy*WDZ;if(x>=0&&y>=0&&x+WDZ<=HMW2&&y+WDZ<=HMH2)return;if(Math.hypot(clamp(c[0],x,x+WDZ)-c[0],clamp(c[1],y,y+WDZ)-c[1])>rr+20)return;const off=offS(x+WDZ/2,y+WDZ/2,WDZ*.72);if(off&&(!pre||made))return;const k=(cy+50)*200+cx+50;let q=WDO.get(k);if(!q){if(off&&made)return;made++;if(WDO.size>=24){let o=null,u=1e18;for(const [i,z] of WDO)if(z.u<u){u=z.u;o=i}q=WDO.get(o);WDO.delete(o)}else q={cv:document.createElement('canvas')};q.cv.width=q.cv.height=WDZ;const g=q.cv.getContext('2d');g.setTransform(1,0,0,1,-x,-y);g.fillStyle='#2c4a2c';g.fillRect(x,y,WDZ,WDZ);try{wdLow(g,x,y,x+WDZ,y+WDZ);wdTop(g,x,y,x+WDZ,y+WDZ)}catch(e){console.error(e)}WDO.set(k,q)}if(off)return;q.u=FRN;C.drawImage(q.cv,x-.5,y-.5,WDZ+1,WDZ+1)};
+const WDZ=512;function wdBeyond(){const c=hmWorld(SW/2,SH/2),rr=Math.hypot(SW,SH)/2/cam.s;let made=0;const P=(cx,cy,pre)=>{const x=cx*WDZ,y=cy*WDZ;if(x>=0&&y>=0&&x+WDZ<=HMW2&&y+WDZ<=HMH2)return;if(Math.hypot(clamp(c[0],x,x+WDZ)-c[0],clamp(c[1],y,y+WDZ)-c[1])>rr+20)return;const off=offS(x+WDZ/2,y+WDZ/2,WDZ*.72);if(off&&(!pre||made))return;const k=(cy+50)*200+cx+50;let q=WDO.get(k);if(!q){if(off&&made)return;made++;if(WDO.size>=24){let o=null,u=1e18;for(const [i,z] of WDO)if(z.u<u){u=z.u;o=i}q=WDO.get(o);WDO.delete(o)}else q={cv:document.createElement('canvas')};q.cv.width=q.cv.height=WDZ;const g=q.cv.getContext('2d');g.setTransform(1,0,0,1,-x,-y);g.fillStyle='#2c4a2c';g.fillRect(x,y,WDZ,WDZ);try{wdLow(g,x,y,x+WDZ,y+WDZ);wdTop(g,x,y,x+WDZ,y+WDZ)}catch(e){oops(e)}WDO.set(k,q)}if(off)return;q.u=FRN;C.drawImage(q.cv,x-.5,y-.5,WDZ+1,WDZ+1)};
  const x0=Math.floor((c[0]-rr)/WDZ),x1=Math.floor((c[0]+rr)/WDZ),y0=Math.floor((c[1]-rr)/WDZ),y1=Math.floor((c[1]+rr)/WDZ);for(const pre of [0,1])for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)P(x,y,pre)}
 // ---- the fence: it stands on the border itself, all the way round, posts at even distances, leaning a little outward so that its rails show from above ----
 const WDF=[['#8b8172','#5d5447','#b9ae9a'],['#a87440','#744c26','#d6a468'],['#e4dcc4','#a89e84','#fffbec'],['#7f8791','#535a64','#b3bbc6']];
@@ -13275,7 +13460,7 @@ function hmRange(g){const l=hmL('range'),[x,y,w,h]=HMX.range,r=mul(9),K=hK(g,9);
  if(l>2)for(const [X,q] of [[x-3,0],[x+w-63,1]])hCanv(g,X,y+h-31,66,27,4,q?'#a8382f':'#a8382f','#e6dcc2',11)}
 function hmPaint(){HMBK=1;try{hmPaint_()}finally{HMBK=0}}
 function hmPaint_(){hmSolids();HMUP=[];HMWN=[];const c=HMG||(HMG=document.createElement('canvas'));HMSC=clamp(DPR*hmZoom(),1,1.5);const w=Math.round(HMW2*HMSC),h=Math.round(HMH2*HMSC);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext('2d');g.setTransform(HMSC,0,0,HMSC,0,0);
- for(const f of [hmGround,hmRange,hmGarden,hmFence,hmDeco,hmCarv,hmNotes,hmRoom,hmLook,hmCart,hmDoc,hmLock,hmBench,hmFavs,hmTrees]){g.save();try{f(g)}catch(e){console.error(e)}g.restore()}HMRF=hmCover();hmLights()}
+ for(const f of [hmGround,hmRange,hmGarden,hmFence,hmDeco,hmCarv,hmNotes,hmRoom,hmLook,hmCart,hmDoc,hmLock,hmBench,hmFavs,hmTrees]){g.save();try{f(g)}catch(e){oops(e)}g.restore()}HMRF=hmCover();hmLights()}
 const hmKey=()=>[HV.ro?'':Object.values(rsO(rsO(HV.fv).d)).join('')+Object.keys(rsO(rsO(HV.fv).d)).join(),rsA(HV.nt).join(),HV.nd|0,Object.keys(HV.cv||{}).join(),HV.be?1:0,HMKK.map(hmL).join(''),HV.pp.join(),HV.gd.map(q=>q?q.s+(hmRipe(q)?1:0):0).join(),HV.ro?'r':(HV.gs?HV.g:hmBest()).slice(0,4).map(g=>g.w+hmMods(g).join('')+(g.c||'')).join(),Object.keys(HV.tr||{}).join(),(HV.tr&&HV.tr.run|0)>4,hmNight()>.15,SW,SH].join('|');
 // ---------- the time of day, by the phone's clock: morning light, a warm evening, night ----------
 let HMH=null;// a set hour for pictures and tests
@@ -13510,7 +13695,7 @@ addEventListener('keydown',e=>{if(!HM.on||e.target.tagName==='INPUT'||e.repeat)r
 function hmBack(){if(!$('hmF').hidden)hmFirstOk();else if(!$('hmNm').hidden)hmNameOk(0);else if(!$('hmR').hidden)hmResOk(0);else if(HMG2.on)hmRgDone();else if(HV&&HV.ro)$('hvX').onclick();else if(HMPN)hmClose();else return false;return true}
 // ---------- its own loop, only while the home is on the screen ----------
 const HM={on:0,raf:0,last:0,err:0,ft:0,nk:0};
-function hmLoop(t){HM.raf=0;if(!HM.on)return;HM.raf=requestAnimationFrame(hmLoop);const dt=Math.min(.05,Math.max(0,(t-HM.last)/1000));HM.last=t;try{const a=performance.now();hmFrame(dt,t/1000);HM.ft+=(performance.now()-a-HM.ft)*.05}catch(e){if(HM.err++<4)console.error(e)}}
+function hmLoop(t){HM.raf=0;if(!HM.on)return;HM.raf=requestAnimationFrame(hmLoop);const dt=Math.min(.05,Math.max(0,(t-HM.last)/1000));HM.last=t;try{BCE.f(t,2);const a=performance.now();hmFrame(dt,t/1000);HM.ft+=(performance.now()-a-HM.ft)*.05}catch(e){if(HM.err++<4)oops(e,'loop')}}
 function hmFrame(dt,tm){const full=HMPN!==''&&HMPN!=='__';HM.nk+=dt;if(HM.nk>.5||!HMG){HM.nk=0;const k=hmKey();if(k!==HMKY||!HMG){HMKY=k;hmPaint();HMSK=hmStacks()}}
  if(full&&(HM.sk=(HM.sk|0)+1)%(HIGH()?2:3))return;/* behind a panel every second or third picture is enough */hmMove(dt);hmRgStep(dt,tm);hmLive(dt,tm);hwLive(dt);petStep(HE,dt);hmCam(dt);hmDraw(dt,tm);if(parts.length){for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.9;p.vy*=.9;if(p.life<=0)parts.splice(i,1)}wt(C);drawPartsL(parts,HIGH())}
  C.setTransform(DPR,0,0,DPR,0,0);stDraw();
@@ -13612,7 +13797,7 @@ function hmPick(i){const q=RS.gd[i];if(!q||!hmRipe(q))return;const p=HMPL[q.s],n
 function hmTake(u){const k=RS.kit.g,i=k.indexOf(u);if(i>=0)k[i]=0;else{const f=k.indexOf(0);if(f<0)k[1]=u;else k[f]=u}hmSave()}
 function hmMore(i,d){const k=RS.kit.it,h=RS.it[i]||0,n=clamp((k[i]||0)+d,0,h),o=k[i]||0;if(n===o)return;k[i]=n;if(!n)delete k[i];if(d>0&&hmKitN()>hmBag()){k[i]=o;if(!o)delete k[i];toast('Your bag has '+hmBag()+' slots',1);return}hmSave();sfx('rd_bag','step',.5)}
 const hmRisk=()=>{const g=RS.kit.g.map(hmGun1).filter(Boolean),L=g.map(hmGn);let v=g.reduce((a,q)=>a+hmGunV(q),0);for(const i in RS.kit.it){const n=RS.kit.it[i];L.push(n+' '+hmNm(i).toLowerCase()+(n>1&&/^[bks]$/.test(i)?'s':''));v+=n*((hmDef(i)||{}).v||80)}return[L,v]};
-function hmGo(){if(RDHM){rdReady();return}hmKitFix();if(!(hRL('look')>0))RS.hs.sd=0;hmSave();const o=hmOpt();homeClose();try{rdGo(o)}catch(e){console.error(e);homeOpen(null)}}
+function hmGo(){if(RDHM){rdReady();return}hmKitFix();if(!(hRL('look')>0))RS.hs.sd=0;hmSave();const o=hmOpt();homeClose();try{rdGo(o)}catch(e){oops(e);homeOpen(null)}}
 // ---------- what is in each panel ----------
 // a place where nobody lives yet: what will be done here, step by step
 const HMWL={scout:'Tells you before every raid which exit opens first',doc:'Makes a medkit out of three bandages',lock:'Tells you which place a key opens'};
@@ -13739,7 +13924,7 @@ function hmFolk(v){HMN=v.pp.map(hmPk).filter((k,i,a)=>k&&a.indexOf(k)===i).map(h
 // another home under my feet (my own, the host's), nothing else changes: a panel or a result stays open. mv = I come in at the gate
 function hmSwap(v,mv){HV=v;HMG2.tg=[];HMPO=[0,0,0,0];HMBF=null;HMUS=null;HMSM=[];hmPaint();HMKY=hmKey();HMSK=hmStacks();hmFolk(v);if(HE.vis!==0&&(mv||hmHit(HE.x,HE.y,R)))hmArrive(null);hmBarUI()}
 const hmMine=()=>({ro:0,get hm(){return RS.hm},get pp(){return RS.pp},get gd(){return RS.gd},get g(){return RS.g},get tr(){return RS.tr},get cv(){return RS.cv},get be(){return RS.be},get nt(){return RS.nt},get nd(){return RS.nd},get fv(){return RS.fv},get lk(){return hmLookOf()},st:[0,0,0]});
-function hmStart(v){HV=v;HE=hmMkE({x:HMX.gate[0],y:HMX.gate[1]-110,a:-PI/2,tr:'none'});hmWear();HMG2.on=0;HMG2.tg=[];HMPT=[];HMSM=[];HMPO=[0,0,0,0];HMBF=null;HMKY='';HMUS=null;HMAR=null;HMPN='';$('hm').classList.remove('pn');hmPaint();HMKY=hmKey();HMSK=hmStacks();
+function hmStart(v){BCE.s('raid home');HV=v;HE=hmMkE({x:HMX.gate[0],y:HMX.gate[1]-110,a:-PI/2,tr:'none'});hmWear();HMG2.on=0;HMG2.tg=[];HMPT=[];HMSM=[];HMPO=[0,0,0,0];HMBF=null;HMKY='';HMUS=null;HMAR=null;HMPN='';$('hm').classList.remove('pn');hmPaint();HMKY=hmKey();HMSK=hmStacks();
  hmFolk(v);const el=$('hm');el.hidden=false;for(const i of ['hmP','hmR','hmF','hmRg','hmU','hmNm'])$(i).hidden=true;$('hmBar').hidden=!!v.ro;$('hmVi').hidden=!v.ro;$('hmTop').hidden=!!v.ro;el.classList.toggle('vis',!!v.ro);if(v.ro){$('hvN').textContent=v.lk.n+"'s place";$('hvS').textContent=hmTotOf(v)+' of '+HMTOT+' built · '+v.st[1]+(v.st[1]===1?' time out':' times out')}
  if(!v.ro)hmTape();$('hud').hidden=true;HM.on=1;HM.last=performance.now();if(!HM.raf)HM.raf=requestAnimationFrame(hmLoop)}
 const hmTotOf=v=>HMKK.reduce((a,k)=>a+(v.hm[k]|0),0);
@@ -14005,7 +14190,7 @@ function matchCut(g){const now=G;let rec='';G=g;
   if(k>old.k){P.mk[bestK()]=k;if(old.k&&!pv)rec='New record: '+pl(k,'kill')}
   if(pv&&g.m==='zom'&&pv.wv>1&&pv.wv>old.b){P.zb[zmOf(g.seed)]=pv.wv;if(!(P.best.zom>=pv.wv))P.best.zom=pv.wv;rec=(old.b?'New record: wave ':'First record: wave ')+pv.wv}
   if(pv&&g.m==='delve'&&pv.fl&&(pv.cc|0)>0){if(!(P.best.delve>=pv.fl))P.best.delve=pv.fl;rec=chamEnd(false).rec}
-  saveP()}catch(e){console.error(e)}
+  saveP()}catch(e){oops(e)}
  G=now;return rec}
 const mapOpts=()=>['auto'].concat(MAPN.map((n,i)=>String(i))).concat(P.maps.map((m,i)=>'c'+i));
 function roomTick(){
@@ -14106,7 +14291,7 @@ function infoH(kind,k){const f=itemInfo(kind,k);return `${f.tag?`<span><span cla
 // ---- previews: the game's own drawing code (drawBody, drawGun, drawPet, drawSpinner, killFx) pointed at small canvases ----
 let pvErr=0;
 function stage(cv,dt){const w=cv.clientWidth,h=cv.clientHeight;if(w<4||h<4||!cv._draw)return;const d=Math.min(2,devicePixelRatio||1),W2=Math.round(w*d),H2=Math.round(h*d);if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2}
- const g=cv.getContext('2d'),old=C,cr=cam.r;C=g;cam.r=0;try{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W2,H2);g.setTransform(d,0,0,d,0,0);cv._draw(w,h,cv._st||(cv._st={}),dt)}catch(e){if(pvErr++<3)console.error(e)}finally{C=old;cam.r=cr}}
+ const g=cv.getContext('2d'),old=C,cr=cam.r;C=g;cam.r=0;try{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W2,H2);g.setTransform(d,0,0,d,0,0);cv._draw(w,h,cv._st||(cv._st={}),dt)}catch(e){if(pvErr++<3)oops(e)}finally{C=old;cam.r=cr}}
 let uiN=0,uiAcc=0;
 function uiFrame(dt){uiN++;uiAcc+=dt;const big=uiN%3===0;if(big){var acc=uiAcc;uiAcc=0}
  const on=!$('overU').hidden&&!$('over').hidden||!$('lob').hidden||!$('pause').hidden||!$('dead').hidden||!$('hrK').hidden;if(!on)return;
@@ -14233,7 +14418,7 @@ function holSay(){const b=$('holB'),q=holLine(),k=q?q.join('|'):'';if(HU.say===k
 function holUI(){const h=hol();HU.d=dayStr();document.body.classList.toggle('xmas',h==='xmas');document.body.classList.toggle('ny',h==='ny');holSay();if(!h){$('holC').hidden=true;HU.on='';return}
  $('holC').hidden=false;HU.on=h;HU.key='';if(!HU.raf)HU.raf=requestAnimationFrame(holDraw)}
 // once a second at home: the time left, and the new day at midnight (another theme, another daily) without closing the game
-setInterval(()=>{try{if(running||document.hidden||scrNow!=='home'||!HU.d)return;if(HU.d!==dayStr()){if(dayStr().slice(5)==='01-01')HU.many=performance.now()+25e3;lobbyUI()}else if(HU.on==='ny')holSay()}catch(e){console.error(e)}},1000);
+setInterval(()=>{try{if(running||document.hidden||scrNow!=='home'||!HU.d)return;if(HU.d!==dayStr()){if(dayStr().slice(5)==='01-01')HU.many=performance.now()+25e3;lobbyUI()}else if(HU.on==='ny')holSay()}catch(e){oops(e)}},1000);
 function holDraw(now){HU.raf=0;const cv=$('holC');if(!HU.on||running||document.hidden||(scrNow!=='home'&&scrNow!=='modes')){cv.hidden=true;HU.t=0;return}HU.raf=requestAnimationFrame(holDraw);if(now-HU.t<32)return;cv.hidden=false;
  const dt=Math.min(.1,HU.t?(now-HU.t)/1000:.03);HU.t=now;const W=innerWidth,H=innerHeight,k=Math.min(2,devicePixelRatio||1),key=[W,H,scrNow,$('again').hidden].join();if(cv.width!==Math.round(W*k)||cv.height!==Math.round(H*k)){cv.width=Math.round(W*k);cv.height=Math.round(H*k);HU.key=''}
  const ny=HU.on==='ny',caps=()=>{HU.cap=(ny?nyCaps:holCaps)(W,H,k);HU.free=null};if(HU.key!==key){HU.key=key;caps();HU.n=0;HU.fw=[]}else if(HU.n<20&&++HU.n===20)caps();/* once more when the screen has slid into place */
@@ -14280,7 +14465,7 @@ function nyWinDraw(now){HW.raf=0;const o=$('over'),cv=$('holW');if(!HW.on||o.hid
  const g=cv.getContext('2d');g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,W,H);if(!HW.L||now-HW.lt>400){HW.lt=now;HW.L=nyRects(o);HW.fw=HW.fw.filter(f=>!HW.L.some(q=>f.x+f.r>q.left&&f.x-f.r<q.right&&f.y+f.r>q.top&&f.y-f.r<q.bottom))/* the page moved: what is over words now goes */}nyFire(g,HW,HW.L,W,H,now,dt,620,.85,26)}
 addEventListener('visibilitychange',()=>{if(!document.hidden&&HU.on&&!HU.raf)HU.raf=requestAnimationFrame(holDraw)});
 let scrNow='home';const SCR=['home','modes','join','load','pick','shop','career'];
-function show(s,back){if(HU.on&&!HU.raf)HU.raf=requestAnimationFrame(holDraw);if(s==='home'&&!running&&UNL.length){const u=UNL[UNL.length-1],[a,b]=u.split(':'),r=a==='em'||cosRow(a,b);if(r)setTimeout(()=>toast(a==='em'?'New emblem step: '+unlI(u).n:'Unlocked: '+r[0]+(LVSX[a]||'')+(UNL.length>1?' and '+(UNL.length-1)+' more':''),0,unlI(u).w),350),setTimeout(()=>{UNL=[]},400)}scrNow=s;for(const k of SCR){const el=$(k),on=k===s;if(el.hidden===on){el.hidden=!on;if(on){el.classList.remove('in','back');void el.offsetWidth;el.classList.add(back?'back':'in')}}}$('a2h').style.display=s==='home'?'':'none';if(s==='modes')tapeUI();updCr();if(s==='home')dvSay()}
+function show(s,back){BCE.s(s);if(HU.on&&!HU.raf)HU.raf=requestAnimationFrame(holDraw);if(s==='home'&&!running&&UNL.length){const u=UNL[UNL.length-1],[a,b]=u.split(':'),r=a==='em'||cosRow(a,b);if(r)setTimeout(()=>toast(a==='em'?'New emblem step: '+unlI(u).n:'Unlocked: '+r[0]+(LVSX[a]||'')+(UNL.length>1?' and '+(UNL.length-1)+' more':''),0,unlI(u).w),350),setTimeout(()=>{UNL=[]},400)}scrNow=s;for(const k of SCR){const el=$(k),on=k===s;if(el.hidden===on){el.hidden=!on;if(on){el.classList.remove('in','back');void el.offsetWidth;el.classList.add(back?'back':'in')}}}$('a2h').style.display=s==='home'?'':'none';if(s==='modes')tapeUI();updCr();if(s==='home')dvSay()}
 // once, on Home: what was unlocked in Delve before 28 Dec 2026 was paid out (dvPay, s1)
 function dvSay(){if(!P.dvn||running||UNL.length||!$('nmD').hidden)return;setTimeout(()=>{if(!P.dvn||running||scrNow!=='home')return;const n=P.dvn;P.dvn=0;saveP();toast('Delve starts equal for everybody now. For what you had unlocked: '+n.toLocaleString('en-US')+' credits')},700)}
 const tapeUI=()=>{for(const c of $('mode').querySelectorAll('.tpc'))smPut(c,tapeCard)};
@@ -14374,7 +14559,7 @@ function showDead(){
 
 // ---- pause menu: resume, scores, controls, leave; my loadout and next life picker (versus), my guns (Zombies and Delve, which have no loadout), Delve upgrades ----
 let PAUSED=false,psTab='load',upPg=0;
-function openPause(){if(!running)return;for(const k of ['L','R'])sticks[k]=null;mouse.down=false;PAUSED=true;if(me&&!me.al&&!me.dn&&psTab!=='ppl'&&!PVE())psTab='next';const el=$('pause');el.hidden=false;el.classList.remove('in');void el.offsetWidth;el.classList.add('in');
+function openPause(){if(!running)return;for(const k of ['L','R'])sticks[k]=null;mouse.down=false;PAUSED=true;BCE.s('pause');if(me&&!me.al&&!me.dn&&psTab!=='ppl'&&!PVE())psTab='next';const el=$('pause');el.hidden=false;el.classList.remove('in');void el.offsetWidth;el.classList.add('in');
  $('psN').textContent=G&&G.lob?'':online?'The match keeps going':FD()&&!G.fp&&!G.over?'Game paused · if you leave, this is your result':runSolo()&&lsGet(RKEY[G.m])?'Game paused · this run is saved':'Game paused';$('psT').textContent=G&&G.lob?'Room '+S.room:G&&G.tut?'Intro':G&&FD()?'Four Doors':G&&MODES[G.m]?MODES[G.m].nm:'Paused';psAsk='';psOut();psUI()}
 function closePause(){PAUSED=false;$('pause').hidden=true;psAsk=''}
 function psTabs(){if(G&&G.tut)return[['load','Guns']];if(BR())return online?[['info','This mode'],['ppl','Players']]:[['info','This mode']];const co=PVE(),t=[['load',co?'Guns':'Loadout']];if(!co)t.push(['next','Next life']);if(G&&G.m==='delve')t.push(['up','Upgrades']);if(online)t.push(['ppl','Players']);return t}
@@ -14430,6 +14615,7 @@ $('overPl').onclick=()=>{boardOpen=false;psTab='ppl';openPause()};
 $('psX').onclick=$('psRes').onclick=closePause;
 $('psSc').onclick=()=>{closePause();boardOpen=true};
 $('psCtl').onclick=()=>{closePause();openTune()};
+$('psRep').onclick=()=>rptOpen();
 // ---- the two ways out. In a private room the host has both: take everybody back to the room (to pick another mode), or go on his own while the others play on under the next host.
 // Each takes a second tap on the same button, and the button itself then says what that tap does (for the room one a tap within .4s does not count, so a slip cannot end everybody's match). Guests, solo and quick match only have Leave.
 let psAsk='',psAt=0;
@@ -14465,7 +14651,7 @@ $('mTime').onclick=e=>{const b=e.target.closest('button');if(b){S.time=+b.datase
 $('mTg').onclick=e=>{const b=e.target.closest('button');if(b){S.tg=+b.dataset.v;saveS();matchUI()}};
 $('mDf').onclick=e=>{const b=e.target.closest('button');if(b){S.df=+b.dataset.v;saveS();matchUI();lobbyUI()}};
 $('mMu').onclick=e=>{const b=e.target.closest('button');if(b){S.mu=b.dataset.v;saveS();matchUI()}};
-const ovOpen=id=>{const el=$(id);el.hidden=false;el.classList.remove('in');void el.offsetWidth;el.classList.add('in')};
+const ovOpen=id=>{BCE.s(id);const el=$(id);el.hidden=false;el.classList.remove('in');void el.offsetWidth;el.classList.add('in')};
 $('matchL').onclick=()=>{ovOpen('match');matchUI();requestAnimationFrame(()=>stripTo($('mMapW'),$('mMap').querySelector('[aria-pressed=true]')))};
 $('mClose').onclick=()=>{$('match').hidden=true;lobbyUI()};
 
@@ -14560,7 +14746,7 @@ $('profL').onclick=()=>{shPage[shCat]=null;cdSetK();show('shop');shopUI()};
 function cdOf(id){const m=id===myId,e=m?me:ents.get(id),r=CDM.get(id);if(m)return cdOwn();if(!e)return{card:r?r.c:null,n:names.get(id)||'?',c:'#9aa7b5',nb:'none',rk:0};if(e.bot)return{bot:1,n:e.n,c:e.c,rk:0};return{card:r?r.c:null,n:e.n,c:e.c,nb:e.nb,rk:e.rk|0}}
 const cdOwn=()=>({card:cdMine(),n:(running&&me&&me.n)||S.name||'Player',c:S.color,nb:P.nb,rk:rankOf(P.tk)});
 // small pictures: one emblem, one background
-function smPut(cv,fn,n){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,cdPix()),old=C;if(w<8||h<8){if((n|0)<30)requestAnimationFrame(()=>{if(cv.isConnected)smPut(cv,fn,(n|0)+1)});return}cv.width=Math.round(w*d);cv.height=Math.round(h*d);C=cv.getContext('2d');try{C.scale(d,d);fn(w,h,d)}catch(e){console.error(e)}finally{C=old}}
+function smPut(cv,fn,n){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,cdPix()),old=C;if(w<8||h<8){if((n|0)<30)requestAnimationFrame(()=>{if(cv.isConnected)smPut(cv,fn,(n|0)+1)});return}cv.width=Math.round(w*d);cv.height=Math.round(h*d);C=cv.getContext('2d');try{C.scale(d,d);fn(w,h,d)}catch(e){oops(e)}finally{C=old}}
 const emPut=(cv,k,t,c)=>smPut(cv,(w,h)=>{if(t<0){C.filter='grayscale(1) brightness(.78)';t=typeof CDE[k][2]==='number'?0:1}cdEmb(k,t,w/2,h/2,Math.min(w,h),c||S.color)}),bgPut=(cv,k)=>smPut(cv,(w,h,d)=>C.drawImage(cdBack(k,S.color,Math.max(w,h*3.2),Math.max(h,w/3.2),d),-Math.max(0,h*3.2-w)*.8,0,Math.max(w,h*3.2),Math.max(h,w/3.2)));
 // what an emblem in this frame says: the step that was reached
 const emSays=([k,t])=>{const w=CDE[k][2];return typeof w==='number'?(w?'Level '+w:'Free'):CDTN[t]+': '+cdSay(w,CDD[w][1][t-1])};
@@ -14820,18 +15006,19 @@ for(const id of ['menuB','tuneB','chatB'])$(id).addEventListener('pointerdown',e
 // ---------- control tuning ----------
 function tuneText(){return 'Blind Corner control tuning: Turn style = '+(TU.aimMode?'Hold stick':'Swipe')+' (aimMode:'+TU.aimMode+'); '+TUNE_INFO.map(([k,l,,,,f])=>`${l} = ${f(TU[k])} (${k}:${+TU[k].toFixed(3)})`).join('; ')}
 let tBlkA=0;
-let tSndOn=0;// the sound page of this panel: three loudness rows (Ambience only when there are recordings, the old beeps have none)
+let tSndOn=0;// 2 = the help page (report a problem, error reports on or off, the owner's reports), 1 = the sound page of this panel: three loudness rows (Ambience only when there are recordings, the old beeps have none)
 function tuneUI(){
- $('tSnd').textContent=tSndOn?'Controls':'Sound';$('tHead').textContent=tSndOn?'Sound':'Controls';$('tLay').hidden=!!tSndOn;
+ $('tSnd').textContent=tSndOn===1?'Controls':'Sound';$('tHlpT').textContent=tSndOn===2?'Controls':'Help';$('tHlp').hidden=!BCE.can();$('tHead').textContent=['Controls','Sound','Help'][tSndOn];$('tLay').hidden=!!tSndOn;$('tReset').hidden=tSndOn===2;repDot();
+ if(tSndOn===2){$('tCopy').hidden=true;$('tList').innerHTML=repHelp();repDot();return}
  if(tSndOn){$('tCopy').hidden=true;$('tList').innerHTML=[['vfx','Effects'],['vui','Buttons and signals'],['vam','Ambience']].filter(q=>q[0]!=='vam'||BK).map(([k,l])=>`<div><label for="t-${k}">${l}<span id="tv-${k}">${S[k]||'Off'}</span></label><input type="range" id="t-${k}" data-vol="${k}" min="0" max="100" step="5" value="${S[k]}"></div>`).join('');return}
  $('tCopy').hidden=!DEV;// sends the slider values: only with the developer sliders on (five taps on the title)
  $('tList').innerHTML=(TOUCHY?`<div><span class="l" style="margin:0">Turn style</span><div class="seg" id="tAim"><button data-v="0" aria-pressed="${TU.aimMode===0}">Swipe to turn</button><button data-v="1" aria-pressed="${TU.aimMode===1}">Hold stick</button></div></div>`:'')+TUNE_INFO.filter(t=>(DEV||!t[6])&&(TOUCHY?t[0]!=='mouseSens':!/^(swipeSens|holdRate|aimDead|moveDead|stickSize)$/.test(t[0]))).map(([k,l,mn,mx,st,f,lk])=>`<label for="t-${k}">${l}${lk?' (dev)':''}<span id="tv-${k}">${f(TU[k])}</span></label><input type="range" id="t-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${TU[k]}">`).map(x=>`<div>${x}</div>`).join('')+`<div><span class="l" style="margin:0">Graphics</span><div class="seg" id="tGfx"><button data-v="1" aria-pressed="${S.gfx!==0}">High</button><button data-v="0" aria-pressed="${S.gfx===0}">Low · faster</button></div></div><div><span class="l" style="margin:0">Brightness</span><div class="seg" id="tBr">${['Normal','Bright','Brighter'].map((n,i)=>`<button data-v="${i}" aria-pressed="${S.br===i}">${n}</button>`).join('')}</div></div><div><span class="l" style="margin:0">${BLK.length?'Bad words · '+BLK.length+' blocked':'Hide bad words in chat'}</span><div class="seg" id="tFlt"><button data-v="1" aria-pressed="${S.flt!==0}">${BLK.length?'Hide':'On'}</button><button data-v="0" aria-pressed="${S.flt===0}">${BLK.length?'Show':'Off'}</button>${BLK.length?`<button id="tBlk" aria-pressed="false">${tBlkA?'Tap again':'Unblock all'}</button>`:''}</div></div><div><span class="l" style="margin:0">${TOUCHY?'Shake and vibration':'Screen shake'}</span><div class="seg" id="tFeel"><button data-k="shk" aria-pressed="${S.shk!==0}">${TOUCHY?'Shake: '+(S.shk!==0?'on':'off'):S.shk!==0?'On':'Off'}</button>${TOUCHY?`<button data-k="hap" aria-pressed="${S.hap!==0}">Buzz: ${S.hap!==0?'on':'off'}</button>`:''}</div></div>`;
 }
-$('tList').onclick=e=>{const b=e.target.closest('#tAim button');if(b){TU.aimMode=+b.dataset.v;saveTU();tuneUI()}const g=e.target.closest('#tGfx button');if(g){S.gfx=+g.dataset.v;saveS();tuneUI()}const br=e.target.closest('#tBr button');if(br){S.br=+br.dataset.v;saveS();tuneUI()}const fe=e.target.closest('#tFeel button');if(fe){const k=fe.dataset.k;S[k]=S[k]===0?1:0;saveS();tuneUI();if(k==='hap')buzz(30)}const f=e.target.closest('#tFlt button[data-v]');if(f){S.flt=+f.dataset.v;saveS();tuneUI()}if(e.target.closest('#tBlk')){if(tBlkA){BLK=[];saveBlk();tBlkA=0;toast('Nobody is blocked now')}else{tBlkA=1;setTimeout(()=>{if(tBlkA){tBlkA=0;if(!$('tune').hidden)tuneUI()}},4000)}tuneUI()}};
+$('tList').onclick=e=>{const er=e.target.closest('#tErr button');if(er){S.er=+er.dataset.v;saveS();if(!S.er)BCE.off();tuneUI();return}if(e.target.closest('#tRep')){rptOpen();return}if(e.target.closest('#tOwn')){rpoOpen();return}const b=e.target.closest('#tAim button');if(b){TU.aimMode=+b.dataset.v;saveTU();tuneUI()}const g=e.target.closest('#tGfx button');if(g){S.gfx=+g.dataset.v;saveS();tuneUI()}const br=e.target.closest('#tBr button');if(br){S.br=+br.dataset.v;saveS();tuneUI()}const fe=e.target.closest('#tFeel button');if(fe){const k=fe.dataset.k;S[k]=S[k]===0?1:0;saveS();tuneUI();if(k==='hap')buzz(30)}const f=e.target.closest('#tFlt button[data-v]');if(f){S.flt=+f.dataset.v;saveS();tuneUI()}if(e.target.closest('#tBlk')){if(tBlkA){BLK=[];saveBlk();tBlkA=0;toast('Nobody is blocked now')}else{tBlkA=1;setTimeout(()=>{if(tBlkA){tBlkA=0;if(!$('tune').hidden)tuneUI()}},4000)}tuneUI()}};
 $('tList').oninput=e=>{const q=e.target.dataset.vol;if(q){S[q]=+e.target.value;$('tv-'+q).textContent=S[q]||'Off';initAudio();sndVol();return}const k=e.target.dataset.k;if(!k)return;TU[k]=+e.target.value;$('tv-'+k).textContent=TUNE_INFO.find(t=>t[0]===k)[5](TU[k]);saveTU()};
 $('tList').onchange=e=>{const q=e.target.dataset.vol;if(!q)return;saveS();if(q!=='vam')sfx(q==='vui'?'ui_tap':'hit_flesh',q==='vui'?'chat':'hit',.6)};
-$('tSnd').onclick=()=>{tSndOn=tSndOn?0:1;tuneUI();tuneHint()};
-const openTune=()=>{tSndOn=0;tuneUI();tuneHint();ovOpen('tune')},tuneHint=()=>{$('tOut').textContent=tSndOn?'Effects: guns, steps, monsters, doors. Buttons and signals: taps, waves, rounds, winning.'+(BK?' Ambience: wind, birds, the house, water.':'')+' All the way left is off.':TOUCHY?(S.lh?TOUT.replace('Left thumb','\u0001').replace('Right thumb','Left thumb').replace('\u0001','Right thumb'):TOUT):'W A S D moves (hold Shift to walk quietly). Move the mouse to turn. Your gun fires by itself. Space or right click: ability. E: use. Q or mouse wheel: swap gun. R: reload. F: ping. Esc: menu.'},TOUT=$('tOut').textContent;
+$('tSnd').onclick=()=>{tSndOn=tSndOn===1?0:1;tuneUI();tuneHint()};$('tHlp').onclick=()=>{tSndOn=tSndOn===2?0:2;tuneUI();tuneHint()};
+const openTune=()=>{tSndOn=0;tuneUI();tuneHint();ovOpen('tune')},tuneHint=()=>{$('tOut').textContent=tSndOn===2?REPT():tSndOn?'Effects: guns, steps, monsters, doors. Buttons and signals: taps, waves, rounds, winning.'+(BK?' Ambience: wind, birds, the house, water.':'')+' All the way left is off.':TOUCHY?(S.lh?TOUT.replace('Left thumb','\u0001').replace('Right thumb','Left thumb').replace('\u0001','Right thumb'):TOUT):'W A S D moves (hold Shift to walk quietly). Move the mouse to turn. Your gun fires by itself. Space or right click: ability. E: use. Q or mouse wheel: swap gun. R: reload. F: ping. Esc: menu.'},TOUT=$('tOut').textContent;
 $('tuneL').onclick=openTune;$('tuneB').onclick=()=>{for(const k of ['L','R'])sticks[k]=null;openTune()};
 $('tClose').onclick=()=>{$('tune').hidden=true};
 $('tReset').onclick=()=>{if(tSndOn){S.vfx=S.vui=S.vam=100;saveS();sndVol();tuneUI();return}TU={...TUNE_DEF};saveTU();tuneUI()};
@@ -15030,7 +15217,7 @@ ${END&&END.close?`<p class="cl">${esc(END.close)}</p>`:''}${(Array.isArray(ex)?e
 const IS_APP=/BlindCornerApp/.test(navigator.userAgent);
 const roomP=(window.claude&&window.claude.use)?window.claude.use('room').catch(()=>null):Promise.resolve(null);
 $('lkX').onclick=()=>{$('lk').hidden=true};$('lk').onclick=e=>{if(e.target===$('lk'))$('lk').hidden=true};
-window.bcBack=()=>{if(HM.on&&!LY.on&&$('tune').hidden&&$('edit').hidden&&$('sye').hidden){if(!hmBack())hmExit();return true}if(running&&RD()&&(RDMO||RDBO)){if(RDMO)rdMapTap();else rdBag();return true}if(!$('nmD').hidden){nameEnd(0);return true}if(SOC_ON&&socBack())return true;if(!$('fdO').hidden){fdShut();if(running)leave();return true}if(!$('lk').hidden){$('lk').hidden=true;return true}if(!$('ldr').hidden){$('ldr').hidden=true;return true}if(LY.on){layClose();return true}if(QM){QM.cancel();return true}if(!$('mv').hidden){$('mvX').click();return true}if(!$('tutEnd').hidden){$('teMd').onclick();return true}for(const id of ['chatBox','tune','edit','match'])if(!$(id).hidden){if(id==='match'||id==='edit')$(id==='match'?'mClose':'edClose').onclick();else $(id).hidden=true;return true}if(!$('pause').hidden){closePause();return true}if(boardOpen){boardOpen=false;return true}if(running){openPause();return true}if(scrNow!=='home'){goBack();return true}return false};
+window.bcBack=()=>{if(repBack())return true;if(HM.on&&!LY.on&&$('tune').hidden&&$('edit').hidden&&$('sye').hidden){if(!hmBack())hmExit();return true}if(running&&RD()&&(RDMO||RDBO)){if(RDMO)rdMapTap();else rdBag();return true}if(!$('nmD').hidden){nameEnd(0);return true}if(SOC_ON&&socBack())return true;if(!$('fdO').hidden){fdShut();if(running)leave();return true}if(!$('lk').hidden){$('lk').hidden=true;return true}if(!$('ldr').hidden){$('ldr').hidden=true;return true}if(LY.on){layClose();return true}if(QM){QM.cancel();return true}if(!$('mv').hidden){$('mvX').click();return true}if(!$('tutEnd').hidden){$('teMd').onclick();return true}for(const id of ['chatBox','tune','edit','match'])if(!$(id).hidden){if(id==='match'||id==='edit')$(id==='match'?'mClose':'edClose').onclick();else $(id).hidden=true;return true}if(!$('pause').hidden){closePause();return true}if(boardOpen){boardOpen=false;return true}if(running){openPause();return true}if(scrNow!=='home'){goBack();return true}return false};
 // ---------- online rooms over PeerJS (web page and apps). The free public PeerJS broker only introduces phones; play runs phone to phone ----------
 // One phone is the hub: the others connect to it, it relays what they say and it is always the host. Private rooms: the hub's id is the room code.
 // Quick match: a hub sits on one of QSLOTS public ids per mode while its game can be joined, and gives the id back when the game is full or too far along.
@@ -15050,7 +15237,7 @@ function peerRoom(q){
  const cap=q?QMAX:12,mem=new Map(),ls=[],wait=new Map(),old=[];
  let door=null,back=null,cli=null,hc=null,hubId='',mine=null,dead=false,hub=false,moving=false,key=rkey(14),gen=0,slot='',code='',order=[],others=[],quiet=0,next=0,fails=0,tickN=0,onGuest=null,out='',onEnough=null,over=false;
  const api={q,out:()=>out,onOut:null,wants:null};
- const fire=()=>{const ps=hub?[...mem.values()].map(m=>m.p).filter(Boolean):others;const peers=ps.map(p=>({presence:p,sameTab:false,kind:'viewer'}));for(const f of ls)try{f({peers})}catch(e){console.error(e)}};
+ const fire=()=>{const ps=hub?[...mem.values()].map(m=>m.p).filter(Boolean):others;const peers=ps.map(p=>({presence:p,sameTab:false,kind:'viewer'}));for(const f of ls)try{f({peers})}catch(e){oops(e)}};
  const ins=()=>[...mem.values()].filter(m=>m.in);
  const seats=()=>1+wait.size+[...mem.values()].filter(m=>(m.in||performance.now()-m.res<5000)&&!wait.has(m.id)).length;
  const late=()=>!!(q&&running&&G&&G.pv&&!G.over&&(q==='delve'?G.pv.fl:G.pv.wv)>QLATE[q]);
@@ -15247,7 +15434,7 @@ const MG={self:false,ask:0,fail:false,want:false};
 // nothing on screen that needs a click
 function mouseWant(){
  if(!running||RDHM)return !TOUCHY&&!!hmCtl();if(TOUCHY||!me||PAUSED||LY.on||CD.open||boardOpen||(G&&(G.over||G.lob)))return false;
- for(const id of ['lob','over','dead','room','chatBox','pause','tune','cards','match','edit','qm','tutEnd','nmD','lk','sld','sfr','spl','sye']){const el=$(id);if(el&&!el.hidden&&el.offsetWidth)return false}
+ for(const id of ['lob','over','dead','room','chatBox','pause','tune','cards','match','edit','qm','tutEnd','nmD','lk','sld','sfr','spl','sye','rpt','rpo']){const el=$(id);if(el&&!el.hidden&&el.offsetWidth)return false}
  return true}
 function mouseGrab(click){
  if(!cv.requestPointerLock||document.pointerLockElement===cv||!mouseWant())return;
@@ -15410,7 +15597,7 @@ function saveClean(p){const ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{}
  {const w=ob(p.wk);if(day(w.w))o.wk={w:w.w,d:ar(w.d).filter(day).slice(0,7),g:clampN(w.g,0,3)};const c=ob(p.ch);if(day(c.d))o.ch={d:c.d,p:[0,1,2].map(i=>clampN(ar(c.p)[i],0,99999)),x:[0,1,2].map(i=>clampN(ar(c.x)[i],0,1)),kits:ar(c.kits).filter(x=>typeof x==='string'||typeof x==='number').map(x=>String(x).slice(0,60)).slice(0,20)}}
  o.maps=ar(p.maps).filter(m=>m&&typeof m.c==='string'&&m.c.length<=420&&decodeMap(m.c)).slice(0,5).map(m=>({n:cleanTxt(m.n).trim().slice(0,14)||'Map',c:m.c}));
  o.cn=[...new Set(ar(p.cn).map(cosRen))].filter(x=>typeof x==='string'&&x.length<24&&(cdEm(x)||cosHas(x))).slice(-60);o.card=cdClean(p.card);if(p.ce&&typeof p.ce==='object')o.ce=tab(p.ce,5,60);if(Array.isArray(p.cf))o.cf=p.cf.filter(x=>typeof x==='string'&&hasK(CFEAT,x)).slice(0,300);
- o.pin=typeof p.pin==='string'&&cosHas(cosRen(p.pin))?cosRen(p.pin):'';{const r=raidClean(p.raid);if(r)o.raid=r}return o}
+ o.pin=typeof p.pin==='string'&&cosHas(cosRen(p.pin))?cosRen(p.pin):'';{const r=raidClean(p.raid);if(r)o.raid=r}{const r=rqClean(p.rq);if(r)o.rq=r}return o}
 const saveNow=()=>({p:P,s:{name:S.name,color:S.color,kits:S.kits,kit:S.kit}});
 function saveCode(){const b=btoa(unescape(encodeURIComponent(JSON.stringify(saveNow())))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'.');return 'BCS1:'+b+':'+fnv(b).toString(36)}
 // returns {p,s} or a line for the player
@@ -15438,7 +15625,7 @@ function swInit(){try{if(!/\.github\.io$/.test(location.hostname)||IS_APP||windo
 // ---- a gamepad (standard layout: Xbox, PlayStation, most Bluetooth ones). Left stick moves, right stick turns, the gun fires by itself. A use, X reload, Y swap (or watch the next teammate), B or RB ability,
 // LB ping, View scores, Menu pause. In menus the cross or the left stick goes to the next button that way, A presses it, B goes back. Nothing plugged in, or a page that may not look: nothing happens ----
 const GP={x:0,y:0,rx:0,off:0,b:[],nav:0,el:null,t:0,top:'',ix:0};
-const GPO=['hmNm','hmF','hmR','nmD','chatBox','sye','spl','sld','sfr','qm','mv','tutEnd','tune','match','edit','cards','pause','over','dead','room','hmP','lob'],gpTop=()=>{for(const id of GPO){const e=$(id);if(e&&!e.hidden&&e.offsetWidth&&!(id==='dead'&&!kitOpen()))return e}return null};
+const GPO=['rpt','rpo','hmNm','hmF','hmR','nmD','chatBox','sye','spl','sld','sfr','qm','mv','tutEnd','tune','match','edit','cards','pause','over','dead','room','hmP','lob'],gpTop=()=>{for(const id of GPO){const e=$(id);if(e&&!e.hidden&&e.offsetWidth&&!(id==='dead'&&!kitOpen()))return e}return null};
 const gpBtns=r=>[...r.querySelectorAll('button,input,[data-i],.card')].filter(e=>{if(e.disabled||e.type==='range')return false;const q=e.getBoundingClientRect();return q.width>4&&q.height>4&&q.right>0&&q.left<innerWidth&&q.bottom>0&&q.top<innerHeight&&!e.closest('[hidden]')});
 function gpSet(e){if(GP.el!==e){if(GP.el)GP.el.classList.remove('gpf');GP.el=e;if(e){e.classList.add('gpf');try{e.scrollIntoView({block:'nearest',inline:'nearest'})}catch(x){}}}}
 function gpGo(r,dx,dy){const L=gpBtns(r),c=e=>{const q=e.getBoundingClientRect();return[(q.left+q.right)/2,(q.top+q.bottom)/2]};if(!GP.el||!L.includes(GP.el)){gpSet(L.find(e=>e.matches('.pcd,.big.pri,.go,.pri,[aria-pressed=true]'))||L[0]||null);return}
@@ -15468,10 +15655,10 @@ for(const t of [WP,MODES,MODS,MUT,HEROES,LPERKS,TRAILS,KFX,HATS,SKINS,TRACERS,SP
 function hotSnap(){try{window.claude?.hot?.snapshot(()=>({S}))}catch(e){}}
 function start(d){if(d&&d.S&&typeof d.S==='object'){Object.assign(S,d.S);S.dd=0;delete S.daily;S.mode=modeOk(S.mode);ldFix()}lobbyUI();
  try{const rq=new URLSearchParams(location.search).get('r'),rc=String(rq||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10);if(rc&&!running){S.room=S.lj=rc;$('rc').value=rc;$('jnm').value=S.name;scrNow='join';show('join');$('jnBack').onclick=()=>{S.name=($('nm').value||'').trim().slice(0,12);saveS();show('home')}}}catch(e){}
- socInit();fdBoot();a2hInit();layApply();dvSay();setTimeout(swInit,1500);
+ repInit();socInit();fdBoot();a2hInit();layApply();dvSay();setTimeout(swInit,1500);
  genMap(20261216,3,'',1);
  let last=performance.now();
- const loop=t=>{const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;try{const hs=HSTOP>0&&!online;if(hs)HSTOP-=dt;qolTick(dt);if(running&&!qHold()){RDMU=RDHM;try{step(hs?dt*.15:dt)}finally{RDMU=0}}if(!HM.on)draw(dt);sndFrame(dt);uiFrame(dt);mouseTick(dt);banT-=dt;hudT-=dt;if(hudT<=0){hudT=.1;hud()}}catch(err){console.error(err)}requestAnimationFrame(loop)};
+ const loop=t=>{const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;try{if(!HM.on)BCE.f(t,running&&G&&!G.lob&&!G.over?1:0);const hs=HSTOP>0&&!online;if(hs)HSTOP-=dt;qolTick(dt);if(running&&!qHold()){RDMU=RDHM;try{step(hs?dt*.15:dt)}finally{RDMU=0}}if(!HM.on)draw(dt);sndFrame(dt);uiFrame(dt);mouseTick(dt);banT-=dt;hudT-=dt;if(hudT<=0){hudT=.1;hud()}}catch(err){oops(err,'loop')}requestAnimationFrame(loop)};
  requestAnimationFrame(loop);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs';
 export function d1() {
   const db = new DatabaseSync(':memory:'), plans = new Map(), log = { read: 0, written: 0, scans: new Set(), trips: 0, fail: null };
   for (const f of fs.readdirSync(new URL('../migrations/', import.meta.url)).sort()) db.exec(fs.readFileSync(new URL('../migrations/' + f, import.meta.url), 'utf8'));
-  const IX = { players: 3, rel: 1, scores: 2, snap: 1, invites: 2, tokens: 2, reports: 1, rl: 1, meta: 1 };
+  const IX = { players: 3, rel: 1, scores: 2, snap: 1, invites: 2, tokens: 2, reports: 1, rl: 1, meta: 1, errs: 4, errph: 1, msgs: 2 };
   class S {
     constructor(q, v) { this.q = q; this.v = v || []; }
     bind(...v) { if (v.length > 100) throw new Error('D1: too many parameters'); for (const x of v) if (x === undefined || (typeof x === 'number' && !Number.isFinite(x)) || !['string', 'number'].includes(typeof x) && x !== null) throw new Error('D1_TYPE_ERROR ' + typeof x); return new S(this.q, v); }

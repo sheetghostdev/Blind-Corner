@@ -4,6 +4,7 @@ name: Online service
 # It runs only when something in server/ changes on main, or by hand (Actions > Online service > Run workflow).
 # Needs two repository secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. A third, FCM_SERVICE_ACCOUNT, turns notifications on.
 # Without the first two it does nothing and says so. See server/README.md.
+# The repository VARIABLE OWNER_CODES (Settings > Secrets and variables > Actions > Variables): friend codes of whoever may read the reports in the game, with commas. Not set = the line in server/wrangler.toml counts.
 on:
   push:
     branches: [main]
@@ -56,6 +57,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          OWNER_CODES: ${{ vars.OWNER_CODES }}
         run: bash tools/deploy.sh
 
       - name: Notifications

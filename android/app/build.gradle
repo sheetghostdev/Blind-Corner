@@ -63,6 +63,9 @@ android {
     }
     sourceSets {
         main.java.srcDir push ? 'src/push/java' : 'src/nopush/java'
+        // Google's rating window: only in the Play build. src/noreview stands in for src/review in the others
+        for (t in ['debug', 'release']) getByName(t).java.srcDir 'src/noreview/java'
+        getByName('play').java.srcDir 'src/review/java'
         if (push) {
             main.res.srcDir 'src/push/res'
             // on top of src/main/AndroidManifest.xml, for every kind of build
@@ -85,5 +88,6 @@ gradle.taskGraph.whenReady { graph ->
 dependencies {
     implementation 'androidx.webkit:webkit:1.11.0'
     implementation 'androidx.core:core:1.13.1'
+    playImplementation 'com.google.android.play:review:2.0.2'
     if (push) implementation 'com.google.firebase:firebase-messaging:25.1.3'
 }

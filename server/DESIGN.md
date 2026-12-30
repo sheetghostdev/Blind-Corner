@@ -15,10 +15,22 @@ All `POST`, JSON, `Authorization: Bearer <key>`; `GET /health` needs no key. An 
 | /push | do: on (fid, os a or i), off (fid) | ok |
 | /report | i | ok |
 | /delete | sure: true | ok |
+| /err, no key | l: 1 to 5 of {v version, k err rej loop end slow, m message, st up to 6 "function line:column", md mode, w where, pl players, gx graphics, up minutes, x how often, fps, sp last steps, ph phone, os, wv web view, sc screen, mem, pf where it was installed from} | ok |
+| /msg, no key | v, kind 0 to 3, tx up to 500 characters, and md w pl gx ph os wv sc mem pf as above | ok |
+| /own, owner only | do: errs, msgs, err (i), errdone (i), msgdone (i) | n, l or r |
 
 A friend in f: i, n, cp, s (0 away, 1 menu, 2 match, 3 room), l (hours since seen, roughly), k and t (today's daily), w:1 = has not answered yet. Errors worth words of their own: code (not a code), none (no such code), self, full, many, theirs, slow, blocked, day, score, key (unknown key: register again).
 
 Names may hold `<` and `&`: the phone escapes them (`esc`), as it does for names from other phones. `cp` goes through `cdParse`. The key never goes into a room, a link, a saved-game text or an error report.
+
+## Error reports and messages (src/reports.js)
+
+- **No key**: the phone sends /err and /msg without its key and without cookies, as text/plain (that spares the browser's question before the request, so one request instead of two). They work for players without an account, and nothing can tie them to one. Every field has a type, a length and a set of characters; one wrong field and the whole request is refused; unknown fields are not kept.
+- **Groups**: one row in `errs` for each version + message (numbers do not count) + top line of the stack. It holds count, first, last, the most phones on one day, and five samples (the first and the newest four). "Phones" are counted by a hash of address, model and screen with the salt of the day, in `errph`, gone after two days: so the same phone counts again on another day, and only the best day is shown.
+- **Done** hides the error in that version and all older ones, also when old phones go on sending it. In a newer version it is back, marked `bk`.
+- **Limits**: a phone five reports and five messages a day; an address 15 requests and 8 messages; everybody together 1,000 requests, 300 new kinds of errors and 200 messages a day. When the day is full the service says so without asking the database. The worst day is about 32,000 rows written of 100,000, an ordinary error 4.
+- **Owner**: `/own` looks up the key like every call and compares the friend code with `OWNER_CODES`. Everybody else, and anybody without a key, gets `{e:"path"}`, the answer for an unknown address. `/sync` gives the owner `w`: the newest number of each list, for the dot.
+- Both lists are cleared after 90 days, by the clean-up every six hours.
 
 ## Load on the free plan (100,000 requests, 5 million rows read, 100,000 written a day)
 

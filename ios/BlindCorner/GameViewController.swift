@@ -1,3 +1,4 @@
+import StoreKit
 import UIKit
 import WebKit
 
@@ -6,6 +7,7 @@ import WebKit
 ///  - page bundled in the app, loaded from a fixed local origin
 ///  - " BlindCornerApp" added to the user agent (the page checks for it)
 ///  - window.BCNative.share(text) opens the system share sheet
+///  - window.BCApp.review() asks iOS for its own rating window (the Play build of Android has the same call)
 ///  - screen kept awake (SceneDelegate), system bars hidden
 final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
 
@@ -25,6 +27,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
       if (window.BCNative) return;
       function post(m) { try { window.webkit.messageHandlers.\(bridgeName).postMessage(m); } catch (e) {} }
       window.BCNative = { share: function (t) { post({ type: 'share', text: String(t) }); } };
+      window.BCApp = { review: function () { post({ type: 'review' }); } };
       if (!('vibrate' in navigator)) {
         try {
           navigator.vibrate = function (p) {
@@ -128,6 +131,8 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
             let ms = (body["ms"] as? NSNumber)?.doubleValue ?? 0
             let pattern = (body["pattern"] as? NSNumber)?.boolValue ?? false
             haptic(ms: ms, pattern: pattern)
+        case "review":
+            askForReview()
         #if BC_PUSH
         case "push":
             Push.shared.page(body["do"] as? String ?? "", want: (body["want"] as? NSNumber)?.boolValue ?? false)
@@ -146,6 +151,14 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
             popover.permittedArrowDirections = []
         }
         present(sheet, animated: true)
+    }
+
+    // Apple's own rating window. iOS decides whether it shows (never in TestFlight, always in a debug build) and does not say what came of it.
+    // AppStore.requestReview(in:) needs iOS 16, which is also the oldest version this app runs on (project.yml), so there is no older way beside it.
+    private func askForReview() {
+        guard presentedViewController == nil, let scene = view.window?.windowScene,
+              scene.activationState == .foregroundActive else { return }
+        AppStore.requestReview(in: scene)
     }
 
     private func haptic(ms: Double, pattern: Bool) {

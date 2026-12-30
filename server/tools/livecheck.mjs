@@ -13,6 +13,8 @@ try {
   await call(A, '/sync', { st: 'room', room: 'check1', mode: 'zom', d: day, h: {} });
   const s = await call(B, '/sync', { st: 'menu', d: day, h: {} }); ok(s.i && s.i.l.length === 1 && s.i.l[0].room === 'check1', 'the invite arrives', s);
   const w = await call(A, '/board', { d: day }); ok(w.ok && Array.isArray(w.l), 'leaderboard', w);
+  ok((await call(A, '/err', { l: [] })).e === 'err' && (await call(A, '/msg', {})).e === 'msg', 'reports: both doors are there, and refuse what is empty');
+  ok((await call(A, '/own', { do: 'errs' })).e === 'path', 'reports: nobody but the owner can read them');
   ok((await call(key(), '/sync', { st: 'menu', d: day, h: {} })).e === 'key', 'a strange key gets nothing');
   console.log('ms per call:', [a, b, s0, v, s, w].map(x => x.ms).join(' '));
 } finally {

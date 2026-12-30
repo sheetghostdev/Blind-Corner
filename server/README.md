@@ -1,6 +1,6 @@
 # The online part of Blind Corner
 
-Daily board of Four Doors, friends, invites. One Cloudflare Worker with a D1 database, on the free plan. The game plays the same without it.
+Daily board of Four Doors, friends, invites, error reports and messages from players. One Cloudflare Worker with a D1 database, on the free plan. The game plays the same without it.
 
 No log-in: the phone makes a random secret key and sends it as `Authorization: Bearer`. The server stores only its SHA-256. Whoever clears the app's data loses the key, and with it friends and place.
 
@@ -44,6 +44,21 @@ Delete a player who asks for it without having the game any more (the privacy pa
 ```sql
 DELETE FROM scores WHERE p=(SELECT id FROM players WHERE code='CODE'); DELETE FROM rel WHERE a=(SELECT id FROM players WHERE code='CODE') OR b=(SELECT id FROM players WHERE code='CODE'); DELETE FROM invites WHERE t=(SELECT id FROM players WHERE code='CODE') OR f=(SELECT id FROM players WHERE code='CODE'); DELETE FROM tokens WHERE p=(SELECT id FROM players WHERE code='CODE'); DELETE FROM reports WHERE t=(SELECT id FROM players WHERE code='CODE') OR f=(SELECT id FROM players WHERE code='CODE'); DELETE FROM players WHERE code='CODE'; DELETE FROM snap;
 ```
+
+## Error reports and messages from players
+
+The game sends a short report when something breaks, and players can write under Controls, Help, **Report a problem**. Nothing in them says who sent them. After 90 days they are gone.
+
+**Read them in the game:** put your friend code (game > Friends > Your code) where the service finds it. On GitHub: **Settings > Secrets and variables > Actions > Variables > New repository variable**, name `OWNER_CODES`, value for example `BCDF23`. Two phones: both codes, with a comma. Then **Actions > Online service > Run workflow**. After that Controls > Help on that phone shows **Reports**, with a dot when something is new. **Done** hides an error until it turns up in a newer version. The code is not a secret: what counts is the key on your phone. If you delete your online data or lose the phone you get a new code: change the variable. `OWNER_CODES` in wrangler.toml does the same, but the file is public.
+
+Without it everything is still collected, and only this shows it (Cloudflare dashboard > Storage & databases > D1 > blind-corner-social > Console):
+```sql
+SELECT id, v AS version, c AS times, pm AS phones, m AS message, st AS stack, datetime(la,'unixepoch') AS last FROM errs WHERE dn=0 ORDER BY vn DESC, c DESC LIMIT 50;
+```
+```sql
+SELECT id, datetime(at,'unixepoch') AS at, CASE k WHEN 1 THEN 'broke' WHEN 2 THEN 'too hard' WHEN 3 THEN 'idea' ELSE 'other' END AS kind, tx AS text, v AS version, cx AS phone FROM msgs WHERE dn=0 ORDER BY at DESC LIMIT 50;
+```
+All of it away: `DELETE FROM errs; DELETE FROM msgs;`
 
 ## What it can and cannot do about cheating
 

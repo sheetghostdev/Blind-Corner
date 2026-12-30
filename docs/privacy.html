@@ -8,11 +8,11 @@
 </head>
 <body>
 <h1>Blind Corner privacy policy</h1>
-<p>Last updated: December 25, 2026</p>
+<p>Last updated: December 30, 2026</p>
 <p>Blind Corner is a free game made by an independent developer (GitHub: sheetghostdev). This policy covers the Android app, the iPhone app and the web version at sheetghostdev.github.io/Blind-Corner.</p>
 
 <h2>What we collect</h2>
-<p>Only what the leaderboard and friends need (next section), and you can turn that off. There is no sign-in, no e-mail address, no ads, no analytics, no crash reporting and no tracking.</p>
+<p>What the leaderboard and friends need, short reports when the game breaks, and the messages you choose to send us. You can turn off the first two. There is no sign-in, no e-mail address, no ads and no tracking.</p>
 
 <h2 id="online">Leaderboard and friends</h2>
 <p>This starts by itself when you finish the daily, go into a room with a code, or open Leaderboard or Friends. The game then makes a random secret key on your phone, and the developer's service, which runs at Cloudflare, keeps this about you:</p>
@@ -27,10 +27,22 @@
 <p>Who sees it: everybody who uses the leaderboard can see your name, card and scores. Your friends also see whether you are playing and roughly when you were last there. The code of your room goes only to friends you invite. Players you block there see only a score without your name and card.</p>
 <p>The secret key stays on your phone; the service stores only a scrambled form of it. Your internet address is used only in a scrambled form that changes every day, to stop abuse, and is gone after about three days. Nothing is sold, used for ads or given to others. Cloudflare processes the data for the developer.</p>
 <p><b>Notifications (only in the apps, only if you turn them on):</b> Google's Firebase Cloud Messaging gives your phone an id, and our service keeps it to tell you when a friend invites you. The text of the notification, for example "Ann invites you to play Zombies", and the code of the room go through Google, and on an iPhone also through Apple. Turning notifications off or deleting your online data removes the id from our service.</p>
-<p><b>Turning it off:</b> in the game open Friends, My data, Delete my online data. Everything is deleted and nothing more is sent, unless you turn it on again yourself. If you do none of the things above, nothing is sent in the first place.</p>
+<p><b>Turning it off:</b> in the game open Friends, My data, Delete my online data. Everything is deleted and nothing more is sent, unless you turn it on again yourself. If you do none of the things above, nothing of this is sent in the first place. Error reports have their own switch (next section).</p>
+
+<h2 id="reports">Error reports and messages to the developer</h2>
+<p><b>Error reports.</b> When something in the game breaks, when a match ends suddenly, or when a match ran very slowly, the game sends a short report to the developer's service at Cloudflare. It is there so that the developer can find and fix what is broken. A report says:</p>
+<ul>
+<li>the version of the game, the error message and the place in the program where it happened;</li>
+<li>the mode, whether you were in the menu or in a match, how many players were in the room, the minutes since you started the game, and the names of the last few screens and modes you opened;</li>
+<li>the model of your phone, its system and browser version, screen size, memory and your graphics setting.</li>
+</ul>
+<p>Your name, chat, friend code, room code, saved game, secret key and anything you typed are not in it. Your phone sends at most five a day.</p>
+<p><b>Turning it off:</b> in the game open Controls, Help, and set Send error reports to Off. From then on nothing is sent, and what was still waiting on your phone is deleted.</p>
+<p><b>Report a problem.</b> If you write a message under Report a problem, its text is stored and read by the developer, together with the kind you chose, the version, your phone model and system, screen size and the mode you were in. This happens only when you press Send. Your name is not sent along, so nobody can answer you. Please do not write anything about yourself or others in it.</p>
+<p>Reports and messages are not tied to your name, your player number or your friend code. To stop abuse and to count how many phones have the same problem, the service keeps a scrambled code made from your internet address, phone model and screen size. It changes every day and is gone after about three days. Reports and messages are deleted after 90 days. Because nobody can tell which ones are yours, they cannot be picked out and deleted earlier.</p>
 
 <h2>What stays on your device</h2>
-<p>Your name for the game, settings, progress, credits, cosmetics and saved maps are stored on your device (local storage inside the app). Only what is listed under Leaderboard and friends also goes to the service. Uninstalling the app or clearing its data deletes them.</p>
+<p>Your name for the game, settings, progress, credits, cosmetics and saved maps are stored on your device (local storage inside the app). Only what is listed in the two sections above also goes to the service. Reports and messages that could not be sent yet wait there too. Uninstalling the app or clearing its data deletes them.</p>
 
 <h2>Online play</h2>
 <p>If you choose to play online, the game connects players directly to each other (peer to peer) using the free public PeerJS service to introduce the phones to each other. When you host or join a room:</p>
@@ -46,13 +58,13 @@
 <p>Quick match puts you in a game with strangers. Your phone connects directly to theirs, so their devices can learn your IP address. They receive your player name, your in-game actions, the preset phrases you send and a random number made for this installation, which is used only so that players can block each other. You cannot type messages in Quick match.</p>
 <p>The list of players you block is stored on your device. Scrambled codes made from it are sent to the host of your game so that blocked players can be kept out. If you do not want to connect to strangers, play solo or in a private room with a code.</p>
 <h2>Fonts and other network requests</h2>
-<p>The web version loads a font from Google Fonts, which means your browser contacts Google. The Android and iPhone apps load PeerJS and the game from files inside the app; they connect to the internet only for online play and for the leaderboard and friends.</p>
+<p>The web version loads a font from Google Fonts, which means your browser contacts Google. The Android and iPhone apps load PeerJS and the game from files inside the app; they connect to the internet only for online play, for the leaderboard and friends, and for error reports and messages to the developer. In the version from Google Play and in the iPhone app, the rating window that may show now and then belongs to Google or Apple; the game does not learn what you do there.</p>
 
 <h2>Children</h2>
-<p>Blind Corner is intended for ages 13 and up. If you are younger, please do not play the daily or in rooms, or turn the leaderboard and friends off (above).</p>
+<p>Blind Corner is intended for ages 13 and up. If you are younger, please do not play the daily or in rooms, or turn the leaderboard and friends off, and the error reports too (above).</p>
 
 <h2 id="delete">Deleting your data</h2>
-<p><b>In the game:</b> Friends, My data, Delete my online data. Everything the service has about you is deleted at once: name, card, scores, friends, requests, blocks, invites and reports.</p>
+<p><b>In the game:</b> Friends, My data, Delete my online data. Everything the service has about you is deleted at once: name, card, scores, friends, requests, blocks, invites and the names you reported. Error reports and messages have nothing in them that says they are yours; they are gone after 90 days.</p>
 <p><b>On this page,</b> if you play the web version in this browser:</p>
 <p><button id="del" type="button" hidden>Delete my online data</button> <span id="delS" role="status">Nothing is stored online for this browser.</span></p>
 <p><b>Without the game:</b> if you no longer have the app, open an issue at the address below with your friend code and your name in the game. The developer then deletes the data by hand, within 30 days. Do not write anything else about yourself there: issues are public.</p>

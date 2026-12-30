@@ -67,7 +67,21 @@ You cannot skip the upload key entirely, because GitHub has to sign the bundle.
    - Ads: no ads.
    - Content rating: category "Game". Answer the questions honestly for a cartoon top-down shooter. Shooting enemies and zombies with guns is violence in a cartoon/fantasy style, there is no gore you should claim that is not in the game (check by looking at the game before you answer), no sexual content, no gambling, no drugs, no in-app purchases for real money. Users can interact: yes, players can send quick chat and typed text to each other, and share names. No location sharing. Expect a teen-ish rating with a "Users interact" notice; accept whatever the questionnaire computes.
    - Target audience: 13 and up (select 13-15, 16-17, 18+). Reason: it has shooting and open chat between strangers, and if you include under 13 Google applies the Families policy (extra rules). Do not make the store text or art childish, because Google also asks whether the app appeals to children.
-   - Data safety (the tricky one). Nothing goes to you or any server you run, no accounts, no analytics, no ads. But Google defines "collected" as data transmitted off the device, including to others, and the player's typed name and typed chat do leave the phone to other players in the room. The most careful answer: yes, the app collects or shares data; Personal info > Name, and Messages > Other in-app messages; purpose: App functionality; optional (player can play solo); sent encrypted in transit (WebRTC); users cannot be asked to delete (nothing is kept by you). On "shared with third parties" Google's page lists a user-initiated, reasonably expected transfer as an exception to sharing, which fits chat to teammates, but this is your call to confirm on the form's own help text. Over-declaring is safer than under-declaring. Also tell the truth about IP: the free PeerJS relay and STUN helper can see players' IP addresses while connecting (the privacy page says so). Google's form has no IP address box, so there is nothing to tick.
+   - Data safety. Collects or shares data: **Yes**. Encrypted in transit: **Yes**. Users can ask for deletion: **Yes**, link `https://sheetghostdev.github.io/Blind-Corner/privacy.html#delete`. For every line below: Collected **yes**, Shared **no**, processed ephemerally **no**, and **users can choose** (everything can be turned off in the game).
+
+     | Box to tick | What it is here | Purpose |
+     |---|---|---|
+     | Personal info: Name | the name in the game, seen by others in a room and on the leaderboard | App functionality |
+     | Personal info: User IDs | player number, friend code | App functionality |
+     | Contacts: Contacts | the friends list | App functionality |
+     | Messages: Other in-app messages | chat in a room, phone to phone | App functionality |
+     | App activity: Other actions | daily score, in menu, room or match, invites | App functionality |
+     | App activity: Other user-generated content | the player card, and the text of "Report a problem" | App functionality |
+     | App info and performance: Crash logs | error reports | Analytics (Google counts "diagnose and fix bugs" there) |
+     | App info and performance: Diagnostics | slow play, phone model, system version, memory | Analytics |
+     | Device or other IDs | only if the build has notifications (Firebase id) | App functionality |
+
+     Nothing else: no location (the internet address is not used for a place), no advertising. If a screen words something differently, trust the screen and tick more rather than less.
    - Advertising ID: No (the app does not use it).
    - Other declarations (government, financial, health, news): No / not applicable.
    - Category: Games > Action. Contact email (required, shown publicly), your choice.
@@ -88,6 +102,10 @@ Plan:
 ## D. Later builds
 
 Run the workflow again for each update. Each run raises the version number automatically (10 times the run number, plus one extra per re-run), so it always beats the previous upload. Upload each new `.aab` to a Play release. Leave `build.yml` and Obtainium alone.
+
+## The rating window
+
+The Play build asks Google now and then to show its own rating window, 1.5 seconds after a won match or something else good (not before the third day or fourth session, 45 minutes of play, and at most every 120 days). Google decides whether it shows and never tells the game. There is no button for it and nothing to set up. Google's rules forbid asking "Do you like the game?" first, and any reward: do not add either. To see it on your phone the app must be installed from Play (internal testing is enough), and your Google account must not have rated it yet.
 
 ## E. Android developer verification (heads up)
 

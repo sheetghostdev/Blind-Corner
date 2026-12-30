@@ -195,11 +195,20 @@ Information):
   capture the web version at those exact sizes in a desktop browser.
 - Description, keywords, support URL, and a privacy policy URL (a short page
   in `docs/` on GitHub Pages works).
-- App Privacy: the app itself collects nothing (settings and progress stay on
-  the phone). Multiplayer goes through the public PeerJS server to connect
-  phones and the page loads Google Fonts; neither is data you collect, so
-  "Data Not Collected" is the honest answer as far as the app's own code goes.
-  Read Apple's definitions in that section before answering.
+- App Privacy: do you collect data? **Yes**. Purpose of every line: **App
+  Functionality**. Tracking: **No** everywhere.
+
+  | Box to tick | What it is here | Linked to the user |
+  |---|---|---|
+  | Identifiers: User ID | name in the game, player number, friend code | Yes |
+  | Contacts: Contacts | the friends list | Yes |
+  | User Content: Gameplay Content | daily score, player card, invites | Yes |
+  | User Content: Other User Content | the text of "Report a problem" | No |
+  | Diagnostics: Crash Data | error reports | No |
+  | Diagnostics: Performance Data | slow play, with phone model and system | No |
+  | Identifiers: Device ID | only in a build with notifications | Yes |
+
+  `BlindCorner/PrivacyInfo.xcprivacy` says the same (without Device ID).
 - Age rating: answer the questionnaire in App Information. The game has
   cartoon shooting and an in-game chat between players, so expect a teen-ish
   rating.
@@ -271,3 +280,9 @@ Codemagic can make the certificate in its website instead:
   as far as WebKit allows; the page also resumes audio on the first touch.
 - PeerJS 1.5.4 is bundled at build time like on Android; if that download
   fails the page loads it from jsDelivr when needed.
+- Rating window: the page calls `window.BCApp.review()`, the app calls
+  `AppStore.requestReview(in:)` (iOS 16, the oldest version this app runs on).
+  Apple decides whether anything shows: at most three times a year, never in
+  TestFlight, always in a debug build. No button for it, no question before it.
+- If iOS kills the web view the app loads the page again; the page then finds
+  its note that a match was running and sends "Ended suddenly" (s18.js).

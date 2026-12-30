@@ -222,8 +222,8 @@ test('the moderation lines in README.md work as they stand', async () => {
   await W.friends(a, b); raw.exec(GONE.replaceAll('CODE', b.c)); eq(W.has(b.i), 0); assert.ok(W.has(a.i) > 0);
 });
 test('no statement reads a whole table, except cleaning up and deleting', async () => {
-  const src = ['app', 'board', 'friends'].map(f => fs.readFileSync(new URL(`../src/${f}.js`, import.meta.url), 'utf8')).join(''); assert.ok(!/prepare\(/.test(src), 'prepared in one place only');
-  assert.ok(SCANS.size, 'the plans were looked at'); const ok = [/^DELETE FROM snap/, /^DELETE FROM (invites|rl) WHERE (at|e)</, /^DELETE FROM meta WHERE k LIKE/, /^DELETE FROM reports WHERE t=\? OR f=/]; for (const s of SCANS) assert.ok(ok.some(r => r.test(s)), 'reads everything: ' + s);
+  const src = ['app', 'board', 'friends', 'reports'].map(f => fs.readFileSync(new URL(`../src/${f}.js`, import.meta.url), 'utf8')).join(''); assert.ok(!/prepare\(/.test(src), 'prepared in one place only');
+  assert.ok(SCANS.size, 'the plans were looked at'); const ok = [/^DELETE FROM snap/, /^DELETE FROM (invites|rl|errs|msgs) WHERE (at|e|la)</, /^DELETE FROM meta WHERE k LIKE/, /^DELETE FROM reports WHERE t=\? OR f=/]; for (const s of SCANS) assert.ok(ok.some(r => r.test(s)), 'reads everything: ' + s);
 });
 
 test('New Year daily: only Countdown counts on 31 December and 1 January, and only then', () => {

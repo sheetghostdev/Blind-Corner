@@ -5,6 +5,7 @@ import { board, friendBoard, score, shown, forgetBoards } from './board.js';
 import { friend, invite, endInvites, pushTo, pace, live } from './friends.js';
 import { account } from './push.js';
 import { sql, take } from './db.js';
+import { errIn, msgIn, own, ownNew, isOwner, oldReports, forgetFull } from './reports.js';
 
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const sha = async s => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
@@ -26,12 +27,12 @@ async function who(q, req, now) {
   if (salt.d !== d) { await q('INSERT INTO meta(k,v,at) VALUES(?,?,?) ON CONFLICT DO NOTHING', 'salt' + d, hex(rnd(16)), now).run(); salt = { d, v: (await q('SELECT v FROM meta WHERE k=?', 'salt' + d).first()).v }; }
   return (await sha(salt.v + ip)).slice(0, 24);
 }
-export const forgetAll = () => { salt = { d: 0, v: '' }; cnt.clear(); forgetBoards(); };
+export const forgetAll = () => { salt = { d: 0, v: '' }; cnt.clear(); forgetBoards(); forgetFull(); };
 
-async function body(req) {
-  if (+(req.headers.get('Content-Length') || 0) > R.body || !req.body) return null;
+async function body(req, max = R.body) {
+  if (+(req.headers.get('Content-Length') || 0) > max || !req.body) return null;
   const rd = req.body.getReader(), P = []; let n = 0;
-  for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > R.body) { await rd.cancel(); return null; } P.push(value); }
+  for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > max) { await rd.cancel(); return null; } P.push(value); }
   const a = new Uint8Array(n); let i = 0; for (const p of P) { a.set(p, i); i += p.length; }
   try { const o = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(a)); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch (e) { return null; }
 }
@@ -51,6 +52,9 @@ async function route(req, env, d) {
   const q = sql(env.DB), now = d.now(), path = new URL(req.url).pathname;
   const ip = await who(q, req, now); if (!await quick(env.RL_IP, ip, 240, now)) return { e: 'slow', nx: 120 };
   if (path === '/health' && req.method === 'GET') { const r = await q("SELECT v FROM meta WHERE k='schema'").first(); return { ok: 1, db: r ? +r.v : 0, push: account(env) ? 1 : 0 }; }
+  // these two come without a key, so that they also work for somebody without an account, and so that nothing ties them to one
+  if (req.method === 'POST' && (path === '/err' || path === '/msg')) { const o = await body(req, path === '/err' ? R.errBody : R.msgBody); return !o ? { e: 'body' } : path === '/err' ? errIn(q, o, now, ip, sha) : msgIn(q, o, now, ip); }
+  if (path === '/own') return owner(q, req, env, now);
   const f = Object.hasOwn(PATHS, path) && PATHS[path]; if (!f || req.method !== 'POST') return { e: 'path' };
   const m = /^Bearer (\S{1,100})$/.exec(req.headers.get('Authorization') || ''), key = m ? m[1] : ''; if (!okKey(key)) return { e: 'key' };
   const o = await body(req); if (!o) return { e: 'body' };
@@ -59,6 +63,14 @@ async function route(req, env, d) {
   if (!me) return { e: 'key' };
   if (!await quick(env.RL_KEY, 'k' + me.id, 60, now)) return { e: 'slow', nx: 60 };
   return f(q, me, o, now, env, d);
+}
+
+// the owner's page. Whoever is not the owner gets what an unknown address gets, whatever he sends
+async function owner(q, req, env, now) {
+  const no = { e: 'path' }, m = /^Bearer (\S{1,100})$/.exec(req.headers.get('Authorization') || ''); if (req.method !== 'POST' || !m || !okKey(m[1])) return no;
+  const me = await q('SELECT id,code FROM players WHERE kh=?', await sha(m[1])).first(); if (!isOwner(env, me)) return no;
+  if (!await quick(env.RL_KEY, 'k' + me.id, 60, now)) return { e: 'slow', nx: 60 };
+  const o = await body(req); return o ? own(q, o) : { e: 'body' };
 }
 
 const mineOf = p => ({ ok: 1, i: p.id, c: p.code, n: p.n });
@@ -90,12 +102,13 @@ async function sync(q, me, o, now, env, d) {
   if (st !== me.st || room !== me.room || mode !== me.mode || now - me.seen >= 45 || me.used !== today) W.push(q('UPDATE players SET st=?,room=?,mode=?,seen=?,used=? WHERE id=?', st, room, mode, now, today, me.id));
   const out = me.ou > now; if (out && room !== me.room) W.push(q('UPDATE invites SET e=? WHERE f=? AND e>?', now, me.id, now), q('UPDATE players SET ou=0 WHERE id=?', me.id));
   if (st === 0) { if (W.length) await q.batch(W); return { ok: 1 }; }
-  const n0 = W.length, A = await q.batch([...W,
+  const boss = isOwner(env, me), n0 = W.length, A = await q.batch([...W,
     q('SELECT p.id,p.n,p.cp,p.nx,p.st,p.seen,p.ld,p.lk,p.lt,p.hid,r.f FROM rel r JOIN players p ON p.id=r.b WHERE r.a=? AND r.f>0', me.id),
     q('SELECT i.f,i.room,i.mode,i.e,i.got,p.n,p.nx,p.st,p.seen,p.room AS pr FROM invites i JOIN players p ON p.id=i.f WHERE i.t=? AND i.e>? AND i.no=0', me.id, now),
     q('SELECT at,n FROM snap WHERE b=?', day),
-    ...(out && room && room === me.room ? [q('SELECT t,got,ps,no,at,e FROM invites WHERE f=? AND at>?', me.id, now - R.inviteLife)] : [])]);
-  const [P, I, B, O] = A.slice(n0).map(r => r.results), F = [], Q = [];
+    ...(out && room && room === me.room ? [q('SELECT t,got,ps,no,at,e FROM invites WHERE f=? AND at>?', me.id, now - R.inviteLife)] : []),
+    ...(boss ? ownNew(q) : [])]);
+  const M = boss ? A.splice(-2).map(r => r.results[0].n || 0) : null, [P, I, B, O] = A.slice(n0).map(r => r.results), F = [], Q = [];
   for (const p of P) {
     const a = { i: p.id, n: shown(p.n, p.nx), cp: p.cp }; if (p.f === 3) { Q.push(a); continue; } if (p.f === 2) { F.push({ i: p.id, n: a.n, w: 1 }); continue; }   // w: has not answered yet
     a.s = live(p.st, p.seen, now, pc); if (!a.s) { const x = Math.floor((now - p.seen) / 3600); a.l = x < 24 ? x : Math.min(720, x - x % 24); }   // hours, roughly
@@ -105,7 +118,7 @@ async function sync(q, me, o, now, env, d) {
   const L = I.filter(i => i.pr === i.room && (live(i.st, i.seen, now, pc) >= 2 || (!i.st && now - i.seen < 180))).map(i => ({ i: i.f, n: shown(i.n, i.nx), room: i.room, mode: i.mode, e: i.e }));
   if (L.length && I.some(i => !i.got)) await q('UPDATE invites SET got=1 WHERE t=? AND got=0', me.id).run();
   const r = { ok: 1 }, put = (k, v) => { const j = mark(JSON.stringify(v)); if (h[k] !== j) r[k] = { h: j, l: v }; };
-  put('f', F); put('q', Q); put('i', L); if (B.length) put('b', [B[0].n, B[0].at]); if (ren) r.me = { n: W.length ? (o.n === undefined ? me.n : cleanName(o.n)) : me.n };
+  put('f', F); put('q', Q); put('i', L); if (B.length) put('b', [B[0].n, B[0].at]); if (M) put('w', M); if (ren) r.me = { n: W.length ? (o.n === undefined ? me.n : cleanName(o.n)) : me.n };
   if (O) {
     put('o', O.map(i => ({ i: i.t, s: i.no ? 'no' : i.got ? 'seen' : i.ps ? 'push' : 'sent' })));
     const late = O.filter(i => !i.got && !i.ps && !i.no && i.e > now && now - i.at >= R.pushAfter).map(i => i.t);
@@ -162,7 +175,8 @@ export async function tidyUp(env, d) {
     q("DELETE FROM meta WHERE k LIKE 'salt%' AND at<?", now - 2 * 86400),
     q('DELETE FROM snap WHERE b<? OR (b>=? AND b<?)', old, WK, weekOf(old)),
     q('DELETE FROM scores WHERE (b,p) IN (SELECT b,p FROM scores WHERE b<? LIMIT 2000)', old),
-    q('DELETE FROM scores WHERE (b,p) IN (SELECT b,p FROM scores WHERE b>=? AND b<? LIMIT 2000)', WK, weekOf(old))]);
+    q('DELETE FROM scores WHERE (b,p) IN (SELECT b,p FROM scores WHERE b>=? AND b<? LIMIT 2000)', WK, weekOf(old)),
+    ...oldReports(q, now)]);
   const c = await q("SELECT v FROM meta WHERE k='sweep'").first(), from = c ? +c.v : 0;
   const L = (await q('SELECT id,used FROM players WHERE id>? ORDER BY id LIMIT 5000', from).all()).results, dead = L.filter(p => p.used < t - R.unused).slice(0, 20);
   for (const p of dead) await erase(q, p.id, now);

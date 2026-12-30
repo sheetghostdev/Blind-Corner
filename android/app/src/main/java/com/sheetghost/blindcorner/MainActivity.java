@@ -80,6 +80,7 @@ public class MainActivity extends Activity {
             }
         }, "BCNative");
         push = new Push(this, web);   // does nothing in a build without Firebase values
+        new Review(this, web);   // does nothing except in the Google Play build
         web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
     }
 

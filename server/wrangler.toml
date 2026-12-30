@@ -17,6 +17,9 @@ migrations_dir = "migrations"
 SYNC_PACE = "100"
 # more web addresses the game may run on, with commas between them
 EXTRA_ORIGINS = ""
+# who may read the error reports and messages in the game (Controls, Help, Reports): friend codes, with commas between them. Empty = nobody.
+# The repository variable OWNER_CODES goes before this line, see README.md. A friend code is not a secret: the service goes by the key on the phone.
+OWNER_CODES = ""
 
 # Quick limits, counted by Cloudflare in memory, at no cost in D1. "period" can only be 10 or 60.
 [[ratelimits]]
